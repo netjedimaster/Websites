@@ -1,0 +1,27 @@
+{
+  "rewrites": [
+    {
+      "source": "/p/:slug([a-z0-9-]+)",
+      "destination": "/p/index.html"
+    },
+    {
+      "source": "/s/:slug([a-z0-9-]+)",
+      "destination": "/s/index.html"
+    },
+    {
+      "source": "/u/:slug([a-z0-9-]+)",
+      "destination": "/u/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(p|s|u|b|trades)/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}

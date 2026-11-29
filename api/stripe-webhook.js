@@ -1,0 +1,44 @@
+// Stripe calls this when someone pays. We check it's really Stripe, then hand the buyer to GHL
+// (contact, tag, plan link text and email, ping to Phyllena) through a GHL inbound webhook.
+const crypto = require('crypto');
+const { planKey, siteUrl } = require('./_plan');
+
+function readRaw(req) {
+  return new Promise((ok, no) => { const c = []; req.on('data', d => c.push(d)); req.on('end', () => ok(Buffer.concat(c))); req.on('error', no); });
+}
+function verify(raw, header, secret) {
+  if (!header || !secret) return false;
+  const parts = Object.fromEntries(header.split(',').map(p => p.split('=')).filter(p => p.length === 2 && p[0] !== 'v1'));
+  const sigs = header.split(',').filter(p => p.startsWith('v1=')).map(p => p.slice(3));
+  const t = Number(parts.t);
+  if (!t || Math.abs(Date.now() / 1000 - t) > 300) return false;
+  const want = crypto.createHmac('sha256', secret).update(`${t}.${raw.toString('utf8')}`).digest('hex');
+  return sigs.some(s => s.length === want.length && crypto.timingSafeEqual(Buffer.from(s), Buffer.from(want)));
+}
+
+async function handler(req, res) {
+  if (req.method !== 'POST') { res.statusCode = 405; return res.end(); }
+  const raw = await readRaw(req);
+  if (!verify(raw, req.headers['stripe-signature'], process.env.STRIPE_WEBHOOK_SECRET)) { res.statusCode = 400; return res.end('bad signature'); }
+  const ev = JSON.parse(raw.toString('utf8'));
+  if (ev.type !== 'checkout.session.completed') { res.statusCode = 200; return res.end('ignored'); }
+  const s = ev.data.object;
+  const slug = s.client_reference_id || (s.metadata && s.metadata.slug);
+  if (!slug || s.payment_status !== 'paid') { res.statusCode = 200; return res.end('not paid'); }
+  const site = siteUrl(req), key = planKey(slug), cd = s.customer_details || {};
+  const payload = {
+    event: 'booked_solid_paid', slug,
+    name: cd.name || '', first_name: (cd.name || '').split(' ')[0], email: cd.email || '', phone: cd.phone || '',
+    amount: (s.amount_total || 0) / 100,
+    plan_url: `${site}/p/${slug}?k=${key}`, upgrade_url: `${site}/u/${slug}?k=${key}`,
+    tag: 'booked-solid-buyer', stripe_session: s.id,
+  };
+  if (process.env.GHL_WEBHOOK_URL) {
+    const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    if (!r.ok) { console.error('GHL webhook failed', r.status); res.statusCode = 500; return res.end('ghl failed'); } // Stripe retries
+  }
+  console.log('paid', slug);
+  res.statusCode = 200; res.end('ok');
+}
+module.exports = handler;
+module.exports.config = { api: { bodyParser: false } };
