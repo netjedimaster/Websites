@@ -228,6 +228,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .bill button{border:0;background:none;color:var(--muted);font:600 15px var(--sans);padding:11px 22px;border-radius:99px;cursor:pointer}
 .bill button.on{background:var(--gold);color:#0E0B10}.bill em{font-style:normal;font-size:12px;font-weight:700;margin-left:6px;color:var(--rose2)}.bill button.on em{color:#7a1a2e}
 .plans .y{display:none}.plans.yearly .y{display:inline}.plans.yearly .m{display:none}
+.tracks.t6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tracks.t6 .tr img,.tracks.t6 .mc{aspect-ratio:16/10;object-fit:cover;width:100%}
+.mc{display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px;position:relative}
+.mc small{font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.mc b{font:600 24px/1.05 var(--serif);color:#fff;margin-top:4px}
+.c-rain{background:linear-gradient(160deg,#1d2a3a,#0d1420 70%)}.c-bed{background:linear-gradient(160deg,#2a2148,#120f22 70%)}.c-black{background:linear-gradient(160deg,#4a1426,#1a0a10 70%)}.c-game{background:linear-gradient(160deg,#4a3410,#1a1208 70%)}
+@media (max-width:900px){.tracks.t6{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tracks.t6{grid-template-columns:1fr}}
 </style></head>
 <body id="top"><div class="mbar"><div class="wrap"><span><b>Website mock-up for Vocal Solace by Rose</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/vocal-solace/plan.html">The Plan</a><a href="/vocal-solace/scorecard.html">Scorecard</a><a href="/vocal-solace/website.html" class=on>Website mock-up</a><a href="/vocal-solace/store.html">Shop page</a><a href="/vocal-solace/book.html">Book Rose page</a></div></div></div><nav class="site"><div class="wrap"><a class="brand" href="website.html#top">Vocal Solace <span>by Rose</span></a><div class="links"><a href="website.html#him">For him</a><a href="website.html#plans">Memberships</a><a href="store.html">Shop</a><a href="book.html">Book Rose</a><a href="website.html#about">About</a></div><a class="btn sm" href="website.html#free">Free voice note</a></div></nav>
 <header class="hero"><div class="bg"></div><div class="wrap in"><div class="txt">
@@ -275,13 +283,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
    <p class="hear2">"Marcus, I heard about this week. You stayed when it would've been easier to walk away. That's who you are."</p>
    <a class="btn ghost" href="#free">Request a seat</a><p class="fine c">4 places left</p></div>
  </div>
- <div class="sub"><h3>Or own <em style="color:var(--rose2)">one track.</em></h3><a href="store.html" style="font-size:15px;color:var(--gold2)">See the whole shop →</a></div>
- <div class="tracks">
-  <a class="tr" href="#free"><img src="img/t-sanctuary.jpg" alt=""><div><b>Sanctuary</b><span>Comfort for the provider</span><em>$4.99 · start here</em></div></a>
-  <a class="tr" href="#free"><img src="img/t-release.jpg" alt=""><div><b>The Release</b><span>For when the day is done</span><em>$4.99</em></div></a>
-  <a class="tr" href="#free"><img src="img/t-morning.jpg" alt=""><div><b>Morning to the Unseen</b><span>For the man who gives a lot</span><em>$7.99</em></div></a>
-  <a class="tr" href="#free"><img src="img/t-poured.jpg" alt=""><div><b>Poured Into</b><span>More than what you provide</span><em>$7.99</em></div></a>
-  <a class="tr" href="#free"><img src="img/t-sovereign.jpg" alt=""><div><b>Sovereign</b><span>4:44, the centerpiece</span><em>$11.99</em></div></a>
+ <div class="sub"><h3>Or own it <em style="color:var(--rose2)">forever.</em> <span class="muted" style="font:500 15px var(--sans)">No membership needed</span></h3><a href="store.html" style="font-size:15px;color:var(--gold2)">See all 11 in the shop →</a></div>
+ <div class="tracks t6">
+  <a class="tr" href="store.html#sleep"><span class="mc c-bed"><small>New · 5 stories</small><b>Bedtime with Rose</b></span><div><b>Sleep Pack</b><span>Five sleep stories made for men</span><em>$24.99 · most loved</em></div></a>
+  <a class="tr" href="store.html#sleep"><span class="mc c-rain"><small>New · 1 hour</small><b>Rain + Rose</b></span><div><b>Rain + Rose</b><span>My voice, then an hour of rain</span><em>$9.99</em></div></a>
+  <a class="tr" href="store.html#mornings"><span class="mc c-black"><small>New · 21 mornings</small><b>Affirmations for Black Men</b></span><div><b>Affirmations for Black Men</b><span>Who you are, before the world talks</span><em>$12.99</em></div></a>
+  <a class="tr" href="store.html#mornings"><span class="mc c-game"><small>New · 5 talks</small><b>Game Day Pack</b></span><div><b>Game Day Pack</b><span>Before the meeting, the game</span><em>$14.99</em></div></a>
+  <a class="tr" href="store.html#mornings"><img src="img/t-sanctuary.jpg" alt=""><div><b>Sanctuary</b><span>Comfort for the provider</span><em>$4.99 · start here</em></div></a>
+  <a class="tr" href="store.html#mornings"><img src="img/t-sovereign.jpg" alt=""><div><b>Sovereign</b><span>4:44, the centerpiece</span><em>$11.99</em></div></a>
  </div>
 </div></section>
 
