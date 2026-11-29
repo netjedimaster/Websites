@@ -1,5 +1,6 @@
-// GET /api/checkout?b=<person-link>  ->  a $97 Stripe checkout for that person.
-// After paying, Stripe sends them straight to their upgrade offer, which links to their plan.
+// GET /api/checkout?b=<person-link>          ->  $97 Booked Solid Plan checkout. After paying: upgrade offer.
+// GET /api/checkout?b=<person-link>&o=setup  ->  $400 Neighborhood Authority setup. After paying: onboarding call calendar.
+// No payment_method_types are set, so every method turned on in the Stripe dashboard shows (card, Apple Pay, Cash App, Afterpay...).
 const { planKey, siteUrl, SLUG_RE } = require('./_plan');
 const STRIPE = process.env.STRIPE_API_BASE || 'https://api.stripe.com';
 
@@ -12,23 +13,33 @@ module.exports = async (req, res) => {
     // Only people with a page can check out.
     if (!require('fs').existsSync(require('path').join(__dirname, '_data', 'b', slug + '.js'))) return back('We could not find your plan.');
     const key = planKey(slug);
+    const setup = String((req.query && req.query.o) || '') === 'setup';
     const f = new URLSearchParams();
     f.set('mode', 'payment');
-    if (process.env.STRIPE_PRICE_ID) {
+    if (!setup && process.env.STRIPE_PRICE_ID) {
       f.set('line_items[0][price]', process.env.STRIPE_PRICE_ID);
     } else {
       f.set('line_items[0][price_data][currency]', 'usd');
-      f.set('line_items[0][price_data][unit_amount]', '9700');
-      f.set('line_items[0][price_data][product_data][name]', '7-Day Booked Solid Plan');
+      f.set('line_items[0][price_data][unit_amount]', setup ? '40000' : '9700');
+      f.set('line_items[0][price_data][product_data][name]', setup ? 'Neighborhood Authority setup' : '7-Day Booked Solid Plan');
+      if (setup) f.set('line_items[0][price_data][product_data][description]', 'Website with instant price and booking, business texting number, door hangers. $297 a month starts the day you launch.');
     }
     f.set('line_items[0][quantity]', '1');
     f.set('client_reference_id', slug);
     f.set('metadata[slug]', slug);
+    f.set('metadata[offer]', setup ? 'setup' : 'plan');
     f.set('payment_intent_data[metadata][slug]', slug);
+    f.set('payment_intent_data[metadata][offer]', setup ? 'setup' : 'plan');
     f.set('phone_number_collection[enabled]', 'true');
     f.set('customer_creation', 'always');
-    f.set('success_url', `${site}/u/${slug}?k=${key}&paid=1`);
-    f.set('cancel_url', `${site}/s/${slug}`);
+    if (setup) {
+      const onboard = process.env.ONBOARD_URL || 'https://api.leadconnectorhq.com/widget/booking/h5mH4egIsqpjTrHv0Mic'; // Onboarding Call calendar, agency HighLevel
+      f.set('success_url', onboard || `${site}/u/${slug}?k=${key}&setup=1`);
+      f.set('cancel_url', `${site}/u/${slug}?k=${key}`);
+    } else {
+      f.set('success_url', `${site}/u/${slug}?k=${key}&paid=1`);
+      f.set('cancel_url', `${site}/s/${slug}`);
+    }
     const r = await fetch(`${STRIPE}/v1/checkout/sessions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`, 'Content-Type': 'application/x-www-form-urlencoded' },
