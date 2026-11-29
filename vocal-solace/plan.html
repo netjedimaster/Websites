@@ -308,9 +308,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media (max-width:900px){.dl{grid-template-columns:1fr}}
 .chg .top{border-color:rgba(201,164,92,.7);background:linear-gradient(90deg,#2a1f12,var(--card) 80%);padding:22px 20px}
 .chg .top .b{font:600 22px var(--serif);color:var(--gold2)}
-#mw .bill{display:flex;width:max-content;max-width:100%;margin:24px 0 0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px;gap:4px}
-#mw .bill button{border:0;background:none;color:var(--muted);font:600 15px var(--sans);padding:11px 22px;border-radius:99px;cursor:pointer}
-#mw .bill button.on{background:var(--gold);color:#0E0B10}#mw .bill em{font-style:normal;font-size:12px;font-weight:700;margin-left:6px;color:var(--rose2)}#mw .bill button.on em{color:#7a1a2e}
+#hw .bill,#mw .bill{display:flex;width:max-content;max-width:100%;margin:24px 0 0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px;gap:4px}
+#hw .bill button,#mw .bill button{border:0;background:none;color:var(--muted);font:600 15px var(--sans);padding:11px 22px;border-radius:99px;cursor:pointer}
+#hw .bill button.on,#mw .bill button.on{background:var(--gold);color:#0E0B10}#hw .bill em,#mw .bill em{font-style:normal;font-size:12px;font-weight:700;margin-left:6px;color:var(--rose2)}#mw .bill button.on em,#hw .bill button.on em{color:#7a1a2e}
+#hw .bill{margin:34px 0 0}#hw .tv{margin-top:18px}#hw .wa{display:none}#hw.ads .wa{display:revert}#hw.ads .na{display:none}
 #mw .wa{display:none}#mw.ads .wa{display:revert}#mw.ads .na{display:none}#mw .bars div.wa{display:none}#mw.ads .bars div.wa{display:grid}
 .money tr.adr td{background:rgba(201,164,92,.06)}.money tr.adr td:first-child{color:var(--gold2)}
 .money.cost td:nth-child(2),.money.cost td:nth-child(3){white-space:nowrap}
@@ -325,15 +326,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media (max-width:900px){.week,.ramp{grid-template-columns:1fr}}
 </style></head>
 <body id="top"><div class="mbar"><div class="wrap"><span><b>Website mock-up for Vocal Solace by Rose</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/vocal-solace/plan.html" class=on>The Plan</a><a href="/vocal-solace/scorecard.html">Scorecard</a><a href="/vocal-solace/website.html">Website mock-up</a><a href="/vocal-solace/store.html">Shop page</a><a href="/vocal-solace/book.html">Book Rose page</a></div></div></div>
+<script>function setAds(on){["hw","mw"].forEach(function(i){var e=document.getElementById(i);if(e)e.classList.toggle("ads",on)});document.querySelectorAll(".adsw").forEach(function(g){g.children[0].classList.toggle("on",!on);g.children[1].classList.toggle("on",on)})}</script>
 <main class="wrap">
-<section class="ph">
+<section class="ph" id="hw">
  <span class="kick">The plan for Vocal Solace by Rose</span>
- <h1>Your voice can make <em>$9,500 a month.</em></h1>
- <p class="lede" style="font:600 24px var(--serif);color:var(--gold2)">On pace for a six-figure business by month 12, before a single ad.</p>
+ <h1>Your voice can make <em><span class="na">$9,500</span><span class="wa">$13,000</span> a month.</em></h1>
+ <p class="lede" style="font:600 24px var(--serif);color:var(--gold2)"><span class="na">On pace for a six-figure business by month 12, before a single ad.</span><span class="wa">Add $20 a day in ads and month 12 climbs to about $13,093.</span></p>
  <p class="lede" style="margin-top:8px">Same voice. Same three memberships. A clear path to fill them, a list of men you can sell to every month, and a second income from paid voice work.</p>
+ <div class="bill adsw" role="group" aria-label="Ads"><button type="button" class="on" onclick="setAds(false)">Without ads</button><button type="button" onclick="setAds(true)">With ads <em>$20 a day</em></button></div>
  <div class="tv">
   <div><small>Today</small><div class="big">3 tiers</div><p>On Ko-fi, with 6 tracks, no email list, and an Instagram that never mentions the business.</p></div>
-  <div class="after"><small>Month 12 with the plan (estimate)</small><div class="big">$9,585/mo</div><p>About $115,024 a year from memberships, downloads, your list, custom recordings and voice work. With $20 a day in ads: about $13,093 a month.</p></div>
+  <div class="after"><small>Month 12 with the plan (estimate)</small><div class="big"><span class="na">$9,585/mo</span><span class="wa">$13,093/mo</span></div><p class="na">About $115,024 a year from memberships, downloads, your list, custom recordings and voice work. No ads.</p><p class="wa">About $157,115 a year. The $600 a month in ads is already paid out of this number, and it adds about $3,500 a month.</p></div>
  </div>
 </section>
 
@@ -435,7 +438,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="psec">
  <h2>The <em>money.</em></h2><p class="sub">Estimates, before card fees. Every number is written out so you can swap in your own.</p>
  <div id="mw">
- <div class="bill" role="group" aria-label="Ads"><button type="button" class="on" onclick="document.getElementById('mw').classList.remove('ads');this.classList.add('on');this.nextElementSibling.classList.remove('on')">Without ads</button><button type="button" onclick="document.getElementById('mw').classList.add('ads');this.classList.add('on');this.previousElementSibling.classList.remove('on')">With ads <em>$20 a day</em></button></div>
+ <div class="bill adsw" role="group" aria-label="Ads"><button type="button" class="on" onclick="setAds(false)">Without ads</button><button type="button" onclick="setAds(true)">With ads <em>$20 a day</em></button></div>
  <div class="money"><table>
   <tr><th>Where it comes from</th><th>Month 6</th><th>Month 12</th></tr>
   <tr><td>Lifestyle Pass<small>40, then 80 members × $7.99</small></td><td>$319.60</td><td>$639.20</td></tr>
