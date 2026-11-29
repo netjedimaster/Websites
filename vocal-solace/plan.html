@@ -308,6 +308,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media (max-width:900px){.dl{grid-template-columns:1fr}}
 .chg .top{border-color:rgba(201,164,92,.7);background:linear-gradient(90deg,#2a1f12,var(--card) 80%);padding:22px 20px}
 .chg .top .b{font:600 22px var(--serif);color:var(--gold2)}
+#mw .bill{display:flex;width:max-content;max-width:100%;margin:24px 0 0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px;gap:4px}
+#mw .bill button{border:0;background:none;color:var(--muted);font:600 15px var(--sans);padding:11px 22px;border-radius:99px;cursor:pointer}
+#mw .bill button.on{background:var(--gold);color:#0E0B10}#mw .bill em{font-style:normal;font-size:12px;font-weight:700;margin-left:6px;color:var(--rose2)}#mw .bill button.on em{color:#7a1a2e}
+#mw .wa{display:none}#mw.ads .wa{display:revert}#mw.ads .na{display:none}#mw .bars div.wa{display:none}#mw.ads .bars div.wa{display:grid}
+.money tr.adr td{background:rgba(201,164,92,.06)}.money tr.adr td:first-child{color:var(--gold2)}
 </style></head>
 <body id="top"><div class="mbar"><div class="wrap"><span><b>Website mock-up for Vocal Solace by Rose</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/vocal-solace/plan.html" class=on>The Plan</a><a href="/vocal-solace/scorecard.html">Scorecard</a><a href="/vocal-solace/website.html">Website mock-up</a><a href="/vocal-solace/store.html">Shop page</a><a href="/vocal-solace/book.html">Book Rose page</a></div></div></div>
 <main class="wrap">
@@ -318,7 +323,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
  <p class="lede" style="margin-top:8px">Same voice. Same three memberships. A clear path to fill them, a list of men you can sell to every month, and a second income from paid voice work.</p>
  <div class="tv">
   <div><small>Today</small><div class="big">3 tiers</div><p>On Ko-fi, with 6 tracks, no email list, and an Instagram that never mentions the business.</p></div>
-  <div class="after"><small>Month 12 with the plan (estimate)</small><div class="big">$9,585/mo</div><p>About $115,024 a year from memberships, downloads, your list, custom recordings and voice work.</p></div>
+  <div class="after"><small>Month 12 with the plan (estimate)</small><div class="big">$9,585/mo</div><p>About $115,024 a year from memberships, downloads, your list, custom recordings and voice work. With $20 a day in ads: about $13,093 a month.</p></div>
  </div>
 </section>
 
@@ -419,6 +424,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <section class="psec">
  <h2>The <em>money.</em></h2><p class="sub">Estimates, before card fees. Every number is written out so you can swap in your own.</p>
+ <div id="mw">
+ <div class="bill" role="group" aria-label="Ads"><button type="button" class="on" onclick="document.getElementById('mw').classList.remove('ads');this.classList.add('on');this.nextElementSibling.classList.remove('on')">Without ads</button><button type="button" onclick="document.getElementById('mw').classList.add('ads');this.classList.add('on');this.previousElementSibling.classList.remove('on')">With ads <em>$20 a day</em></button></div>
  <div class="money"><table>
   <tr><th>Where it comes from</th><th>Month 6</th><th>Month 12</th></tr>
   <tr><td>Lifestyle Pass<small>40, then 80 members × $7.99</small></td><td>$319.60</td><td>$639.20</td></tr>
@@ -430,13 +437,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <tr><td>One-time custom recordings<small>5, then 10 men a month × $49 for a recording with his name in it</small></td><td>$245.00</td><td>$490.00</td></tr>
   <tr><td>Fiverr gigs<small>8, then 20 orders × $40, minus Fiverr's 20% = $32 each</small></td><td>$256.00</td><td>$640.00</td></tr>
   <tr><td>Instant downloads from search and social<small>40, then 100 sales × $15.16, the average of the 6 downloads</small></td><td>$606.40</td><td>$1,516.00</td></tr>
-  <tr class="tot"><td>Per month</td><td>$4,574.71</td><td>$9,585.33</td></tr>
+  <tr class="wa adr"><td>Ads: more Lifestyle Pass members<small>28, then 70 extra members × $7.99</small></td><td>$223.72</td><td>$559.30</td></tr>
+  <tr class="wa adr"><td>Ads: more Vault members<small>52, then 130 extra members × $19.99</small></td><td>$1,039.48</td><td>$2,598.70</td></tr>
+  <tr class="wa adr"><td>Ads: a bigger list, more offers sold<small>1,520, then 3,800 extra men × 2 offers × 1 in 200 = 15, then 38 packs × $24.99</small></td><td>$374.85</td><td>$949.62</td></tr>
+  <tr class="wa adr"><td>Ad spend<small>$20 a day, starting month 3</small></td><td>−$600.00</td><td>−$600.00</td></tr>
+  <tr class="tot na"><td>Per month</td><td>$4,574.71</td><td>$9,585.33</td></tr>
+  <tr class="tot wa"><td>Per month, after ad spend</td><td>$5,612.76</td><td>$13,092.95</td></tr>
  </table></div>
  <div class="bars">
-  <div><span>Month 6</span><i style="width:47.7%"></i><b>$4,574.71</b></div>
-  <div><span>Month 12</span><i style="width:100%"></i><b>$9,585.33</b></div>
+  <div class="na"><span>Month 6</span><i style="width:34.9%"></i><b>$4,574.71</b></div>
+  <div class="wa"><span>Month 6</span><i style="width:42.9%"></i><b>$5,612.76</b></div>
+  <div class="na"><span>Month 12</span><i style="width:73.2%"></i><b>$9,585.33</b></div>
+  <div class="wa"><span>Month 12</span><i style="width:100%"></i><b>$13,092.95</b></div>
  </div>
- <div class="gapline" style="margin-top:26px">All of this is free traffic. <em>$0 in ads.</em></div>
+ <div class="gapline na" style="margin-top:26px">All of this is free traffic. <em>$0 in ads.</em></div>
+ <div class="gapline wa" style="margin-top:26px">$600 a month in ads adds about <em>$3,500 a month</em> by month 12.</div>
+ <p class="assume wa">How the ads math works: $20 a day sends men to the free voice note. At about $1.50 per sign-up, that's 400 extra men on your list every month, starting month 3. The same 1 in 20 join as members, so about 20 extra members a month, split like your free members (about 1 in 3 Lifestyle, 2 in 3 Vault). Executive stays capped at 5. By month 12 that's 10 months of ads: about 200 extra members and 3,800 extra men on your list. Month 12 with ads × 12 = $157,115.40 a year. The rule still holds: if an ad doesn't pay for itself within 30 days, it gets turned off.</p>
+ </div>
  <p class="assume">How we got there: your Reels already average about 3,200 views. Four clips a week is about 51,000 views a month. If 1 in 100 viewers grabs the free voice note, that's about 500 new emails a month, and if 1 in 20 of them joins, that's about 25 new members a month. Executive stays capped at 5. Voice bookings average $175 from your starting prices ($100 podcast, $150 phone greeting, $250 commercial). Most men on your list won't join right away, so every month they get two offers by email (and text, once it's approved): a Sleep Pack, a New Year Reset, a Birthday Month recording. 2,900 men × 2 offers × 1 in 200 = 29 packs at $24.99. Every membership also comes yearly with 2 months free ($79, $199, $790). The table counts everyone as monthly to stay safe, so every yearly member puts cash in your hand up front and stays all year. Instant downloads are bought by men who find you on YouTube, TikTok and Google, separate from the offers to your list. Month 12 × 12 = $115,023.96 a year. Estimates, not promises.</p>
 </section>
 
