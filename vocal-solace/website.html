@@ -185,6 +185,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .peek img{border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.6);max-width:440px;justify-self:center;width:100%}
 .free{background:linear-gradient(150deg,#3A1420,#1A1016);border:1px solid rgba(214,64,94,.4);border-radius:28px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
 @media (max-width:900px){.free{grid-template-columns:1fr;padding:28px}}
+.pains{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:980px;margin:0 auto}
+@media (max-width:760px){.pains{grid-template-columns:1fr}}
+.pains div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 26px;display:grid;gap:10px}
+.pains .was{color:var(--muted);font-size:15.5px}
+.pains .was::before{content:"Today: ";color:var(--rose2);font-weight:700}
+.pains .now{font:600 22px/1.3 var(--serif);color:var(--ink)}
+.reframe{text-align:center;font:600 clamp(26px,3.2vw,38px)/1.2 var(--serif);margin:56px auto 80px;max-width:820px}
+.reframe em{color:var(--gold2)}
 
 </style></head>
 <body id="top"><div class="mbar"><div class="wrap"><span><b>Website mock-up for Vocal Solace by Rose</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/vocal-solace/scorecard.html">Scorecard</a><a href="/vocal-solace/website.html" class=on>Website mock-up</a><a href="/vocal-solace/texts.html">Texts for Him page</a><a href="/vocal-solace/book.html">Book Rose page</a></div></div></div><nav class="site"><div class="wrap"><a class="brand" href="website.html#top">Vocal Solace <span>by Rose</span></a><div class="links"><a href="website.html#him">For him</a><a href="website.html#her">Gift it to him</a><a href="texts.html">Texts for Him</a><a href="book.html">Book Rose</a><a href="website.html#about">About</a></div><a class="btn sm" href="website.html#free">Free voice note</a></div></nav>
@@ -193,15 +201,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
  <h1>A man needs to be <em>poured into,</em> too.</h1>
  <p class="lede">Calm, encouraging words in my voice. Hear them for yourself, or give them to the man you love.</p>
  <div class="doors">
-  <a class="door" href="#him"><small>For him</small><b>Listen for yourself</b><span>Morning voice notes, the Vault, wind-down audio</span><i>Start free →</i></a>
+  <a class="door" href="#him"><small>For him</small><b>Listen for yourself</b><span>Hear what nobody tells you anymore</span><i>First one's free →</i></a>
   <a class="door her" href="#her"><small>For her</small><b>Gift it to him</b><span>A voice note with his name in it, in 48 hours</span><i>From $49 →</i></a>
  </div>
  <a class="feat" href="texts.html"><img src="img/texts-cover.jpg" alt=""><span><small>New · instant download</small><b>365 Good Morning Texts for Him</b><em>Sweet, flirty and a little dangerous · $7.99 →</em></span></a>
 </div><div class="pic"><img src="img/rose-gloves.jpg" alt="Rose, the voice of Vocal Solace"><span>~ Rose</span></div></div></header>
 
 <section id="him"><div class="wrap">
+ <div class="head c" style="max-width:820px"><span class="kick">For him</span><h2>When's the last time someone told you <em>you're doing a good job?</em></h2><p>Most men can't remember. Ask around and you'll hear about one compliment from years ago that a man still thinks about. That's how rare it is.</p></div>
+ <div class="pains">
+  <div><p class="was">You're the one everyone calls when they need something.</p><p class="now">Here, someone shows up just for you. Nothing to fix, nothing to pay for.</p></div>
+  <div><p class="was">You carry it all and nobody asks how you're doing.</p><p class="now">Every morning, a woman's voice reminds you what you're building, and that it matters.</p></div>
+  <div><p class="was">Your mind won't shut off at 1 AM.</p><p class="now">Put your headphones in. Let my voice slow everything down until you're out.</p></div>
+  <div><p class="was">You can't say any of this out loud.</p><p class="now">You don't have to. It's private. Nobody sees what you play, and nobody needs to know.</p></div>
+ </div>
+ <p class="reframe">Athletes have coaches. Executives have advisors. <em>You have this.</em></p>
  <div class="listen" id="free">
-  <div class="head" style="margin:0"><span class="kick">For him</span><h2>Put your headphones on. <em>Exhale.</em></h2><p>You give all day. Let somebody pour back into you for three minutes. Your first voice note is free.</p></div>
+  <div class="head" style="margin:0"><span class="kick">Your first one's free</span><h2>Hear it for <em>yourself.</em></h2><p>60 seconds. No card. If my voice isn't for you, you've lost one minute.</p></div>
   <div style="display:grid;gap:14px">
    <button class="player" type="button" aria-label="Play the free sample"><span class="pb"></span><span style="min-width:120px"><b>Sanctuary</b><small>0:58 · free sample</small></span><span class="wave"></span></button>
    <form class="signup" onsubmit="event.preventDefault();this.querySelector('button').textContent='Check your inbox'"><input type="text" placeholder="First name" aria-label="First name" required><input type="email" placeholder="Email" aria-label="Email" required><button class="btn" type="submit">Send it to me</button></form>
@@ -209,9 +225,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   </div>
  </div>
  <div class="plans">
-  <div class="plan"><h3>Morning Voice</h3><div class="price">$9.99<small> / month</small></div><p class="muted">A 30-second voice note every weekday morning, before the world starts asking for things.</p><ul><li>Pick your topics: work, goals, love, faith, family</li><li>By email, app or text</li><li>Or $79 a year, 4 months free</li></ul><a class="btn ghost" href="#free">Start mornings</a></div>
-  <div class="plan star"><span class="tag">Most chosen</span><h3>The Vault</h3><div class="price">$19.99<small> / month</small></div><p class="muted">Every track I've recorded, a new one every two weeks, and wind-down audio for nights you can't shut off.</p><ul><li>Full library, growing every month</li><li>Bedtime and wind-down tracks</li><li>Morning Voice included</li></ul><a class="btn" href="#free">Enter the Vault</a></div>
-  <div class="plan"><h3>Inner Circle</h3><div class="price">$79<small> / month</small></div><p class="muted">One recording a month made only for you, with your name in it.</p><ul><li>Everything in the Vault</li><li>Monthly custom recording</li><li>Private messages with me</li><li>Limited to 5 men</li></ul><a class="btn ghost" href="#free">Request a seat</a></div>
+  <div class="plan"><h3>Morning Voice</h3><div class="price">$9.99<small> / month</small></div><p class="muted">Start every day with a woman in your corner, before the world starts asking you for things.</p><ul><li>30 seconds every weekday morning, in my voice</li><li>You pick what you need: drive, work, love, faith, family</li><li>Less than one coffee a week. Or $79 a year</li></ul><a class="btn ghost" href="#free">Start mornings</a></div>
+  <div class="plan star"><span class="tag">Most chosen</span><h3>The Vault</h3><div class="price">$19.99<small> / month</small></div><p class="muted">For the nights your mind won't quit and the days you need to hear it again. Everything I've ever recorded.</p><ul><li>Wind-down audio so you finally sleep</li><li>A new recording every two weeks</li><li>Replay what you need, when you need it</li><li>Morning Voice included</li></ul><a class="btn" href="#free">Enter the Vault</a></div>
+  <div class="plan"><h3>Inner Circle</h3><div class="price">$79<small> / month</small></div><p class="muted">She knows your name, your goals and what kind of week you're having. Every month, a recording made only for you.</p><ul><li>Your name, your wins, your battles</li><li>Private messages with me</li><li>Everything in the Vault</li><li>Only 5 men at a time</li></ul><a class="btn ghost" href="#free">Request a seat</a></div>
  </div>
  <div class="sub"><h3>Or own <em style="color:var(--rose2)">one track.</em></h3><span class="muted" style="font-size:15px">No membership needed</span></div>
  <div class="tracks">
