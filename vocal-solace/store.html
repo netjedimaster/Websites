@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Shop · Vocal Solace by Rose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<style>
+:root{--black:#09080A;--coal:#131115;--card:#1A171C;--line:#2B272E;--ink:#F5F0EA;--muted:#ABA29C;--rose:#B3203D;--rose2:#D6405E;--gold:#C9A45C;--gold2:#E6C887;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.mbar{background:#fff;color:#111A2E;border-bottom:1px solid #E4E6EE;font-size:14px}
+.mbar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.mbar b{font-family:"Plus Jakarta Sans",sans-serif}
+.mtabs{display:flex;gap:6px;overflow-x:auto;align-items:center}
+.mtabs a{flex:0 0 auto;padding:7px 14px;border-radius:99px;font-weight:700;text-decoration:none;background:#EEF2FA;color:#0E1B38}
+.mtabs a.on{background:#C63F68;color:#fff}
+.mtabs .lbl{font-weight:700;color:#5b6378;margin-left:6px;white-space:nowrap}
+nav.site{position:sticky;top:0;z-index:20;background:rgba(9,8,10,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px}
+.brand{font:600 25px/1 var(--serif);text-decoration:none;white-space:nowrap}.brand span{color:var(--gold);font-style:italic}
+.links{display:flex;gap:26px;font-size:14.5px;color:var(--muted);white-space:nowrap}.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+@media (max-width:860px){.links{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px var(--sans);padding:14px 26px;border-radius:99px;text-decoration:none;border:0;cursor:pointer;background:linear-gradient(135deg,var(--rose2),var(--rose));color:#fff;box-shadow:0 12px 34px rgba(179,32,61,.35)}
+.btn.ghost{background:transparent;border:1px solid rgba(201,164,92,.7);color:var(--gold2);box-shadow:none}
+.btn.sm{padding:10px 18px;font-size:14px}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.kick{font:600 12.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(46px,7.4vw,92px);letter-spacing:-.01em}
+h2{font-size:clamp(36px,4.6vw,58px)}
+h3{font-size:26px}
+h1 em,h2 em{color:var(--rose2);font-style:italic}
+p{margin:0}
+section{padding:110px 0}
+.muted{color:var(--muted)}
+/* hero */
+.hero{position:relative;padding:0;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .bg{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 30%,rgba(179,32,61,.28),transparent 60%),radial-gradient(ellipse at 10% 90%,rgba(201,164,92,.12),transparent 50%)}
+.hero .in{position:relative;padding:90px 0 96px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero .txt{display:grid;gap:24px;justify-items:start}
+.hero .pic{position:relative;border-radius:32px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.7);aspect-ratio:4/5}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(9,8,10,.85))}
+.hero .pic span{position:absolute;left:24px;bottom:20px;z-index:1;font:italic 600 28px var(--serif);color:var(--gold2)}
+@media (max-width:900px){.hero .in{grid-template-columns:1fr;padding:56px 0 72px}.hero .pic{max-width:420px;width:100%;justify-self:center}}
+.hero .lede{font-size:20px;color:#D9D0C9;max-width:40ch}
+.face{width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 0 8px rgba(201,164,92,.12),0 20px 50px rgba(0,0,0,.6)}
+.player{width:100%;display:flex;align-items:center;gap:16px;background:rgba(26,23,28,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:10px 22px 10px 10px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.player .pb{flex:none;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--rose2),var(--rose));display:grid;place-content:center}
+.player .pb::after{content:"";border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.player.on .pb::after{border:0;width:14px;height:16px;margin:0;background:linear-gradient(90deg,#fff 0 35%,transparent 35% 65%,#fff 65%)}
+.wave{flex:1;height:34px;display:flex;align-items:center;gap:3px}
+.wave i{flex:1;background:var(--gold);border-radius:2px;opacity:.75;transition:height .25s}
+.player small{display:block;font-size:12.5px;color:var(--muted)}
+.player b{font:600 18px var(--serif)}
+.signup{width:100%;display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
+.signup input{width:100%;background:rgba(9,8,10,.75);border:1px solid var(--line);border-radius:99px;padding:14px 18px;color:var(--ink);font:15px var(--sans)}
+@media (max-width:620px){.signup{grid-template-columns:1fr}}
+.fine{font-size:13px;color:var(--muted)}
+.fine b{color:var(--gold2)}
+/* proof strip */
+.strip{padding:28px 0;border-bottom:1px solid var(--line);background:var(--coal)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:center;color:var(--muted);font-size:14.5px}
+.strip span::before{content:"✦ ";color:var(--gold)}
+/* plans */
+.head{display:grid;gap:14px;margin-bottom:48px;max-width:700px}
+.head.c{margin-inline:auto;text-align:center;justify-items:center}
+.head p{color:var(--muted);font-size:18px}
+.plans{display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:18px;align-items:stretch}
+@media (max-width:900px){.plans{grid-template-columns:1fr}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px 30px;display:grid;gap:16px;align-content:start;position:relative}
+.plan.star{background:linear-gradient(180deg,#24161B,var(--card) 60%);border-color:rgba(201,164,92,.6);box-shadow:0 30px 80px rgba(179,32,61,.18)}
+.plan .tag{position:absolute;top:-13px;left:30px;background:var(--gold);color:#1a1205;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.price{font:600 52px/1 var(--serif)}.price small{font:500 15px var(--sans);color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;color:#D2C9C2;font-size:15.5px}
+.plan li{padding-left:22px;position:relative}.plan li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:12px;top:3px}
+.plan .btn{margin-top:8px}
+/* tracks */
+.alt{background:var(--coal);border-block:1px solid var(--line)}
+.tracks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.tracks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tr{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .2s}
+.tr:hover{transform:translateY(-4px)}
+.tr img{aspect-ratio:1;object-fit:cover;width:100%}
+.tr div{padding:14px 16px 16px;display:grid;gap:3px}.tr b{font:600 19px/1.15 var(--serif)}.tr span{font-size:13px;color:var(--muted)}.tr em{font-style:normal;color:var(--gold2);font-weight:700;font-size:14px}
+/* gift band */
+.gift{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+@media (max-width:900px){.gift{grid-template-columns:1fr}}
+.gcard{background:linear-gradient(160deg,#2A1219,#16101A);border:1px solid rgba(214,64,94,.35);border-radius:28px;padding:34px;display:grid;gap:18px}
+.gcard .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.08)}
+.gcard .row:first-of-type{border-top:0}
+.gcard .row b{font:600 22px var(--serif);display:block}.gcard .row span{font-size:14px;color:var(--muted)}
+.gcard .row i{font:600 28px var(--serif);font-style:normal;color:var(--gold2);white-space:nowrap}
+.bubbles{display:grid;gap:10px;margin-top:6px}
+.bub{background:#262027;border-radius:18px 18px 18px 6px;padding:12px 16px;font-size:15px;max-width:34ch}
+.bub.me{justify-self:end;background:var(--rose);border-radius:18px 18px 6px 18px}
+/* book */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media (max-width:900px){.book{grid-template-columns:1fr}}
+.svc{display:grid}
+.svc div{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.svc b{font:600 22px var(--serif)}.svc span{display:block;font-size:14px;color:var(--muted)}.svc i{font-style:normal;color:var(--gold2);font-weight:700;white-space:nowrap}
+.form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:12px}
+.form input,.form select{width:100%;background:var(--black);border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--ink);font:15px var(--sans)}
+/* about */
+.about{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+.about img{border-radius:28px;aspect-ratio:4/3;object-fit:cover;width:100%;border:1px solid var(--line);filter:contrast(1.05)}
+.about p{color:#D2C9C2;margin-top:16px}.sig{font:italic 600 30px var(--serif);color:var(--gold);margin-top:18px;display:block}
+.words{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+@media (max-width:760px){.words{grid-template-columns:1fr}}
+.words div{border:1px dashed var(--line);border-radius:18px;padding:20px;color:var(--muted);font-size:14px}.words b{display:block;font:italic 600 19px var(--serif);color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font:600 23px var(--serif);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold)}details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;max-width:70ch}
+.cta{text-align:center;display:grid;gap:22px;justify-items:center}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media (max-width:620px){section{padding:76px 0}.hero .in{padding:84px 0 76px}}
+
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+@media (max-width:520px){.doors{grid-template-columns:1fr}}
+.door{display:grid;gap:6px;text-decoration:none;background:rgba(26,23,28,.85);border:1px solid var(--line);border-radius:22px;padding:20px 22px;transition:transform .2s,border-color .2s}
+.door:hover{transform:translateY(-3px);border-color:var(--gold)}
+.door small{font:700 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.door b{font:600 26px/1.1 var(--serif)}.door span{font-size:14px;color:var(--muted)}
+.door.her{background:linear-gradient(150deg,#3A1420,#1E1218);border-color:rgba(214,64,94,.45)}.door.her small{color:#F08AA0}
+.door i{font-style:normal;color:var(--gold2);font-weight:700;font-size:14px;margin-top:4px}
+.door.her i{color:#F5A3B5}
+.sub{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:70px 0 26px}
+.sub h3{font-size:34px}
+.listen{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:64px}
+@media (max-width:900px){.listen{grid-template-columns:1fr}}
+.her-sec{background:linear-gradient(180deg,#1C0F15,#140D12);border-block:1px solid #3a1d27}
+.her-sec .kick{color:#F08AA0}
+.herhero{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+@media (max-width:900px){.herhero{grid-template-columns:1fr}}
+.herhero img{border-radius:220px 220px 28px 28px;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;width:100%;max-width:440px;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.hsteps{display:grid;gap:14px;margin-top:26px}
+.hsteps div{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.hsteps b{font:600 34px/1 var(--serif);color:var(--rose2)}.hsteps p{color:#D2C9C2}.hsteps strong{display:block;font:600 20px var(--serif);color:var(--ink)}
+.occ{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.occ span{padding:8px 14px;border-radius:99px;background:rgba(214,64,94,.14);border:1px solid rgba(214,64,94,.3);font-size:14px;color:#F3C9D2}
+.gifts .plan.star{border-color:rgba(214,64,94,.7);background:linear-gradient(180deg,#331520,var(--card) 65%)}
+.gifts .plan.star .tag{background:var(--rose2);color:#fff}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:70px}
+@media (max-width:900px){.order{grid-template-columns:1fr}}
+.form textarea{width:100%;background:var(--black);border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--ink);font:15px var(--sans);min-height:96px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.bub small{display:block}
+.chat{background:#0E0B10;border:1px solid var(--line);border-radius:30px;padding:24px 20px;display:grid;gap:10px;max-width:400px}
+.chat small{color:var(--muted);text-align:center;font-size:12px}
+.bizband{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px 34px}
+.bizband h3{font-size:30px}
+.feat{display:flex;gap:14px;align-items:center;text-decoration:none;background:linear-gradient(90deg,rgba(201,164,92,.16),rgba(201,164,92,.04));border:1px solid rgba(201,164,92,.45);border-radius:18px;padding:10px 18px 10px 10px;width:100%}
+.feat img{width:46px;height:60px;object-fit:cover;border-radius:6px;flex:none}
+.feat small{display:block;font:700 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.feat b{display:block;font:600 21px/1.15 var(--serif)}.feat em{font-style:normal;font-size:13.5px;color:var(--gold2)}
+.thero .in{grid-template-columns:1.1fr .9fr}
+@media (max-width:900px){.thero .in{grid-template-columns:1fr}.cover{width:min(280px,80%)}}
+.cover{position:relative;justify-self:center;width:min(380px,100%)}
+.cover img{border-radius:10px 22px 22px 10px;box-shadow:-14px 0 0 -6px #2a2228,0 50px 100px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);transform:perspective(1400px) rotateY(-10deg)}
+.cover .badge{position:absolute;right:-14px;top:24px;background:var(--rose2);color:#fff;border-radius:99px;width:92px;height:92px;display:grid;place-content:center;text-align:center;font:700 13px/1.2 var(--sans);transform:rotate(10deg);box-shadow:0 14px 30px rgba(179,32,61,.45)}
+.cover .badge b{display:block;font:600 30px/1 var(--serif)}
+.chaps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:900px){.chaps{grid-template-columns:repeat(2,1fr)}}
+.chap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.chap b{display:block;font:600 20px/1.15 var(--serif)}.chap span{font-size:13px;color:var(--muted)}
+.chap.hot{border-color:rgba(214,64,94,.55);background:linear-gradient(160deg,#2c121b,var(--card))}.chap.hot span{color:#F5A3B5}
+.bonus{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.bonus span{padding:9px 16px;border-radius:99px;border:1px solid rgba(201,164,92,.45);color:var(--gold2);font-size:14px;font-weight:600}
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:900px){.samples{grid-template-columns:1fr}}
+.smp{background:#1f1922;border:1px solid var(--line);border-radius:20px 20px 20px 6px;padding:18px 20px;cursor:pointer;text-align:left;color:var(--ink);font:16px/1.5 var(--sans);display:grid;gap:10px}
+.smp small{font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.smp i{font-style:normal;font-size:12.5px;color:var(--muted)}.smp.ok i{color:var(--gold2)}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:900px){.why{grid-template-columns:1fr 1fr}}@media (max-width:520px){.why{grid-template-columns:1fr}}
+.why div{border-top:2px solid var(--rose2);padding-top:14px}.why b{display:block;font:600 21px var(--serif);margin-bottom:4px}.why p{font-size:15px;color:var(--muted)}
+.peek{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media (max-width:900px){.peek{grid-template-columns:1fr}}
+.peek img{border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.6);max-width:440px;justify-self:center;width:100%}
+.free{background:linear-gradient(150deg,#3A1420,#1A1016);border:1px solid rgba(214,64,94,.4);border-radius:28px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+@media (max-width:900px){.free{grid-template-columns:1fr;padding:28px}}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:980px){.pains{grid-template-columns:1fr 1fr}}@media (max-width:640px){.pains{grid-template-columns:1fr}}
+.pains div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.pains .was{color:var(--muted);font-size:15.5px}
+.pains .was::before{content:"Today: ";color:var(--rose2);font-weight:700}
+.pains .now{font:600 22px/1.3 var(--serif);color:var(--ink)}
+.reframe{text-align:center;font:600 clamp(26px,3.2vw,38px)/1.2 var(--serif);margin:56px auto 80px;max-width:820px}
+.reframe em{color:var(--gold2)}
+.pains .more{font-size:15px;color:#C9C0BA;line-height:1.6}
+.pains .hear{font:italic 500 18px/1.4 var(--serif);color:var(--gold2);border-left:2px solid var(--rose2);padding-left:14px;margin-top:auto}
+.pains .tag2{align-self:flex-start;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 10px}
+
+.plan .for{font:italic 500 18px var(--serif);color:var(--gold2);margin-top:-8px}
+.plan .day{font-size:13.5px;color:var(--muted);margin-top:-6px}
+.plan .wyg{font:700 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+#him .plan,.gifts .plan{display:flex;flex-direction:column}
+#him .plan .hear2{margin-top:auto}
+.plan .hear2{font:italic 500 17px/1.45 var(--serif);color:#E9DCCB;border-left:2px solid var(--rose2);padding-left:14px}
+.plan .fine.c{text-align:center;margin-top:-6px}
+.stack{background:rgba(201,164,92,.07);border:1px solid rgba(201,164,92,.3);border-radius:14px;padding:12px 16px;display:grid;gap:6px;font-size:14px}
+.stack p{display:flex;justify-content:space-between;gap:10px;color:#D2C9C2}.stack b{color:var(--gold2);white-space:nowrap}
+.stack .hd{font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.stack .tot{border-top:1px solid rgba(201,164,92,.3);padding-top:6px;font-weight:700;color:var(--ink)}
+.plan .incl{font-size:14px;color:var(--gold2);background:rgba(201,164,92,.08);border-radius:10px;padding:8px 12px;margin-top:-6px}
+.words.real div{border-style:solid;background:var(--card)}.words.real b{font-size:21px;line-height:1.35;margin-bottom:12px;color:var(--gold2)}
+@media (max-width:900px){.words{grid-template-columns:1fr}}
+.about2{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+.about2 p{color:#D2C9C2;margin-top:16px;font-size:17px}
+.apic{position:relative}.apic img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%;border:1px solid var(--line)}
+.aq{position:absolute;left:-18px;bottom:28px;max-width:78%;background:rgba(14,11,16,.92);border:1px solid rgba(201,164,92,.45);border-radius:18px;padding:16px 20px;font:italic 600 20px/1.35 var(--serif);color:var(--gold2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{padding:8px 14px;border-radius:99px;border:1px solid rgba(201,164,92,.4);color:var(--gold2);font-size:14px;font-weight:600}
+.strip{background:none!important;border:0!important;padding:0!important;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.strip figure{margin:0;position:relative}.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:18px;border:1px solid var(--line)}
+.strip figcaption{position:absolute;left:10px;bottom:10px;background:rgba(9,8,10,.75);border-radius:99px;padding:5px 12px;font-size:12.5px;color:#E9DCCB}
+.said{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.said div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.said p{font:italic 500 20px/1.4 var(--serif);color:#F1E7DA}.said span{margin-top:auto;font:700 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+@media (max-width:900px){.about2{grid-template-columns:1fr;gap:36px}.aq{left:12px;font-size:17px}.strip{grid-template-columns:repeat(2,1fr)}.said{grid-template-columns:1fr}}
+.plan b.new{display:inline-block;font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#0E0B10;background:var(--gold);border-radius:6px;padding:2px 6px;margin-right:6px;vertical-align:2px}
+.bill{display:flex;width:max-content;max-width:100%;margin:56px auto 18px;position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px;gap:4px}
+.bill button{border:0;background:none;color:var(--muted);font:600 15px var(--sans);padding:11px 22px;border-radius:99px;cursor:pointer}
+.bill button.on{background:var(--gold);color:#0E0B10}.bill em{font-style:normal;font-size:12px;font-weight:700;margin-left:6px;color:var(--rose2)}.bill button.on em{color:#7a1a2e}
+.plans .y{display:none}.plans.yearly .y{display:inline}.plans.yearly .m{display:none}
+</style><style>
+.sh{padding:64px 0 10px}.sh h1{font:600 clamp(40px,6vw,70px)/1.05 var(--serif);margin-top:12px}.sh h1 em{color:var(--rose2)}
+.sh p{color:#D2C9C2;font-size:18px;margin-top:14px;max-width:620px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.cats a{padding:9px 16px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}.cats a:hover{border-color:var(--gold)}
+.ssec{padding:50px 0 10px}.ssec h2{font:600 clamp(28px,3.6vw,40px) var(--serif)}.ssec h2 em{color:var(--rose2)}.ssec .ssub{color:var(--muted);margin-top:6px}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.cov{aspect-ratio:16/10;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 22px;overflow:hidden}
+.cov::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 80% 0%,rgba(255,255,255,.12),transparent 55%)}
+.cov small{position:relative;z-index:1;font:700 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.cov b{position:relative;z-index:1;font:600 30px/1.05 var(--serif);color:#fff;margin-top:6px}.cov b em{color:#F3C9D2}
+.cov .wv{position:absolute;right:20px;top:18px;display:flex;gap:3px;align-items:center;height:34px;z-index:1}.cov .wv i{display:block;width:3px;border-radius:2px;background:rgba(255,255,255,.55)}
+.c-rain{background:linear-gradient(160deg,#1d2a3a,#0d1420 70%)}.c-bed{background:linear-gradient(160deg,#2a2148,#120f22 70%)}.c-black{background:linear-gradient(160deg,#4a1426,#1a0a10 70%)}
+.c-game{background:linear-gradient(160deg,#4a3410,#1a1208 70%)}.c-money{background:linear-gradient(160deg,#173826,#0a1610 70%)}.c-cards{background:linear-gradient(160deg,#3a2a1a,#151009 70%)}
+.c-custom{background:linear-gradient(160deg,#5a1a2c,#200a12 60%,#3a2a12)}
+.pi{padding:18px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pi .meta{font-size:13px;color:var(--muted)}.pi p{font-size:15px;color:#D2C9C2}
+.pi .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+.pi .pr{font:600 28px var(--serif);color:var(--gold2)}.pi .btn{padding:11px 18px;font-size:14px}
+.pi .prev{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:9px 14px;font:600 13px var(--sans);cursor:pointer;align-self:flex-start}
+.prod.wide{grid-column:span 3;display:grid;grid-template-columns:1.1fr 1fr}.prod.wide .cov{aspect-ratio:auto;min-height:280px}.prod.wide .cov b{font-size:46px}
+.bundle{margin-top:26px;border:1px solid rgba(201,164,92,.6);border-radius:22px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#2a1f12,var(--card) 80%)}
+.bundle b{font:600 28px var(--serif)}.bundle p{color:#D2C9C2}.bundle s{color:var(--muted)}
+.trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;color:var(--muted);font-size:14px}.trust span::before{content:"✦ ";color:var(--gold)}
+@media (max-width:980px){.prods{grid-template-columns:1fr 1fr}.prod.wide{grid-column:span 2;grid-template-columns:1fr}}
+@media (max-width:640px){.prods{grid-template-columns:1fr}.prod.wide{grid-column:auto}.prod.wide .cov b{font-size:36px}}
+</style></head>
+<body id="top"><div class="mbar"><div class="wrap"><span><b>Website mock-up for Vocal Solace by Rose</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/vocal-solace/plan.html">The Plan</a><a href="/vocal-solace/scorecard.html">Scorecard</a><a href="/vocal-solace/website.html">Website mock-up</a><a href="/vocal-solace/store.html" class=on>Shop page</a><a href="/vocal-solace/book.html">Book Rose page</a></div></div></div><nav class="site"><div class="wrap"><a class="brand" href="website.html#top">Vocal Solace <span>by Rose</span></a><div class="links"><a href="website.html#him">For him</a><a href="website.html#plans">Memberships</a><a href="store.html">Shop</a><a href="book.html">Book Rose</a><a href="website.html#about">About</a></div><a class="btn sm" href="website.html#free">Free voice note</a></div></nav><main class="wrap">
+<section class="sh"><span class="kick">The shop</span><h1>Keep my voice <em>with you.</em></h1><p>Instant downloads. Pay once, play forever, on your phone, in the car, in the dark. No membership needed.</p>
+<div class="cats"><a href="#sleep">Sleep</a><a href="#mornings">Mornings &amp; confidence</a><a href="#tracks">Single tracks</a><a href="#custom">Made for you</a></div></section>
+
+<section class="ssec" id="sleep"><h2>For the nights your mind <em>won’t quit.</em></h2><p class="ssub">Headphones in, lights off.</p>
+<div class="prods">
+<div class="prod wide"><div class="cov c-bed"><span class="wv"><i style="height:18px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:28px"></i><i style="height:9px"></i><i style="height:10px"></i><i style="height:34px"></i><i style="height:25px"></i><i style="height:11px"></i><i style="height:19px"></i><i style="height:26px"></i><i style="height:9px"></i><i style="height:24px"></i><i style="height:14px"></i></span><small>Bedtime with Rose</small><b>Bedtime with Rose<br><em>Sleep Pack</em></b></div><div class="pi"><span class="meta">5 stories · 15 to 20 min each · MP3</span><p>The cabin after a long season. The long drive home. A quiet hotel room after the deal closed. The dock at dawn. One more just for you. Every story ends the same way: "You did enough today."</p><button class="prev" type="button">▶ Play 30-second preview</button><div class="row"><span class="pr">$24.99</span><a class="btn" href="#">Add to cart</a></div></div></div>
+<div class="prod"><div class="cov c-rain"><span class="wv"><i style="height:9px"></i><i style="height:10px"></i><i style="height:21px"></i><i style="height:21px"></i><i style="height:10px"></i><i style="height:15px"></i><i style="height:10px"></i><i style="height:25px"></i><i style="height:21px"></i><i style="height:9px"></i><i style="height:34px"></i><i style="height:26px"></i><i style="height:11px"></i><i style="height:15px"></i></span><small>Sleep</small><b>Rain <em>+</em> Rose</b></div><div class="pi"><span class="meta">1 hour · MP3</span><p>Ten minutes of my voice talking you down, then an hour of steady rain. Fall asleep before I&#39;m done.</p><button class="prev" type="button">▶ Play 30-second preview</button><div class="row"><span class="pr">$9.99</span><a class="btn" href="#">Add to cart</a></div></div></div>
+<div class="prod"><div class="cov c-bed"><span class="wv"><i style="height:28px"></i><i style="height:28px"></i><i style="height:26px"></i><i style="height:9px"></i><i style="height:26px"></i><i style="height:26px"></i><i style="height:20px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:9px"></i><i style="height:25px"></i><i style="height:12px"></i><i style="height:17px"></i><i style="height:21px"></i></span><small>Sleep</small><b>The Release</b></div><div class="pi"><span class="meta">Under 1 min · MP3</span><p>A gentle bedtime grounding for when your day is completely done.</p><button class="prev" type="button">▶ Play 30-second preview</button><div class="row"><span class="pr">$4.99</span><a class="btn" href="#">Add to cart</a></div></div></div>
+<div class="prod"><div class="cov c-bed"><span class="wv"><i style="height:12px"></i><i style="height:25px"></i><i style="height:11px"></i><i style="height:26px"></i><i style="height:17px"></i><i style="height:25px"></i><i style="height:34px"></i><i style="height:29px"></i><i style="height:13px"></i><i style="height:11px"></i><i style="height:26px"></i><i style="height:26px"></i><i style="height:28px"></i><i style="height:14px"></i></span><small>Sleep</small><b>Sanctuary</b></div><div class="pi"><span class="meta">Under 2 min · MP3</span><p>A small dose of comfort for the provider. Play it in your headphones and breathe.</p><button class="prev" type="button">▶ Play 30-second preview</button><div class="row"><span class="pr">$4.99</span><a class="btn" href="#">Add to cart</a></div></div></div>
+</div></section>
+
+<section class="ssec" id="mornings"><h2>For the days you have to <em>show up.</em></h2><p class="ssub">Before the meeting, the game, the hard conversation.</p>
+<div class="prods">
+<div class="prod"><div class="cov c-black"><span class="wv"><i style="height:19px"></i><i style="height:11px"></i><i style="height:25px"></i><i style="height:30px"></i><i style="height:10px"></i><i style="height:26px"></i><i style="height:9px"></i><i style="height:27px"></i><i style="height:14px"></i><i style="height:23px"></i><i style="height:29px"></i><i style="height:25px"></i><i style="height:21px"></i><i style="height:32px"></i></span><small>21 mornings</small><b>Affirmations for <em>Black Men</em></b></div><div class="pi"><span class="meta">21 recordings · 2 to 3 min each · MP3</span><p>Three weeks of mornings that remind you who you are before the world tries to tell you otherwise.</p><button class="prev" type="button">▶ Play 30-second preview</button><div class="row"><span class="pr">$12.99</span><a class="btn" href="#">Add to cart</a></div></div></div>
+<div class="prod"><div class="cov c-game"><span class="wv"><i style="height:18px"></i><i style="height:22px"></i><i style="height:26px"></i><i style="height:22px"></i><i style="height:19px"></i><i style="height:17px"></i><i style="height:15px"></i><i style="height:33px"></i><i style="height:13px"></i><i style="height:30px"></i><i style="height:32px"></i><i style="height:15px"></i><i style="height:10px"></i><i style="height:26px"></i></span><small>5 talks</small><b>Game Day <em>Pack</em></b></div><div class="pi"><span class="meta">5 talks · 2 to 4 min each · MP3</span><p>Right before the big meeting, the interview, the game, the talk you’ve been putting off. Play it in the car.</p><button class="prev" type="button">▶ Play 30-second preview</button><div class="row"><span class="pr">$14.99</span><a class="btn" href="#">Add to cart</a></div></div></div>
+<div class="prod"><div class="cov c-money"><span class="wv"><i style="height:17px"></i><i style="height:24px"></i><i style="height:23px"></i><i style="height:18px"></i><i style="height:31px"></i><i style="height:22px"></i><i style="height:17px"></i><i style="height:27px"></i><i style="height:10px"></i><i style="height:11px"></i><i style="height:24px"></i><i style="height:21px"></i><i style="height:13px"></i><i style="height:32px"></i></span><small>21 days</small><b>Provider’s Money <em>Affirmations</em></b></div><div class="pi"><span class="meta">21 recordings · MP3</span><p>Money, discipline, success. For the man building something that outlasts him.</p><button class="prev" type="button">▶ Play 30-second preview</button><div class="row"><span class="pr">$12.99</span><a class="btn" href="#">Add to cart</a></div></div></div>
+<div class="prod"><div class="cov c-cards"><span class="wv"><i style="height:18px"></i><i style="height:12px"></i><i style="height:23px"></i><i style="height:21px"></i><i style="height:9px"></i><i style="height:29px"></i><i style="height:10px"></i><i style="height:32px"></i><i style="height:25px"></i><i style="height:26px"></i><i style="height:33px"></i><i style="height:34px"></i><i style="height:18px"></i><i style="height:18px"></i></span><small>Printable + audio</small><b>30 Days of <em>Rose</em></b></div><div class="pi"><span class="meta">30 cards · PDF · QR code on each</span><p>Print them, keep one in your wallet. Scan the code and hear each one in my voice. A gift that lands in December.</p><button class="prev" type="button">▶ Play 30-second preview</button><div class="row"><span class="pr">$14.99</span><a class="btn" href="#">Add to cart</a></div></div></div>
+<div class="prod"><div class="cov c-black"><span class="wv"><i style="height:30px"></i><i style="height:19px"></i><i style="height:27px"></i><i style="height:23px"></i><i style="height:26px"></i><i style="height:33px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:34px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:23px"></i><i style="height:30px"></i><i style="height:29px"></i></span><small>Morning</small><b>Morning to the Unseen</b></div><div class="pi"><span class="meta">About 3 min · MP3</span><p>For the man who carries a lot, gives a lot, and rarely hears it back.</p><button class="prev" type="button">▶ Play 30-second preview</button><div class="row"><span class="pr">$7.99</span><a class="btn" href="#">Add to cart</a></div></div></div>
+<div class="prod"><div class="cov c-game"><span class="wv"><i style="height:10px"></i><i style="height:9px"></i><i style="height:31px"></i><i style="height:30px"></i><i style="height:17px"></i><i style="height:28px"></i><i style="height:26px"></i><i style="height:29px"></i><i style="height:34px"></i><i style="height:22px"></i><i style="height:17px"></i><i style="height:30px"></i><i style="height:20px"></i><i style="height:29px"></i></span><small>Centerpiece</small><b>Sovereign</b></div><div class="pi"><span class="meta">4:44 · MP3</span><p>Step inside and drop your armor. My premium heavy-whisper centerpiece.</p><button class="prev" type="button">▶ Play 30-second preview</button><div class="row"><span class="pr">$11.99</span><a class="btn" href="#">Add to cart</a></div></div></div>
+</div>
+<div class="bundle" id="tracks"><div><b>Everything above, one price.</b><p>All 10 downloads plus Poured Into. <s>$128.89</s> bought one at a time.</p></div><div style="display:flex;gap:14px;align-items:center"><span class="pr" style="font:600 34px var(--serif);color:var(--gold2)">$59</span><a class="btn" href="#">Get the bundle</a></div></div>
+<p class="ssub" style="margin-top:14px;color:var(--muted)">Or skip buying one by one: <a href="website.html#plans" style="color:var(--gold2)">the Confidential Vault</a> has every recording for $19.99 a month.</p>
+</section>
+
+<section class="ssec" id="custom"><h2>Made only <em>for you.</em></h2>
+<div class="prods">
+<div class="prod wide nc"><div class="cov c-custom"><span class="wv"><i style="height:19px"></i><i style="height:8px"></i><i style="height:22px"></i><i style="height:19px"></i><i style="height:13px"></i><i style="height:27px"></i><i style="height:11px"></i><i style="height:23px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:32px"></i><i style="height:17px"></i><i style="height:12px"></i><i style="height:31px"></i></span><small>One time · 48 hours</small><b>A recording with <em>your name</em> in it</b></div><div class="pi"><span class="meta">Up to 3 minutes · private link</span><p>Tell me your name, what you’re working toward and what kind of month you’re having. I write it and record it just for you, in 48 hours.</p><div class="row"><span class="pr">$49</span><a class="btn" href="#">Tell me about you</a></div></div></div>
+</div>
+<div class="trust"><span>Instant download after checkout</span><span>Private. Nobody sees what you buy</span><span>Plays on any phone</span><span>Not right? I’ll make it right</span></div>
+</section>
+</main><footer><div class="wrap"><span>© 2026 Vocal Solace by Rose · <a href="book.html">Book Rose for voice work</a> · Terms · Privacy</span><span>@vocalsolacebyrose</span></div></footer>
+<script>
+document.querySelectorAll('.wave').forEach(w=>{for(let i=0;i<40;i++){const b=document.createElement('i');b.style.height=(18+Math.round(78*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))))+'%';w.appendChild(b)}});
+document.querySelectorAll('.player').forEach(pl=>{let t=null;const bars=pl.querySelectorAll('.wave i');pl.addEventListener('click',()=>{pl.classList.toggle('on');if(t){clearInterval(t);t=null}else{t=setInterval(()=>bars.forEach(b=>b.style.height=(15+Math.random()*85)+'%'),180)}})});
+</script>
+</body></html>
