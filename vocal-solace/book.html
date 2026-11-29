@@ -156,8 +156,38 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .chat small{color:var(--muted);text-align:center;font-size:12px}
 .bizband{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px 34px}
 .bizband h3{font-size:30px}
+.feat{display:flex;gap:14px;align-items:center;text-decoration:none;background:linear-gradient(90deg,rgba(201,164,92,.16),rgba(201,164,92,.04));border:1px solid rgba(201,164,92,.45);border-radius:18px;padding:10px 18px 10px 10px;width:100%}
+.feat img{width:46px;height:60px;object-fit:cover;border-radius:6px;flex:none}
+.feat small{display:block;font:700 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.feat b{display:block;font:600 21px/1.15 var(--serif)}.feat em{font-style:normal;font-size:13.5px;color:var(--gold2)}
+.thero .in{grid-template-columns:1.1fr .9fr}
+@media (max-width:900px){.thero .in{grid-template-columns:1fr}.cover{width:min(280px,80%)}}
+.cover{position:relative;justify-self:center;width:min(380px,100%)}
+.cover img{border-radius:10px 22px 22px 10px;box-shadow:-14px 0 0 -6px #2a2228,0 50px 100px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);transform:perspective(1400px) rotateY(-10deg)}
+.cover .badge{position:absolute;right:-14px;top:24px;background:var(--rose2);color:#fff;border-radius:99px;width:92px;height:92px;display:grid;place-content:center;text-align:center;font:700 13px/1.2 var(--sans);transform:rotate(10deg);box-shadow:0 14px 30px rgba(179,32,61,.45)}
+.cover .badge b{display:block;font:600 30px/1 var(--serif)}
+.chaps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:900px){.chaps{grid-template-columns:repeat(2,1fr)}}
+.chap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.chap b{display:block;font:600 20px/1.15 var(--serif)}.chap span{font-size:13px;color:var(--muted)}
+.chap.hot{border-color:rgba(214,64,94,.55);background:linear-gradient(160deg,#2c121b,var(--card))}.chap.hot span{color:#F5A3B5}
+.bonus{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.bonus span{padding:9px 16px;border-radius:99px;border:1px solid rgba(201,164,92,.45);color:var(--gold2);font-size:14px;font-weight:600}
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:900px){.samples{grid-template-columns:1fr}}
+.smp{background:#1f1922;border:1px solid var(--line);border-radius:20px 20px 20px 6px;padding:18px 20px;cursor:pointer;text-align:left;color:var(--ink);font:16px/1.5 var(--sans);display:grid;gap:10px}
+.smp small{font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.smp i{font-style:normal;font-size:12.5px;color:var(--muted)}.smp.ok i{color:var(--gold2)}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:900px){.why{grid-template-columns:1fr 1fr}}@media (max-width:520px){.why{grid-template-columns:1fr}}
+.why div{border-top:2px solid var(--rose2);padding-top:14px}.why b{display:block;font:600 21px var(--serif);margin-bottom:4px}.why p{font-size:15px;color:var(--muted)}
+.peek{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media (max-width:900px){.peek{grid-template-columns:1fr}}
+.peek img{border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.6);max-width:440px;justify-self:center;width:100%}
+.free{background:linear-gradient(150deg,#3A1420,#1A1016);border:1px solid rgba(214,64,94,.4);border-radius:28px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+@media (max-width:900px){.free{grid-template-columns:1fr;padding:28px}}
+
 </style></head>
-<body id="top"><div class="mbar"><div class="wrap"><span><b>Website mock-up for Vocal Solace by Rose</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/vocal-solace/scorecard.html">Scorecard</a><a href="/vocal-solace/website.html">Website mock-up</a><a href="/vocal-solace/book.html" class=on>Book Rose page</a></div></div></div><nav class="site"><div class="wrap"><a class="brand" href="website.html#top">Vocal Solace <span>by Rose</span></a><div class="links"><a href="website.html#him">For him</a><a href="website.html#her">Gift it to him</a><a href="book.html">Book Rose</a><a href="website.html#about">About</a></div><a class="btn sm" href="website.html#free">Free voice note</a></div></nav>
+<body id="top"><div class="mbar"><div class="wrap"><span><b>Website mock-up for Vocal Solace by Rose</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/vocal-solace/scorecard.html">Scorecard</a><a href="/vocal-solace/website.html">Website mock-up</a><a href="/vocal-solace/texts.html">Texts for Him page</a><a href="/vocal-solace/book.html" class=on>Book Rose page</a></div></div></div><nav class="site"><div class="wrap"><a class="brand" href="website.html#top">Vocal Solace <span>by Rose</span></a><div class="links"><a href="website.html#him">For him</a><a href="website.html#her">Gift it to him</a><a href="texts.html">Texts for Him</a><a href="book.html">Book Rose</a><a href="website.html#about">About</a></div><a class="btn sm" href="website.html#free">Free voice note</a></div></nav>
 <header class="hero"><div class="bg"></div><div class="wrap in"><div class="txt">
  <span class="kick">Voice work</span>
  <h1>Book my voice for <em>your</em> project.</h1>
