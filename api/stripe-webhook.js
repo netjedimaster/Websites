@@ -1,7 +1,7 @@
 // Stripe calls this when someone pays. We check it's really Stripe, then hand the buyer to GHL
 // (contact, tag, plan link text and email, ping to Phyllena) through a GHL inbound webhook.
 const crypto = require('crypto');
-const { planKey, siteUrl } = require('./_plan');
+const { planKey, siteUrl, buyerFirst } = require('./_plan');
 
 function readRaw(req) {
   return new Promise((ok, no) => { const c = []; req.on('data', d => c.push(d)); req.on('end', () => ok(Buffer.concat(c))); req.on('error', no); });
@@ -29,7 +29,7 @@ async function handler(req, res) {
   const setup = (s.metadata && s.metadata.offer) === 'setup';
   const payload = {
     event: setup ? 'na_setup_paid' : 'booked_solid_paid', offer: setup ? 'setup' : 'plan', slug,
-    name: cd.name || '', first_name: (cd.name || '').split(' ')[0], email: cd.email || '', phone: cd.phone || '',
+    name: cd.name || buyerFirst(slug) || '', first_name: (cd.name || '').trim().split(' ')[0] || buyerFirst(slug) || 'there', email: cd.email || '', phone: cd.phone || '',
     amount: (s.amount_total || 0) / 100,
     plan_url: `${site}/p/${slug}?k=${key}`, upgrade_url: `${site}/u/${slug}?k=${key}`,
     tag: setup ? 'na-setup-paid' : 'booked-solid-buyer', stripe_session: s.id,

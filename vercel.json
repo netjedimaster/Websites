@@ -30,6 +30,9 @@
     },
     "api/checkout.js": {
       "includeFiles": "api/_data/b/**"
+    },
+    "api/stripe-webhook.js": {
+      "includeFiles": "api/_data/b/**"
     }
   }
 }
