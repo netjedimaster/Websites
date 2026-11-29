@@ -1,7 +1,7 @@
 // GET /api/checkout?b=<person-link>          ->  $97 Booked Solid Plan checkout. After paying: upgrade offer.
 // GET /api/checkout?b=<person-link>&o=setup  ->  $400 Neighborhood Authority setup. After paying: onboarding call calendar.
 // No payment_method_types are set, so every method turned on in the Stripe dashboard shows (card, Apple Pay, Cash App, Afterpay...).
-const { planKey, siteUrl, SLUG_RE } = require('./_plan');
+const { planKey, siteUrl, SLUG_RE, buyerFirst } = require('./_plan');
 const STRIPE = process.env.STRIPE_API_BASE || 'https://api.stripe.com';
 
 module.exports = async (req, res) => {
@@ -32,9 +32,11 @@ module.exports = async (req, res) => {
     f.set('payment_intent_data[metadata][offer]', setup ? 'setup' : 'plan');
     f.set('phone_number_collection[enabled]', 'true');
     f.set('customer_creation', 'always');
+    // Consent for the plan texts and emails, shown above the Pay button.
+    f.set('custom_text[submit][message]', 'By paying, you agree to get texts and emails from Phyllena Management about your plan and setup. Message and data rates may apply. Reply STOP to opt out.');
     if (setup) {
-      const onboard = process.env.ONBOARD_URL || 'https://api.leadconnectorhq.com/widget/booking/h5mH4egIsqpjTrHv0Mic'; // Onboarding Call calendar, agency HighLevel
-      f.set('success_url', onboard || `${site}/u/${slug}?k=${key}&setup=1`);
+      // Thank-you page: "Payment received", what happens next, and the kickoff call calendar.
+      f.set('success_url', `${site}/welcome/?n=${encodeURIComponent(buyerFirst(slug))}`);
       f.set('cancel_url', `${site}/u/${slug}?k=${key}`);
     } else {
       f.set('success_url', `${site}/u/${slug}?k=${key}&paid=1`);

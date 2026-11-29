@@ -13,4 +13,12 @@ function siteUrl(req) {
   const proto = req.headers['x-forwarded-proto'] || 'https';
   return `${proto}://${host}`;
 }
-module.exports = { planKey, siteUrl, SLUG_RE };
+// First name from the person's page data (api/_data/b/<slug>.js), used when the payment has no name (Cash App, Afterpay).
+function buyerFirst(slug) {
+  try {
+    const t = require('fs').readFileSync(require('path').join(__dirname, '_data', 'b', slug + '.js'), 'utf8');
+    const m = t.match(/"first":\s*"([^"]{1,40})"/);
+    return m ? m[1] : '';
+  } catch (e) { return ''; }
+}
+module.exports = { planKey, siteUrl, SLUG_RE, buyerFirst };
