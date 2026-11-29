@@ -33,7 +33,7 @@ module.exports = async (req, res) => {
     f.set('phone_number_collection[enabled]', 'true');
     f.set('customer_creation', 'always');
     if (setup) {
-      const onboard = process.env.ONBOARD_URL;
+      const onboard = process.env.ONBOARD_URL || 'https://api.leadconnectorhq.com/widget/booking/h5mH4egIsqpjTrHv0Mic'; // Onboarding Call calendar, agency HighLevel
       f.set('success_url', onboard || `${site}/u/${slug}?k=${key}&setup=1`);
       f.set('cancel_url', `${site}/u/${slug}?k=${key}`);
     } else {
