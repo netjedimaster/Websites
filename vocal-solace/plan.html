@@ -235,7 +235,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .mc b{font:600 24px/1.05 var(--serif);color:#fff;margin-top:4px}
 .c-rain{background:linear-gradient(160deg,#1d2a3a,#0d1420 70%)}.c-bed{background:linear-gradient(160deg,#2a2148,#120f22 70%)}.c-black{background:linear-gradient(160deg,#4a1426,#1a0a10 70%)}.c-game{background:linear-gradient(160deg,#4a3410,#1a1208 70%)}
 @media (max-width:900px){.tracks.t6{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.tracks.t6{grid-template-columns:1fr}}
+@media (max-width:560px){.tracks.t6{grid-template-columns:1fr 1fr;gap:10px}.tracks.t6 .tr img,.tracks.t6 .mc{aspect-ratio:1}.mc{padding:12px}.mc b{font-size:18px}.mc small{font-size:9px;letter-spacing:.12em}.tracks.t6 .tr div{padding:10px 12px 12px}.tracks.t6 .tr b{font-size:16px}.tracks.t6 .tr span{font-size:12px}}
+.hero .txt,.hero .doors{min-width:0}.hplay{max-width:100%;min-width:0}.hplay .wave{min-width:0;overflow:hidden}@media (max-width:560px){.hplay .wave{display:none}}
+.hplay{margin-top:6px;border-color:rgba(201,164,92,.55);background:linear-gradient(150deg,rgba(58,20,32,.9),rgba(26,23,28,.9))}.hplay b{font-size:21px}
+a.tap{display:inline-block;padding:10px 0}
+.tip{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;background:linear-gradient(150deg,#2a1f12,var(--card) 70%);border:1px solid rgba(201,164,92,.4);border-radius:26px;padding:30px 34px;margin-top:56px}
+.tip h3{font:600 30px/1.15 var(--serif);margin:8px 0 8px}.tipf{display:grid;gap:10px}
+.tip input{width:100%;background:#0E0B10;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font:500 15px var(--sans)}
+.amts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.amts button{border:1px solid var(--line);background:#0E0B10;color:var(--ink);font:700 17px var(--sans);padding:12px;border-radius:14px;cursor:pointer}.amts button.on{background:var(--gold);color:#0E0B10;border-color:var(--gold)}
+@media (max-width:900px){.tip{grid-template-columns:1fr;padding:24px}}
+.co{max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink);border:1px solid rgba(201,164,92,.5);border-radius:24px;padding:30px 28px}.co::backdrop{background:rgba(5,4,6,.75)}
+.co h3{font:600 30px/1.1 var(--serif);margin:8px 0 4px}.co .cp{color:var(--gold2);font-weight:700;margin-bottom:16px}
+.co form{display:grid;gap:10px}.co input{width:100%;background:#0E0B10;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font:500 15px var(--sans)}
+.co ul{margin:16px 0 0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:4px}.co .x{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--muted);font-size:28px;cursor:pointer}
+
 </style><style>
 .ph{padding:70px 0 40px}.ph h1{font:600 clamp(40px,6vw,76px)/1.02 var(--serif);margin-top:14px}.ph h1 em{color:var(--rose2)}
 .ph .lede{font-size:19px;color:#D2C9C2;max-width:640px;margin-top:18px}
@@ -534,7 +547,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div><small>Month 12</small><b>About 10 hours a week</b><p>Mostly custom recordings and voice jobs, which are the paid work. Each one is money in hand.</p></div>
  </div>
  <div class="two" style="margin-top:16px">
-  <div><h3>You do</h3><ul><li>Record (scripts written for you)</li><li>Reply to Inner Circle messages</li><li>Approve Close Friends requests</li><li>Say yes or no to voice jobs</li></ul></div>
+  <div><h3>You do</h3><ul><li>Record (scripts written for you)</li><li>Reply to Inner Circle messages</li><li>Approve Close Friends requests (the app tells you who)</li><li>Say yes or no to voice jobs</li></ul></div>
   <div><h3>We do</h3><ul><li>Write every script, story and download</li><li>Schedule your clips and emails</li><li>Run the website, checkout, app and list</li><li>Send your monthly offers and track the numbers</li></ul></div>
  </div>
  <p class="assume">Too much? Turn the dial: pause voice jobs, or cap one-time custom recordings at 5 a month. The memberships and downloads keep paying either way.</p>
@@ -552,6 +565,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div><b>Booking calendar</b><span>Businesses pick a time and request a quote for voice work. You approve or pass.</span></div>
   <div><b>Referral program</b><span>Members get a link. Every friend who joins earns them a free month.</span></div>
   <div><b>Your numbers</b><span>See members, sales and where they came from on one dashboard.</span></div>
+  <div><b>Close Friends on autopilot</b><span>When a man joins, you get a task with his Instagram handle to approve. When he cancels, you get a task to remove him. Nobody slips through.</span></div>
+  <div><b>Thank-you tips</b><span>Men who love your voice but won’t subscribe can send $5, $10 or $20. The thank-you email sends Sanctuary free and invites him to the Lifestyle Pass.</span></div>
+  <div><b>Discreet billing</b><span>Every charge shows on his statement as VS AUDIO. That privacy is part of why he buys.</span></div>
  </div>
  <p class="assume">Texting members is possible later, after a one-time phone carrier approval of about 3 weeks.</p>
 </section>
@@ -573,7 +589,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
  <h2>Who does <em>what.</em></h2>
  <div class="two">
   <div><h3>We build it, free</h3><ul><li>Your website with memberships and checkout</li><li>The free voice note and your email list</li><li>Comment VOCAL auto-reply on Instagram</li><li>A private app where members listen</li><li>The Book Rose page for business work</li><li>Your Fiverr gig titles, descriptions and demo clips</li><li>Moving your Ko-fi members over</li></ul></div>
-  <div><h3>You bring the voice</h3><ul><li>Record the notes, drops and custom tracks</li><li>Record 4 short clips a week (we schedule them)</li><li>Answer Inner Circle messages</li><li>Record one new download a month (we write the scripts)</li><li>Approve Close Friends requests</li><li>Run your Fiverr gigs and say yes or no to voice jobs</li></ul></div>
+  <div><h3>You bring the voice</h3><ul><li>Record the notes, drops and custom tracks</li><li>Record 4 short clips a week (we schedule them)</li><li>Answer Inner Circle messages</li><li>Record one new download a month (we write the scripts)</li><li>Approve Close Friends requests (the app tells you who)</li><li>Run your Fiverr gigs and say yes or no to voice jobs</li></ul></div>
  </div>
 </section>
 
@@ -588,9 +604,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
  <p style="margin-top:34px"><a class="btn" href="/vocal-solace/website.html">See your new website</a></p>
 </section>
 </main>
-<footer><div class="wrap"><span>© 2026 Vocal Solace by Rose · <a href="book.html">Book Rose for voice work</a> · Terms · Privacy</span><span>@vocalsolacebyrose</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Vocal Solace by Rose · <a href="book.html">Book Rose for voice work</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span><span>@vocalsolacebyrose</span></div></footer>
 <script>
 document.querySelectorAll('.wave').forEach(w=>{for(let i=0;i<40;i++){const b=document.createElement('i');b.style.height=(18+Math.round(78*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))))+'%';w.appendChild(b)}});
-document.querySelectorAll('.player').forEach(pl=>{let t=null;const bars=pl.querySelectorAll('.wave i');pl.addEventListener('click',()=>{pl.classList.toggle('on');if(t){clearInterval(t);t=null}else{t=setInterval(()=>bars.forEach(b=>b.style.height=(15+Math.random()*85)+'%'),180)}})});
+document.querySelectorAll('.player').forEach(pl=>{let t=null,a=null;const bars=pl.querySelectorAll('.wave i');if(pl.dataset.src){a=new Audio();a.preload='none';a.src=pl.dataset.src;a.addEventListener('ended',()=>{pl.classList.remove('on');clearInterval(t);t=null});a.addEventListener('error',()=>{a=null})}pl.addEventListener('click',()=>{pl.classList.toggle('on');const on=pl.classList.contains('on');if(a){on?a.play().catch(()=>{}):a.pause()}if(t){clearInterval(t);t=null}if(on){t=setInterval(()=>bars.forEach(b=>b.style.height=(15+Math.random()*85)+'%'),180)}})});
 </script>
 </body></html>

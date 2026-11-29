@@ -235,7 +235,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .mc b{font:600 24px/1.05 var(--serif);color:#fff;margin-top:4px}
 .c-rain{background:linear-gradient(160deg,#1d2a3a,#0d1420 70%)}.c-bed{background:linear-gradient(160deg,#2a2148,#120f22 70%)}.c-black{background:linear-gradient(160deg,#4a1426,#1a0a10 70%)}.c-game{background:linear-gradient(160deg,#4a3410,#1a1208 70%)}
 @media (max-width:900px){.tracks.t6{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.tracks.t6{grid-template-columns:1fr}}
+@media (max-width:560px){.tracks.t6{grid-template-columns:1fr 1fr;gap:10px}.tracks.t6 .tr img,.tracks.t6 .mc{aspect-ratio:1}.mc{padding:12px}.mc b{font-size:18px}.mc small{font-size:9px;letter-spacing:.12em}.tracks.t6 .tr div{padding:10px 12px 12px}.tracks.t6 .tr b{font-size:16px}.tracks.t6 .tr span{font-size:12px}}
+.hero .txt,.hero .doors{min-width:0}.hplay{max-width:100%;min-width:0}.hplay .wave{min-width:0;overflow:hidden}@media (max-width:560px){.hplay .wave{display:none}}
+.hplay{margin-top:6px;border-color:rgba(201,164,92,.55);background:linear-gradient(150deg,rgba(58,20,32,.9),rgba(26,23,28,.9))}.hplay b{font-size:21px}
+a.tap{display:inline-block;padding:10px 0}
+.tip{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;background:linear-gradient(150deg,#2a1f12,var(--card) 70%);border:1px solid rgba(201,164,92,.4);border-radius:26px;padding:30px 34px;margin-top:56px}
+.tip h3{font:600 30px/1.15 var(--serif);margin:8px 0 8px}.tipf{display:grid;gap:10px}
+.tip input{width:100%;background:#0E0B10;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font:500 15px var(--sans)}
+.amts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.amts button{border:1px solid var(--line);background:#0E0B10;color:var(--ink);font:700 17px var(--sans);padding:12px;border-radius:14px;cursor:pointer}.amts button.on{background:var(--gold);color:#0E0B10;border-color:var(--gold)}
+@media (max-width:900px){.tip{grid-template-columns:1fr;padding:24px}}
+.co{max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink);border:1px solid rgba(201,164,92,.5);border-radius:24px;padding:30px 28px}.co::backdrop{background:rgba(5,4,6,.75)}
+.co h3{font:600 30px/1.1 var(--serif);margin:8px 0 4px}.co .cp{color:var(--gold2);font-weight:700;margin-bottom:16px}
+.co form{display:grid;gap:10px}.co input{width:100%;background:#0E0B10;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font:500 15px var(--sans)}
+.co ul{margin:16px 0 0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:4px}.co .x{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--muted);font-size:28px;cursor:pointer}
+
 </style></head>
 <body id="top"><div class="mbar"><div class="wrap"><span><b>Website mock-up for Vocal Solace by Rose</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/vocal-solace/plan.html">The Plan</a><a href="/vocal-solace/scorecard.html">Scorecard</a><a href="/vocal-solace/website.html">Website mock-up</a><a href="/vocal-solace/store.html">Shop page</a><a href="/vocal-solace/book.html" class=on>Book Rose page</a></div></div></div><nav class="site"><div class="wrap"><a class="brand" href="website.html#top">Vocal Solace <span>by Rose</span></a><div class="links"><a href="website.html#him">For him</a><a href="website.html#plans">Memberships</a><a href="store.html">Shop</a><a href="book.html">Book Rose</a><a href="website.html#about">About</a></div><a class="btn sm" href="website.html#free">Free voice note</a></div></nav>
 <header class="hero"><div class="bg"></div><div class="wrap in"><div class="txt">
@@ -263,9 +276,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <p class="fine">I reply within 1 business day. Usage rights included.</p>
  </form>
 </div></section>
-<footer><div class="wrap"><span>© 2026 Vocal Solace by Rose · <a href="book.html">Book Rose for voice work</a> · Terms · Privacy</span><span>@vocalsolacebyrose</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Vocal Solace by Rose · <a href="book.html">Book Rose for voice work</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span><span>@vocalsolacebyrose</span></div></footer>
 <script>
 document.querySelectorAll('.wave').forEach(w=>{for(let i=0;i<40;i++){const b=document.createElement('i');b.style.height=(18+Math.round(78*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))))+'%';w.appendChild(b)}});
-document.querySelectorAll('.player').forEach(pl=>{let t=null;const bars=pl.querySelectorAll('.wave i');pl.addEventListener('click',()=>{pl.classList.toggle('on');if(t){clearInterval(t);t=null}else{t=setInterval(()=>bars.forEach(b=>b.style.height=(15+Math.random()*85)+'%'),180)}})});
+document.querySelectorAll('.player').forEach(pl=>{let t=null,a=null;const bars=pl.querySelectorAll('.wave i');if(pl.dataset.src){a=new Audio();a.preload='none';a.src=pl.dataset.src;a.addEventListener('ended',()=>{pl.classList.remove('on');clearInterval(t);t=null});a.addEventListener('error',()=>{a=null})}pl.addEventListener('click',()=>{pl.classList.toggle('on');const on=pl.classList.contains('on');if(a){on?a.play().catch(()=>{}):a.pause()}if(t){clearInterval(t);t=null}if(on){t=setInterval(()=>bars.forEach(b=>b.style.height=(15+Math.random()*85)+'%'),180)}})});
 </script>
 </body></html>
