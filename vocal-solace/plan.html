@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>The Plan · Vocal Solace by Rose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<style>
+:root{--black:#09080A;--coal:#131115;--card:#1A171C;--line:#2B272E;--ink:#F5F0EA;--muted:#ABA29C;--rose:#B3203D;--rose2:#D6405E;--gold:#C9A45C;--gold2:#E6C887;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.mbar{background:#fff;color:#111A2E;border-bottom:1px solid #E4E6EE;font-size:14px}
+.mbar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.mbar b{font-family:"Plus Jakarta Sans",sans-serif}
+.mtabs{display:flex;gap:6px;overflow-x:auto;align-items:center}
+.mtabs a{flex:0 0 auto;padding:7px 14px;border-radius:99px;font-weight:700;text-decoration:none;background:#EEF2FA;color:#0E1B38}
+.mtabs a.on{background:#C63F68;color:#fff}
+.mtabs .lbl{font-weight:700;color:#5b6378;margin-left:6px;white-space:nowrap}
+nav.site{position:sticky;top:0;z-index:20;background:rgba(9,8,10,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px}
+.brand{font:600 25px/1 var(--serif);text-decoration:none;white-space:nowrap}.brand span{color:var(--gold);font-style:italic}
+.links{display:flex;gap:26px;font-size:14.5px;color:var(--muted);white-space:nowrap}.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+@media (max-width:860px){.links{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px var(--sans);padding:14px 26px;border-radius:99px;text-decoration:none;border:0;cursor:pointer;background:linear-gradient(135deg,var(--rose2),var(--rose));color:#fff;box-shadow:0 12px 34px rgba(179,32,61,.35)}
+.btn.ghost{background:transparent;border:1px solid rgba(201,164,92,.7);color:var(--gold2);box-shadow:none}
+.btn.sm{padding:10px 18px;font-size:14px}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.kick{font:600 12.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(46px,7.4vw,92px);letter-spacing:-.01em}
+h2{font-size:clamp(36px,4.6vw,58px)}
+h3{font-size:26px}
+h1 em,h2 em{color:var(--rose2);font-style:italic}
+p{margin:0}
+section{padding:110px 0}
+.muted{color:var(--muted)}
+/* hero */
+.hero{position:relative;padding:0;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .bg{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 30%,rgba(179,32,61,.28),transparent 60%),radial-gradient(ellipse at 10% 90%,rgba(201,164,92,.12),transparent 50%)}
+.hero .in{position:relative;padding:90px 0 96px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero .txt{display:grid;gap:24px;justify-items:start}
+.hero .pic{position:relative;border-radius:32px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.7);aspect-ratio:4/5}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(9,8,10,.85))}
+.hero .pic span{position:absolute;left:24px;bottom:20px;z-index:1;font:italic 600 28px var(--serif);color:var(--gold2)}
+@media (max-width:900px){.hero .in{grid-template-columns:1fr;padding:56px 0 72px}.hero .pic{max-width:420px;width:100%;justify-self:center}}
+.hero .lede{font-size:20px;color:#D9D0C9;max-width:40ch}
+.face{width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 0 8px rgba(201,164,92,.12),0 20px 50px rgba(0,0,0,.6)}
+.player{width:100%;display:flex;align-items:center;gap:16px;background:rgba(26,23,28,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:10px 22px 10px 10px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.player .pb{flex:none;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--rose2),var(--rose));display:grid;place-content:center}
+.player .pb::after{content:"";border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.player.on .pb::after{border:0;width:14px;height:16px;margin:0;background:linear-gradient(90deg,#fff 0 35%,transparent 35% 65%,#fff 65%)}
+.wave{flex:1;height:34px;display:flex;align-items:center;gap:3px}
+.wave i{flex:1;background:var(--gold);border-radius:2px;opacity:.75;transition:height .25s}
+.player small{display:block;font-size:12.5px;color:var(--muted)}
+.player b{font:600 18px var(--serif)}
+.signup{width:100%;display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
+.signup input{width:100%;background:rgba(9,8,10,.75);border:1px solid var(--line);border-radius:99px;padding:14px 18px;color:var(--ink);font:15px var(--sans)}
+@media (max-width:620px){.signup{grid-template-columns:1fr}}
+.fine{font-size:13px;color:var(--muted)}
+.fine b{color:var(--gold2)}
+/* proof strip */
+.strip{padding:28px 0;border-bottom:1px solid var(--line);background:var(--coal)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:center;color:var(--muted);font-size:14.5px}
+.strip span::before{content:"✦ ";color:var(--gold)}
+/* plans */
+.head{display:grid;gap:14px;margin-bottom:48px;max-width:700px}
+.head.c{margin-inline:auto;text-align:center;justify-items:center}
+.head p{color:var(--muted);font-size:18px}
+.plans{display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:18px;align-items:stretch}
+@media (max-width:900px){.plans{grid-template-columns:1fr}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px 30px;display:grid;gap:16px;align-content:start;position:relative}
+.plan.star{background:linear-gradient(180deg,#24161B,var(--card) 60%);border-color:rgba(201,164,92,.6);box-shadow:0 30px 80px rgba(179,32,61,.18)}
+.plan .tag{position:absolute;top:-13px;left:30px;background:var(--gold);color:#1a1205;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.price{font:600 52px/1 var(--serif)}.price small{font:500 15px var(--sans);color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;color:#D2C9C2;font-size:15.5px}
+.plan li{padding-left:22px;position:relative}.plan li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:12px;top:3px}
+.plan .btn{margin-top:8px}
+/* tracks */
+.alt{background:var(--coal);border-block:1px solid var(--line)}
+.tracks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.tracks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tr{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .2s}
+.tr:hover{transform:translateY(-4px)}
+.tr img{aspect-ratio:1;object-fit:cover;width:100%}
+.tr div{padding:14px 16px 16px;display:grid;gap:3px}.tr b{font:600 19px/1.15 var(--serif)}.tr span{font-size:13px;color:var(--muted)}.tr em{font-style:normal;color:var(--gold2);font-weight:700;font-size:14px}
+/* gift band */
+.gift{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+@media (max-width:900px){.gift{grid-template-columns:1fr}}
+.gcard{background:linear-gradient(160deg,#2A1219,#16101A);border:1px solid rgba(214,64,94,.35);border-radius:28px;padding:34px;display:grid;gap:18px}
+.gcard .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.08)}
+.gcard .row:first-of-type{border-top:0}
+.gcard .row b{font:600 22px var(--serif);display:block}.gcard .row span{font-size:14px;color:var(--muted)}
+.gcard .row i{font:600 28px var(--serif);font-style:normal;color:var(--gold2);white-space:nowrap}
+.bubbles{display:grid;gap:10px;margin-top:6px}
+.bub{background:#262027;border-radius:18px 18px 18px 6px;padding:12px 16px;font-size:15px;max-width:34ch}
+.bub.me{justify-self:end;background:var(--rose);border-radius:18px 18px 6px 18px}
+/* book */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media (max-width:900px){.book{grid-template-columns:1fr}}
+.svc{display:grid}
+.svc div{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.svc b{font:600 22px var(--serif)}.svc span{display:block;font-size:14px;color:var(--muted)}.svc i{font-style:normal;color:var(--gold2);font-weight:700;white-space:nowrap}
+.form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:12px}
+.form input,.form select{width:100%;background:var(--black);border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--ink);font:15px var(--sans)}
+/* about */
+.about{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+.about img{border-radius:28px;aspect-ratio:4/3;object-fit:cover;width:100%;border:1px solid var(--line);filter:contrast(1.05)}
+.about p{color:#D2C9C2;margin-top:16px}.sig{font:italic 600 30px var(--serif);color:var(--gold);margin-top:18px;display:block}
+.words{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+@media (max-width:760px){.words{grid-template-columns:1fr}}
+.words div{border:1px dashed var(--line);border-radius:18px;padding:20px;color:var(--muted);font-size:14px}.words b{display:block;font:italic 600 19px var(--serif);color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font:600 23px var(--serif);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold)}details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;max-width:70ch}
+.cta{text-align:center;display:grid;gap:22px;justify-items:center}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media (max-width:620px){section{padding:76px 0}.hero .in{padding:84px 0 76px}}
+
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+@media (max-width:520px){.doors{grid-template-columns:1fr}}
+.door{display:grid;gap:6px;text-decoration:none;background:rgba(26,23,28,.85);border:1px solid var(--line);border-radius:22px;padding:20px 22px;transition:transform .2s,border-color .2s}
+.door:hover{transform:translateY(-3px);border-color:var(--gold)}
+.door small{font:700 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.door b{font:600 26px/1.1 var(--serif)}.door span{font-size:14px;color:var(--muted)}
+.door.her{background:linear-gradient(150deg,#3A1420,#1E1218);border-color:rgba(214,64,94,.45)}.door.her small{color:#F08AA0}
+.door i{font-style:normal;color:var(--gold2);font-weight:700;font-size:14px;margin-top:4px}
+.door.her i{color:#F5A3B5}
+.sub{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:70px 0 26px}
+.sub h3{font-size:34px}
+.listen{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:64px}
+@media (max-width:900px){.listen{grid-template-columns:1fr}}
+.her-sec{background:linear-gradient(180deg,#1C0F15,#140D12);border-block:1px solid #3a1d27}
+.her-sec .kick{color:#F08AA0}
+.herhero{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+@media (max-width:900px){.herhero{grid-template-columns:1fr}}
+.herhero img{border-radius:220px 220px 28px 28px;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;width:100%;max-width:440px;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.hsteps{display:grid;gap:14px;margin-top:26px}
+.hsteps div{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.hsteps b{font:600 34px/1 var(--serif);color:var(--rose2)}.hsteps p{color:#D2C9C2}.hsteps strong{display:block;font:600 20px var(--serif);color:var(--ink)}
+.occ{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.occ span{padding:8px 14px;border-radius:99px;background:rgba(214,64,94,.14);border:1px solid rgba(214,64,94,.3);font-size:14px;color:#F3C9D2}
+.gifts .plan.star{border-color:rgba(214,64,94,.7);background:linear-gradient(180deg,#331520,var(--card) 65%)}
+.gifts .plan.star .tag{background:var(--rose2);color:#fff}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:70px}
+@media (max-width:900px){.order{grid-template-columns:1fr}}
+.form textarea{width:100%;background:var(--black);border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--ink);font:15px var(--sans);min-height:96px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.bub small{display:block}
+.chat{background:#0E0B10;border:1px solid var(--line);border-radius:30px;padding:24px 20px;display:grid;gap:10px;max-width:400px}
+.chat small{color:var(--muted);text-align:center;font-size:12px}
+.bizband{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px 34px}
+.bizband h3{font-size:30px}
+.feat{display:flex;gap:14px;align-items:center;text-decoration:none;background:linear-gradient(90deg,rgba(201,164,92,.16),rgba(201,164,92,.04));border:1px solid rgba(201,164,92,.45);border-radius:18px;padding:10px 18px 10px 10px;width:100%}
+.feat img{width:46px;height:60px;object-fit:cover;border-radius:6px;flex:none}
+.feat small{display:block;font:700 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.feat b{display:block;font:600 21px/1.15 var(--serif)}.feat em{font-style:normal;font-size:13.5px;color:var(--gold2)}
+.thero .in{grid-template-columns:1.1fr .9fr}
+@media (max-width:900px){.thero .in{grid-template-columns:1fr}.cover{width:min(280px,80%)}}
+.cover{position:relative;justify-self:center;width:min(380px,100%)}
+.cover img{border-radius:10px 22px 22px 10px;box-shadow:-14px 0 0 -6px #2a2228,0 50px 100px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);transform:perspective(1400px) rotateY(-10deg)}
+.cover .badge{position:absolute;right:-14px;top:24px;background:var(--rose2);color:#fff;border-radius:99px;width:92px;height:92px;display:grid;place-content:center;text-align:center;font:700 13px/1.2 var(--sans);transform:rotate(10deg);box-shadow:0 14px 30px rgba(179,32,61,.45)}
+.cover .badge b{display:block;font:600 30px/1 var(--serif)}
+.chaps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:900px){.chaps{grid-template-columns:repeat(2,1fr)}}
+.chap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.chap b{display:block;font:600 20px/1.15 var(--serif)}.chap span{font-size:13px;color:var(--muted)}
+.chap.hot{border-color:rgba(214,64,94,.55);background:linear-gradient(160deg,#2c121b,var(--card))}.chap.hot span{color:#F5A3B5}
+.bonus{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.bonus span{padding:9px 16px;border-radius:99px;border:1px solid rgba(201,164,92,.45);color:var(--gold2);font-size:14px;font-weight:600}
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:900px){.samples{grid-template-columns:1fr}}
+.smp{background:#1f1922;border:1px solid var(--line);border-radius:20px 20px 20px 6px;padding:18px 20px;cursor:pointer;text-align:left;color:var(--ink);font:16px/1.5 var(--sans);display:grid;gap:10px}
+.smp small{font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.smp i{font-style:normal;font-size:12.5px;color:var(--muted)}.smp.ok i{color:var(--gold2)}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:900px){.why{grid-template-columns:1fr 1fr}}@media (max-width:520px){.why{grid-template-columns:1fr}}
+.why div{border-top:2px solid var(--rose2);padding-top:14px}.why b{display:block;font:600 21px var(--serif);margin-bottom:4px}.why p{font-size:15px;color:var(--muted)}
+.peek{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media (max-width:900px){.peek{grid-template-columns:1fr}}
+.peek img{border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.6);max-width:440px;justify-self:center;width:100%}
+.free{background:linear-gradient(150deg,#3A1420,#1A1016);border:1px solid rgba(214,64,94,.4);border-radius:28px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+@media (max-width:900px){.free{grid-template-columns:1fr;padding:28px}}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:980px){.pains{grid-template-columns:1fr 1fr}}@media (max-width:640px){.pains{grid-template-columns:1fr}}
+.pains div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.pains .was{color:var(--muted);font-size:15.5px}
+.pains .was::before{content:"Today: ";color:var(--rose2);font-weight:700}
+.pains .now{font:600 22px/1.3 var(--serif);color:var(--ink)}
+.reframe{text-align:center;font:600 clamp(26px,3.2vw,38px)/1.2 var(--serif);margin:56px auto 80px;max-width:820px}
+.reframe em{color:var(--gold2)}
+.pains .more{font-size:15px;color:#C9C0BA;line-height:1.6}
+.pains .hear{font:italic 500 18px/1.4 var(--serif);color:var(--gold2);border-left:2px solid var(--rose2);padding-left:14px;margin-top:auto}
+.pains .tag2{align-self:flex-start;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 10px}
+
+.plan .for{font:italic 500 18px var(--serif);color:var(--gold2);margin-top:-8px}
+.plan .day{font-size:13.5px;color:var(--muted);margin-top:-6px}
+.plan .wyg{font:700 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+#him .plan,.gifts .plan{display:flex;flex-direction:column}
+#him .plan .hear2{margin-top:auto}
+.plan .hear2{font:italic 500 17px/1.45 var(--serif);color:#E9DCCB;border-left:2px solid var(--rose2);padding-left:14px}
+.plan .fine.c{text-align:center;margin-top:-6px}
+.stack{background:rgba(201,164,92,.07);border:1px solid rgba(201,164,92,.3);border-radius:14px;padding:12px 16px;display:grid;gap:6px;font-size:14px}
+.stack p{display:flex;justify-content:space-between;gap:10px;color:#D2C9C2}.stack b{color:var(--gold2);white-space:nowrap}
+.stack .hd{font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.stack .tot{border-top:1px solid rgba(201,164,92,.3);padding-top:6px;font-weight:700;color:var(--ink)}
+.plan .incl{font-size:14px;color:var(--gold2);background:rgba(201,164,92,.08);border-radius:10px;padding:8px 12px;margin-top:-6px}
+.words.real div{border-style:solid;background:var(--card)}.words.real b{font-size:21px;line-height:1.35;margin-bottom:12px;color:var(--gold2)}
+@media (max-width:900px){.words{grid-template-columns:1fr}}
+.about2{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+.about2 p{color:#D2C9C2;margin-top:16px;font-size:17px}
+.apic{position:relative}.apic img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%;border:1px solid var(--line)}
+.aq{position:absolute;left:-18px;bottom:28px;max-width:78%;background:rgba(14,11,16,.92);border:1px solid rgba(201,164,92,.45);border-radius:18px;padding:16px 20px;font:italic 600 20px/1.35 var(--serif);color:var(--gold2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{padding:8px 14px;border-radius:99px;border:1px solid rgba(201,164,92,.4);color:var(--gold2);font-size:14px;font-weight:600}
+.strip{background:none!important;border:0!important;padding:0!important;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.strip figure{margin:0;position:relative}.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:18px;border:1px solid var(--line)}
+.strip figcaption{position:absolute;left:10px;bottom:10px;background:rgba(9,8,10,.75);border-radius:99px;padding:5px 12px;font-size:12.5px;color:#E9DCCB}
+.said{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.said div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.said p{font:italic 500 20px/1.4 var(--serif);color:#F1E7DA}.said span{margin-top:auto;font:700 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+@media (max-width:900px){.about2{grid-template-columns:1fr;gap:36px}.aq{left:12px;font-size:17px}.strip{grid-template-columns:repeat(2,1fr)}.said{grid-template-columns:1fr}}
+.plan b.new{display:inline-block;font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#0E0B10;background:var(--gold);border-radius:6px;padding:2px 6px;margin-right:6px;vertical-align:2px}
+</style><style>
+.ph{padding:70px 0 40px}.ph h1{font:600 clamp(40px,6vw,76px)/1.02 var(--serif);margin-top:14px}.ph h1 em{color:var(--rose2)}
+.ph .lede{font-size:19px;color:#D2C9C2;max-width:640px;margin-top:18px}
+.tv{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.tv>div{border-radius:24px;padding:28px;border:1px solid var(--line);background:var(--card)}
+.tv .after{border-color:rgba(201,164,92,.6);background:linear-gradient(160deg,#2a1f12,var(--card) 70%)}
+.tv small{font:700 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}.tv .after small{color:var(--gold)}
+.tv .big{font:600 54px/1 var(--serif);margin:12px 0 6px}.tv .after .big{color:var(--gold2)}
+.tv p{color:#D2C9C2;font-size:15.5px}
+.psec{padding:56px 0;border-top:1px solid var(--line)}
+.psec h2{font:600 clamp(30px,4vw,46px)/1.1 var(--serif)}.psec h2 em{color:var(--rose2)}
+.psec .sub{color:var(--muted);margin-top:8px;font-size:16px}
+.chg{display:grid;gap:10px;margin-top:28px}
+.chg div{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-size:16px}
+.chg .a{color:var(--muted)}.chg .ar{color:var(--gold);font-size:22px;text-align:center}.chg .b{color:var(--ink);font-weight:600}
+.lad{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:30px;counter-reset:s}
+.lad div{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 20px;display:flex;flex-direction:column;gap:6px}
+.lad div::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--rose2);color:#fff;font:700 14px var(--sans)}
+.lad div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:22px;color:var(--gold);font-size:18px;z-index:1}
+.lad b{font:600 20px/1.15 var(--serif)}.lad .pr{font:700 15px var(--sans);color:var(--gold2)}.lad span{font-size:13.5px;color:var(--muted)}
+.lad .gold{border-color:rgba(201,164,92,.6);background:linear-gradient(170deg,#2a1f12,var(--card) 70%)}
+.lanes{display:grid;grid-template-columns:3fr 1fr;gap:10px;margin-top:10px;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.lanes span{border-top:2px solid var(--rose2);padding-top:8px;color:#F08AA0}.lanes span+span{border-color:var(--gold);color:var(--gold)}
+.money{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 24px 20px;overflow-x:auto}
+.money table{width:100%;border-collapse:collapse;min-width:560px}
+.money th{font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:right;padding:14px 8px}.money th:first-child{text-align:left}
+.money td{padding:13px 8px;border-top:1px solid var(--line);text-align:right;font-size:15.5px;white-space:nowrap}.money td:first-child{text-align:left;white-space:normal}
+.money td small{display:block;color:var(--muted);font-size:13px}
+.money .tot td{font:600 24px var(--serif);color:var(--gold2);border-top:2px solid rgba(201,164,92,.5)}
+.bars{display:grid;gap:12px;margin-top:26px}
+.bars div{display:grid;grid-template-columns:110px 1fr 110px;align-items:center;gap:12px;font-size:14.5px}
+.bars i{display:block;height:26px;border-radius:8px;background:linear-gradient(90deg,var(--rose2),var(--gold))}
+.bars b{text-align:right;color:var(--gold2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.two>div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.two h3{font:600 26px var(--serif);margin-bottom:12px}.two ul{list-style:none;display:grid;gap:10px;padding:0;margin:0}
+.two li{padding-left:24px;position:relative;color:#D2C9C2}.two li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+.time{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:28px}
+.time div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.time b{display:block;font:600 30px var(--serif);color:var(--gold2)}.time span{font-size:13.5px;color:var(--muted)}
+.wk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}
+.wk div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.wk small{font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--rose2)}.wk p{margin-top:8px;color:#D2C9C2;font-size:15px}
+.assume{font-size:13.5px;color:var(--muted);margin-top:22px;max-width:860px}
+@media (max-width:980px){.lad{grid-template-columns:1fr 1fr}.lad div::after{display:none}.lanes{display:none}.time{grid-template-columns:1fr 1fr}.wk{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.tv,.two{grid-template-columns:1fr}.chg div{grid-template-columns:1fr;gap:4px}.chg .ar{transform:rotate(90deg);text-align:left;width:20px}.bars div{grid-template-columns:80px 1fr 90px}.wk{grid-template-columns:1fr}}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.tools div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.tools b{font:600 21px/1.2 var(--serif);color:var(--gold2)}.tools span{font-size:14.5px;color:#D2C9C2}
+.two li b{color:var(--ink)}
+@media (max-width:900px){.tools{grid-template-columns:1fr}}
+</style></head>
+<body id="top"><div class="mbar"><div class="wrap"><span><b>Website mock-up for Vocal Solace by Rose</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/vocal-solace/plan.html" class=on>The Plan</a><a href="/vocal-solace/scorecard.html">Scorecard</a><a href="/vocal-solace/website.html">Website mock-up</a><a href="/vocal-solace/book.html">Book Rose page</a></div></div></div>
+<main class="wrap">
+<section class="ph">
+ <span class="kick">The plan for Vocal Solace by Rose</span>
+ <h1>Your voice can make <em>$5,500 a month.</em></h1>
+ <p class="lede">Same voice. Same three memberships. A clear path to fill them, plus a second income from paid voice work.</p>
+ <div class="tv">
+  <div><small>Today</small><div class="big">3 tiers</div><p>On Ko-fi, with 6 tracks, no email list, and an Instagram that never mentions the business.</p></div>
+  <div class="after"><small>Month 12 with the plan (estimate)</small><div class="big">$5,514/mo</div><p>About $66,179 a year from memberships, single tracks and voice bookings.</p></div>
+ </div>
+</section>
+
+<section class="psec">
+ <h2>What <em>changes.</em></h2><p class="sub">Five fixes. Nothing about your voice changes.</p>
+ <div class="chg">
+  <div><span class="a">Instagram never mentions Vocal Solace</span><span class="ar">→</span><span class="b">Every Reel sends men to a free voice note</span></div>
+  <div><span class="a">No way to hear you before paying</span><span class="ar">→</span><span class="b">Free 60-second voice note, his email captured</span></div>
+  <div><span class="a">Ko-fi page, Ko-fi's rules, no list</span><span class="ar">→</span><span class="b">Your own site, your own list of men</span></div>
+  <div><span class="a">Three tiers, hard to tell what's inside</span><span class="ar">→</span><span class="b">Each tier is the last one plus more</span></div>
+  <div><span class="a">No business voice work</span><span class="ar">→</span><span class="b">A Book Rose page for paid voice jobs</span></div>
+ </div>
+</section>
+
+<section class="psec">
+ <h2>The <em>path.</em></h2><p class="sub">Every step pays. Every step leads to the next.</p>
+ <div class="lad">
+  <div><b>Get seen</b><span class="pr">Free</span><span>Short clips on Reels, TikTok and Shorts. Comment VOCAL gets the free note.</span></div>
+  <div><b>Free voice note</b><span class="pr">Free</span><span>60 seconds in his inbox. Now he's on your list.</span></div>
+  <div><b>Lifestyle Pass</b><span class="pr">$7.99/mo</span><span>Close Friends, behind the scenes, Monday note. Or one track from $4.99.</span></div>
+  <div class="gold"><b>Confidential Vault</b><span class="pr">$19.99/mo</span><span>The full archive, morning notes, sleep tracks. Most men land here.</span></div>
+  <div class="gold"><b>Executive Inner Circle</b><span class="pr">$79/mo</span><span>His own monthly recording, DMs, requests. 5 seats only.</span></div>
+  <div><b>Bookings</b><span class="pr">From $100</span><span>Phone greetings, commercials, podcasts, audiobooks for businesses.</span></div>
+ </div>
+ <div class="lanes"><span>Men who listen</span><span>Businesses who hire</span></div>
+</section>
+
+<section class="psec">
+ <h2>The <em>money.</em></h2><p class="sub">Estimates, before card fees. Every number is written out so you can swap in your own.</p>
+ <div class="money"><table>
+  <tr><th>Where it comes from</th><th>Month 6</th><th>Month 12</th></tr>
+  <tr><td>Lifestyle Pass<small>40, then 80 members × $7.99</small></td><td>$319.60</td><td>$639.20</td></tr>
+  <tr><td>Confidential Vault<small>60, then 150 members × $19.99</small></td><td>$1,199.40</td><td>$2,998.50</td></tr>
+  <tr><td>Executive Inner Circle<small>5 members × $79, full by design</small></td><td>$395.00</td><td>$395.00</td></tr>
+  <tr><td>Single tracks<small>40, then 80 sales × $7.59, your current average</small></td><td>$303.60</td><td>$607.20</td></tr>
+  <tr><td>Voice bookings<small>3, then 5 jobs × $175 average</small></td><td>$525.00</td><td>$875.00</td></tr>
+  <tr class="tot"><td>Per month</td><td>$2,742.60</td><td>$5,514.90</td></tr>
+ </table></div>
+ <div class="bars">
+  <div><span>Month 6</span><i style="width:49.7%"></i><b>$2,742.60</b></div>
+  <div><span>Month 12</span><i style="width:100%"></i><b>$5,514.90</b></div>
+ </div>
+ <p class="assume">How we got there: your Reels already average about 3,200 views. Four clips a week is about 51,000 views a month. If 1 in 100 viewers grabs the free voice note, that's about 500 new emails a month, and if 1 in 20 of them joins, that's about 25 new members a month. Executive stays capped at 5. Voice bookings average $175 from your starting prices ($100 podcast, $150 phone greeting, $250 commercial). Month 12 × 12 = $66,178.80 a year. Estimates, not promises.</p>
+</section>
+
+<section class="psec">
+ <h2>Your <em>time.</em></h2><p class="sub">About 5 hours a week, most of it recorded in one sitting.</p>
+ <div class="time">
+  <div><b>1 hr</b><span>a week: batch the weekday morning notes + Monday note</span></div>
+  <div><b>2 hrs</b><span>every two weeks: the new Vault recording</span></div>
+  <div><b>45 min</b><span>each: 5 Inner Circle recordings a month</span></div>
+  <div><b>10 min</b><span>a day: Inner Circle DMs</span></div>
+  <div><b>1 hr</b><span>a week: record 4 short clips for social</span></div>
+ </div>
+</section>
+
+<section class="psec">
+ <h2>Your <em>tools.</em></h2><p class="sub">Everything runs from one HighLevel account we set up for you. One login, one app on your phone.</p>
+ <div class="tools">
+  <div><b>Website + checkout</b><span>Your site, the three memberships and single tracks, paid by card or Apple Pay. Money goes straight to your bank.</span></div>
+  <div><b>Member app</b><span>Members log in and play every track like a podcast, even offline. You upload once, they get it instantly.</span></div>
+  <div><b>One inbox</b><span>Instagram DMs, Facebook messages, email and site messages in one place on your phone.</span></div>
+  <div><b>Comment VOCAL auto-reply</b><span>Someone comments VOCAL on a post and gets your free voice note in his DMs, day or night.</span></div>
+  <div><b>Email list</b><span>Every free voice note grows your list. A welcome series goes out on its own and invites him to join.</span></div>
+  <div><b>Social Planner</b><span>Schedule a week of clips to Instagram, Facebook, TikTok and YouTube in one sitting.</span></div>
+  <div><b>Booking calendar</b><span>Businesses pick a time and request a quote for voice work. You approve or pass.</span></div>
+  <div><b>Referral program</b><span>Members get a link. Every friend who joins earns them a free month.</span></div>
+  <div><b>Your numbers</b><span>See members, sales and where they came from on one dashboard.</span></div>
+ </div>
+ <p class="assume">Texting members is possible later, after a one-time phone carrier approval of about 3 weeks.</p>
+</section>
+
+<section class="psec">
+ <h2>Market it <em>for free.</em></h2><p class="sub">No ads. Your Reels already average about 3,200 views. Point that attention at the business.</p>
+ <div class="two">
+  <div><h3>Your weekly rhythm</h3><ul><li><b>4 short clips</b> a week, 15 to 30 seconds of your voice. Record them in one hour.</li><li><b>Post each clip everywhere:</b> Reels, TikTok, YouTube Shorts and Facebook. One upload in the Social Planner.</li><li><b>End every clip the same way:</b> "Comment VOCAL and I'll send you one just for you."</li><li><b>Collab post</b> each clip with your personal page so your 4,660 followers see it too.</li><li><b>One story a day</b> on your personal page teasing what Close Friends members got.</li></ul></div>
+  <div><h3>Four kinds of clips that work</h3><ul><li><b>"For the man who..."</b> A 20-second piece of a real track over a moody shot. Headphones on, candles, city at night.</li><li><b>You being you.</b> The sports takes and dating humor you already post, ending with "if you need someone in your corner, link in bio."</li><li><b>Behind the mic.</b> You recording, the lights down, the first line of a new Vault drop.</li><li><b>Answer the question.</b> "When's the last time someone told you you're doing a good job?" Men answer in the comments, and the algorithm loves it.</li></ul></div>
+ </div>
+ <div class="tools" style="margin-top:18px">
+  <div><b>Claim the name</b><span>@vocalsolacebyrose on Instagram, TikTok and YouTube, all the same, all free.</span></div>
+  <div><b>Title clips with what men search</b><span>"Affirmations for men" (about 1,900 searches a month), "positive affirmations for men" (2,900), "bedtime stories for adults" (14,800).</span></div>
+  <div><b>Free long track on YouTube</b><span>One 20-minute sleep track, free. Every play ends with "the full Vault is waiting for you."</span></div>
+ </div>
+</section>
+
+<section class="psec">
+ <h2>Who does <em>what.</em></h2>
+ <div class="two">
+  <div><h3>We build it, free</h3><ul><li>Your website with memberships and checkout</li><li>The free voice note and your email list</li><li>Comment VOCAL auto-reply on Instagram</li><li>A private app where members listen</li><li>The Book Rose page for business work</li><li>Moving your Ko-fi members over</li></ul></div>
+  <div><h3>You bring the voice</h3><ul><li>Record the notes, drops and custom tracks</li><li>Record 4 short clips a week (we schedule them)</li><li>Answer Inner Circle messages</li><li>Approve Close Friends requests</li><li>Say yes or no to voice jobs</li></ul><p class="assume" style="margin-top:16px">Your costs: a domain, about $20 a year, plus card fees of 2.9% + 30¢ per sale.</p></div>
+ </div>
+</section>
+
+<section class="psec">
+ <h2>The first <em>30 days.</em></h2>
+ <div class="wk">
+  <div><small>Week 1</small><p>Claim @vocalsolacebyrose. Approve the site and the three tiers.</p></div>
+  <div><small>Week 2</small><p>Record the free voice note and the first 10 morning notes.</p></div>
+  <div><small>Week 3</small><p>Site goes live. Invite your Ko-fi members over.</p></div>
+  <div><small>Week 4</small><p>First 4 clips go out with Comment VOCAL. The list starts growing.</p></div>
+ </div>
+ <p style="margin-top:34px"><a class="btn" href="/vocal-solace/website.html">See your new website</a></p>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Vocal Solace by Rose · <a href="book.html">Book Rose for voice work</a> · Terms · Privacy</span><span>@vocalsolacebyrose</span></div></footer>
+<script>
+document.querySelectorAll('.wave').forEach(w=>{for(let i=0;i<40;i++){const b=document.createElement('i');b.style.height=(18+Math.round(78*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))))+'%';w.appendChild(b)}});
+document.querySelectorAll('.player').forEach(pl=>{let t=null;const bars=pl.querySelectorAll('.wave i');pl.addEventListener('click',()=>{pl.classList.toggle('on');if(t){clearInterval(t);t=null}else{t=setInterval(()=>bars.forEach(b=>b.style.height=(15+Math.random()*85)+'%'),180)}})});
+</script>
+</body></html>
