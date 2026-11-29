@@ -313,6 +313,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 #mw .bill button.on{background:var(--gold);color:#0E0B10}#mw .bill em{font-style:normal;font-size:12px;font-weight:700;margin-left:6px;color:var(--rose2)}#mw .bill button.on em{color:#7a1a2e}
 #mw .wa{display:none}#mw.ads .wa{display:revert}#mw.ads .na{display:none}#mw .bars div.wa{display:none}#mw.ads .bars div.wa{display:grid}
 .money tr.adr td{background:rgba(201,164,92,.06)}.money tr.adr td:first-child{color:var(--gold2)}
+.money.cost td:nth-child(2),.money.cost td:nth-child(3){white-space:nowrap}
+.week{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.week div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.week .big1{border-color:rgba(201,164,92,.6);background:linear-gradient(160deg,#2a1f12,var(--card) 70%)}
+.week small,.ramp small{font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--rose2)}
+.week b{font:600 22px var(--serif)}.week p{font-size:15px;color:#D2C9C2}.week span{margin-top:auto;font:700 14px var(--sans);color:var(--gold2)}
+.ramp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.ramp div{border-top:3px solid var(--gold);padding-top:14px}.ramp div:first-child{border-color:rgba(201,164,92,.35)}.ramp div:nth-child(2){border-color:rgba(201,164,92,.65)}
+.ramp b{display:block;font:600 26px var(--serif);margin-top:4px}.ramp p{font-size:15px;color:#D2C9C2;margin-top:4px}
+@media (max-width:900px){.week,.ramp{grid-template-columns:1fr}}
 </style></head>
 <body id="top"><div class="mbar"><div class="wrap"><span><b>Website mock-up for Vocal Solace by Rose</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/vocal-solace/plan.html" class=on>The Plan</a><a href="/vocal-solace/scorecard.html">Scorecard</a><a href="/vocal-solace/website.html">Website mock-up</a><a href="/vocal-solace/store.html">Shop page</a><a href="/vocal-solace/book.html">Book Rose page</a></div></div></div>
 <main class="wrap">
@@ -489,15 +499,42 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </section>
 
 <section class="psec">
- <h2>Your <em>time.</em></h2><p class="sub">About 8 hours a week at month 12, most of it recorded in one or two sittings.</p>
- <div class="time">
-  <div><b>1 hr</b><span>a week: batch the weekday morning notes + Monday note</span></div>
-  <div><b>2 hrs</b><span>every two weeks: the new Vault recording</span></div>
-  <div><b>45 min</b><span>each: 5 Inner Circle + 5 to 10 one-time custom recordings</span></div>
-  <div><b>10 min</b><span>a day: Inner Circle DMs</span></div>
-  <div><b>1 hr</b><span>a week: record 4 short clips for social</span></div>
-  <div><b>30 min</b><span>each: Fiverr and site voice jobs</span></div>
+ <h2>What it <em>costs.</em></h2><p class="sub">Almost nothing fixed. Most costs only show up when money comes in.</p>
+ <div class="money cost"><table>
+  <tr><th>Cost</th><th>Month 1</th><th>Month 12</th></tr>
+  <tr><td>Website, checkout, member app, inbox, Social Planner<small>Runs on Phyllena Management's HighLevel account</small></td><td>$0</td><td>$0</td></tr>
+  <tr><td>Your domain, vocalsolace.com<small>About $18 a year</small></td><td>$1.50</td><td>$1.50</td></tr>
+  <tr><td>Email sending<small>About 68¢ per 1,000 emails, grows with your list</small></td><td>About $1</td><td>About $17</td></tr>
+  <tr><td>Card fees<small>2.9% + 30¢ per sale, taken out automatically. Month 12: $8,945 in sales × 2.9% = $259.41, plus 487 sales × 30¢ = $146.10</small></td><td>A few dollars</td><td>About $406</td></tr>
+  <tr><td>Fiverr's 20%<small>Already taken out of the Fiverr line in the money table</small></td><td>$0</td><td>$0 extra</td></tr>
+  <tr class="tot"><td>Total</td><td>Under $10</td><td>About $425</td></tr>
+ </table></div>
+ <div class="two" style="margin-top:16px">
+  <div><h3>What you keep at month 12</h3><p style="font:600 44px var(--serif);color:var(--gold2)">About $9,160</p><p class="assume" style="margin-top:6px">$9,585.33 coming in − about $425 in costs. Without ads.</p></div>
+  <div><h3>Optional, only when you're ready</h3><ul><li><b>Ads:</b> $20 a day ($600 a month), only once the free voice note is working, and only ads that pay for themselves</li><li><b>Texting:</b> about $5 to $15 a month plus a penny a text, after a 3-week phone carrier approval</li><li><b>A better mic:</b> about $100 to $150, one time, only if your current one isn't clear enough</li></ul></div>
  </div>
+</section>
+
+<section class="psec">
+ <h2>Your <em>week.</em></h2><p class="sub">You only do three things: record, reply, approve. We handle the rest.</p>
+ <div class="week">
+  <div class="big1"><small>Sunday · one sitting</small><b>Recording session</b><p>Next week's 5 morning notes, your Monday note and 4 short clips for social. Scripts are written for you. Just read and press record.</p><span>About 2 hours</span></div>
+  <div><small>Every day</small><b>Reply and approve</b><p>Inner Circle messages and Close Friends requests, from your phone.</p><span>10 minutes a day</span></div>
+  <div><small>Every other week</small><b>New Vault recording</b><p>One longer track, like a Bedtime with Rose story.</p><span>About 2 hours</span></div>
+  <div><small>When orders come in</small><b>Custom recordings</b><p>Inner Circle tracks and the $49 one-time recordings. We draft them from what he told you.</p><span>30 to 45 minutes each</span></div>
+  <div><small>When jobs come in</small><b>Voice work</b><p>Fiverr and Book Rose jobs. Say yes only to the ones you want.</p><span>About 30 minutes each</span></div>
+  <div><small>Once a month</small><b>One new download</b><p>Like Rain + Rose or the Game Day Pack. We write it, you record it.</p><span>2 to 3 hours</span></div>
+ </div>
+ <div class="ramp">
+  <div><small>Month 1</small><b>About 4 hours a week</b><p>The Sunday session, one Vault recording every two weeks and a few messages. Nothing else yet.</p></div>
+  <div><small>Month 6</small><b>About 6 hours a week</b><p>Your 5 Inner Circle members and the first custom orders and Fiverr jobs.</p></div>
+  <div><small>Month 12</small><b>About 10 hours a week</b><p>Mostly custom recordings and voice jobs, which are the paid work. Each one is money in hand.</p></div>
+ </div>
+ <div class="two" style="margin-top:16px">
+  <div><h3>You do</h3><ul><li>Record (scripts written for you)</li><li>Reply to Inner Circle messages</li><li>Approve Close Friends requests</li><li>Say yes or no to voice jobs</li></ul></div>
+  <div><h3>We do</h3><ul><li>Write every script, story and download</li><li>Schedule your clips and emails</li><li>Run the website, checkout, app and list</li><li>Send your monthly offers and track the numbers</li></ul></div>
+ </div>
+ <p class="assume">Too much? Turn the dial: pause voice jobs, or cap one-time custom recordings at 5 a month. The memberships and downloads keep paying either way.</p>
 </section>
 
 <section class="psec">
@@ -533,7 +570,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
  <h2>Who does <em>what.</em></h2>
  <div class="two">
   <div><h3>We build it, free</h3><ul><li>Your website with memberships and checkout</li><li>The free voice note and your email list</li><li>Comment VOCAL auto-reply on Instagram</li><li>A private app where members listen</li><li>The Book Rose page for business work</li><li>Your Fiverr gig titles, descriptions and demo clips</li><li>Moving your Ko-fi members over</li></ul></div>
-  <div><h3>You bring the voice</h3><ul><li>Record the notes, drops and custom tracks</li><li>Record 4 short clips a week (we schedule them)</li><li>Answer Inner Circle messages</li><li>Record one new download a month (we write the scripts)</li><li>Approve Close Friends requests</li><li>Run your Fiverr gigs and say yes or no to voice jobs</li></ul><p class="assume" style="margin-top:16px">Your costs: a domain, about $20 a year, plus card fees of 2.9% + 30¢ per sale.</p></div>
+  <div><h3>You bring the voice</h3><ul><li>Record the notes, drops and custom tracks</li><li>Record 4 short clips a week (we schedule them)</li><li>Answer Inner Circle messages</li><li>Record one new download a month (we write the scripts)</li><li>Approve Close Friends requests</li><li>Run your Fiverr gigs and say yes or no to voice jobs</li></ul></div>
  </div>
 </section>
 
