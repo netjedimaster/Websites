@@ -1,0 +1,41 @@
+// GET /api/checkout?b=<person-link>  ->  a $97 Stripe checkout for that person.
+// After paying, Stripe sends them straight to their upgrade offer, which links to their plan.
+const { planKey, siteUrl, SLUG_RE } = require('./_plan');
+const STRIPE = process.env.STRIPE_API_BASE || 'https://api.stripe.com';
+
+module.exports = async (req, res) => {
+  const slug = String((req.query && req.query.b) || '').toLowerCase();
+  const site = siteUrl(req);
+  const back = (msg) => { res.statusCode = 400; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end(msg + ' Text Phyllena at (704) 741-3167 and she will send a fresh link.'); };
+  if (!SLUG_RE.test(slug)) return back('This checkout link is missing your name code.');
+  try {
+    // Only people with a page can check out.
+    if (!require('fs').existsSync(require('path').join(__dirname, '_data', 'b', slug + '.js'))) return back('We could not find your plan.');
+    const key = planKey(slug);
+    const f = new URLSearchParams();
+    f.set('mode', 'payment');
+    if (process.env.STRIPE_PRICE_ID) {
+      f.set('line_items[0][price]', process.env.STRIPE_PRICE_ID);
+    } else {
+      f.set('line_items[0][price_data][currency]', 'usd');
+      f.set('line_items[0][price_data][unit_amount]', '9700');
+      f.set('line_items[0][price_data][product_data][name]', '7-Day Booked Solid Plan');
+    }
+    f.set('line_items[0][quantity]', '1');
+    f.set('client_reference_id', slug);
+    f.set('metadata[slug]', slug);
+    f.set('payment_intent_data[metadata][slug]', slug);
+    f.set('phone_number_collection[enabled]', 'true');
+    f.set('customer_creation', 'always');
+    f.set('success_url', `${site}/u/${slug}?k=${key}&paid=1`);
+    f.set('cancel_url', `${site}/s/${slug}`);
+    const r = await fetch(`${STRIPE}/v1/checkout/sessions`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: f.toString(),
+    });
+    const s = await r.json();
+    if (!r.ok || !s.url) { console.error('stripe error', s && s.error); return back('Checkout is not working right now.'); }
+    res.statusCode = 303; res.setHeader('Location', s.url); res.setHeader('Cache-Control', 'no-store'); res.end();
+  } catch (e) { console.error(e); back('Checkout is not working right now.'); }
+};

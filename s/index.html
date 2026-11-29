@@ -1,0 +1,328 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Your 7-Day Strategy</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap"><style>
+/* Layout: one narrow column, a report a homeowner-business owner reads on a phone. Score first, then the street, then the money. */
+:root{
+  --bg:#ffffff; --ink:#1a2238; --muted:#5b6478; --line:#e6e8ef; --soft:#f6f7fb;
+  --navy:#173663; --navy2:#293751; --rose:#C83266; --rose-soft:#fbe9ef;
+  --good:#1f8a5b; --good-soft:#e6f4ed; --bad:#C83266;
+  --display:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
+header{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header img{width:40px;height:40px;border-radius:10px}
+header .who{display:grid;line-height:1.25}
+header b{font-family:var(--display);color:var(--navy);font-size:15px}
+header span{color:var(--muted);font-size:13px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--navy)}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15}
+h2{font-size:22px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);font-weight:700}
+.hero{display:grid;gap:14px}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+.gauge{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.dial{width:132px;height:132px;flex:none}
+.dial text{font-family:var(--display)}
+.band{display:inline-block;background:var(--rose-soft);color:var(--rose);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
+section{display:grid;gap:14px}
+section>p{margin:0;max-width:62ch}
+.list{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 14px;border-top:1px solid var(--line);font-size:15px}
+.row:first-child{border-top:0}
+.row .pts{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;min-width:52px;text-align:right}
+.chip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.miss{background:var(--rose-soft);color:var(--bad)}
+.have{background:var(--good-soft);color:var(--good)}
+.part{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.row small{display:block;color:var(--muted);font-size:12.5px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--soft);border-radius:14px;padding:16px;display:grid;gap:4px;min-width:0}
+.stat b{font-family:var(--display);font-size:28px;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:14px;color:var(--muted)}
+.stat.hot b{color:var(--rose)}
+.punch{font-family:var(--display);font-size:19px;color:var(--navy);margin:0}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.inputs label{display:grid;gap:4px;font-size:13px;color:var(--muted);min-width:0}
+.inputs input{font:600 17px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;font-variant-numeric:tabular-nums}
+.inputs input:focus{outline:2px solid var(--rose);outline-offset:1px}
+.leak{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px}
+.leak .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.leak h3{font-size:17px}
+.leak .amt{font-family:var(--display);font-weight:800;color:var(--rose);font-size:22px;font-variant-numeric:tabular-nums}
+.leak .math{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.total{background:#173663;color:#fff;border-radius:16px;padding:20px;display:grid;gap:6px}
+.total span{opacity:.85;font-size:14px}
+.total b{font-family:var(--display);font-size:34px;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted);margin:0}
+.offer{border:2px solid var(--rose);border-radius:16px;padding:20px;display:grid;gap:10px}
+.offer .eyebrow{margin:0}
+.offer h3{font-size:21px;line-height:1.3}
+.days{list-style:none;margin:4px 0;padding:0;display:grid;gap:10px}
+.days li{display:grid;gap:2px;padding:12px 14px;background:var(--soft);border-radius:12px;border-left:4px solid var(--rose)}
+.days b{font-family:var(--display);color:var(--navy);font-size:16px}
+.days span{font-size:14.5px;color:var(--muted)}
+.days .d{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);font-weight:700}
+.getbox{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.getbox b{font-family:var(--display);color:var(--navy)}
+.getbox ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.offer>ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.price{font-family:var(--display);color:var(--navy);font-size:18px;margin:0}
+.cta{display:block;text-decoration:none;background:var(--rose);color:#fff;border-radius:14px;padding:16px;text-align:center;font-family:var(--display);font-weight:700;font-size:18px}
+.fine{display:grid;gap:4px;font-size:14px;color:var(--muted);text-align:center}
+.fine p{margin:0}
+.guar{border:2px dashed var(--good);background:var(--good-soft);border-radius:14px;padding:14px 16px;display:grid;gap:4px;text-align:center}
+.guar b{font-family:var(--display);color:var(--good);font-size:18px}
+.guar p{margin:0;font-size:15px}
+.one{margin:0;font-weight:700;color:var(--navy);text-align:center;font-size:15px}
+.me{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:16px;padding:16px}
+.me p{margin:0;font-size:15px}
+.face{width:56px;height:56px;flex:none;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:24px;object-fit:cover}
+footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:grid;gap:4px}
+@media (max-width:460px){.stats,.inputs{grid-template-columns:1fr}.row{grid-template-columns:1fr auto}.row .pts{display:none}}
+
+:root{color-scheme:light;--bg:#ffffff;--ground:#f7eef2;--ground2:#eaeff8;--ink:#2b2530;--muted:#756b78;--line:#efe3e9;--soft:#fbf4f7;
+  --rose-soft:#fcecf2;--good-soft:#e5f4ec;--shadow:0 1px 2px rgba(120,40,70,.05),0 12px 32px rgba(160,50,90,.08)}
+html{background:var(--ground)}
+body{background:linear-gradient(180deg,var(--ground) 0%,var(--ground2) 100%);background-attachment:fixed;min-height:100vh;line-height:1.6}
+.wrap{max-width:660px;gap:20px}
+header{border-bottom:0;padding:0 4px}
+.hero{background:linear-gradient(135deg,#173663 0%,#2f4a86 40%,#8a3a7a 72%,#c83266 100%);color:#fff;border-radius:26px;padding:26px 22px 24px;box-shadow:0 18px 40px rgba(40,50,110,.25)}
+.hero h1{color:#fff}.hero .eyebrow{color:#ffd3e2}
+.hero p{color:rgba(255,255,255,.9)}
+.hero .band{justify-self:start;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff}
+.hero .dial circle:first-of-type{stroke:rgba(255,255,255,.22)}
+.hero .dial circle+circle{stroke:#fff}
+.hero .dial text{fill:#fff}
+.hero .dial text+text{fill:rgba(255,255,255,.8)}
+section,.me{background:var(--bg);border-radius:22px;box-shadow:var(--shadow);padding:22px}
+.me{padding:18px}
+.total{background:linear-gradient(135deg,#173663 0%,#2f4a86 55%,#8a3a7a 100%)}
+.offer{background:var(--bg)}
+footer{border-top:0;padding:4px}
+.me{display:grid;gap:12px;align-items:start}
+.meTop{display:flex;gap:14px;align-items:center}
+.meTop div{display:grid;line-height:1.3}.meTop b{font-family:var(--display);color:var(--navy);font-size:17px}.meTop span{color:var(--muted);font-size:13px}
+.face{position:relative;overflow:hidden;width:64px;height:64px}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.creds span{background:var(--soft);border-radius:12px;padding:10px;display:grid;gap:2px;font-size:12px;color:var(--muted);line-height:1.3;text-align:center}
+.creds b{font-family:var(--display);color:var(--rose);font-size:19px}
+@media (max-width:460px){section{padding:18px 16px}.hero .gauge{flex-direction:column;align-items:flex-start}.hero .dial{width:116px;height:116px}}
+</style></head><body>
+<div class="wrap">
+  
+  <div id="app" style="display:contents"><p class="sample">Loading your plan...</p></div>
+</div>
+<script>window.PAGE="score";</script>
+<script>(function(){
+  // ---- 1. Find which buyer this is: /p/<slug> or ?b=<slug>
+  var q=new URLSearchParams(location.search).get('b')||location.hash.replace(/^#(b=)?/,'');
+  var PAGE=window.PAGE||'plan',BASE=window.BASE||'../';
+  var m=location.pathname.match(/\/[psu]\/([a-z0-9-]+)\/?$/i);
+  var SLUG=(q||(m&&m[1]!=='index'?m[1]:'')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
+  var app=document.getElementById('app');
+  function fail(msg){app.innerHTML='<div class="card"><h2>We couldn\'t find that plan.</h2><p>'+msg+'</p><p>Text Phyllena and she\'ll send you a fresh link.</p></div>';}
+  if(!SLUG){fail('This link is missing the last part.');return;}
+  window.__fill=function(str,B){return fill(str,B)};
+  function load(src,ok){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){fail('The link may have a typo.')};document.head.appendChild(s);}
+  var base=(document.currentScript&&document.currentScript.src)?'':'';
+  var KQ=(new URLSearchParams(location.search).get('k')||'').toLowerCase().replace(/[^a-f0-9]/g,'');
+  if(PAGE==='plan'&&!KQ){fail('This link is missing its private code. Use the link from your receipt text or email.');return;}
+  load('/api/data?b='+encodeURIComponent(SLUG)+'&page='+PAGE+(PAGE==='plan'?'&k='+KQ:''),function(){
+    if(window.PLAN_DENIED){fail('This link\'s private code doesn\'t match. Use the link from your receipt text or email.');return;}
+    if(!window.BUYER){fail('The link may have a typo.');return;}
+    if(PAGE==='plan'){start(window.BUYER,window.TRADE);return;}
+    load(BASE+'trades/'+window.BUYER.trade+'-'+PAGE+'.js',function(){start(window.BUYER,window.TRADE)});
+  });
+
+  // ---- 2. Fill {{tokens}} from the buyer file (two passes, so blocks can hold tokens)
+  function fill(str,B){
+    for(var pass=0;pass<3;pass++){
+      str=str.replace(/\{\{(\w+)\}\}/g,function(_,k){
+        if(B[k]==null){if(window.console)console.warn('missing',k);return '';}
+        return String(B[k]);
+      });
+    }
+    return str;
+  }
+
+  function start(B,T){
+    var D=Object.assign({},T.defaults||{},B);
+    D.slug=SLUG;
+    D.expires=D.expires||'';
+    if(PAGE==='score'&&D.score_expires&&new Date()>new Date(D.score_expires+' 23:59')){fail('This score expired on '+D.score_expires+'. Scores are built on live numbers for your town, so they only stay up for 30 days.');return;}
+    if(PAGE==='plan'||PAGE==='upgrade'){
+      // The plan opens only with its private key (?k=), which arrives after payment. A score link alone can't open it.
+      var K=(new URLSearchParams(location.search).get('k')||'').toLowerCase().replace(/[^a-f0-9]/g,'');
+      D.plan_key=K;
+      if(PAGE==='plan'){
+        // The server holds the secret and checks the code. Only local files and Claude previews skip it.
+        var LIVE=false;
+        if(!LIVE){show(D,T);return;}
+        if(!K){fail('This link is missing its private code. Use the link from your receipt text or email.');return;}
+        fetch('/api/check?b='+encodeURIComponent(SLUG)+'&k='+encodeURIComponent(K)).then(function(r){return r.ok?r.json():{ok:false}}).then(function(j){
+          if(!j||!j.ok){fail('This link\'s private code doesn\'t match. Use the link from your receipt text or email.');return;}
+          show(D,T);
+        },function(){fail('We couldn\'t check your link. Check your connection and try again.');});
+        return;
+      }
+    }
+    show(D,T);
+  }
+
+  function show(D,T){
+    if(T.prepare)T.prepare(D);
+    document.title=fill(T.title,D);
+    app.innerHTML=fill(T.body,D);
+    var hd=document.querySelector('header');if(hd)hd.innerHTML=fill(hd.innerHTML,D);
+    var hooks={};for(var hk in T.hooks)hooks[hk]=fill(T.hooks[hk],D);
+    if(PAGE==='plan'){core(D,T);accordion();addHooks(hooks);keepCopy(D);}
+    else{if(T.init)T.init({B:D,v:v,money:money,fmt:fmt,$:$});copyButtons();if(PAGE==='score')countUp();}
+  }
+
+  // Score dial: count from 0 up to their score while the ring fills.
+  function countUp(){
+    var svg=document.querySelector('svg.dial');if(!svg)return;
+    var ring=svg.querySelectorAll('circle')[1],num=svg.querySelector('text');if(!ring||!num)return;
+    var end=parseInt(num.textContent,10)||0,full=351.9;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var dur=1600,t0=null;
+    function frame(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3),n=end*e;
+      num.textContent=Math.round(n);ring.setAttribute('stroke-dasharray',(n/100*full).toFixed(1)+' '+full);
+      if(k<1)requestAnimationFrame(frame);}
+    num.textContent='0';ring.setAttribute('stroke-dasharray','0 '+full);
+    setTimeout(function(){requestAnimationFrame(frame)},350);
+  }
+
+  function fmt(n){return Math.round(n).toLocaleString('en-US')}
+  function money(n){return '$'+fmt(n)}
+  function v(id){var el=document.getElementById(id);if(!el)return 0;var x=parseFloat(el.value);return isFinite(x)&&x>=0?x:0}
+  function $(id){return document.getElementById(id)}
+
+  // ---- 3. Day by day navigation, reach meter, copy buttons
+  function core(D,T){
+    var KEY='plan:'+SLUG;
+    var state={done:{},day:1};
+    try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.done)state=s;}catch(e){}
+    function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+    var days=[].slice.call(document.querySelectorAll('.day'));
+    var nav=$('days');
+    var labels=T.labels;
+    var reachByDay=Object.assign({},T.reach||{},D.reach||{}),total=0;
+    function setReach(){
+      if($('custN'))reachByDay[2]=v('custN');
+      if($('grpN'))reachByDay[4]=v('grpN');
+      total=0;for(var k in reachByDay)total+=reachByDay[k];
+    }
+    days.forEach(function(d,i){
+      var b=document.createElement('button');b.type='button';
+      b.innerHTML=(i+1)+'<small>'+labels[i]+'</small>';
+      b.setAttribute('aria-label','Day '+(i+1)+', '+labels[i]);
+      b.addEventListener('click',function(){show(i+1)});
+      nav.appendChild(b);
+    });
+    function render(){
+      var btns=nav.querySelectorAll('button');
+      days.forEach(function(d,i){
+        var n=i+1;d.hidden=n!==state.day;
+        btns[i].setAttribute('aria-current',n===state.day?'true':'false');
+        btns[i].classList.toggle('done',!!state.done[n]);
+      });
+      setReach();var r=0;for(var n in state.done)if(state.done[n])r+=reachByDay[n]||0;
+      $('reachNum').textContent=fmt(r)+' of '+fmt(total);
+      $('reachBar').style.width=(total?r/total*100:0)+'%';
+      var allDone=[1,2,3,4,5,6,7].every(function(n){return state.done[n]});
+      $('phase').hidden=!allDone;
+      $('doneBtn').textContent=state.day===7?'Done, finish my week':'Done, show me tomorrow';
+      $('prevBtn').hidden=state.day===1;
+    }
+    function show(n){state.day=n;save();render();}
+    $('doneBtn').addEventListener('click',function(){
+      state.done[state.day]=true;
+      if(state.day<7)state.day++;
+      save();render();
+      window.scrollTo({top:nav.getBoundingClientRect().top+window.scrollY-12,behavior:'smooth'});
+    });
+    $('prevBtn').addEventListener('click',function(){if(state.day>1)show(state.day-1)});
+    ['custN','grpN'].forEach(function(id){if($(id))$(id).addEventListener('input',render)});
+
+    if(T.init)T.init({B:D,v:v,money:money,fmt:fmt,$:$,render:render});
+
+    copyButtons();
+    document.querySelectorAll('.proof input').forEach(function(inp){
+      inp.addEventListener('change',function(){
+        var g=inp.parentNode.querySelector('.got');
+        if(inp.files&&inp.files[0]){g.textContent='Proof added: '+inp.files[0].name;g.hidden=false}
+      });
+    });
+    render();
+  }
+  function copyButtons(){
+    document.querySelectorAll('.copy').forEach(function(b){
+      b.addEventListener('click',function(){
+        var t=b.parentNode.querySelector('p').innerText;
+        function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)}
+        function fallback(){var r=document.createRange();r.selectNodeContents(b.parentNode.querySelector('p'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+        try{navigator.clipboard.writeText(t).then(ok,fallback)}catch(e){fallback()}
+      });
+    });
+  }
+
+  // ---- 4. Each step becomes an open/close card with a "Done, next step" button
+  function accordion(){
+    var KEY='steps:'+SLUG;var st={};
+    try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+    function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+    document.querySelectorAll('article.day').forEach(function(day){
+      var steps=[].slice.call(day.querySelectorAll(':scope > .step'));
+      steps.forEach(function(step,i){
+        var h=step.querySelector(':scope > h3');if(!h)return;
+        var id=day.getAttribute('data-day')+'-'+i;
+        var d=document.createElement('details');d.className='step acc';d.setAttribute('data-k',id);
+        var sm=document.createElement('summary');
+        var t=document.createElement('span');t.className='tick';t.textContent='✓';
+        sm.appendChild(t);sm.appendChild(h);
+        var c=document.createElement('span');c.className='chev';c.textContent='›';sm.appendChild(c);
+        var body=document.createElement('div');body.className='accbody';
+        while(step.firstChild)body.appendChild(step.firstChild);
+        var b=document.createElement('button');b.type='button';b.className='stepdone';
+        b.textContent=i<steps.length-1?'Done, next step':'Done with this step';
+        body.appendChild(b);
+        d.appendChild(sm);d.appendChild(body);
+        step.parentNode.replaceChild(d,step);
+        if(st[id])d.classList.add('done');
+        b.addEventListener('click',function(){
+          st[id]=1;save();d.classList.add('done');d.open=false;
+          var nx=d.nextElementSibling;
+          while(nx&&!(nx.classList&&nx.classList.contains('acc')))nx=nx.nextElementSibling;
+          if(nx){nx.open=true;nx.scrollIntoView({behavior:'smooth',block:'start'});}
+        });
+      });
+      var accs=day.querySelectorAll('.acc');
+      for(var k=0;k<accs.length;k++){if(!accs[k].classList.contains('done')){accs[k].open=true;break;}}
+    });
+  }
+
+  // ---- 5. The short "why this step matters" line under each step title
+  function addHooks(H){
+    document.querySelectorAll('article.day').forEach(function(a){var d=a.getAttribute('data-day');
+      a.querySelectorAll('.acc').forEach(function(x,i){var t=H[d+'-'+i];if(!t)return;var h=x.querySelector('summary h3');
+        var s=document.createElement('small');s.className='hook';s.textContent=t;h.appendChild(s);});});
+  }
+
+  // ---- 6. 12-month notice and "Save my plan as a PDF"
+  function keepCopy(D){
+    var f=document.querySelector('footer');if(!f)return;
+    var box=document.createElement('div');box.className='keep';
+    box.innerHTML='<p><b>Keep a copy.</b> Your plan link stays live for 12 months'+(D.expires?', until '+D.expires:'')+'. Save it as a PDF anytime and it\'s yours for good.</p><button class="btn ghost" type="button" id="pdfBtn">Save my plan as a PDF</button><small>On the next screen, pick <b>Save as PDF</b> (or <b>Print</b>, then share to Files on iPhone).</small>';
+    f.parentNode.insertBefore(box,f);
+    var opened=[];
+    function openAll(){opened=[];document.querySelectorAll('details').forEach(function(d){if(!d.open){d.open=true;opened.push(d)}});document.body.classList.add('printing');}
+    function closeAll(){opened.forEach(function(d){d.open=false});document.body.classList.remove('printing');}
+    window.addEventListener('beforeprint',openAll);window.addEventListener('afterprint',closeAll);
+    $('pdfBtn').addEventListener('click',function(){openAll();setTimeout(function(){window.print()},50)});
+  }
+})();
+</script>
+</body></html>
