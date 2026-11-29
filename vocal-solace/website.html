@@ -24,7 +24,7 @@ nav.site{position:sticky;top:0;z-index:20;background:rgba(11,10,12,.86);backdrop
 nav.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
 .brand{font:600 26px/1 var(--serif);letter-spacing:.02em;text-decoration:none}
 .brand span{color:var(--gold);font-style:italic}
-.links{display:flex;gap:22px;font-size:15px;color:var(--muted)}
+.links{display:flex;gap:16px;font-size:14.5px;color:var(--muted);white-space:nowrap}
 .links a{text-decoration:none}
 @media (max-width:760px){.links{display:none}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px var(--sans);padding:13px 24px;border-radius:99px;text-decoration:none;border:0;cursor:pointer;background:linear-gradient(135deg,var(--rose2),var(--rose));color:#fff;box-shadow:0 10px 30px rgba(179,32,61,.35)}
@@ -126,7 +126,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <div class="mbar"><div class="wrap"><span><b>Website mock-up for Vocal Solace by Rose</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/vocal-solace/scorecard.html">Scorecard</a><a href="/vocal-solace/website.html" class="on">Website mock-up</a></div></div></div>
 
-<nav class="site"><div class="wrap"><a class="brand" href="#top">Vocal Solace <span>by Rose</span></a><div class="links"><a href="#how">How it works</a><a href="#join">Ways in</a><a href="#king">Good Morning, King</a><a href="#dyk">Did you know?</a><a href="#her">For her</a><a href="#about">About Rose</a><a href="#faq">FAQ</a></div><a class="btn sm" href="#free">Free voice note</a></div></nav>
+<nav class="site"><div class="wrap"><a class="brand" href="#top">Vocal Solace <span>by Rose</span></a><div class="links"><a href="#join">Ways in</a><a href="#king">Good Morning, King</a><a href="#dyk">Did you know?</a><a href="#her">For her</a><a href="#book">Book Rose</a><a href="#about">About Rose</a><a href="#faq">FAQ</a></div><a class="btn sm" href="#free">Free voice note</a></div></nav>
 
 <header class="hero" id="top"><div class="wrap heroG">
  <div class="heroT">
@@ -173,7 +173,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <section class="alt" id="her"><div class="wrap king">
  <div class="phone" aria-label="Example message pack"><span class="t">From: you · To: him</span><div class="bub">"Good morning, King. The world gets your strength today. I get your heart tonight."</div><div class="bub">"Good morning, King. Go handle it. I've got your back."</div><div class="bub" style="background:#1d1a20"><span style="font-size:13px;color:#aaa">365 messages · copy, paste, send</span></div></div>
- <div class="head" style="margin:0"><span class="kick">Ladies, this one's for you</span><h2>Words to send <em>your</em> King.</h2><p>365 good morning messages I wrote for you to send the man in your life, sorted by mood: sweet, proud, flirty, faith, "rough week" and "big day." Never stare at a blank text again.</p><a class="btn" href="#join" style="justify-self:start">Get the pack, $9.99</a></div>
+ <div class="head" style="margin:0"><span class="kick">Ladies, this one's for you</span><h2>Good Morning, <em>King:</em> 365 Texts for Him.</h2><p>Sweet, flirty and encouraging messages for every kind of morning, written by me for you to send the man in your life. Sorted by mood so you find the right words in seconds: sweet, proud of you, big day, rough week, flirty, faith, miles apart, after an argument and more.</p><p style="color:var(--ink)">Plus 30 goodnight texts, 30 printable love notes for his lunch or wallet, 5 voice note scripts, and a tap-to-copy phone version.</p><a class="btn" href="#join" style="justify-self:start">Instant download, $9.99</a><p style="font-size:14px">Want him to hear it in a voice? Gift him a custom recording with his name in it, $49, delivered in 48 hours.</p></div>
 </div></section>
 
 <section id="dyk"><div class="wrap">
@@ -196,6 +196,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
  </div>
 </div></section>
 
+<section id="book"><div class="wrap">
+ <div class="head"><span class="kick">Voice work</span><h2>Book my voice for <em>your</em> project.</h2><p>Businesses, brands and authors: the same calm, warm voice my listeners wake up to, recorded clean and delivered fast.</p></div>
+ <div class="offers">
+  <div class="offer"><h3>Phone greetings</h3><div class="price">from $150</div><ul><li>Main greeting, menu and voicemail</li><li>On-hold messages</li><li>Sounds like a real front desk</li><li>Delivered in 3 business days</li></ul><a class="btn ghost" href="#bookform">Get a quote</a></div>
+  <div class="offer"><h3>Commercials &amp; promos</h3><div class="price">from $250</div><ul><li>Radio, social and web ads</li><li>Explainer and product videos</li><li>Two rounds of changes</li><li>Broadcast-ready files</li></ul><a class="btn ghost" href="#bookform">Get a quote</a></div>
+  <div class="offer"><h3>Audiobooks &amp; narration</h3><div class="price">per finished hour</div><ul><li>Fiction, self-help and devotionals</li><li>Courses and e-learning</li><li>Meditations and guided audio</li><li>Sample chapter first</li></ul><a class="btn ghost" href="#bookform">Get a quote</a></div>
+  <div class="offer"><h3>Podcast &amp; brand voice</h3><div class="price">from $100</div><ul><li>Show intros and outros</li><li>Brand voice for apps and events</li><li>Ongoing monthly packages</li><li>Usage rights included</li></ul><a class="btn ghost" href="#bookform">Get a quote</a></div>
+ </div>
+ <form class="sign" id="bookform" style="max-width:640px;margin-top:28px" onsubmit="event.preventDefault();this.querySelector('button').textContent='Got it. I\'ll reply within 1 business day.'">
+  <b style="font:600 24px var(--serif)">Request a quote</b>
+  <input type="text" placeholder="Your name and company" required aria-label="Your name and company">
+  <input type="email" placeholder="Email" required aria-label="Email">
+  <input type="text" placeholder="What's the project? (phone greeting, ad, audiobook...)" aria-label="Project type">
+  <input type="text" placeholder="Script length and deadline" aria-label="Script length and deadline">
+  <button class="btn" type="submit">Send my request</button>
+  <small style="color:var(--muted)">Hear my demo reel first: the player sits here once it's recorded.</small>
+ </form>
+</div></section>
 <section id="about"><div class="wrap about">
  <img src="img/rose-emmys.jpg" alt="Rose smiling at the Emmys">
  <div class="head"><span class="kick">About Rose</span><h2>Beauty, brains, <em>and a voice</em> you'll want to come back to.</h2><p>I built Vocal Solace for the men in my life who never get to put the armor down. The ones who are expected to be strong, to provide and to keep going without anyone asking how they're doing. Every recording is written and spoken by me, with premium audio made for headphones.</p><p>Take a deep breath. Your day is done. Let me handle the rest.</p><span class="sig">~ Rose</span></div>
