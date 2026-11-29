@@ -90,6 +90,7 @@ section{padding-block:80px}
 .phone .t{font-size:12px;color:#888;text-align:center}
 .bub{background:#26222A;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:14px;display:grid;gap:8px}
 .bub .wave{height:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{cursor:pointer}.chips input{position:absolute;opacity:0}.chips span{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--muted)}.chips input:checked+span{border-color:var(--gold);color:var(--gold2);background:rgba(201,164,92,.1)}.chips input:focus-visible+span{outline:3px solid var(--gold)}
 /* tracks */
 .tracks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 @media (max-width:980px){.tracks{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -164,7 +165,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div></section>
 
 <section id="king"><div class="wrap king">
- <div class="head" style="margin:0"><span class="kick">New</span><h2>Good morning, <em>King.</em></h2><p>Before the emails, before the traffic, before everyone needs something from you. One short voice note every weekday morning, so the first voice you hear tells you who you are.</p><a class="btn" href="#join" style="justify-self:start">Start for $9.99 a month</a></div>
+ <div class="head" style="margin:0"><span class="kick">New</span><h2>Good morning, <em>King.</em></h2><p>Before the emails, before the traffic, before everyone needs something from you. One short voice note every weekday morning, so the first voice you hear tells you who you are.</p><p style="color:var(--ink);font-weight:600">Pick what you want to hear about. Your mornings follow your picks.</p>
+ <div class="chips" role="group" aria-label="Morning topics"><label><input type="checkbox" checked><span>Goals &amp; drive</span></label><label><input type="checkbox" checked><span>Work &amp; leadership</span></label><label><input type="checkbox"><span>Love &amp; relationships</span></label><label><input type="checkbox"><span>Family &amp; fatherhood</span></label><label><input type="checkbox"><span>Health &amp; rest</span></label><label><input type="checkbox"><span>Faith &amp; peace</span></label><label><input type="checkbox"><span>Money &amp; legacy</span></label><label><input type="checkbox"><span>Did you know, King?</span></label></div>
+ <a class="btn" href="#join" style="justify-self:start">Start for $9.99 a month</a></div>
  <div class="phone" aria-label="Example morning voice note"><span class="t">Tuesday 6:30 AM</span><div class="bub"><b>Vocal Solace by Rose</b><div class="wave" id="w2" aria-hidden="true"></div><span style="color:#aaa;font-size:13px">"Good morning, King. You don't have to carry today alone…" · 0:31</span></div><div class="bub" style="background:#1d1a20"><span style="font-size:13px;color:#aaa">Tap to play. Reply STOP to end texts.</span></div></div>
 </div></section>
 
