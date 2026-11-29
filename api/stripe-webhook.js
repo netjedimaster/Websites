@@ -26,13 +26,14 @@ async function handler(req, res) {
   const slug = s.client_reference_id || (s.metadata && s.metadata.slug);
   if (!slug || s.payment_status !== 'paid') { res.statusCode = 200; return res.end('not paid'); }
   const site = siteUrl(req), key = planKey(slug), cd = s.customer_details || {};
-  const setup = (s.metadata && s.metadata.offer) === 'setup';
+  const offer = (s.metadata && s.metadata.offer) || 'plan';
+  const setup = offer === 'setup';
   const payload = {
-    event: setup ? 'na_setup_paid' : 'booked_solid_paid', offer: setup ? 'setup' : 'plan', slug,
+    event: setup ? 'na_setup_paid' : offer === 'monthly' ? 'na_monthly_started' : 'booked_solid_paid', offer, slug,
     name: cd.name || buyerFirst(slug) || '', first_name: (cd.name || '').trim().split(' ')[0] || buyerFirst(slug) || 'there', email: cd.email || '', phone: cd.phone || '',
     amount: (s.amount_total || 0) / 100,
     plan_url: `${site}/p/${slug}?k=${key}`, upgrade_url: `${site}/u/${slug}?k=${key}`,
-    tag: setup ? 'na-setup-paid' : 'booked-solid-buyer', stripe_session: s.id,
+    tag: setup ? 'na-setup-paid' : offer === 'monthly' ? 'na-monthly' : 'booked-solid-buyer', stripe_session: s.id,
   };
   if (process.env.GHL_WEBHOOK_URL) {
     const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });

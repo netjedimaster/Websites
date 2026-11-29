@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>You're live</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap"><style>
+:root{--ink:#1a2238;--muted:#5b6478;--line:#e6e8ef;--navy:#173663;--rose:#C83266;--good:#1f8a5b;--good-soft:#e6f4ed;
+--display:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--body:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#fbeef3 0%,#eef3fb 100%);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 56px;display:grid;gap:22px}
+header{display:flex;align-items:center;gap:12px}header img{width:40px;height:40px;border-radius:10px}header b{font-family:var(--display);color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.ok{display:inline-block;background:var(--good-soft);color:var(--good);font-weight:700;border-radius:99px;padding:4px 12px;font-size:14px}
+h1{font-family:var(--display);color:var(--navy);font-size:28px;line-height:1.2;margin:12px 0 8px}
+.muted{color:var(--muted);font-size:15px}
+</style></head><body><div class="wrap">
+<header><img src="../media/pm-mark.png" alt=""><b>Phyllena Management</b></header>
+<section class="card" id="ok">
+<span class="ok">You're all set</span>
+<h1>You're live<span class="nm"></span>!</h1>
+<p>Your monthly plan is active. Missed-call texts, price follow-ups and booking reminders are running for you now.</p>
+<p>Your first monthly report comes on the 1st, so you can see every job it brought in.</p>
+<p class="muted">$297 a month, month to month. Cancel anytime by texting Phyllena.</p>
+</section>
+<section class="card" id="cx" hidden>
+<h1>No problem<span class="nm"></span>.</h1>
+<p>Nothing was charged. If you have a question first, text Phyllena and she'll sort it out.</p>
+</section>
+<p class="muted" style="text-align:center">Questions? Text Phyllena at (704) 741-3167.</p>
+</div>
+<script>try{var q=new URLSearchParams(location.search),n=q.get('n');if(n&&/^[A-Za-z' -]{1,30}$/.test(n))document.querySelectorAll('.nm').forEach(function(e){e.textContent=', '+n});if(q.get('c')){document.getElementById('ok').hidden=true;document.getElementById('cx').hidden=false}}catch(e){}</script>
+</body></html>
