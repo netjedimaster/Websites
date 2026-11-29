@@ -15,7 +15,7 @@
   ],
   "headers": [
     {
-      "source": "/(p|s|u|b|trades)/(.*)",
+      "source": "/(p|s|u|trades)/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -23,5 +23,13 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/data.js": {
+      "includeFiles": "{api/_data/**,trades/**}"
+    },
+    "api/checkout.js": {
+      "includeFiles": "api/_data/b/**"
+    }
+  }
 }

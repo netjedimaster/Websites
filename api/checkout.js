@@ -10,8 +10,7 @@ module.exports = async (req, res) => {
   if (!SLUG_RE.test(slug)) return back('This checkout link is missing your name code.');
   try {
     // Only people with a page can check out.
-    const check = await fetch(`${site}/b/${slug}.js`, { method: 'GET' });
-    if (!check.ok) return back('We could not find your plan.');
+    if (!require('fs').existsSync(require('path').join(__dirname, '_data', 'b', slug + '.js'))) return back('We could not find your plan.');
     const key = planKey(slug);
     const f = new URLSearchParams();
     f.set('mode', 'payment');

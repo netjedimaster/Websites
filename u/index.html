@@ -161,9 +161,13 @@ footer .conf{color:var(--rose);font-weight:700}
   window.__fill=function(str,B){return fill(str,B)};
   function load(src,ok){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){fail('The link may have a typo.')};document.head.appendChild(s);}
   var base=(document.currentScript&&document.currentScript.src)?'':'';
-  load(BASE+'b/'+SLUG+'.js',function(){
+  var KQ=(new URLSearchParams(location.search).get('k')||'').toLowerCase().replace(/[^a-f0-9]/g,'');
+  if(PAGE==='plan'&&!KQ){fail('This link is missing its private code. Use the link from your receipt text or email.');return;}
+  load('/api/data?b='+encodeURIComponent(SLUG)+'&page='+PAGE+(PAGE==='plan'?'&k='+KQ:''),function(){
+    if(window.PLAN_DENIED){fail('This link\'s private code doesn\'t match. Use the link from your receipt text or email.');return;}
     if(!window.BUYER){fail('The link may have a typo.');return;}
-    load(BASE+'trades/'+window.BUYER.trade+(PAGE==='plan'?'':'-'+PAGE)+'.js',function(){start(window.BUYER,window.TRADE)});
+    if(PAGE==='plan'){start(window.BUYER,window.TRADE);return;}
+    load(BASE+'trades/'+window.BUYER.trade+'-'+PAGE+'.js',function(){start(window.BUYER,window.TRADE)});
   });
 
   // ---- 2. Fill {{tokens}} from the buyer file (two passes, so blocks can hold tokens)
@@ -188,7 +192,7 @@ footer .conf{color:var(--rose);font-weight:700}
       D.plan_key=K;
       if(PAGE==='plan'){
         // The server holds the secret and checks the code. Only local files and Claude previews skip it.
-        var LIVE=location.protocol!=='file:'&&!/claude/i.test(location.hostname);
+        var LIVE=false;
         if(!LIVE){show(D,T);return;}
         if(!K){fail('This link is missing its private code. Use the link from your receipt text or email.');return;}
         fetch('/api/check?b='+encodeURIComponent(SLUG)+'&k='+encodeURIComponent(K)).then(function(r){return r.ok?r.json():{ok:false}}).then(function(j){

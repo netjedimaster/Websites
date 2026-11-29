@@ -1,0 +1,64 @@
+// GET /api/data?b=<person>&page=score|upgrade|plan[&k=<code>]
+// Serves a person's data as a script. Score and upgrade pages only get the fields their page shows.
+// The plan (person research + plan template) is only sent when the private paid code matches.
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { planKey, SLUG_RE } = require('./_plan');
+
+const DATA = path.join(__dirname, '_data');
+const ROOT = path.join(__dirname, '..');
+const ALWAYS = ['trade', 'first', 'name', 'biz', 'town', 'score_expires', 'expires', 'sample_note'];
+
+function readBuyer(slug) {
+  const t = fs.readFileSync(path.join(DATA, 'b', slug + '.js'), 'utf8').trim();
+  return JSON.parse(t.replace(/^window\.BUYER\s*=\s*/, '').replace(/;\s*$/, ''));
+}
+function tokens(str, out) {
+  String(str).replace(/\{\{(\w+)\}\}/g, (_, k) => { out.add(k); return ''; });
+  String(str).replace(/\b[BD]\.([a-z_0-9]+)/gi, (_, k) => { out.add(k); return ''; });
+  return out;
+}
+function send(res, code, body) {
+  res.statusCode = code;
+  res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.end(body);
+}
+
+module.exports = (req, res) => {
+  const q = req.query || {};
+  const slug = String(q.b || '').toLowerCase();
+  const page = String(q.page || '');
+  if (!SLUG_RE.test(slug) || !['score', 'upgrade', 'plan'].includes(page)) return send(res, 400, '/* bad request */');
+  let B;
+  try { B = readBuyer(slug); } catch (e) { return send(res, 404, '/* not found */'); }
+  if (!/^[a-z0-9-]+$/.test(B.trade || '')) return send(res, 500, '/* bad file */');
+
+  if (page === 'plan') {
+    const k = String(q.k || '').toLowerCase();
+    let ok = false;
+    try { ok = /^[a-f0-9]{16}$/.test(k) && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(planKey(slug))); } catch (e) { ok = false; }
+    if (!ok) return send(res, 403, 'window.PLAN_DENIED=true;');
+    let trade;
+    try { trade = fs.readFileSync(path.join(DATA, 'trades', B.trade + '.js'), 'utf8'); } catch (e) { return send(res, 500, '/* missing trade */'); }
+    return send(res, 200, 'window.BUYER=' + JSON.stringify(B) + ';\n' + trade);
+  }
+
+  // Score or upgrade: only the fields that page uses, followed through nested tokens.
+  let tpl = '';
+  try { tpl = fs.readFileSync(path.join(ROOT, 'trades', B.trade + '-' + page + '.js'), 'utf8'); } catch (e) { return send(res, 500, '/* missing page */'); }
+  const keep = tokens(tpl, new Set(ALWAYS));
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const k of Array.from(keep)) {
+      if (B[k] == null) continue;
+      const before = keep.size; tokens(B[k], keep); if (keep.size > before) grew = true;
+    }
+  }
+  const out = {};
+  for (const k of keep) if (B[k] != null) out[k] = B[k];
+  return send(res, 200, 'window.BUYER=' + JSON.stringify(out) + ';');
+};
