@@ -122,34 +122,68 @@ details p{color:var(--muted);margin-top:10px;max-width:70ch}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media (max-width:620px){section{padding:76px 0}.hero .in{padding:84px 0 76px}}
+
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+@media (max-width:520px){.doors{grid-template-columns:1fr}}
+.door{display:grid;gap:6px;text-decoration:none;background:rgba(26,23,28,.85);border:1px solid var(--line);border-radius:22px;padding:20px 22px;transition:transform .2s,border-color .2s}
+.door:hover{transform:translateY(-3px);border-color:var(--gold)}
+.door small{font:700 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.door b{font:600 26px/1.1 var(--serif)}.door span{font-size:14px;color:var(--muted)}
+.door.her{background:linear-gradient(150deg,#3A1420,#1E1218);border-color:rgba(214,64,94,.45)}.door.her small{color:#F08AA0}
+.door i{font-style:normal;color:var(--gold2);font-weight:700;font-size:14px;margin-top:4px}
+.door.her i{color:#F5A3B5}
+.sub{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:70px 0 26px}
+.sub h3{font-size:34px}
+.listen{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:64px}
+@media (max-width:900px){.listen{grid-template-columns:1fr}}
+.her-sec{background:linear-gradient(180deg,#1C0F15,#140D12);border-block:1px solid #3a1d27}
+.her-sec .kick{color:#F08AA0}
+.herhero{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+@media (max-width:900px){.herhero{grid-template-columns:1fr}}
+.herhero img{border-radius:220px 220px 28px 28px;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;width:100%;max-width:440px;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.hsteps{display:grid;gap:14px;margin-top:26px}
+.hsteps div{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.hsteps b{font:600 34px/1 var(--serif);color:var(--rose2)}.hsteps p{color:#D2C9C2}.hsteps strong{display:block;font:600 20px var(--serif);color:var(--ink)}
+.occ{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.occ span{padding:8px 14px;border-radius:99px;background:rgba(214,64,94,.14);border:1px solid rgba(214,64,94,.3);font-size:14px;color:#F3C9D2}
+.gifts .plan.star{border-color:rgba(214,64,94,.7);background:linear-gradient(180deg,#331520,var(--card) 65%)}
+.gifts .plan.star .tag{background:var(--rose2);color:#fff}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:70px}
+@media (max-width:900px){.order{grid-template-columns:1fr}}
+.form textarea{width:100%;background:var(--black);border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--ink);font:15px var(--sans);min-height:96px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.bub small{display:block}
+.chat{background:#0E0B10;border:1px solid var(--line);border-radius:30px;padding:24px 20px;display:grid;gap:10px;max-width:400px}
+.chat small{color:var(--muted);text-align:center;font-size:12px}
+.bizband{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px 34px}
+.bizband h3{font-size:30px}
 </style></head>
-<body id="top">
-<div class="mbar"><div class="wrap"><span><b>Website mock-up for Vocal Solace by Rose</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/vocal-solace/scorecard.html">Scorecard</a><span class="lbl">Which one?</span><a href="/vocal-solace/website.html" class="on">A · After Dark</a><a href="/vocal-solace/website-b.html">B · The Gift</a></div></div></div>
-
-<nav class="site"><div class="wrap"><a class="brand" href="#top">Vocal Solace <span>by Rose</span></a><div class="links"><a href="#listen">Listen</a><a href="#plans">Membership</a><a href="#gift">Gift for him</a><a href="#book">Book Rose</a><a href="#about">About</a></div><a class="btn sm" href="#free">Free voice note</a></div></nav>
-
-<header class="hero" id="free"><div class="bg"></div><div class="wrap in"><div class="txt">
- <span class="kick">Spoken audio for the man who carries it all</span>
- <h1>Her voice.<br><em>Your exhale.</em></h1>
- <p class="lede">You give all day. Put your headphones on and let somebody pour back into you for three minutes.</p>
- <button class="player" id="pl" type="button" aria-label="Play the free sample"><span class="pb"></span><span style="min-width:120px"><b>Sanctuary</b><small>0:58 · free sample</small></span><span class="wave" id="w1"></span></button>
- <form class="signup" onsubmit="event.preventDefault();this.querySelector('button').textContent='Check your inbox'"><input type="text" placeholder="First name" aria-label="First name" required><input type="email" placeholder="Email" aria-label="Email" required><button class="btn" type="submit">Send it to me</button></form>
- <p class="fine">Free 60-second voice note, straight to your inbox. On Instagram? Comment <b>VOCAL</b> on any post.</p>
+<body id="top"><div class="mbar"><div class="wrap"><span><b>Website mock-up for Vocal Solace by Rose</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/vocal-solace/scorecard.html">Scorecard</a><a href="/vocal-solace/website.html" class=on>Website mock-up</a><a href="/vocal-solace/book.html">Book Rose page</a></div></div></div><nav class="site"><div class="wrap"><a class="brand" href="website.html#top">Vocal Solace <span>by Rose</span></a><div class="links"><a href="website.html#him">For him</a><a href="website.html#her">Gift it to him</a><a href="book.html">Book Rose</a><a href="website.html#about">About</a></div><a class="btn sm" href="website.html#free">Free voice note</a></div></nav>
+<header class="hero"><div class="bg"></div><div class="wrap in"><div class="txt">
+ <span class="kick">Vocal Solace by Rose</span>
+ <h1>A man needs to be <em>poured into,</em> too.</h1>
+ <p class="lede">Calm, encouraging words in my voice. Hear them for yourself, or give them to the man you love.</p>
+ <div class="doors">
+  <a class="door" href="#him"><small>For him</small><b>Listen for yourself</b><span>Morning voice notes, the Vault, wind-down audio</span><i>Start free →</i></a>
+  <a class="door her" href="#her"><small>For her</small><b>Gift it to him</b><span>A voice note with his name in it, in 48 hours</span><i>From $49 →</i></a>
+ </div>
+ <p class="fine">Written and spoken by Rose · Private · Made for headphones</p>
 </div><div class="pic"><img src="img/rose-gloves.jpg" alt="Rose, the voice of Vocal Solace"><span>~ Rose</span></div></div></header>
 
-<div class="strip"><div class="wrap"><span>Written and spoken by Rose</span><span>Made for headphones</span><span>Private, no one sees what you play</span><span>Cancel anytime</span></div></div>
-
-<section id="plans"><div class="wrap">
- <div class="head c"><span class="kick">Membership</span><h2>Choose how often you <em>hear me.</em></h2><p>Every plan is private and plays in a simple members app, like a podcast that's only for you.</p></div>
+<section id="him"><div class="wrap">
+ <div class="listen" id="free">
+  <div class="head" style="margin:0"><span class="kick">For him</span><h2>Put your headphones on. <em>Exhale.</em></h2><p>You give all day. Let somebody pour back into you for three minutes. Your first voice note is free.</p></div>
+  <div style="display:grid;gap:14px">
+   <button class="player" type="button" aria-label="Play the free sample"><span class="pb"></span><span style="min-width:120px"><b>Sanctuary</b><small>0:58 · free sample</small></span><span class="wave"></span></button>
+   <form class="signup" onsubmit="event.preventDefault();this.querySelector('button').textContent='Check your inbox'"><input type="text" placeholder="First name" aria-label="First name" required><input type="email" placeholder="Email" aria-label="Email" required><button class="btn" type="submit">Send it to me</button></form>
+   <p class="fine">Free 60-second voice note, straight to your inbox. On Instagram? Comment <b>VOCAL</b> on any post.</p>
+  </div>
+ </div>
  <div class="plans">
   <div class="plan"><h3>Morning Voice</h3><div class="price">$9.99<small> / month</small></div><p class="muted">A 30-second voice note every weekday morning, before the world starts asking for things.</p><ul><li>Pick your topics: work, goals, love, faith, family</li><li>By email, app or text</li><li>Or $79 a year, 4 months free</li></ul><a class="btn ghost" href="#free">Start mornings</a></div>
-  <div class="plan star"><span class="tag">Most chosen</span><h3>The Vault</h3><div class="price">$19.99<small> / month</small></div><p class="muted">Every track I've ever recorded, a new one every two weeks, and my wind-down audio for nights you can't shut off.</p><ul><li>Full library, growing every month</li><li>Bedtime and wind-down tracks</li><li>Morning Voice included</li></ul><a class="btn" href="#free">Enter the Vault</a></div>
-  <div class="plan"><h3>Inner Circle</h3><div class="price">$79<small> / month</small></div><p class="muted">For the man who wants it personal. One recording a month made only for you, with your name in it.</p><ul><li>Everything in the Vault</li><li>Monthly custom recording</li><li>Private messages with me</li><li>Limited to 5 men</li></ul><a class="btn ghost" href="#free">Request a seat</a></div>
+  <div class="plan star"><span class="tag">Most chosen</span><h3>The Vault</h3><div class="price">$19.99<small> / month</small></div><p class="muted">Every track I've recorded, a new one every two weeks, and wind-down audio for nights you can't shut off.</p><ul><li>Full library, growing every month</li><li>Bedtime and wind-down tracks</li><li>Morning Voice included</li></ul><a class="btn" href="#free">Enter the Vault</a></div>
+  <div class="plan"><h3>Inner Circle</h3><div class="price">$79<small> / month</small></div><p class="muted">One recording a month made only for you, with your name in it.</p><ul><li>Everything in the Vault</li><li>Monthly custom recording</li><li>Private messages with me</li><li>Limited to 5 men</li></ul><a class="btn ghost" href="#free">Request a seat</a></div>
  </div>
-</div></section>
-
-<section class="alt" id="listen"><div class="wrap">
- <div class="head"><span class="kick">The collection</span><h2>Or start with <em>one track.</em></h2><p>Own it forever. No membership needed.</p></div>
+ <div class="sub"><h3>Or own <em style="color:var(--rose2)">one track.</em></h3><span class="muted" style="font-size:15px">No membership needed</span></div>
  <div class="tracks">
   <a class="tr" href="#free"><img src="img/t-sanctuary.jpg" alt=""><div><b>Sanctuary</b><span>Comfort for the provider</span><em>$4.99 · start here</em></div></a>
   <a class="tr" href="#free"><img src="img/t-release.jpg" alt=""><div><b>The Release</b><span>For when the day is done</span><em>$4.99</em></div></a>
@@ -159,57 +193,55 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
  </div>
 </div></section>
 
-<section id="gift"><div class="wrap gift">
- <div class="head" style="margin:0"><span class="kick">Ladies, this one's for you</span><h2>Give him something he'll <em>play twice.</em></h2><p>Tell me about your man. I'll write and record a voice note made only for him, with his name in it, and send you a private link to share. Birthdays, anniversaries, Valentine's, or a hard week.</p>
-  <div class="bubbles"><small class="fine">Example</small><div class="bub me">Hey babe, someone made you something. Put your headphones on 🎧</div><div class="bub">wait… she said my NAME?? 😭</div></div>
+<section class="her-sec" id="her"><div class="wrap">
+ <div class="herhero">
+  <img src="img/rose-red-stairs.jpg" alt="Rose in a red dress on a gold staircase">
+  <div><span class="kick">For her</span><h2 style="margin-top:12px">Gift it to him. <em>With his name in it.</em></h2><p class="muted" style="font-size:18px;margin-top:14px">You know what he needs to hear. I'll say it in a way he'll replay all day.</p>
+   <div class="hsteps"><div><b>1</b><p><strong>Tell me about him</strong>His name, what he's going through, any inside jokes.</p></div><div><b>2</b><p><strong>I write and record it</strong>In my voice, made for headphones, in 48 hours.</p></div><div><b>3</b><p><strong>You send the link</strong>A private page with his name on it. Text it or play it for him.</p></div></div>
+   <div class="occ"><span>His birthday</span><span>Valentine's Day</span><span>Anniversary</span><span>Hard week</span><span>New job</span><span>Deployment</span><span>Just because</span></div>
+  </div>
  </div>
- <div class="gcard">
-  <div class="row"><div><b>Custom voice gift</b><span>2 to 3 minutes, his name, delivered in 48 hours</span></div><i>$49</i></div>
-  <div class="row"><div><b>Signature gift</b><span>Longer, soft music bed, printable gift card</span></div><i>$79</i></div>
-  <div class="row"><div><b>365 Good Morning Texts for Him</b><span>Instant download. Sweet, flirty and a little dangerous</span></div><i>$7.99</i></div>
-  <a class="btn" href="#gift">Make his gift</a>
+ <div class="plans gifts" style="margin-top:70px">
+  <div class="plan"><h3>365 Good Morning Texts for Him</h3><div class="price">$7.99<small> download</small></div><p class="muted">Sweet, flirty and a little dangerous. Never stare at a blank text again.</p><ul><li>Drive Him Wild, Can't Wait Till Tonight and more</li><li>30 goodnight texts, 30 printable love notes</li><li>Tap-to-copy phone version</li></ul><a class="btn ghost" href="#order">Download now</a></div>
+  <div class="plan star"><span class="tag">Most loved</span><h3>Custom voice gift</h3><div class="price">$49<small> one time</small></div><p class="muted">The one he'll play twice. Then save.</p><ul><li>2 to 3 minutes, his name in it</li><li>Written from what you tell me</li><li>Delivered in 48 hours</li><li>Private link to text him</li></ul><a class="btn" href="#order">Make his gift</a></div>
+  <div class="plan"><h3>Signature gift</h3><div class="price">$79<small> one time</small></div><p class="muted">For the big days: birthdays, anniversaries, Valentine's.</p><ul><li>Up to 5 minutes, his name in it</li><li>Soft music under my voice</li><li>Printable gift card to hand him</li><li>One round of changes</li></ul><a class="btn ghost" href="#order">Go signature</a></div>
  </div>
-</div></section>
-
-<section class="alt" id="book"><div class="wrap book">
- <div><div class="head" style="margin-bottom:24px"><span class="kick">Voice work</span><h2>Book my voice for <em>your</em> project.</h2><p>Businesses, brands and authors: the same calm, warm voice my listeners wake up to.</p></div>
-  <div class="svc">
-   <div><p><b>Phone greetings</b><span>Main greeting, menu, voicemail, on-hold</span></p><i>from $150</i></div>
-   <div><p><b>Commercials &amp; promos</b><span>Radio, social, web and explainer videos</span></p><i>from $250</i></div>
-   <div><p><b>Audiobooks &amp; narration</b><span>Self-help, devotionals, courses, guided audio</span></p><i>per finished hour</i></div>
-   <div><p><b>Podcast &amp; brand voice</b><span>Intros, outros, apps and events</span></p><i>from $100</i></div>
-  </div></div>
- <form class="form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Got it. I\'ll reply within 1 business day.'">
-  <h3>Request a quote</h3>
-  <input type="text" placeholder="Your name and company" aria-label="Your name and company" required>
-  <input type="email" placeholder="Email" aria-label="Email" required>
-  <select aria-label="Project type"><option>Phone greeting</option><option>Commercial or promo</option><option>Audiobook or narration</option><option>Podcast or brand voice</option><option>Something else</option></select>
-  <input type="text" placeholder="Script length and deadline" aria-label="Script length and deadline">
-  <button class="btn" type="submit">Send my request</button>
-  <p class="fine">Demo reel plays here once it's recorded.</p>
- </form>
+ <div class="order" id="order">
+  <div class="chat"><small>Example · Tonight, 9:41 PM</small><div class="bub me">Babe, someone made you something. Put your headphones on 🎧</div><div class="bub">wait… she said my NAME?? 😭</div><div class="bub">play it again</div></div>
+  <form class="form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Got it. Checkout opens here.'">
+   <h3>Tell me about him</h3>
+   <div class="row2"><input type="text" placeholder="His first name" aria-label="His first name" required><select aria-label="Occasion"><option>Birthday</option><option>Valentine's Day</option><option>Anniversary</option><option>Hard week</option><option>New job or big win</option><option>Just because</option></select></div>
+   <textarea placeholder="What should he hear? What's he going through? Any inside jokes?" aria-label="What should he hear"></textarea>
+   <div class="row2"><input type="text" placeholder="Your first name" aria-label="Your first name" required><input type="email" placeholder="Your email" aria-label="Your email" required></div>
+   <select aria-label="Gift"><option>Custom voice gift, $49</option><option>Signature gift, $79</option><option>365 Good Morning Texts for Him, $7.99</option></select>
+   <button class="btn" type="submit">Continue to checkout</button>
+   <p class="fine">Delivered to your email in 48 hours. Not right? I'll redo it.</p>
+  </form>
+ </div>
 </div></section>
 
 <section id="about"><div class="wrap">
  <div class="about"><img src="img/rose-lounge.jpg" alt="Rose relaxing on a leather sofa">
-  <div><span class="kick">About Rose</span><h2 style="margin-top:12px">The voice behind <em>Vocal Solace.</em></h2><p>I built Vocal Solace for the men in my life who never get to put the armor down. The ones expected to be strong, to provide and to keep going without anyone asking how they're doing.</p><p>Every word is written and spoken by me, recorded for headphones. Take a breath. Your day is done. Let me handle the rest.</p><span class="sig">~ Rose</span></div>
+  <div><span class="kick">About Rose</span><h2 style="margin-top:12px">The voice behind <em>Vocal Solace.</em></h2><p>I built Vocal Solace for the men who never get to put the armor down. The ones expected to be strong, to provide and to keep going without anyone asking how they're doing.</p><p>Then the women who love them started asking how to give them that feeling, too. So now I make it for both of you. Every word is written and spoken by me.</p><span class="sig">~ Rose</span></div>
  </div>
  <div class="words"><div><b>Listener note</b>Shown here automatically after each member's first month</div><div><b>Listener note</b>First name and city only</div><div><b>Listener note</b>Shown here automatically</div></div>
 </div></section>
 
 <section class="alt"><div class="wrap" style="max-width:860px">
  <div class="head"><span class="kick">Questions</span><h2>Before you <em>press play.</em></h2></div>
- <details><summary>Is this private?</summary><p>Yes. Your plays and purchases are never shared, and nothing posts anywhere.</p></details>
- <details><summary>How do I listen?</summary><p>In the members app on your phone, like a podcast, or from the link in your email.</p></details>
- <details><summary>Can I cancel?</summary><p>Anytime, in two taps. No calls, no questions.</p></details>
- <details><summary>How fast is a custom gift?</summary><p>48 hours from the moment you tell me about him.</p></details>
- <details><summary>What is this, exactly?</summary><p>Calm, encouraging spoken audio: morning words, focus and wind-down tracks. It's not therapy or counseling.</p></details>
+ <details><summary>Is this private?</summary><p>Yes. Your plays and purchases are never shared, and gift links only work for the person you send them to.</p></details>
+ <details><summary>How do I listen?</summary><p>Members listen in a simple app on their phone, like a podcast. Gifts play from a private link, no app needed.</p></details>
+ <details><summary>How fast is a gift?</summary><p>48 hours from the moment you tell me about him. Order by February 11 for Valentine's Day.</p></details>
+ <details><summary>Can I cancel a membership?</summary><p>Anytime, in two taps. No calls, no questions.</p></details>
+ <details><summary>What is this, exactly?</summary><p>Calm, encouraging spoken audio: morning words, focus and wind-down tracks, and custom gifts. It's not therapy or counseling.</p></details>
 </div></section>
 
-<section><div class="wrap cta"><span class="kick">Your first one's on me</span><h2>Put your headphones on.</h2><a class="btn" href="#free">Send me my free voice note</a></div></section>
-<footer><div class="wrap"><span>© 2026 Vocal Solace by Rose · Terms · Privacy</span><span>@vocalsolacebyrose</span></div></footer>
+<section><div class="wrap">
+ <div class="bizband"><div><span class="kick">Businesses, brands and authors</span><h3 style="margin-top:8px">Need this voice for your project?</h3><p class="muted">Phone greetings, commercials, audiobooks and podcast intros.</p></div><a class="btn ghost" href="book.html">Book Rose</a></div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Vocal Solace by Rose · <a href="book.html">Book Rose for voice work</a> · Terms · Privacy</span><span>@vocalsolacebyrose</span></div></footer>
 <script>
-const w=document.getElementById('w1');let bars=[];for(let i=0;i<40;i++){const b=document.createElement('i');b.style.height=(18+Math.round(78*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))))+'%';w.appendChild(b);bars.push(b)}
-let t=null;const pl=document.getElementById('pl');pl.addEventListener('click',()=>{pl.classList.toggle('on');if(t){clearInterval(t);t=null}else{t=setInterval(()=>bars.forEach(b=>b.style.height=(15+Math.random()*85)+'%'),180)}});
+document.querySelectorAll('.wave').forEach(w=>{for(let i=0;i<40;i++){const b=document.createElement('i');b.style.height=(18+Math.round(78*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))))+'%';w.appendChild(b)}});
+document.querySelectorAll('.player').forEach(pl=>{let t=null;const bars=pl.querySelectorAll('.wave i');pl.addEventListener('click',()=>{pl.classList.toggle('on');if(t){clearInterval(t);t=null}else{t=setInterval(()=>bars.forEach(b=>b.style.height=(15+Math.random()*85)+'%'),180)}})});
 </script>
 </body></html>
