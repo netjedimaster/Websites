@@ -27,20 +27,26 @@ function send(res, code, body) {
   res.end(body);
 }
 
+function keyOk(slug, k) {
+  k = String(k || '').toLowerCase();
+  try { return /^[a-f0-9]{16}$/.test(k) && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(planKey(slug))); } catch (e) { return false; }
+}
+
 module.exports = (req, res) => {
   const q = req.query || {};
   const slug = String(q.b || '').toLowerCase();
   const page = String(q.page || '');
   if (!SLUG_RE.test(slug) || !['score', 'upgrade', 'plan'].includes(page)) return send(res, 400, '/* bad request */');
   let B;
-  try { B = readBuyer(slug); } catch (e) { return send(res, 404, '/* not found */'); }
+  try { B = readBuyer(slug); } catch (e) {
+    // A Kickstart buyer from the general page: paid, plan still being researched.
+    if (/^ks-/.test(slug) && page !== 'score' && (page === 'upgrade' || keyOk(slug, q.k))) return send(res, 200, 'window.PLAN_PENDING=true;');
+    return send(res, 404, '/* not found */');
+  }
   if (!/^[a-z0-9-]+$/.test(B.trade || '')) return send(res, 500, '/* bad file */');
 
   if (page === 'plan') {
-    const k = String(q.k || '').toLowerCase();
-    let ok = false;
-    try { ok = /^[a-f0-9]{16}$/.test(k) && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(planKey(slug))); } catch (e) { ok = false; }
-    if (!ok) return send(res, 403, 'window.PLAN_DENIED=true;');
+    if (!keyOk(slug, q.k)) return send(res, 403, 'window.PLAN_DENIED=true;');
     let trade;
     try { trade = fs.readFileSync(path.join(DATA, 'trades', B.trade + '.js'), 'utf8'); } catch (e) { return send(res, 500, '/* missing trade */'); }
     return send(res, 200, 'window.BUYER=' + JSON.stringify(B) + ';\n' + trade);

@@ -5,6 +5,9 @@
 // Direct links for owners who skip the $97 plan (Phyllena sends these after the sales call, no person-link needed):
 // GET /api/checkout?o=na          ->  $397 Neighborhood Authority setup     GET /api/checkout?o=na-monthly ->  $297 a month
 // GET /api/checkout?o=wt          ->  $697 Whole Town setup                 GET /api/checkout?o=wt-monthly ->  $497 a month
+// GET /api/checkout?o=ks&first=&biz=&trade=&town=  ->  $97 Neighborhood Kickstart from the general /kickstart page (no score page first).
+//                                               Makes a new person-link ks-<name>-<random>. The plan is researched after payment and goes
+//                                               up at /p/<link> once api/_data/b/<link>.js is added; until then that link says it is being built.
 // No payment_method_types are set, so every method turned on in the Stripe dashboard shows (card, Apple Pay, Cash App, Afterpay...).
 const { planKey, siteUrl, SLUG_RE, buyerFirst } = require('./_plan');
 const STRIPE = process.env.STRIPE_API_BASE || 'https://api.stripe.com';
@@ -22,6 +25,7 @@ module.exports = async (req, res) => {
   const back = (msg) => { res.statusCode = 400; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end(msg + ' Text Phyllena at (704) 741-3167 and she will send a fresh link.'); };
   const direct = DIRECT[String((req.query && req.query.o) || '')];
   if (direct) return directCheckout(direct);
+  if (String((req.query && req.query.o) || '') === 'ks') return kickstartCheckout();
   if (!SLUG_RE.test(slug)) return back('This checkout link is missing your name code.');
   try {
     // Only people with a page can check out.
@@ -98,6 +102,35 @@ module.exports = async (req, res) => {
       : 'By paying, you agree to get texts and emails from Phyllena Management about your setup. Message and data rates may apply. Reply STOP to opt out.');
     f.set('success_url', d.monthly ? `${site}/welcome/live.html?t=${d.tier}` : `${site}/welcome/?t=${d.tier}`);
     f.set('cancel_url', d.monthly ? `${site}/welcome/live.html?t=${d.tier}&c=1` : 'https://phyllenamanagement.com/');
+    return go(f);
+  }
+
+  // General Kickstart sale: the buyer tells us who they are on the page, we make their person-link here.
+  function kickstartCheckout() {
+    const q = req.query || {};
+    const clean = (v, n) => String(v || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+    const first = clean(q.first, 40), biz = clean(q.biz, 80), town = clean(q.town, 60);
+    const trade = String(q.trade || '').toLowerCase().replace(/[^a-z-]/g, '').slice(0, 30);
+    if (!first || !town || !trade) { res.statusCode = 303; res.setHeader('Location', `${site}/kickstart/?missing=1`); return res.end(); }
+    const nm = first.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '').slice(0, 16) || 'owner';
+    const s = `ks-${nm}-${require('crypto').randomBytes(4).toString('hex').slice(0, 6)}`;
+    const f = new URLSearchParams();
+    f.set('mode', 'payment');
+    if (process.env.STRIPE_PRICE_ID) f.set('line_items[0][price]', process.env.STRIPE_PRICE_ID);
+    else {
+      f.set('line_items[0][price_data][currency]', 'usd');
+      f.set('line_items[0][price_data][unit_amount]', '9700');
+      f.set('line_items[0][price_data][product_data][name]', '7-Day Booked Solid Plan');
+    }
+    f.set('line_items[0][quantity]', '1');
+    f.set('client_reference_id', s);
+    const meta = { slug: s, offer: 'plan', source: 'kickstart', first, biz, trade, town };
+    for (const [k, v] of Object.entries(meta)) { f.set(`metadata[${k}]`, v); f.set(`payment_intent_data[metadata][${k}]`, v); }
+    f.set('phone_number_collection[enabled]', 'true');
+    f.set('customer_creation', 'always');
+    f.set('custom_text[submit][message]', 'By paying, you agree to get texts and emails from Phyllena Management about your plan and setup. Message and data rates may apply. Reply STOP to opt out.');
+    f.set('success_url', `${site}/kickstart/?paid=1&n=${encodeURIComponent(first)}`);
+    f.set('cancel_url', `${site}/kickstart/`);
     return go(f);
   }
 

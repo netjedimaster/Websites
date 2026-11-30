@@ -195,6 +195,7 @@ footer .conf{color:var(--rose);font-weight:700}
   var SLUG=(q||(m&&m[1]!=='index'?m[1]:'')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
   var app=document.getElementById('app');
   function fail(msg){document.querySelectorAll('.who span').forEach(function(e){e.textContent='Your 7-day strategy'});app.innerHTML='<div class="card"><h2>We couldn\'t find that plan.</h2><p>'+msg+'</p><p>Text Phyllena and she\'ll send you a fresh link.</p></div>';}
+  function pending(){document.querySelectorAll('.who span').forEach(function(e){e.textContent='Your 7-day strategy'});app.innerHTML='<div class="card"><h2>You\'re in. Your plan is being built.</h2><p>We\'re looking up your town right now: the neighbor groups, the realtors and property managers, and the going prices for your work. Your plan goes up at this same link within 1 business day, and we\'ll text you the moment it\'s ready.</p><p>Questions? Text Phyllena at (704) 741-3167.</p></div>';}
   if(!SLUG){fail('This link is missing the last part.');return;}
   window.__fill=function(str,B){return fill(str,B)};
   function load(src,ok){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){fail('The link may have a typo.')};document.head.appendChild(s);}
@@ -203,6 +204,7 @@ footer .conf{color:var(--rose);font-weight:700}
   if(PAGE==='plan'&&!KQ){fail('This link is missing its private code. Use the link from your receipt text or email.');return;}
   load('/api/data?b='+encodeURIComponent(SLUG)+'&page='+PAGE+(PAGE==='plan'?'&k='+KQ:''),function(){
     if(window.PLAN_DENIED){fail('This link\'s private code doesn\'t match. Use the link from your receipt text or email.');return;}
+    if(window.PLAN_PENDING){pending();return;}
     if(!window.BUYER){fail('The link may have a typo.');return;}
     if(PAGE==='plan'){start(window.BUYER,window.TRADE);return;}
     load(BASE+'trades/'+window.BUYER.trade+'-'+PAGE+'.js',function(){start(window.BUYER,window.TRADE)});
