@@ -383,7 +383,7 @@ footer .conf{color:var(--rose);font-weight:700}
   // ---- 5. The short "why this step matters" line under each step title
   function addHooks(H){
     document.querySelectorAll('article.day').forEach(function(a){var d=a.getAttribute('data-day');
-      a.querySelectorAll('.acc').forEach(function(x){var k=x.getAttribute('data-k');var t=H[k]||{cb:'Your page looks like a real business before anyone reads a word.',lk:'Your first customers already know you. Launch day is when they find out.',gi:'Introduce yourself like a neighbor, not an ad. That\'s the post people answer.',gm:'10 minutes a day in your groups finds jobs nobody else answered.'}[k.split('-')[1]]||'';if(!t)return;var h=x.querySelector('summary h3');
+      a.querySelectorAll('.acc').forEach(function(x){var k=x.getAttribute('data-k');var t=H[k]||{cb:'Your page looks like a real business before anyone reads a word.',lk:'Your first customers already know you. Launch day is when they find out.',gi:'Introduce yourself like a neighbor, not an ad. That\'s the post people answer.',gm:'10 minutes a day in your groups finds jobs nobody else answered.',rb:'The dentist trick: the next visit is booked before you walk out the door.'}[k.split('-')[1]]||'';if(!t)return;var h=x.querySelector('summary h3');
         var s=document.createElement('small');s.className='hook';s.textContent=t;h.appendChild(s);});});
   }
 
@@ -418,6 +418,7 @@ footer .conf{color:var(--rose);font-weight:700}
     try{launchKit(D,box)}catch(e){if(window.console)console.warn(e)}
     try{groupIntro(D)}catch(e){if(window.console)console.warn(e)}
     try{groupMine(D)}catch(e){if(window.console)console.warn(e)}
+    try{rebook(D)}catch(e){if(window.console)console.warn(e)}
     // The page step used to say to use a photo for the cover. Point it at the banner instead.
     [].slice.call(h.parentNode.querySelectorAll('li')).forEach(function(li){li.innerHTML=li.innerHTML.replace(/For the cover,[^.<]*\.?/,'For the cover, use the banner in the next step.')});
     // Nextdoor page step: use the Nextdoor cover saved on Day 3.
@@ -479,7 +480,7 @@ footer .conf{color:var(--rose);font-weight:700}
     var first=esc(D.first),biz=esc(D.biz),town=esc(D.town),does=DOES[D.trade]||'I help homeowners around here',need=NEED[D.trade]||'a hand';
     function say(lbl,txt){return '<div class="say"><span class="lbl">'+lbl+'</span><p>'+txt+'</p><button class="copy" type="button">Copy</button></div>'}
     var box=document.createElement('div');box.className='step';box.setAttribute('data-x','gi');
-    box.innerHTML='<h3>2b. Your first post in each group</h3>'+
+    box.innerHTML='<h3>2b. Your hello post in each group</h3>'+
       '<p>Your first post is a hello from a neighbor, not an ad. Ads get scrolled past or removed. A real person saying hi gets comments, tags and messages.</p>'+
       say('Your first group post','Hi neighbors! I\'m '+first+', and I live right here in '+town+'. I just started '+biz+'. '+does+'. I\'m looking for my first few customers here in '+town+', so if you or someone you know needs '+need+', I\'d love to help. Tags are always appreciated. Thank you for having me in the group!')+
       '<ol><li>Only post in groups you marked <b>A</b>, and only on their business day. Never in <b>B</b> or <b>C</b> groups.</li>'+
@@ -520,6 +521,41 @@ footer .conf{color:var(--rose);font-weight:700}
       '<p><b>After every job from a group</b></p><ol><li>Ask the customer to comment on your hello post or the original ask. A neighbor saying "I used them and loved it" brings the next job.</li></ol>'+
       say('Text to a happy customer from a group','Thank you again for having me today, [name]! If you have a minute, would you comment on my post in the [group name] group saying how it went? It helps neighbors find me more than anything.');
     var step=h.parentNode;step.parentNode.insertBefore(box,step.nextSibling);
+  }
+
+  // ---- Rebook before you leave: like the dentist, the next visit is set before the job ends.
+  function rebook(D){
+    var day=document.querySelector('article.day[data-day="7"]');if(!day)return;
+    var firstStep=day.querySelector(':scope > .step');if(!firstStep)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var first=esc(D.first),biz=esc(D.biz);
+    // Recurring trades: how often, what the place looks like, and the standing-schedule thank-you.
+    var REC={cleaning:['every 2 weeks','Your home looks great!','home looking like this'],lawn:['every week','Your yard looks great!','yard looking like this'],'pressure-washing':['every 6 months','Everything looks brand new!','place looking like this'],pest:['every 3 months','You\'re all set!','home bug-free'],pool:['every week','Your pool looks great!','pool looking like this']};
+    // One-time trades: when to check back and why.
+    var ONE={junk:['3 months','If anything has piled up again, garage, attic or yard, text me a photo and I\'ll get you a price.'],moving:['6 months','If you, a friend or anyone at work is moving soon, I\'d love to help. Neighbors get first pick of my schedule.'],decks:['12 months','Decks need a fresh seal about once a year to stay looking new. Want me to come take a look?'],handyman:['3 months','Got anything new on your to-do list? Send it over and I\'ll knock it out in one trip.'],painting:['6 months','Thinking about another room? Text me a photo and I\'ll get you a price.'],flooring:['6 months','Thinking about another room? Text me a photo and I\'ll get you a price.']};
+    function say(lbl,txt){return '<div class="say"><span class="lbl">'+lbl+'</span><p>'+txt+'</p><button class="copy" type="button">Copy</button></div>'}
+    var R=REC[D.trade],O=ONE[D.trade]||['3 months','If you need anything else done, text me and I\'ll get you a price.'],html;
+    if(R){
+      html='<p>When you go to the dentist, they book your next cleaning before you leave. Do the same thing. A customer on a schedule pays you '+(R[0]==='every week'?'52':R[0]==='every 2 weeks'?'26':R[0]==='every 3 months'?'4':'2')+' times a year without you finding them again.</p>'+
+        '<ol><li>Before the job ends, open your calendar and find the next open spot <b>'+R[0]+'</b> from today, same day and time.</li>'+
+        '<li>Walk them through the finished job, then ask with the words below. Ask in person, while they\'re happy.</li>'+
+        '<li>If they say yes, put it in your calendar on repeat, and add their name and address.</li>'+
+        '<li>The day before every visit, send the reminder text.</li>'+
+        '<li>If they say "not now," send the follow-up text 3 days later. Ask once more, then let it go.</li></ol>'+
+        say('Ask before you leave',R[1]+' Most of my customers keep their '+R[2]+' with a visit '+R[0]+'. I have [day] the [date] open at this same time. Want me to hold it for you? If you set up a regular schedule, I take $10 off every visit.')+
+        say('Reminder text, the day before','Hi [name]! It\'s '+first+' with '+biz+'. Just a reminder I\'ll see you tomorrow at [time]. Reply here if anything changes. See you then!')+
+        say('If they said "not now," 3 days later','Hi [name]! Thanks again for having me. I still have [day] the [date] open if you\'d like me to keep your '+R[2]+'. Want me to hold it? The $10 off still stands if you set up a regular schedule.');
+    }else{
+      html='<p>When you go to the dentist, they book your next visit before you leave. Your work doesn\'t repeat on a schedule, so you set the next touch instead. One text at the right time brings them back before they search for someone else.</p>'+
+        '<ol><li>Before you leave, say the words below so they expect to hear from you.</li>'+
+        '<li>That night, open your phone\'s <b>Calendar</b>, go '+O[0]+' ahead, and add a reminder: "Text [name], [what you did]."</li>'+
+        '<li>When the reminder pops up, send the check-back text below.</li></ol>'+
+        say('Say before you leave','Thank you so much for having me today! I keep a short list of my favorite customers and check in every few months. Is it OK if I text you then?')+
+        say('Check-back text, '+O[0]+' later','Hi [name]! It\'s '+first+' with '+biz+'. It\'s been a few months since I was out. '+O[1]);
+    }
+    var box=document.createElement('div');box.className='step';box.setAttribute('data-x','rb');
+    box.innerHTML='<h3>Rebook before you leave</h3>'+html;
+    day.insertBefore(box,firstStep);
   }
 </script>
 </body></html>
