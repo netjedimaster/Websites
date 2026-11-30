@@ -583,6 +583,7 @@ footer .conf{color:var(--rose);font-weight:700}
     try{rebook(D)}catch(e){if(window.console)console.warn(e)}
     try{bonusPlays(D)}catch(e){if(window.console)console.warn(e)}
     try{day5Print(D)}catch(e){if(window.console)console.warn(e)}
+    try{getReady(D)}catch(e){if(window.console)console.warn(e)}
     // No past town (or the same town): drop the "include people from [past town]" line so it never reads blank.
     if(!D.past_town||String(D.past_town).toLowerCase()===String(D.town||'').toLowerCase()){[].forEach.call(document.querySelectorAll('.step li'),function(li){li.innerHTML=li.innerHTML.replace(/\s*Include people from [^.]*\.?/,'')})}
     // The page step used to say to use a photo for the cover. Point it at the banner instead.
@@ -696,6 +697,15 @@ footer .conf{color:var(--rose);font-weight:700}
     var d=[].slice.call(document.querySelectorAll('.card.bonus details')).filter(function(x){var h=x.querySelector('h3');return h&&h.textContent.indexOf(name)===0})[0];
     if(!d)return;d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});
   }
+  // ---- Things that take a few days (P.O. box, insurance, printed cards) get flagged early, so Day 6 never stalls.
+  function getReady(D){
+    function stepIn(day,re){var a=document.querySelector('article.day[data-day="'+day+'"]');if(!a)return null;return [].slice.call(a.querySelectorAll(':scope > .step')).filter(function(x){var h=x.querySelector('h3');return h&&re.test(h.textContent)})[0]||null}
+    var em=stepIn(3,/business email/i);
+    if(em)em.insertAdjacentHTML('beforeend','<p class="tip"><b>Start these this week, so Day 6 goes smooth.</b> Business emails need a mailing address that isn\'t your home, so stop at your post office and ask for the smallest P.O. box. And if you don\'t have liability insurance yet, call an insurance agent for a quote. Property managers will ask about it on Day 6.</p>');
+    var vis=stepIn(6,/drop off your card/i);
+    if(vis)vis.insertAdjacentHTML('beforeend','<p class="tip"><b>Cards not here yet?</b> Send the email-only version to everyone today, so you don\'t lose the day. Then stop by the offices the day your cards arrive.</p>');
+  }
+
   function day5Print(D){
     var day=document.querySelector('article.day[data-day="5"]');if(!day)return;
     var step=[].slice.call(day.querySelectorAll(':scope > .step')).filter(function(x){var h=x.querySelector('h3');return h&&/door hangers printed/i.test(h.textContent)})[0];
@@ -705,7 +715,7 @@ footer .conf{color:var(--rose);font-weight:700}
       '<p>Your door hanger is already made, with your name, what you do and your number on it. So are your business cards. They\'re in the Secret Vault below.</p>'+
       '<ol><li>Tap <b>Open my door hanger</b>. Pick a color, tap <b>Make my door hanger</b>, then tap <b>Save it</b>.</li>'+
       '<li>Take the saved file to <b>Staples</b>, <b>FedEx Office</b> or <b>Office Depot</b>, or upload it to <b>Vistaprint</b>. Order 100 to start.</li>'+
-      '<li>Tap <b>Open my business card</b> and do the same. Order 250. You need them on Day 6.</li>'+
+      '<li>Tap <b>Open my business card</b> and do the same. Order 250. You need them on Day 6. Staples and FedEx Office can usually print them the same day. Online orders take about a week.</li>'+
       '<li>Tight on cash? The <b>Rubber Band Play</b> makes 50 flyers for under $4 on any printer.</li></ol>'+
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="copy mk d5Go" data-p="The Door Hanger Play">Open my door hanger</button><button type="button" class="copy mk d5Go" data-p="The Neighbor Heads-Up Play">Open my business card</button><button type="button" class="copy mk d5Go" data-p="The Rubber Band Play">Open the Rubber Band Play</button></div>';
     [].forEach.call(step.querySelectorAll('.d5Go'),function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openPlay(b.getAttribute('data-p'))})});
