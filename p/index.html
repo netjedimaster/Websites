@@ -82,6 +82,7 @@ h3{font-size:16px}
 .jMeta{font-size:13.5px;color:var(--muted)}.jAct{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .jMore summary{cursor:pointer;font-weight:700;color:var(--navy)}.jMore p{font-size:14px}
 .jobs [hidden]{display:none!important}
+.jBk{background:#fff4d6;border-radius:12px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.jBk button{font:700 13px var(--body);border:0;background:var(--navy);color:#fff;border-radius:99px;padding:7px 14px;cursor:pointer}
 .jSum .jTop b{font-size:inherit;font-family:inherit}
 @media print{.jobs{display:none}}
 .copy{justify-self:start;font:700 13px var(--body);border:1px solid var(--rose);background:var(--card);color:var(--rose);border-radius:99px;padding:5px 14px;cursor:pointer}
@@ -439,7 +440,7 @@ footer .conf{color:var(--rose);font-weight:700}
     var sec=document.createElement('section');sec.className='card jobs';
     sec.innerHTML='<div class="eyebrow">My Jobs Tracker</div><h2>Every lead, quote and job in one place</h2>'+
       '<p>Add someone the second they call, text or message. Move them along as they book and pay. At the end of the month you\'ll know exactly which plays make you money.</p>'+
-      '<div class="jSum"></div><div class="jUp" hidden></div>'+
+      '<div class="jSum"></div><div class="jBk" hidden>It\'s been a week. <button type="button" class="jBkGo">Back up my list</button></div><div class="jUp" hidden></div>'+
       '<button type="button" class="jAdd">+ New lead</button>'+
       '<form class="jForm" hidden><label>Name<input name="name" required autocomplete="off"></label><label>Phone<input name="phone" type="tel" autocomplete="off"></label>'+
       '<label>What they need<input name="need" autocomplete="off"></label>'+
@@ -449,8 +450,8 @@ footer .conf{color:var(--rose);font-weight:700}
       '<div class="jRow"><button type="submit" class="jSave">Save</button><button type="button" class="jCancel">Cancel</button></div></form>'+
       '<div class="jFilter" role="group" aria-label="Show"></div><div class="jList"></div>'+
       '<details class="jMore"><summary>Back up, restore and put it on your home screen</summary>'+
-      '<p>Your list is saved on this phone, in this browser. If you clear your browser or get a new phone, it\'s gone, so back it up once a week.</p>'+
-      '<div class="jRow"><button type="button" class="jMail">Email me my list</button><button type="button" class="jCsv">Save as a spreadsheet</button></div>'+
+      '<p>Your list stays on your phone. We never see it. That also means if you clear your browser or get a new phone, it\'s gone, so back it up once a week. Tap below and save it to Google Drive, iCloud, Files or your email.</p>'+
+      '<div class="jRow"><button type="button" class="jCsv">Back up my list</button><button type="button" class="jMail">Email it to me</button></div>'+
       '<p style="margin-top:10px">New phone? Open this page there, tap below and pick your saved spreadsheet.</p><label class="jRestore">Restore from my spreadsheet<input type="file" accept=".csv,text/csv" hidden></label>'+
       '<p style="margin-top:14px"><b>Put it on your home screen so it opens like an app.</b><br>iPhone: open this page in Safari, tap the Share button, then <b>Add to Home Screen</b>.<br>Android: open it in Chrome, tap the 3 dots, then <b>Add to Home screen</b>.</p></details>';
     hero.parentNode.insertBefore(sec,hero.nextSibling);
@@ -476,7 +477,7 @@ footer .conf{color:var(--rose);font-weight:700}
         (top&&by[top]>0?'<p class="jTop">Your best play this month: <b>'+esc(top)+'</b>, '+money(by[top])+'</p>':'');
       var won=jobs.filter(function(j){return j.st==='Booked'||j.st==='Paid'}).length,up=sec.querySelector('.jUp');
       if(won>=10&&D.plan_key){up.hidden=false;up.innerHTML='<b>'+won+' booked jobs. Nice work.</b><p>Tired of typing these in? Neighborhood Authority catches every call and text for you, follows up on the ones that don\'t book, and sends you this report every month. Your $97 counts toward it.</p><a href="/u/'+encodeURIComponent(D.slug)+'?k='+encodeURIComponent(D.plan_key)+'">See Neighborhood Authority</a>'}else up.hidden=true}
-    function draw(){sum();[].forEach.call(fw.children,function(b){b.className=b.textContent===filter?'on':''});
+    function draw(){sum();var last=0;try{last=+localStorage.getItem(KEY+'-bk')||0}catch(e){}if(!last&&jobs.length){try{localStorage.setItem(KEY+'-bk',String(Date.now()))}catch(e){}last=Date.now()}sec.querySelector('.jBk').hidden=!(jobs.length&&Date.now()-last>7*864e5);[].forEach.call(fw.children,function(b){b.className=b.textContent===filter?'on':''});
       var rows=jobs.map(function(j,i){return [j,i]}).filter(function(x){var s=x[0].st;return filter==='All'||(filter==='Open'?(s==='Lead'||s==='Quoted'||s==='Booked'):s===filter)});
       if(!jobs.length){list.innerHTML='<p class="jEmpty">No leads yet. The first one goes here.</p>';return}
       if(!rows.length){list.innerHTML='<p class="jEmpty">Nothing here right now.</p>';return}
@@ -491,7 +492,12 @@ footer .conf{color:var(--rose);font-weight:700}
       if(t.getAttribute('data-d')!=null){var i=+t.getAttribute('data-d');if(t.textContent==='Sure?'){jobs.splice(i,1);save();draw()}else{t.textContent='Sure?';setTimeout(function(){if(t.isConnected)t.textContent='Delete'},3000)}}});
     var COLS=['name','phone','need','src','st','amt','note','added','won','paid'],HEAD=['Name','Phone','Need','Found you','Status','Amount','Notes','Added','Booked on','Paid on'];
     function csv(){return [HEAD].concat(jobs.map(function(j){return COLS.map(function(k){return j[k]==null?'':j[k]})})).map(function(r){return r.map(function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\n')}
-    sec.querySelector('.jCsv').addEventListener('click',function(){var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv());a.download='my-jobs-'+today()+'.csv';document.body.appendChild(a);a.click();a.remove()});
+    // Back up: on a phone, open the share sheet so they can save the file to Drive, iCloud, Files or email. Otherwise download it.
+    function backup(){var name='my-jobs-'+today()+'.csv',done=function(){try{localStorage.setItem(KEY+'-bk',String(Date.now()))}catch(e){}draw()};
+      try{var f=new File([csv()],name,{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'My jobs list'}).then(done,function(){});return}}catch(e){}
+      var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv());a.download=name;document.body.appendChild(a);a.click();a.remove();done()}
+    sec.querySelector('.jCsv').addEventListener('click',backup);sec.querySelector('.jBkGo').addEventListener('click',backup);
+    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
     sec.querySelector('.jMail').addEventListener('click',function(){var body=jobs.map(function(j){return [j.name,j.phone,j.need,j.src,j.st,j.amt?money(j.amt):'',j.note,j.added].filter(Boolean).join(' | ')}).join('\n');
       location.href='mailto:?subject='+encodeURIComponent('My jobs list backup '+today())+'&body='+encodeURIComponent('Save this email. To restore, use the spreadsheet backup.\n\n'+body)});
     sec.querySelector('.jRestore input').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){
