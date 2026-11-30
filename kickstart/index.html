@@ -55,6 +55,15 @@ section{background:var(--bg);border-radius:22px;box-shadow:var(--shadow);padding
 .ex b{font-family:var(--display);color:var(--rose);font-size:15px}
 .ex ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:14.5px}
 .hacks{display:grid;gap:10px}
+.tracker .phone{background:var(--navy);border-radius:20px;padding:14px;display:grid;gap:8px;max-width:360px;width:100%;justify-self:center}
+.tracker .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tracker .sum div{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 4px;display:grid;text-align:center;line-height:1.2}
+.tracker .sum b{font-family:var(--display);color:#fff;font-size:19px}.tracker .sum span{font-size:11px;color:rgba(255,255,255,.75)}
+.tracker .best{color:rgba(255,255,255,.85);font-size:13px;text-align:center}.tracker .best b{color:#ffd3e2}
+.tracker .it{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:600;color:var(--navy)}
+.tracker .it i{font-style:normal;color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.tracker .bk{background:#c83266}.tracker .qt{background:#8a3a7a}.tracker .pd{background:#1f7a5a}
+.tracker .chips{display:flex;flex-wrap:wrap;gap:8px}.tracker .chips span{background:var(--soft,#fbf4f7);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
 .vault .lock{display:grid;gap:8px;background:var(--navy);border-radius:16px;padding:16px}
 .vault .row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;color:#fff;font-family:var(--display);font-weight:700}
 .vault .blur{filter:blur(5px);user-select:none}
@@ -196,18 +205,34 @@ footer a{color:inherit}
   <p class="punch">Just one of these moves is worth the $97. One booked job from it and the whole plan has paid for itself. You get all 21.</p>
 </section>
 
+<section class="tracker">
+  <span class="eyebrow">Bonus: My Jobs Tracker</span>
+  <h2>Know exactly which move made you money.</h2>
+  <p>Most owners keep leads in their head, their texts and a notebook in the truck. A quote goes quiet, nobody follows up, and the job goes to someone else. Your tracker lives on your phone. Add a lead in 10 seconds, tap to call or text back, and move them from Lead to Booked to Paid.</p>
+  <div class="phone" aria-hidden="true">
+    <div class="sum"><div><b>14</b><span>new leads</span></div><div><b>6</b><span>booked</span></div><div><b>$1,240</b><span>this month</span></div></div>
+    <div class="best">Your best play this month: <b>Door hanger, $520</b></div>
+    <div class="it"><span>Tasha G. · Deep clean</span><i class="bk">Booked</i></div>
+    <div class="it"><span>Mike R. · Move-out</span><i class="qt">Quoted</i></div>
+    <div class="it"><span>Linda P. · Every 2 weeks</span><i class="pd">Paid</i></div>
+  </div>
+  <p>At the end of every month it tells you how many leads came in, what you booked, and <b>which play brought in the most money</b>. So you stop guessing and do more of what works.</p>
+  <div class="chips"><span>No monthly fee</span><span>Private: it stays on your phone, we never see it</span><span>Opens like an app from your home screen</span><span>Backs up to Excel or Google Sheets</span></div>
+  <p class="punch">A $197 value. Yours free with your plan.</p>
+</section>
+
 <section class="vault">
   <span class="eyebrow">Bonus: The Secret Vault Plays</span>
-  <h2>15 plays so powerful we don't show them here.</h2>
-  <p>The plays most owners never think of. Offline, cheap, and they get the phone ringing. We only open the vault for our Kickstart community, inside your plan, with the exact steps, the words to say and <b>16 print-ready templates</b> with your name and number already on them.</p>
-  <div class="lock" aria-label="15 locked plays">
+  <h2>16 plays so powerful we don't show them here.</h2>
+  <p>The plays most owners never think of. Offline, cheap, and they get the phone ringing. We only open the vault for our Kickstart community, inside your plan, with the exact steps, the words to say and <b>17 print-ready templates</b> with your name and number already on them.</p>
+  <div class="lock" aria-label="16 locked plays">
     <div class="row"><span class="ic" aria-hidden="true">🔒</span><span class="blur" aria-hidden="true">The ▇▇▇▇▇▇ Play</span></div>
     <div class="row"><span class="ic" aria-hidden="true">🔒</span><span class="blur" aria-hidden="true">The ▇▇▇▇ ▇▇▇▇▇ Play</span></div>
     <div class="row"><span class="ic" aria-hidden="true">🔒</span><span class="blur" aria-hidden="true">The ▇▇▇▇▇▇▇ ▇▇▇▇ Play</span></div>
     <div class="row"><span class="ic" aria-hidden="true">🔒</span><span class="blur" aria-hidden="true">The ▇▇▇▇▇ Play</span></div>
     <div class="row"><span class="ic" aria-hidden="true">🔒</span><span class="blur" aria-hidden="true">The ▇▇▇ ▇▇▇▇▇▇ Play</span></div>
     <div class="row"><span class="ic" aria-hidden="true">🔒</span><span class="blur" aria-hidden="true">The ▇▇▇▇▇▇▇▇ Play</span></div>
-    <div class="row more">+ 9 more in the vault</div>
+    <div class="row more">+ 10 more in the vault</div>
   </div>
   <p class="punch">The vault opens with your plan, within 1 business day.</p>
 </section>
@@ -235,9 +260,10 @@ footer a{color:inherit}
     <li>Tap-by-tap phone steps: which app, which button</li>
     <li>Word-for-word scripts for every text, post, listing, email and door hanger. Just copy and paste.</li>
     <li><b>Bonus:</b> a Facebook + Nextdoor banner set made for your business: your name, what you do, your area and your number. Sized exactly right for each, so nothing gets cut off. Pick a color, save, upload.</li>
-    <li><b>Bonus:</b> The Secret Vault Plays. 15 offline plays we only show our Kickstart community, with 16 print-ready templates made with your name and number.</li>
+    <li><b>Bonus:</b> The Secret Vault Plays. 16 offline plays we only show our Kickstart community, with 17 print-ready templates made with your name and number.</li>
     <li>Every contact already looked up. You never search.</li>
     <li>A price calculator so every job pays you</li>
+    <li>My Jobs Tracker: every lead, quote and paid job on your phone, and which play made you the most money</li>
     <li>A daily check-in from Phyllena so you never get stuck</li>
   </ul>
 </section>
@@ -259,10 +285,11 @@ footer a{color:inherit}
     <li><span>Your private 7-day plan, built for your business and your town</span><s>$197</s></li>
     <li><span>The 21-move domination playbook, word for word</span><s>$297</s></li>
     <li><span>Facebook + Nextdoor banner set, sized right</span><s>$99</s></li>
-    <li><span>The Secret Vault: 15 plays we don't show here</span><s>$197</s></li>
-    <li><span>16 print-ready templates with your name and number</span><s>$297</s></li>
+    <li><span>The Secret Vault: 16 plays we don't show here</span><s>$497</s></li>
+    <li><span>17 print-ready templates with your name and number</span><s>$297</s></li>
+    <li><span>My Jobs Tracker: know which move made you money, no monthly fee</span><s>$197</s></li>
     <li><span>A daily check-in from Phyllena for 7 days</span><s>$97</s></li>
-    <li class="tot"><span>Total value</span><s>$1,481</s></li>
+    <li class="tot"><span>Total value</span><s>$1,978</s></li>
   </ul>
   <div class="today"><span>Today</span><b>$97</b></div>
   <p class="punch">One booked job pays for it.</p>

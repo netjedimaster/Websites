@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Your 7-Day Strategy</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="apple-touch-icon" href="/p/icon.png"><link rel="icon" href="/p/icon.png"><meta name="apple-mobile-web-app-title" content="My Plan"><meta name="mobile-web-app-capable" content="yes"><title>Your 7-Day Strategy</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap"><style>
 /* Layout: a soft blush field guide. Rose hero card with the confidential seal, white cards floating on a warm pearl ground, one day open at a time. */
 :root{
   color-scheme:light;
@@ -62,6 +62,29 @@ h3{font-size:16px}
 .say{background:var(--blush);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
 .say p{margin:0;white-space:pre-line;font-size:15px}
 .say .lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);font-weight:700}
+.jobs{display:grid;gap:14px}
+.jSum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.jSum div{background:var(--soft,#fbf4f7);border-radius:12px;padding:10px;display:grid;text-align:center;line-height:1.2}
+.jSum b{font-family:var(--display);font-size:22px;color:var(--navy)}.jSum span{font-size:12px;color:var(--muted)}
+.jSum .jTop{grid-column:1/-1;margin:0;font-size:14px;text-align:center}
+.jUp{background:#173663;color:#fff;border-radius:14px;padding:14px 16px;display:grid;gap:6px}.jUp p{margin:0;color:rgba(255,255,255,.9);font-size:14px}.jUp a{color:#ffd3e2;font-weight:700}
+.jAdd,.jSave{font:700 16px var(--display);background:var(--rose);color:#fff;border:0;border-radius:12px;padding:13px 18px;cursor:pointer}
+.jCancel,.jMore button,.jRestore,.jAct a,.jAct button,.jFilter button{font:700 13px var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.jFilter{display:flex;gap:6px;flex-wrap:wrap}.jFilter button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.jForm{display:grid;gap:10px;background:var(--soft,#fbf4f7);border-radius:14px;padding:14px}
+.jForm label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.jForm input,.jForm select{font:500 16px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:0}
+.jRow{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.jRow>label{flex:1 1 140px}
+.jList{display:grid;gap:8px}.jEmpty{margin:0;color:var(--muted);font-size:14px;text-align:center}
+.jItem{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.jTopRow{display:flex;justify-content:space-between;align-items:center;gap:10px}.jTopRow b{font-family:var(--display);color:var(--navy);font-size:16px}
+.jSt{color:#fff;border:0;border-radius:99px;padding:5px 10px;font:700 13px var(--body)}
+.jMeta{font-size:13.5px;color:var(--muted)}.jAct{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.jMore summary{cursor:pointer;font-weight:700;color:var(--navy)}.jMore p{font-size:14px}
+.jobs [hidden]{display:none!important}
+.jBk{background:#fff4d6;border-radius:12px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.jBk button{font:700 13px var(--body);border:0;background:var(--navy);color:#fff;border-radius:99px;padding:7px 14px;cursor:pointer}
+.jSum .jTop b{font-size:inherit;font-family:inherit}
+@media print{.jobs{display:none}}
 .copy{justify-self:start;font:700 13px var(--body);border:1px solid var(--rose);background:var(--card);color:var(--rose);border-radius:99px;padding:5px 14px;cursor:pointer}
 .tip{font-size:14px;color:var(--muted);margin:0}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
@@ -251,7 +274,7 @@ footer .conf{color:var(--rose);font-weight:700}
     app.innerHTML=fill(T.body,D);
     var hd=document.querySelector('header');if(hd)hd.innerHTML=fill(hd.innerHTML,D);
     var hooks={};for(var hk in T.hooks)hooks[hk]=fill(T.hooks[hk],D);
-    if(PAGE==='plan'){core(D,T);try{coverBanner(D)}catch(e){if(window.console)console.warn(e)}copyButtons();accordion();addHooks(hooks);keepCopy(D);}
+    if(PAGE==='plan'){core(D,T);try{jobsTracker(D)}catch(e){if(window.console)console.warn(e)}try{coverBanner(D)}catch(e){if(window.console)console.warn(e)}copyButtons();accordion();addHooks(hooks);keepCopy(D);}
     else{if(T.init)T.init({B:D,v:v,money:money,fmt:fmt,$:$});copyButtons();if(PAGE==='score')countUp();}
   }
 
@@ -402,6 +425,88 @@ footer .conf{color:var(--rose);font-weight:700}
   }
 })();
 
+  // ---- My Jobs Tracker: leads, quotes, booked and paid jobs, saved on this phone. No sign-up.
+  function jobsTracker(D){
+    var hero=document.querySelector('.hero');if(!hero)return;
+    var KEY='jobs-'+(D.slug||'me'),jobs=[];
+    function load(){try{jobs=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){jobs=jobs||[]}}
+    function save(){try{localStorage.setItem(KEY,JSON.stringify(jobs))}catch(e){}}
+    var SRC=['Door hanger','Rubber band flyer','Partner card','Zillow list','New neighbor postcard','Community board','Neighbor heads-up','Share card','HOA or apartment','Realtor','Landlord','Supply counter','Inspector or insurance','Fundraiser prize','Yard sign','Car magnet','Facebook group','Facebook page','Nextdoor','Marketplace','Past customer','Friend sent them','Other'];
+    var ST=['Lead','Quoted','Booked','Paid','Lost'];
+    var COL={Lead:'#2f4a86',Quoted:'#8a3a7a',Booked:'#c83266',Paid:'#1f7a5a',Lost:'#8a8490'};
+    function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function money(n){return '$'+Math.round(n).toLocaleString()}
+    function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+    var sec=document.createElement('section');sec.className='card jobs';
+    sec.innerHTML='<div class="eyebrow">My Jobs Tracker</div><h2>Every lead, quote and job in one place</h2>'+
+      '<p>Add someone the second they call, text or message. Move them along as they book and pay. At the end of the month you\'ll know exactly which plays make you money.</p>'+
+      '<div class="jSum"></div><div class="jBk" hidden>It\'s been a week. <button type="button" class="jBkGo">Back up my list</button></div><div class="jUp" hidden></div>'+
+      '<button type="button" class="jAdd">+ New lead</button>'+
+      '<form class="jForm" hidden><label>Name<input name="name" required autocomplete="off"></label><label>Phone<input name="phone" type="tel" autocomplete="off"></label>'+
+      '<label>What they need<input name="need" autocomplete="off"></label>'+
+      '<label>How they found you<select name="src">'+SRC.map(function(s){return '<option>'+s+'</option>'}).join('')+'</select></label>'+
+      '<div class="jRow"><label>Status<select name="st">'+ST.map(function(s){return '<option>'+s+'</option>'}).join('')+'</select></label><label>Job amount $<input name="amt" type="number" inputmode="decimal" min="0" step="1"></label></div>'+
+      '<label>Notes<input name="note" autocomplete="off" placeholder="Address, best time, anything"></label>'+
+      '<div class="jRow"><button type="submit" class="jSave">Save</button><button type="button" class="jCancel">Cancel</button></div></form>'+
+      '<div class="jFilter" role="group" aria-label="Show"></div><div class="jList"></div>'+
+      '<details class="jMore"><summary>Back up, restore and put it on your home screen</summary>'+
+      '<p>Your list stays on your phone. We never see it. That also means if you clear your browser or get a new phone, it\'s gone, so back it up once a week. Tap below and save it to Google Drive, iCloud, Files or your email.</p>'+
+      '<div class="jRow"><button type="button" class="jCsv">Back up my list</button><button type="button" class="jMail">Email it to me</button></div>'+
+      '<p style="margin-top:10px">New phone? Open this page there, tap below and pick your saved spreadsheet.</p><label class="jRestore">Restore from my spreadsheet<input type="file" accept=".csv,text/csv" hidden></label>'+
+      '<p style="margin-top:14px"><b>Put it on your home screen so it opens like an app.</b><br>iPhone: open this page in Safari, tap the Share button, then <b>Add to Home Screen</b>.<br>Android: open it in Chrome, tap the 3 dots, then <b>Add to Home screen</b>.</p></details>';
+    hero.parentNode.insertBefore(sec,hero.nextSibling);
+    var form=sec.querySelector('.jForm'),list=sec.querySelector('.jList'),editing=-1,filter='Open';
+    var FIL=['Open','Booked','Paid','All'];
+    var fw=sec.querySelector('.jFilter');FIL.forEach(function(f){var b=document.createElement('button');b.type='button';b.textContent=f;b.addEventListener('click',function(){filter=f;draw()});fw.appendChild(b)});
+    function openForm(i){editing=i;var j=i>=0?jobs[i]:{st:'Lead',src:SRC[0]};
+      ['name','phone','need','src','st','amt','note'].forEach(function(k){form.elements[k].value=j[k]==null?'':j[k]});
+      form.hidden=false;sec.querySelector('.jAdd').hidden=true;form.elements.name.focus()}
+    function closeForm(){form.hidden=true;sec.querySelector('.jAdd').hidden=false;editing=-1}
+    sec.querySelector('.jAdd').addEventListener('click',function(){openForm(-1)});
+    sec.querySelector('.jCancel').addEventListener('click',closeForm);
+    form.addEventListener('submit',function(e){e.preventDefault();var j=editing>=0?jobs[editing]:{added:today()};
+      ['name','phone','need','src','st','note'].forEach(function(k){j[k]=form.elements[k].value.trim()});j.amt=parseFloat(form.elements.amt.value)||0;
+      if((j.st==='Booked'||j.st==='Paid')&&!j.won)j.won=today();if(j.st==='Paid'&&!j.paid)j.paid=today();
+      if(editing<0)jobs.unshift(j);save();closeForm();draw()});
+    function sum(){var m=today().slice(0,7),L=0,B=0,P=0,by={};
+      jobs.forEach(function(j){if((j.added||'').slice(0,7)===m)L++;
+        if((j.st==='Booked'||j.st==='Paid')&&(j.won||j.added||'').slice(0,7)===m){B++;P+=j.amt||0;by[j.src]=(by[j.src]||0)+(j.amt||0)}});
+      var top=Object.keys(by).sort(function(a,b){return by[b]-by[a]})[0];
+      var name=new Date().toLocaleString('en-US',{month:'long'});
+      sec.querySelector('.jSum').innerHTML='<div><b>'+L+'</b><span>new leads</span></div><div><b>'+B+'</b><span>booked</span></div><div><b>'+money(P)+'</b><span>booked in '+name+'</span></div>'+
+        (top&&by[top]>0?'<p class="jTop">Your best play this month: <b>'+esc(top)+'</b>, '+money(by[top])+'</p>':'');
+      var won=jobs.filter(function(j){return j.st==='Booked'||j.st==='Paid'}).length,up=sec.querySelector('.jUp');
+      if(won>=10&&D.plan_key){up.hidden=false;up.innerHTML='<b>'+won+' booked jobs. Nice work.</b><p>Tired of typing these in? Neighborhood Authority catches every call and text for you, follows up on the ones that don\'t book, and sends you this report every month. Your $97 counts toward it.</p><a href="/u/'+encodeURIComponent(D.slug)+'?k='+encodeURIComponent(D.plan_key)+'">See Neighborhood Authority</a>'}else up.hidden=true}
+    function draw(){sum();var last=0;try{last=+localStorage.getItem(KEY+'-bk')||0}catch(e){}if(!last&&jobs.length){try{localStorage.setItem(KEY+'-bk',String(Date.now()))}catch(e){}last=Date.now()}sec.querySelector('.jBk').hidden=!(jobs.length&&Date.now()-last>7*864e5);[].forEach.call(fw.children,function(b){b.className=b.textContent===filter?'on':''});
+      var rows=jobs.map(function(j,i){return [j,i]}).filter(function(x){var s=x[0].st;return filter==='All'||(filter==='Open'?(s==='Lead'||s==='Quoted'||s==='Booked'):s===filter)});
+      if(!jobs.length){list.innerHTML='<p class="jEmpty">No leads yet. The first one goes here.</p>';return}
+      if(!rows.length){list.innerHTML='<p class="jEmpty">Nothing here right now.</p>';return}
+      list.innerHTML=rows.map(function(x){var j=x[0],i=x[1],tel=(j.phone||'').replace(/[^0-9+]/g,'');
+        return '<div class="jItem"><div class="jTopRow"><b>'+esc(j.name)+'</b><select data-i="'+i+'" class="jSt" style="background:'+COL[j.st]+'">'+ST.map(function(s){return '<option'+(s===j.st?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div>'+
+          '<span class="jMeta">'+esc([j.need,j.src,j.amt?money(j.amt):''].filter(Boolean).join(' · '))+'</span>'+(j.note?'<span class="jMeta">'+esc(j.note)+'</span>':'')+
+          '<div class="jAct">'+(tel?'<a href="tel:'+tel+'">Call</a><a href="sms:'+tel+'">Text</a>':'')+'<button type="button" data-e="'+i+'">Edit</button><button type="button" data-d="'+i+'">Delete</button></div></div>'}).join('')}
+    list.addEventListener('change',function(e){var i=e.target.getAttribute('data-i');if(i==null)return;var j=jobs[+i];j.st=e.target.value;
+      if((j.st==='Booked'||j.st==='Paid')&&!j.won)j.won=today();if(j.st==='Paid'&&!j.paid)j.paid=today();
+      save();draw();if((j.st==='Booked'||j.st==='Paid')&&!j.amt)openForm(+i)});
+    list.addEventListener('click',function(e){var t=e.target;if(t.getAttribute('data-e')!=null)openForm(+t.getAttribute('data-e'));
+      if(t.getAttribute('data-d')!=null){var i=+t.getAttribute('data-d');if(t.textContent==='Sure?'){jobs.splice(i,1);save();draw()}else{t.textContent='Sure?';setTimeout(function(){if(t.isConnected)t.textContent='Delete'},3000)}}});
+    var COLS=['name','phone','need','src','st','amt','note','added','won','paid'],HEAD=['Name','Phone','Need','Found you','Status','Amount','Notes','Added','Booked on','Paid on'];
+    function csv(){return [HEAD].concat(jobs.map(function(j){return COLS.map(function(k){return j[k]==null?'':j[k]})})).map(function(r){return r.map(function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\n')}
+    // Back up: on a phone, open the share sheet so they can save the file to Drive, iCloud, Files or email. Otherwise download it.
+    function backup(){var name='my-jobs-'+today()+'.csv',done=function(){try{localStorage.setItem(KEY+'-bk',String(Date.now()))}catch(e){}draw()};
+      try{var f=new File([csv()],name,{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'My jobs list'}).then(done,function(){});return}}catch(e){}
+      var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv());a.download=name;document.body.appendChild(a);a.click();a.remove();done()}
+    sec.querySelector('.jCsv').addEventListener('click',backup);sec.querySelector('.jBkGo').addEventListener('click',backup);
+    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+    sec.querySelector('.jMail').addEventListener('click',function(){var body=jobs.map(function(j){return [j.name,j.phone,j.need,j.src,j.st,j.amt?money(j.amt):'',j.note,j.added].filter(Boolean).join(' | ')}).join('\n');
+      location.href='mailto:?subject='+encodeURIComponent('My jobs list backup '+today())+'&body='+encodeURIComponent('Save this email. To restore, use the spreadsheet backup.\n\n'+body)});
+    sec.querySelector('.jRestore input').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){
+      var rows=[],cur=[],v='',q=false,t=r.result;for(var n=0;n<t.length;n++){var c=t[n];if(q){if(c==='"'){if(t[n+1]==='"'){v+='"';n++}else q=false}else v+=c}else if(c==='"')q=true;else if(c===','){cur.push(v);v=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[n+1]==='\n')n++;cur.push(v);rows.push(cur);cur=[];v=''}else v+=c}
+      if(v||cur.length){cur.push(v);rows.push(cur)}
+      var got=rows.slice(1).filter(function(r){return r[0]}).map(function(r){var j={};COLS.forEach(function(k,i){j[k]=r[i]||''});j.amt=parseFloat(j.amt)||0;return j});
+      if(got.length){jobs=got;save();draw();e.target.parentNode.firstChild.textContent='Restored '+got.length+' people. '}};r.readAsText(f)});
+    load();draw();
+  }
   // ---- Facebook cover banner: made from their business name, trade and town, ready to save and upload.
   function coverBanner(D){
     var h=[].slice.call(document.querySelectorAll('.step h3')).filter(function(x){return /Facebook business page/i.test(x.textContent)})[0];
@@ -585,15 +690,15 @@ footer .conf{color:var(--rose);font-weight:700}
     function txt(o,s,y,size,weight,color,maxW){var x=o.x,n=size;do{x.font=weight+' '+n+'px '+F}while(x.measureText(s).width>(maxW||o.W*0.86)&&--n>8);x.fillStyle=color;x.fillText(s,o.W/2,y);return n}
     function wrap(o,s,y,size,weight,color,maxW,lh){var x=o.x;x.font=weight+' '+size+'px '+F;var words=String(s).split(' '),lines=[],cur='';words.forEach(function(w){var t=cur?cur+' '+w:w;if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);x.fillStyle=color;lines.forEach(function(l,i){x.fillText(l,o.W/2,y+i*size*(lh||1.25))});return y+lines.length*size*(lh||1.25)}
     function pill(o,s,cy,size){var x=o.x;x.font='800 '+size+'px '+F;var w=x.measureText(s).width+size*1.6,h=size*1.7,px=o.W/2-w/2,py=cy-h/2,r=h/2;x.fillStyle=o.th[3];x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.fill();x.fillStyle=o.th[1];x.fillText(s,o.W/2,cy+size*0.05)}
-    function hangerDraw(proof){var o=cv(1275,3300),u=12.75,x=o.x,w='#fff',s=o.th[3];
+    function hangerDraw(proof,hi,fine,key){hi=hi||'HI NEIGHBOR!';fine=fine||'This street only. Ends: ________';key=key||'NEIGHBOR';var o=cv(1275,3300),u=12.75,x=o.x,w='#fff',s=o.th[3];
         x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=6;x.beginPath();x.arc(o.W/2,330,190,0,7);x.stroke();
-        txt(o,'HI NEIGHBOR!',820,6.5*u,'800',s);
+        txt(o,hi,820,6.5*u,'800',s,o.W*0.9);
         var y=990;HEAD.split('|').forEach(function(l){y=wrap(o,l,y,11*u,'800',w,o.W*0.9,1.08)});
         y=wrap(o,proof,y+30,4.6*u,'600','rgba(255,255,255,.92)',o.W*0.86);
         var bx=70,by=y+50,bw=o.W-140,bh=560;rr(x,bx,by,bw,bh,40);x.fillStyle=s;x.fill();
         txt(o,'$20 OFF',by+160,20*u,'800',o.th[1],bw*0.86);txt(o,'YOUR FIRST VISIT',by+320,5.4*u,'800',o.th[1],bw*0.86);
-        x.font='700 '+(3.6*u)+'px '+F;x.fillStyle=o.th[1];x.fillText('This street only. Ends: ________',o.W/2,by+460);
-        y=by+bh+100;txt(o,'TEXT "NEIGHBOR" TO CLAIM IT',y,5.2*u,'800',w);pill(o,T.phone,y+215,9.5*u);
+        x.font='700 '+(3.6*u)+'px '+F;x.fillStyle=o.th[1];x.fillText(fine,o.W/2,by+460);
+        y=by+bh+100;txt(o,'TEXT "'+key+'" TO CLAIM IT',y,5.2*u,'800',w,o.W*0.92);pill(o,T.phone,y+215,9.5*u);
         txt(o,T.name,y+440,6.5*u,'800',w);txt(o,T.line,y+540,3.4*u,'700',s);if(T.first)txt(o,'Ask for '+T.first,y+640,4*u,'700',w);
         txt(o,'Serving '+T.area,o.H-110,3*u,'600','rgba(255,255,255,.85)');return o.c}
     function sheet(W,H,kick,head,sub,foot){var o=cv(W,H),u=W/100;
@@ -606,6 +711,8 @@ footer .conf{color:var(--rose);font-weight:700}
       // 4.25 x 11 in door hanger at 300 dpi. Top 2.5 in left plain for the hole the print shop cuts.
       hangerCold:{file:'door-hanger-cold.png',size:'cold door hanger (no job nearby yet)',draw:function(){return hangerDraw('Based right here in '+T.town+'. Taking new homes on your street this week.')}},
       hanger:{file:'door-hanger.png',size:'4.25 x 11 in door hanger',draw:function(){return hangerDraw('We just finished a job on your street. Ask your neighbor how it went.')}},
+      // Welcome hanger for homes that just sold (Zillow Hit List Play).
+      welcome:{file:'welcome-hanger.png',size:'4.25 x 11 in welcome door hanger',draw:function(){return hangerDraw('New to the street? We\'re the local pros your neighbors already use. Here\'s a welcome gift.','WELCOME HOME!','New neighbors only. Ends: ________','WELCOME')}},
       // 8.5 x 11 in plain paper, 2 flyers per sheet, black ink only so any printer works.
       rubber:{file:'rubber-band-flyers.png',size:'8.5 x 11 in sheet (2 flyers, black and white)',draw:function(){var c=document.createElement('canvas');c.width=2550;c.height=3300;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,2550,3300);x.textAlign='center';x.textBaseline='middle';
         var o={c:c,x:x,W:2550,H:3300},k='#000';
@@ -701,6 +808,12 @@ footer .conf{color:var(--rose);font-weight:700}
       ['The New Neighbor Play','Be the first business a new homeowner hears from.',
         '<p>People who just bought a home hire more help in their first 90 days than at any other time, and they don\'t have a go-to yet. Be first.</p><ol><li>Open Zillow or Redfin, search '+town+' and filter to <b>Recently sold</b> in the last 30 days.</li><li>Write down 10 addresses close to where you already work.</li><li>Print welcome postcards from the template below. On the back, hand-write the note below, the address, and add a postcard stamp.</li><li><b>Mail it with a stamp.</b> Never drop anything in a mailbox yourself. It\'s against federal law, and a stamped card gets read anyway.</li><li>Do 10 every week. It takes 15 minutes.</li></ol>'+
         say('Hand-write on the back','Welcome to the neighborhood! I\'m '+first+' and I live right here in '+town+'. If you need '+need+' while you settle in, text me and I\'ll take $20 off your first visit.')+tplBox('postcard')+PRINT],
+      ['The Zillow Hit List Play','20 minutes a week finds the homes that need you right now.',
+        '<p>Every home for sale, for rent or just sold in your area is a job waiting to happen. Zillow shows you all of them on one map, for free. You never message anyone through Zillow. You use it as your list, then reach the right person the right way.</p><ol><li>Open the Zillow app, search '+town+' and zoom the map to the streets you already work.</li><li><b>For sale:</b> tap a listing, scroll to the listing agent\'s name and number. Newest listings first. Those homes need '+need+' before photos and showings.</li><li><b>For rent:</b> switch the filter to Rentals. The place is empty between tenants. Note the landlord or property manager on the listing.</li><li><b>Recently sold:</b> switch to Sold, last 30 days. A new family is moving in and has no go-to pro yet.</li><li>Write 5 of each in your phone notes. Then work the list with the words below, one person at a time.</li></ol>'+
+        say('Call or email a listing agent','Hi! I\'m '+first+' with '+biz+' here in '+town+'. I saw your new listing on [street]. If it needs '+need+' before photos or showings, I can get there this week and work around your deadline. Want my number to keep on file?')+
+        say('Call a landlord or property manager','Hi! I\'m '+first+' with '+biz+' here in '+town+'. I saw your rental on [street] is open. Every empty day costs you rent, so if you need '+need+' to get it ready, I can be there this week. Can I send you a price?')+
+        '<p><b>Just sold:</b> wait until you see a moving truck or cars in the driveway, then hang the welcome hanger below on the front door handle. Never put it in or on the mailbox.</p>'+
+        '<p class="tip">Keep it one person at a time, by hand. No mass texts, and never use Zillow\'s contact button to pitch. That reaches the agent as a fake buyer lead and burns the bridge.</p>'+tplBox('welcome')+PRINT],
       ['The Community Board Play','Get your number in front of every shopper in town, for free.',
         '<p>Most grocery stores, coffee shops, laundromats, hardware stores and libraries have a community board. A flyer with tear-off tabs works for weeks.</p><ol><li>Print 10 tear-off flyers from the template below.</li><li>Go when it\'s slow, mid-morning on a weekday. Ask for the manager.</li><li>Ask with the words below. Most say yes.</li><li>Tear off 2 tabs yourself before you leave. A flyer with tabs missing looks popular.</li><li>Check back every 2 weeks. Replace it when the tabs are gone.</li></ol>'+
         say('Ask the manager','Hi! I\'m '+first+', and I run '+biz+' here in '+town+'. Could I put a flyer on your community board? I\'ll keep it neat and swap it out every couple of weeks.')+
