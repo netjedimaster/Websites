@@ -576,7 +576,7 @@ footer .conf{color:var(--rose);font-weight:700}
     var first=esc(D.first),biz=esc(D.biz),town=esc(D.town),need=NEED[D.trade]||'help';
     var PARTNERS={electrical:'plumbers, HVAC techs and handymen',plumbing:'electricians, HVAC techs and handymen',hvac:'electricians, plumbers and handymen',roofing:'gutter cleaners, painters and pressure washers',junk:'cleaners, movers and realtors',cleaning:'junk removal crews, carpet cleaners and movers',decks:'pressure washers, painters and landscapers',lawn:'pressure washers, gutter cleaners and pool techs','pressure-washing':'lawn crews, painters and window cleaners',handyman:'cleaners, painters and junk removal crews',moving:'cleaners, junk removal crews and realtors',painting:'pressure washers, handymen and flooring installers',flooring:'painters, cleaners and handymen',pest:'lawn crews, pool techs and cleaners',pool:'lawn crews, pest control and pressure washers'};
     var partners=PARTNERS[D.trade]||'other local trades your customers also hire';
-    var THEMES=[['Navy','#173663','#2f4a86','#ffd3e2'],['Black','#121212','#2b2b2b','#f5c542'],['Green','#0f4d3a','#1f7a5a','#d9f99d'],['Rose','#8a1f47','#c83266','#ffe4ee']];
+    var THEMES=[['Navy','#173663','#2f4a86','#ffd3e2'],['Black','#121212','#2b2b2b','#f5c542'],['Green','#0f4d3a','#1f7a5a','#d9f99d'],['Rose','#8a1f47','#c83266','#ffe4ee'],['Black and white','#000000','#000000','#ffffff']];
     var theme=0;
     var F='"Plus Jakarta Sans",Manrope,system-ui,sans-serif';
     function say(lbl,txt){return '<div class="say"><span class="lbl">'+lbl+'</span><p>'+txt+'</p><button class="copy" type="button">Copy</button></div>'}
@@ -737,7 +737,7 @@ footer .conf{color:var(--rose);font-weight:700}
         '<p>Every parking lot, stoplight and driveway becomes an ad. A pair of magnets costs less than one small job.</p><ol><li>Order 2 magnets from the template below, one for each front door.</li><li>Wash and dry the door first, then press the magnet flat.</li><li>Take them off before a car wash, and once a week wipe under them so the paint stays clean.</li></ol>'+tplBox('magnet')+PRINT]
     ];
     var sec=document.createElement('section');sec.className='card bonus';
-    sec.innerHTML='<div class="eyebrow">Bonus: The Secret Vault Plays</div><h2>'+plays.length+' plays we only show our Kickstart community</h2><p>Keep these between us. Do them any time, as often as you like. Each one has the exact steps and the words to say, and every one comes with a print-ready template with your name, what you do and your number already on it.</p>'+
+    sec.innerHTML='<div class="eyebrow">Bonus: The Secret Vault Plays</div><h2>'+plays.length+' plays we only show our Kickstart community</h2><p>Keep these between us. Do them any time, as often as you like. Each one has the exact steps and the words to say, and every one comes with a print-ready template with your name, what you do and your number already on it. Pick a color first. Tight on budget? Pick Black and white and print it on any home or library printer.</p>'+
       '<div class="cbSw bpSw" role="group" aria-label="Template color" style="display:flex;gap:8px;flex-wrap:wrap"></div>'+
       plays.map(function(p,i){return '<details class="step acc"'+(i===0?' open':'')+'><summary><h3>'+p[0]+'<small class="hook">'+p[1]+'</small></h3><span class="chev">›</span></summary><div class="accbody">'+p[2]+'</div></details>'}).join('');
     anchor.parentNode.insertBefore(sec,anchor.nextSibling);
@@ -745,7 +745,9 @@ footer .conf{color:var(--rose);font-weight:700}
     THEMES.forEach(function(th,i){var b=document.createElement('button');b.type='button';b.textContent=th[0];
       b.style.cssText='border:2px solid '+th[1]+';background:'+th[1]+';color:#fff;border-radius:999px;padding:6px 14px;font:700 14px var(--body,sans-serif);cursor:pointer';
       b.addEventListener('click',function(){theme=i;sec.querySelectorAll('.tpl').forEach(function(el){if(!el.querySelector('img').hidden)make(el)})});sw.appendChild(b);});
-    function make(el){var c=TPL[el.getAttribute('data-t')].draw(),u=c.toDataURL('image/png'),img=el.querySelector('img'),a=el.querySelector('.dl');img.src=u;img.hidden=false;a.href=u;a.hidden=false;}
+    // Black and white: draw on a black theme, then flip it so the page is white and the text is black. Saves ink on any printer.
+    function ink(c){var x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height),p=d.data;for(var n=0;n<p.length;n+=4){p[n]=255-p[n];p[n+1]=255-p[n+1];p[n+2]=255-p[n+2]}x.putImageData(d,0,0)}
+    function make(el){var k=el.getAttribute('data-t'),c=TPL[k].draw();if(THEMES[theme][0]==='Black and white'&&k!=='rubber')ink(c);var u=c.toDataURL('image/png'),img=el.querySelector('img'),a=el.querySelector('.dl');img.src=u;img.hidden=false;a.href=u;a.hidden=false;}
     sec.querySelectorAll('.tpl .mk').forEach(function(b){b.addEventListener('click',function(){var el=b.parentNode;var go=function(){make(el)};if(document.fonts&&document.fonts.load)document.fonts.load('800 60px "Plus Jakarta Sans"').then(go,go);else go();})});
   }
 </script>
