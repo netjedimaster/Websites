@@ -33,7 +33,8 @@ async function handler(req, res) {
     name: cd.name || buyerFirst(slug) || '', first_name: (cd.name || '').trim().split(' ')[0] || buyerFirst(slug) || 'there', email: cd.email || '', phone: cd.phone || '',
     amount: (s.amount_total || 0) / 100,
     plan_url: `${site}/p/${slug}?k=${key}`, upgrade_url: `${site}/u/${slug}?k=${key}`,
-    tag: setup ? 'na-setup-paid' : offer === 'monthly' ? 'na-monthly' : 'booked-solid-buyer', stripe_session: s.id,
+    source: (s.metadata && s.metadata.source) || '', biz: (s.metadata && s.metadata.biz) || '', trade: (s.metadata && s.metadata.trade) || '', town: (s.metadata && s.metadata.town) || '',
+    tag: s.metadata && s.metadata.source === 'kickstart' && offer === 'plan' ? 'kickstart-buyer' : setup ? 'na-setup-paid' : offer === 'monthly' ? 'na-monthly' : 'booked-solid-buyer', stripe_session: s.id,
   };
   if (process.env.GHL_WEBHOOK_URL) {
     const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
