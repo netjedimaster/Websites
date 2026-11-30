@@ -1,14 +1,27 @@
 // GET /api/checkout?b=<person-link>          ->  $97 Booked Solid Plan checkout. After paying: upgrade offer.
-// GET /api/checkout?b=<person-link>&o=setup  ->  $400 Neighborhood Authority setup. After paying: onboarding call calendar.
+// GET /api/checkout?b=<person-link>&o=setup  ->  Neighborhood Authority setup for a $97 buyer: $300 ($397 minus the $97)
+//                                               within 14 days of buying the plan (30 days for plans bought before Dec 1 2026), else $397.
 // GET /api/checkout?b=<person-link>&o=monthly ->  $297 a month subscription. Phyllena texts this link on launch day.
+// Direct links for owners who skip the $97 plan (Phyllena sends these after the sales call, no person-link needed):
+// GET /api/checkout?o=na          ->  $397 Neighborhood Authority setup     GET /api/checkout?o=na-monthly ->  $297 a month
+// GET /api/checkout?o=wt          ->  $697 Whole Town setup                 GET /api/checkout?o=wt-monthly ->  $497 a month
 // No payment_method_types are set, so every method turned on in the Stripe dashboard shows (card, Apple Pay, Cash App, Afterpay...).
 const { planKey, siteUrl, SLUG_RE, buyerFirst } = require('./_plan');
 const STRIPE = process.env.STRIPE_API_BASE || 'https://api.stripe.com';
+
+const DIRECT = {
+  'na': { cents: 39700, tier: 'na', offer: 'na-setup', name: 'Neighborhood Authority setup', desc: 'Website with instant price and booking, business texting number, door hangers and cards. $297 a month starts the day you launch.' },
+  'na-monthly': { cents: 29700, tier: 'na', offer: 'na-monthly', name: 'Neighborhood Authority monthly', monthly: true },
+  'wt': { cents: 69700, tier: 'wt', offer: 'wt-setup', name: 'Whole Town setup', desc: 'Website, business texting number, Google profile and listings, door hangers and cards. $497 a month starts the day you launch.' },
+  'wt-monthly': { cents: 49700, tier: 'wt', offer: 'wt-monthly', name: 'Whole Town monthly', monthly: true },
+};
 
 module.exports = async (req, res) => {
   const slug = String((req.query && req.query.b) || '').toLowerCase();
   const site = siteUrl(req);
   const back = (msg) => { res.statusCode = 400; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end(msg + ' Text Phyllena at (704) 741-3167 and she will send a fresh link.'); };
+  const direct = DIRECT[String((req.query && req.query.o) || '')];
+  if (direct) return directCheckout(direct);
   if (!SLUG_RE.test(slug)) return back('This checkout link is missing your name code.');
   try {
     // Only people with a page can check out.
@@ -41,7 +54,7 @@ module.exports = async (req, res) => {
       f.set('line_items[0][price]', process.env.STRIPE_PRICE_ID);
     } else {
       f.set('line_items[0][price_data][currency]', 'usd');
-      f.set('line_items[0][price_data][unit_amount]', setup ? '40000' : '9700');
+      f.set('line_items[0][price_data][unit_amount]', setup ? String(await setupCents(slug)) : '9700');
       f.set('line_items[0][price_data][product_data][name]', setup ? 'Neighborhood Authority setup' : '7-Day Booked Solid Plan');
       if (setup) f.set('line_items[0][price_data][product_data][description]', 'Website with instant price and booking, business texting number, door hangers. $297 a month starts the day you launch.');
     }
@@ -65,6 +78,41 @@ module.exports = async (req, res) => {
     }
     return go(f);
   } catch (e) { console.error(e); back('Checkout is not working right now.'); }
+
+  // Direct sale after a call: setup as a one-time payment, or the monthly plan as a subscription.
+  function directCheckout(d) {
+    const f = new URLSearchParams();
+    f.set('mode', d.monthly ? 'subscription' : 'payment');
+    f.set('line_items[0][price_data][currency]', 'usd');
+    f.set('line_items[0][price_data][unit_amount]', String(d.cents));
+    if (d.monthly) f.set('line_items[0][price_data][recurring][interval]', 'month');
+    f.set('line_items[0][price_data][product_data][name]', d.name);
+    if (d.desc) f.set('line_items[0][price_data][product_data][description]', d.desc);
+    f.set('line_items[0][quantity]', '1');
+    f.set('metadata[offer]', d.offer);
+    if (d.monthly) f.set('subscription_data[metadata][offer]', d.offer);
+    else { f.set('payment_intent_data[metadata][offer]', d.offer); f.set('customer_creation', 'always'); }
+    f.set('phone_number_collection[enabled]', 'true');
+    f.set('custom_text[submit][message]', d.monthly
+      ? `$${d.cents / 100} a month, month to month. Cancel anytime. By paying, you agree to get texts and emails from Phyllena Management about your account. Reply STOP to opt out.`
+      : 'By paying, you agree to get texts and emails from Phyllena Management about your setup. Message and data rates may apply. Reply STOP to opt out.');
+    f.set('success_url', d.monthly ? `${site}/welcome/live.html?t=${d.tier}` : `${site}/welcome/?t=${d.tier}`);
+    f.set('cancel_url', d.monthly ? `${site}/welcome/live.html?t=${d.tier}&c=1` : 'https://phyllenamanagement.com/');
+    return go(f);
+  }
+
+  // $300 within the credit window after buying the $97 plan, otherwise the full $397. If Stripe can't be checked, the buyer gets the credit.
+  async function setupCents(s) {
+    try {
+      const q = encodeURIComponent(`metadata['slug']:'${s}' AND metadata['offer']:'plan' AND status:'succeeded'`);
+      const r = await fetch(`${STRIPE}/v1/payment_intents/search?query=${q}&limit=10`, { headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` } });
+      const j = await r.json();
+      if (!r.ok || !Array.isArray(j.data) || !j.data.length) return 30000;
+      const bought = Math.min(...j.data.map(p => p.created)) * 1000;
+      const days = bought < Date.UTC(2026, 11, 1) ? 30 : 14;
+      return Date.now() - bought <= days * 86400000 ? 30000 : 39700;
+    } catch (e) { console.error(e); return 30000; }
+  }
 
   async function go(f) {
    try {
