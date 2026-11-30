@@ -113,6 +113,8 @@ details:first-of-type{border-top:0;padding-top:0}
 summary{cursor:pointer;font-weight:700;color:var(--navy)}
 details p{margin-top:6px;color:var(--muted);font-size:15px}
 .paid{border:2px solid var(--good)}
+.start{border-color:var(--navy)}.start ol{padding-left:20px;display:grid;gap:8px}
+body.isPaid .wrap>section:not(.paid),body.isPaid .hero{display:none}
 .ok{justify-self:start;background:var(--good-soft);color:var(--good);font-weight:700;border-radius:99px;padding:4px 12px;font-size:14px}
 footer{font-size:12.5px;color:var(--muted);padding:4px;text-align:center}
 footer a{color:inherit}
@@ -126,6 +128,20 @@ footer a{color:inherit}
   <h2>You're in<span id="nm"></span>. Your plan is being built.</h2>
   <p>We're looking up your town right now: the neighbor groups where people ask for help, the realtors and property managers who need your work, and the going prices. Your private plan link comes by text within 1 business day.</p>
   <p>Keep your phone close. Questions? Text Phyllena at <a href="sms:+17047413167">(704) 741-3167</a>.</p>
+</section>
+<section class="paid start" id="startNow" hidden>
+  <span class="eyebrow">Start today, while we build it</span>
+  <h2>Two moves that work for every trade. 15 minutes.</h2>
+  <p>Most people hire the first business that answers them. These two make sure that's you, starting tonight.</p>
+  <ol>
+    <li><b>Change your voicemail.</b> Open your Phone app, tap <b>Voicemail</b>, then <b>Greeting</b> (on Android, press and hold 1). Record this, slow and friendly:</li>
+  </ol>
+  <div class="say"><span class="lbl">Your voicemail</span><p>Hi, you've reached [your name]. I'm on a job right now. Text me what you need and I'll get back to you within the hour.</p><button class="cp" type="button">Copy</button></div>
+  <ol start="2">
+    <li><b>Save a one-tap "busy" text.</b> iPhone: Settings, Apps, Phone, <b>Respond with Text</b>, and paste it in the first line. Samsung: Phone app, 3 dots, Settings, <b>Quick decline messages</b>. Next time you can't pick up, tap Message and they get this in a second:</li>
+  </ol>
+  <div class="say"><span class="lbl">Your busy text</span><p>On a job right now. Text me what you need and I'll get back to you within the hour.</p><button class="cp" type="button">Copy</button></div>
+  <p><b>Then answer every call and text within the hour this week.</b> Your full 7-day plan picks up right here. You'll also get a short reminder each morning so you never fall behind.</p>
 </section>
 
 <div class="hero" id="top">
@@ -264,7 +280,7 @@ footer a{color:inherit}
     <li>Every contact already looked up. You never search.</li>
     <li>A price calculator so every job pays you</li>
     <li>My Jobs Tracker: every lead, quote and paid job on your phone, and which play made you the most money</li>
-    <li>A daily check-in from Phyllena so you never get stuck</li>
+    <li>Daily reminders for all 7 days, so you never fall behind</li>
   </ul>
 </section>
 
@@ -288,7 +304,7 @@ footer a{color:inherit}
     <li><span>The Secret Vault: 17 plays we don't show here</span><s>$497</s></li>
     <li><span>18 print-ready templates with your name and number</span><s>$297</s></li>
     <li><span>My Jobs Tracker: know which move made you money, no monthly fee</span><s>$197</s></li>
-    <li><span>A daily check-in from Phyllena for 7 days</span><s>$97</s></li>
+    <li><span>Daily reminders for all 7 days</span><s>$97</s></li>
     <li class="tot"><span>Total value</span><s>$1,978</s></li>
   </ul>
   <div class="today"><span>Today</span><b>$97</b></div>
@@ -328,7 +344,7 @@ footer a{color:inherit}
   </form>
   <p class="fine">Secure checkout. Card, debit, Apple Pay, Google Pay, Cash App and more. Not a subscription.</p>
   <div class="guar"><b>30-day guarantee</b><p>Do all 7 days. No new call or message in 30 days? You get your $97 back.</p></div>
-  <div class="next"><b>Want us to do it all for you instead?</b><p>Upgrade within 14 days and your $97 comes off the setup of our done-for-you service. We take one business per trade in each town, so Kickstart owners get first shot at their spot.</p></div>
+  <div class="next"><b>Want us to do it all for you instead?</b><p>Upgrade within 14 days and your $97 comes off the setup of our done-for-you service. We take one business per trade in each ZIP code, so Kickstart owners get first shot at their spot.</p></div>
 </section>
 
 <section>
@@ -350,6 +366,8 @@ footer a{color:inherit}
     var n=(q.get('n')||'').replace(/[^A-Za-z' -]/g,'').slice(0,40);
     if(n)document.getElementById('nm').textContent=', '+n;
     document.getElementById('paid').hidden=false;
+    document.getElementById('startNow').hidden=false;document.body.classList.add('isPaid');
+    [].forEach.call(document.querySelectorAll('#startNow .cp'),function(b){b.addEventListener('click',function(){var t=b.parentNode.querySelector('p').innerText;var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,done);else done()})});
   }
   var f=document.getElementById('f'),err=document.getElementById('err');
   if(q.get('missing')==='1')err.classList.add('on');
