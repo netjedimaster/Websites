@@ -227,7 +227,7 @@ footer .conf{color:var(--rose);font-weight:700}
   function load(src,ok){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){fail('The link may have a typo.')};document.head.appendChild(s);}
   var base=(document.currentScript&&document.currentScript.src)?'':'';
   var KQ=(new URLSearchParams(location.search).get('k')||'').toLowerCase().replace(/[^a-f0-9]/g,'');
-  if(PAGE==='plan'&&!KQ){fail('This link is missing its private code. Use the link from your receipt text or email.');return;}
+  if(PAGE==='plan'&&!KQ&&!/^sample-/.test(SLUG)){fail('This link is missing its private code. Use the link from your receipt text or email.');return;}
   load('/api/data?b='+encodeURIComponent(SLUG)+'&page='+PAGE+(PAGE==='plan'?'&k='+KQ:''),function(){
     if(window.PLAN_DENIED){fail('This link\'s private code doesn\'t match. Use the link from your receipt text or email.');return;}
     if(window.PLAN_PENDING){pending();return;}
