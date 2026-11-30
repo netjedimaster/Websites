@@ -75,6 +75,13 @@ section{background:var(--bg);border-radius:22px;box-shadow:var(--shadow);padding
 .creds span{background:var(--soft);border-radius:12px;padding:10px;display:grid;gap:2px;font-size:12px;color:var(--muted);line-height:1.3;text-align:center}
 .creds b{font-family:var(--display);color:var(--rose);font-size:19px}
 .buy{border:2px solid var(--rose)}
+.stack ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.stack li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.stack li s{color:var(--muted);font-family:var(--display);font-weight:700;white-space:nowrap}
+.stack li.tot{border-bottom:0;font-weight:800;font-family:var(--display);color:var(--ink)}
+.stack .today{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:14px 18px;font-family:var(--display);font-weight:800;font-size:18px}
+.stack .today b{font-size:32px;color:#ffd3e2}
+
 .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .price b{font-family:var(--display);font-size:40px;color:var(--navy);line-height:1}
 .price span{color:var(--muted);font-size:15px}
@@ -192,7 +199,7 @@ footer a{color:inherit}
 <section class="vault">
   <span class="eyebrow">Bonus: The Secret Vault Plays</span>
   <h2>15 plays so powerful we don't show them here.</h2>
-  <p>The plays most owners never think of. Offline, cheap, and they get the phone ringing. We only open the vault for our Kickstart community, inside your plan, with the exact steps, the words to say and <b>9 print-ready templates</b> with your name and number already on them.</p>
+  <p>The plays most owners never think of. Offline, cheap, and they get the phone ringing. We only open the vault for our Kickstart community, inside your plan, with the exact steps, the words to say and <b>16 print-ready templates</b> with your name and number already on them.</p>
   <div class="lock" aria-label="15 locked plays">
     <div class="row"><span class="ic" aria-hidden="true">🔒</span><span class="blur" aria-hidden="true">The ▇▇▇▇▇▇ Play</span></div>
     <div class="row"><span class="ic" aria-hidden="true">🔒</span><span class="blur" aria-hidden="true">The ▇▇▇▇ ▇▇▇▇▇ Play</span></div>
@@ -228,7 +235,7 @@ footer a{color:inherit}
     <li>Tap-by-tap phone steps: which app, which button</li>
     <li>Word-for-word scripts for every text, post, listing, email and door hanger. Just copy and paste.</li>
     <li><b>Bonus:</b> a Facebook + Nextdoor banner set made for your business: your name, what you do, your area and your number. Sized exactly right for each, so nothing gets cut off. Pick a color, save, upload.</li>
-    <li><b>Bonus:</b> The Secret Vault Plays. 15 offline plays we only show our Kickstart community, with 9 print-ready templates made with your name and number.</li>
+    <li><b>Bonus:</b> The Secret Vault Plays. 15 offline plays we only show our Kickstart community, with 16 print-ready templates made with your name and number.</li>
     <li>Every contact already looked up. You never search.</li>
     <li>A price calculator so every job pays you</li>
     <li>A daily check-in from Phyllena so you never get stuck</li>
@@ -242,6 +249,23 @@ footer a{color:inherit}
     <p>I co-own a brand that's done over $1 million in sales, and it runs on the same moves in this plan. Now I help one-person service businesses get booked by their own neighbors.</p></div>
   </div>
   <div class="creds"><span><b>$1M+</b>in brand sales</span><span><b>MBA</b>in marketing</span><span><b>13 yrs</b>managing projects</span></div>
+</section>
+
+<section class="stack">
+  <span class="eyebrow">Everything you get</span>
+  <h2>Here's what it's worth.</h2>
+  <ul>
+    <li><span>Your town researched for you: groups, prices, realtors, property managers</span><s>$297</s></li>
+    <li><span>Your private 7-day plan, built for your business and your town</span><s>$197</s></li>
+    <li><span>The 21-move domination playbook, word for word</span><s>$297</s></li>
+    <li><span>Facebook + Nextdoor banner set, sized right</span><s>$99</s></li>
+    <li><span>The Secret Vault: 15 plays we don't show here</span><s>$197</s></li>
+    <li><span>16 print-ready templates with your name and number</span><s>$297</s></li>
+    <li><span>A daily check-in from Phyllena for 7 days</span><s>$97</s></li>
+    <li class="tot"><span>Total value</span><s>$1,481</s></li>
+  </ul>
+  <div class="today"><span>Today</span><b>$97</b></div>
+  <p class="punch">One booked job pays for it.</p>
 </section>
 
 <section class="buy" id="buy">
