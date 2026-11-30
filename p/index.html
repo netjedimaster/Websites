@@ -251,7 +251,7 @@ footer .conf{color:var(--rose);font-weight:700}
     app.innerHTML=fill(T.body,D);
     var hd=document.querySelector('header');if(hd)hd.innerHTML=fill(hd.innerHTML,D);
     var hooks={};for(var hk in T.hooks)hooks[hk]=fill(T.hooks[hk],D);
-    if(PAGE==='plan'){core(D,T);accordion();addHooks(hooks);keepCopy(D);}
+    if(PAGE==='plan'){core(D,T);try{coverBanner(D)}catch(e){if(window.console)console.warn(e)}accordion();addHooks(hooks);keepCopy(D);}
     else{if(T.init)T.init({B:D,v:v,money:money,fmt:fmt,$:$});copyButtons();if(PAGE==='score')countUp();}
   }
 
@@ -350,9 +350,11 @@ footer .conf{color:var(--rose);font-weight:700}
     function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
     document.querySelectorAll('article.day').forEach(function(day){
       var steps=[].slice.call(day.querySelectorAll(':scope > .step'));
+      var n=0;
       steps.forEach(function(step,i){
         var h=step.querySelector(':scope > h3');if(!h)return;
-        var id=day.getAttribute('data-day')+'-'+i;
+        // Steps added on the page (cover banner, launch kit) keep their own key, so it keeps its own key and never shifts the others.
+        var id=day.getAttribute('data-day')+'-'+(step.getAttribute('data-x')||n++);
         var d=document.createElement('details');d.className='step acc';d.setAttribute('data-k',id);
         var sm=document.createElement('summary');
         var t=document.createElement('span');t.className='tick';t.textContent='✓';
@@ -381,7 +383,7 @@ footer .conf{color:var(--rose);font-weight:700}
   // ---- 5. The short "why this step matters" line under each step title
   function addHooks(H){
     document.querySelectorAll('article.day').forEach(function(a){var d=a.getAttribute('data-day');
-      a.querySelectorAll('.acc').forEach(function(x,i){var t=H[d+'-'+i];if(!t)return;var h=x.querySelector('summary h3');
+      a.querySelectorAll('.acc').forEach(function(x){var k=x.getAttribute('data-k');var t=H[k]||{cb:'Your page looks like a real business before anyone reads a word.',lk:'Your first customers already know you. Launch day is when they find out.',gi:'Introduce yourself like a neighbor, not an ad. That\'s the post people answer.',gm:'10 minutes a day in your groups finds jobs nobody else answered.',rb:'The dentist trick: the next visit is booked before you walk out the door.'}[k.split('-')[1]]||'';if(!t)return;var h=x.querySelector('summary h3');
         var s=document.createElement('small');s.className='hook';s.textContent=t;h.appendChild(s);});});
   }
 
@@ -398,5 +400,162 @@ footer .conf{color:var(--rose);font-weight:700}
     $('pdfBtn').addEventListener('click',function(){openAll();setTimeout(function(){window.print()},50)});
   }
 })();
+
+  // ---- Facebook cover banner: made from their business name, trade and town, ready to save and upload.
+  function coverBanner(D){
+    var h=[].slice.call(document.querySelectorAll('.step h3')).filter(function(x){return /Facebook business page/i.test(x.textContent)})[0];
+    if(!h)return;
+    var LINES={junk:'Junk removal · Cleanouts · Hauling',cleaning:'Home cleaning · Deep cleans · Move-outs',decks:'Decks · Fences · Repairs',lawn:'Mowing · Edging · Yard cleanups','pressure-washing':'Driveways · Siding · Decks',handyman:'Repairs · Installs · Odd jobs',moving:'Local moves · Loading · Hauling',painting:'Interior · Exterior · Touch-ups',flooring:'Install · Repair · Refinish'};
+    var line=D.banner_line||LINES[D.trade]||'';
+    var name=D.biz_short||D.biz||'',area=D.area_and||D.town||'',phone=D.phone||'';
+    var THEMES=[['Navy','#173663','#2f4a86','#ffd3e2'],['Black','#121212','#2b2b2b','#f5c542'],['Green','#0f4d3a','#1f7a5a','#d9f99d'],['Rose','#8a1f47','#c83266','#ffe4ee']];
+    var box=document.createElement('div');box.className='step';box.setAttribute('data-x','cb');
+    box.innerHTML='<h3>2b. Your Facebook and Nextdoor covers, made for you</h3><p>Sized exactly right for each one, so nothing gets cut off on a phone or a computer. Use them as your cover photos. It tells every visitor who you are, what you do and where, in one look. Pick a color, then save it.</p>'+
+      '<div class="cbSw" role="group" aria-label="Banner color"></div><img class="cbImg" alt="Your Facebook cover banner" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block">'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="cbDl copy" download="facebook-cover.png" href="#" style="text-align:center;text-decoration:none">Save Facebook cover</a><a class="cbNd copy" download="nextdoor-cover.png" href="#" style="text-align:center;text-decoration:none">Save Nextdoor cover</a></div>'+
+      '<ol><li>Save both. On an iPhone, you can also press and hold the picture and tap <b>Save to Photos</b>. Keep the Nextdoor one for Day 5.</li><li>Open your Facebook page and tap <b>Edit</b> on the cover photo.</li><li>Tap <b>Upload photo</b>, pick your cover, and tap <b>Save</b>.</li></ol>';
+    h.parentNode.parentNode.insertBefore(box,h.parentNode.nextSibling);
+    try{launchKit(D,box)}catch(e){if(window.console)console.warn(e)}
+    try{groupIntro(D)}catch(e){if(window.console)console.warn(e)}
+    try{groupMine(D)}catch(e){if(window.console)console.warn(e)}
+    try{rebook(D)}catch(e){if(window.console)console.warn(e)}
+    // The page step used to say to use a photo for the cover. Point it at the banner instead.
+    [].slice.call(h.parentNode.querySelectorAll('li')).forEach(function(li){li.innerHTML=li.innerHTML.replace(/For the cover,[^.<]*\.?/,'For the cover, use the banner in the next step.')});
+    // Nextdoor page step: use the Nextdoor cover saved on Day 3.
+    [].slice.call(document.querySelectorAll('.step li')).forEach(function(li){if(/same name, bio, service area and photos as your Facebook page/.test(li.textContent))li.innerHTML+=' For the cover, use the Nextdoor cover you saved on Day 3.'});
+    var sw=box.querySelector('.cbSw');sw.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+    var img=box.querySelector('.cbImg'),dl=box.querySelector('.cbDl'),nd=box.querySelector('.cbNd');
+    THEMES.forEach(function(th,i){var b=document.createElement('button');b.type='button';b.textContent=th[0];
+      b.style.cssText='border:2px solid '+th[1]+';background:'+th[1]+';color:#fff;border-radius:999px;padding:6px 14px;font:700 14px var(--body,sans-serif);cursor:pointer';
+      b.addEventListener('click',function(){draw(i)});sw.appendChild(b);});
+    function fit(ctx,txt,font,max,size){do{ctx.font=font.replace('S',size+'px')}while(ctx.measureText(txt).width>max&&--size>20);return size}
+    // Facebook: 1640x924 (16:9, what computers show), with everything inside the middle 1280x624, which phones and the
+    // older 2.63:1 crop both keep. Nextdoor business page cover: 1156x650 (16:9), content in the middle 70%.
+    function draw(i){var u=paint(i,1640,924,1);img.src=u;dl.href=u;nd.href=paint(i,1156,650,0.68);}
+    function paint(i,W,H,S){
+      var th=THEMES[i],c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+      var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,th[1]);g.addColorStop(1,th[2]);x.fillStyle=g;x.fillRect(0,0,W,H);
+      x.globalAlpha=.08;x.fillStyle='#fff';x.beginPath();x.arc(W-160*S,120*S,300*S,0,7);x.fill();x.beginPath();x.arc(140*S,H-60*S,220*S,0,7);x.fill();x.globalAlpha=1;
+      x.textAlign='center';x.textBaseline='middle';var cx=W/2,F='"Plus Jakarta Sans",Manrope,system-ui,sans-serif';
+      x.fillStyle='#fff';fit(x,name,'800 S '+F,W*0.7,Math.round(120*S));x.fillText(name,cx,H/2-90*S);
+      x.fillStyle=th[3];fit(x,line,'700 S '+F,W*0.7,Math.round(52*S));x.fillText(line,cx,H/2+10*S);
+      x.fillStyle='rgba(255,255,255,.9)';fit(x,'Serving '+area,'600 S '+F,W*0.7,Math.round(40*S));x.fillText('Serving '+area,cx,H/2+80*S);
+      if(phone){x.font='800 '+Math.round(46*S)+'px '+F;var pw=x.measureText(phone).width+80*S;x.fillStyle=th[3];
+        var px=cx-pw/2,py=H/2+130*S,ph=76*S,r=38*S;x.beginPath();x.moveTo(px+r,py);x.arcTo(px+pw,py,px+pw,py+ph,r);x.arcTo(px+pw,py+ph,px,py+ph,r);x.arcTo(px,py+ph,px,py,r);x.arcTo(px,py,px+pw,py,r);x.fill();
+        x.fillStyle=th[1];x.fillText(phone,cx,py+ph/2+2);}
+      return c.toDataURL('image/png');
+    }
+    var go=function(){draw(0)};
+    if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('800 60px "Plus Jakarta Sans"'),document.fonts.load('700 40px "Plus Jakarta Sans"')]).then(go,go);else go();
+  }
+
+  // ---- Launch day kit: word-for-word texts to friends and family, and a reply for every kind of comment.
+  function launchKit(D,after){
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var NEED={junk:'junk hauled off',cleaning:'a home cleaned',decks:'deck work',lawn:'lawn care','pressure-washing':'anything pressure washed',handyman:'a handyman',moving:'help moving',painting:'painting done',flooring:'flooring work'};
+    var ASK={junk:'a photo of what you need gone',cleaning:'how many bedrooms and bathrooms',decks:'a photo of the deck',lawn:'your street and a photo of the yard','pressure-washing':'a photo of what needs washing',handyman:'a photo of the job',moving:'where you\'re moving from and to',painting:'a photo of the room or wall',flooring:'a photo of the floor and the size of the room'};
+    var biz=esc(D.biz),town=esc(D.town),need=NEED[D.trade]||'help with '+esc(D.trade||'a job'),ask=ASK[D.trade]||'a photo of the job';
+    function say(lbl,txt){return '<div class="say"><span class="lbl">'+lbl+'</span><p>'+txt+'</p><button class="copy" type="button">Copy</button></div>'}
+    var box=document.createElement('div');box.className='step';box.setAttribute('data-x','lk');
+    box.innerHTML='<h3>2c. Launch day: tell your people, then answer every note</h3>'+
+      '<p>Your first jobs usually come from people who already know you. Right after you post your page, send a personal text to the 10 to 20 people most likely to help: family, close friends, church, old coworkers. One at a time, with their name. A group text gets ignored. A personal one gets shared.</p>'+
+      say('Text to each friend (put their name in)','Hey [name]! I just launched '+biz+' and I\'m taking my first customers around '+town+'. Can you do me a quick favor? Like and share my page: [your page link]. And if you ever hear of anyone who needs '+need+', send them my way. It really means a lot.')+
+      '<p><b>Then answer every single comment and message for the next 2 days.</b> Every like, every "congrats," every share. Each reply keeps your post moving in your friends\' feeds, and people notice an owner who answers. Try to reply within the hour. Copy the one that fits:</p>'+
+      say('When someone says congrats','Thank you, [name]! That means a lot. If you or anyone you know ever needs '+need+', I\'ve got you.')+
+      say('When someone shares your post','Thank you for sharing, [name]! You\'re the best. Every share helps me reach more neighbors.')+
+      say('When someone tags a friend','Thanks for the tag, [name]! [Friend\'s name], I\'d love to help. Message me '+ask+' and I\'ll send you a price today.')+
+      say('When someone says they might need you','I\'d love to help! Send me a message with '+ask+' and your street, and I\'ll get you a price today.')+
+      say('When someone asks how much','Great question! Every job is a little different, so send me a message with '+ask+' and I\'ll get you an exact price today.')+
+      '<ol><li>Copy your page link: open your page, tap the <b>three dots</b>, then <b>Copy link</b>. Paste it where it says [your page link].</li><li>Send the friend text one person at a time.</li><li>Check your post and your messages every hour or two for the next 2 days, and answer everything.</li><li>When someone says they need you, move to messages and get their details. Don\'t price in the comments.</li></ol>';
+    after.parentNode.insertBefore(box,after.nextSibling);
+  }
+
+  // ---- First post in a town group: a neighbor intro, word for word, plus the rules that keep it from getting removed.
+  function groupIntro(D){
+    var h=[].slice.call(document.querySelectorAll('.step h3')).filter(function(x){return /Join your town groups/i.test(x.textContent)})[0];
+    if(!h)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var DOES={junk:'I haul away old furniture, clean out garages and clear out move-outs',cleaning:'I do regular cleans, deep cleans and move-in and move-out cleans',decks:'I repair, stain and build decks',lawn:'I mow, edge and clean up yards','pressure-washing':'I pressure wash driveways, siding and decks',handyman:'I take care of repairs, installs and all the little jobs on your list',moving:'I help with local moves, loading and hauling',painting:'I paint rooms, trim and exteriors',flooring:'I install and repair floors'};
+    var NEED={junk:'something hauled off',cleaning:'a cleaner',decks:'deck work',lawn:'lawn care','pressure-washing':'anything pressure washed',handyman:'a handyman',moving:'help moving',painting:'a painter',flooring:'flooring work'};
+    var first=esc(D.first),biz=esc(D.biz),town=esc(D.town),does=DOES[D.trade]||'I help homeowners around here',need=NEED[D.trade]||'a hand';
+    function say(lbl,txt){return '<div class="say"><span class="lbl">'+lbl+'</span><p>'+txt+'</p><button class="copy" type="button">Copy</button></div>'}
+    var box=document.createElement('div');box.className='step';box.setAttribute('data-x','gi');
+    box.innerHTML='<h3>2b. Your hello post in each group</h3>'+
+      '<p>Your first post is a hello from a neighbor, not an ad. Ads get scrolled past or removed. A real person saying hi gets comments, tags and messages.</p>'+
+      say('Your first group post','Hi neighbors! I\'m '+first+', and I live right here in '+town+'. I just started '+biz+'. '+does+'. I\'m looking for my first few customers here in '+town+', so if you or someone you know needs '+need+', I\'d love to help. Tags are always appreciated. Thank you for having me in the group!')+
+      '<ol><li>Only post in groups you marked <b>A</b>, and only on their business day. Never in <b>B</b> or <b>C</b> groups.</li>'+
+      '<li>Add <b>one real photo</b>: you next to your work, or your best before and after. No logo-only pictures. They look like ads.</li>'+
+      '<li><b>No link and no price</b> in the post. Links get posts hidden, and prices start arguments. Let people message you.</li>'+
+      '<li>One group a day, not all at once. If you post the same words in five groups in an hour, Facebook can flag it as spam. Change the first line a little each time.</li>'+
+      '<li>For the next 2 hours, <b>reply to every comment</b>. Use the replies from Day 3. When someone needs you, say "I\'ll message you!" and move to Messenger.</li>'+
+      '<li>Save the post in your <b>Notes</b> app with the date and group, so you know where you\'ve already said hi.</li></ol>'+
+      say('If someone asks "are you insured?" or "do you have reviews?"','Great question! I\'m just getting started here in '+town+', so I\'m building my reviews one happy neighbor at a time. Message me and I\'ll send you photos of my recent work.');
+    var step=h.parentNode;step.parentNode.insertBefore(box,step.nextSibling);
+  }
+
+  // ---- Group mining: daily searches, fast replies, and polite messages to people whose ask went unanswered.
+  function groupMine(D){
+    var day=document.querySelector('article.day[data-day="4"]');if(!day)return;
+    var h=[].slice.call(day.querySelectorAll('.step h3')).filter(function(x){return /^\s*3\.\s*Answer/i.test(x.textContent)})[0];
+    if(!h)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var WORDS={junk:'junk, haul, cleanout, couch, dumpster',cleaning:'cleaner, cleaning, maid, move out clean',decks:'deck, fence, stain, porch',lawn:'lawn, mow, yard, landscaping','pressure-washing':'pressure wash, power wash, driveway, siding',handyman:'handyman, repair, fix, install',moving:'movers, moving, help move, truck',painting:'painter, paint, painting',flooring:'floor, flooring, tile, carpet'};
+    var NEED={junk:'something hauled off',cleaning:'a cleaner',decks:'deck work',lawn:'lawn care','pressure-washing':'pressure washing',handyman:'a handyman',moving:'help moving',painting:'a painter',flooring:'flooring work'};
+    var ASK={junk:'a photo of what needs to go',cleaning:'how many bedrooms and bathrooms',decks:'a photo of the deck',lawn:'a photo of the yard','pressure-washing':'a photo of what needs washing',handyman:'a photo of the job',moving:'where you\'re moving from and to',painting:'a photo of the room',flooring:'a photo of the floor'};
+    var first=esc(D.first),town=esc(D.town),words=WORDS[D.trade]||esc(D.trade),need=NEED[D.trade]||'help',ask=ASK[D.trade]||'a photo of the job';
+    function say(lbl,txt){return '<div class="say"><span class="lbl">'+lbl+'</span><p>'+txt+'</p><button class="copy" type="button">Copy</button></div>'}
+    var box=document.createElement('div');box.className='step';box.setAttribute('data-x','gm');
+    box.innerHTML='<h3>3b. Mine your groups for jobs, 10 minutes a day</h3>'+
+      '<p>Most of the work in a town group is in posts you never saw. This is how you find them first, every day.</p>'+
+      '<p><b>Set it up once</b></p><ol>'+
+      '<li>Open each group, tap the <b>bell</b> (or <b>Notifications</b>) at the top, and pick <b>All posts</b>. Now you see new asks the minute they go up.</li>'+
+      '<li>In your <b>Notes</b> app, save these search words: <b>recommend</b>, <b>anyone know</b>, <b>looking for</b>, <b>need someone</b>, plus <b>'+words+'</b>.</li></ol>'+
+      '<p><b>Every day</b></p><ol>'+
+      '<li>In each A or B group, tap the <b>magnifying glass</b> and search each word. Tap <b>Recent posts</b> so the newest show first.</li>'+
+      '<li>Someone asked today? Comment within the hour with your reply from step 3 and a photo, then send the message below.</li>'+
+      '<li>Someone asked in the last 60 days and nobody gave a clear answer? Send them the "still need help" message. Only people who asked. Never message anyone out of the blue.</li>'+
+      '<li>Someone liked or commented on your hello post? Thank them by name.</li></ol>'+
+      say('Message after you comment on a new ask','Hi [name]! I just commented on your post in the group. I\'m '+first+', and I live right here in '+town+'. If you send me '+ask+', I\'ll get you a price today. No pressure at all.')+
+      say('Message to someone who asked a while ago','Hi [name]! I saw your post in the group asking about '+need+'. Did you ever find someone? If not, I\'m local here in '+town+' and would love to help. Just send me '+ask+' and I\'ll get you a price today.')+
+      say('When someone tags you for a friend','Thanks for thinking of me, [tagger]! [Friend\'s name], I\'ll send you a message so we can find a time that works.')+
+      '<p><b>After every job from a group</b></p><ol><li>Ask the customer to comment on your hello post or the original ask. A neighbor saying "I used them and loved it" brings the next job.</li></ol>'+
+      say('Text to a happy customer from a group','Thank you again for having me today, [name]! If you have a minute, would you comment on my post in the [group name] group saying how it went? It helps neighbors find me more than anything.');
+    var step=h.parentNode;step.parentNode.insertBefore(box,step.nextSibling);
+  }
+
+  // ---- Rebook before you leave: like the dentist, the next visit is set before the job ends.
+  function rebook(D){
+    var day=document.querySelector('article.day[data-day="7"]');if(!day)return;
+    var firstStep=day.querySelector(':scope > .step');if(!firstStep)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var first=esc(D.first),biz=esc(D.biz);
+    // Recurring trades: how often, what the place looks like, and the standing-schedule thank-you.
+    var REC={cleaning:['every 2 weeks','Your home looks great!','home looking like this'],lawn:['every week','Your yard looks great!','yard looking like this'],'pressure-washing':['every 6 months','Everything looks brand new!','place looking like this'],pest:['every 3 months','You\'re all set!','home bug-free'],pool:['every week','Your pool looks great!','pool looking like this']};
+    // One-time trades: when to check back and why.
+    var ONE={junk:['3 months','If anything has piled up again, garage, attic or yard, text me a photo and I\'ll get you a price.'],moving:['6 months','If you, a friend or anyone at work is moving soon, I\'d love to help. Neighbors get first pick of my schedule.'],decks:['12 months','Decks need a fresh seal about once a year to stay looking new. Want me to come take a look?'],handyman:['3 months','Got anything new on your to-do list? Send it over and I\'ll knock it out in one trip.'],painting:['6 months','Thinking about another room? Text me a photo and I\'ll get you a price.'],flooring:['6 months','Thinking about another room? Text me a photo and I\'ll get you a price.']};
+    function say(lbl,txt){return '<div class="say"><span class="lbl">'+lbl+'</span><p>'+txt+'</p><button class="copy" type="button">Copy</button></div>'}
+    var R=REC[D.trade],O=ONE[D.trade]||['3 months','If you need anything else done, text me and I\'ll get you a price.'],html;
+    if(R){
+      html='<p>When you go to the dentist, they book your next cleaning before you leave. Do the same thing. A customer on a schedule pays you '+(R[0]==='every week'?'52':R[0]==='every 2 weeks'?'26':R[0]==='every 3 months'?'4':'2')+' times a year without you finding them again.</p>'+
+        '<ol><li>Before the job ends, open your calendar and find the next open spot <b>'+R[0]+'</b> from today, same day and time.</li>'+
+        '<li>Walk them through the finished job, then ask with the words below. Ask in person, while they\'re happy.</li>'+
+        '<li>If they say yes, put it in your calendar on repeat, and add their name and address.</li>'+
+        '<li>The day before every visit, send the reminder text.</li>'+
+        '<li>If they say "not now," send the follow-up text 3 days later. Ask once more, then let it go.</li></ol>'+
+        say('Ask before you leave',R[1]+' Most of my customers keep their '+R[2]+' with a visit '+R[0]+'. I have [day] the [date] open at this same time. Want me to hold it for you? If you set up a regular schedule, I take $10 off every visit.')+
+        say('Reminder text, the day before','Hi [name]! It\'s '+first+' with '+biz+'. Just a reminder I\'ll see you tomorrow at [time]. Reply here if anything changes. See you then!')+
+        say('If they said "not now," 3 days later','Hi [name]! Thanks again for having me. I still have [day] the [date] open if you\'d like me to keep your '+R[2]+'. Want me to hold it? The $10 off still stands if you set up a regular schedule.');
+    }else{
+      html='<p>When you go to the dentist, they book your next visit before you leave. Your work doesn\'t repeat on a schedule, so you set the next touch instead. One text at the right time brings them back before they search for someone else.</p>'+
+        '<ol><li>Before you leave, say the words below so they expect to hear from you.</li>'+
+        '<li>That night, open your phone\'s <b>Calendar</b>, go '+O[0]+' ahead, and add a reminder: "Text [name], [what you did]."</li>'+
+        '<li>When the reminder pops up, send the check-back text below.</li></ol>'+
+        say('Say before you leave','Thank you so much for having me today! I keep a short list of my favorite customers and check in every few months. Is it OK if I text you then?')+
+        say('Check-back text, '+O[0]+' later','Hi [name]! It\'s '+first+' with '+biz+'. It\'s been a few months since I was out. '+O[1]);
+    }
+    var box=document.createElement('div');box.className='step';box.setAttribute('data-x','rb');
+    box.innerHTML='<h3>Rebook before you leave</h3>'+html;
+    day.insertBefore(box,firstStep);
+  }
 </script>
 </body></html>
