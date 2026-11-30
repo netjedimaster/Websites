@@ -62,6 +62,14 @@ h3{font-size:16px}
 .say{background:var(--blush);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
 .say p{margin:0;white-space:pre-line;font-size:15px}
 .say .lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);font-weight:700}
+.scoreCard summary{list-style:none;cursor:pointer;display:grid;gap:4px}.scoreCard summary::-webkit-details-marker{display:none}
+.scTop{font-family:var(--display);color:var(--navy);font-size:18px}.scTop b{font-size:34px;color:var(--rose)}
+.scSee{font-weight:700;color:var(--rose);font-size:14px}.scoreCard details[open] .scSee{display:none}
+.scList{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
+.scRow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);font-size:15px}.scRow:first-child{border-top:0}
+.scRow small{display:block;color:var(--muted);font-size:12.5px}
+.scChip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}.scChip.have{background:#e5f4ec;color:#1f7a5a}.scChip.part{background:#fff4d6;color:#8a6100}.scChip.miss{background:#fde8ee;color:#c83266}
+@media print{.scoreCard{display:none}}
 .jobs{display:grid;gap:14px}
 .jSum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .jSum div{background:var(--soft,#fbf4f7);border-radius:12px;padding:10px;display:grid;text-align:center;line-height:1.2}
@@ -82,6 +90,12 @@ h3{font-size:16px}
 .jMeta{font-size:13.5px;color:var(--muted)}.jAct{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .jMore summary{cursor:pointer;font-weight:700;color:var(--navy)}.jMore p{font-size:14px}
 .jobs [hidden]{display:none!important}
+.jobs.compact .jForm,.jobs.compact .jAdd,.jobs.compact .jFilter,.jobs.compact .jList,.jobs.compact .jMore{display:none!important}
+.jOpen{display:block;text-align:center;font:700 16px var(--display);background:var(--rose);color:#fff;border-radius:12px;padding:13px 18px;text-decoration:none}
+.jHint{font-size:13.5px;color:var(--muted);margin:0;text-align:center}
+.jHome{font-size:14px;background:var(--soft,#fbf4f7);border-radius:12px;padding:12px 14px;margin:0}
+.jPlan{display:block;text-align:center;font-weight:700;color:var(--navy);padding:8px}
+body.jobsOnly #app>:not(.jobs){display:none!important}
 .jBk{background:#fff4d6;border-radius:12px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.jBk button{font:700 13px var(--body);border:0;background:var(--navy);color:#fff;border-radius:99px;padding:7px 14px;cursor:pointer}
 .jSum .jTop b{font-size:inherit;font-family:inherit}
 @media print{.jobs{display:none}}
@@ -277,7 +291,7 @@ footer .conf{color:var(--rose);font-weight:700}
     app.innerHTML=fill(T.body,D);
     var hd=document.querySelector('header');if(hd)hd.innerHTML=fill(hd.innerHTML,D);
     var hooks={};for(var hk in T.hooks)hooks[hk]=fill(T.hooks[hk],D);
-    if(PAGE==='plan'){core(D,T);try{jobsTracker(D)}catch(e){if(window.console)console.warn(e)}try{coverBanner(D)}catch(e){if(window.console)console.warn(e)}copyButtons();accordion();addHooks(hooks);keepCopy(D);}
+    if(PAGE==='plan'){core(D,T);try{jobsTracker(D)}catch(e){if(window.console)console.warn(e)}try{scoreCard(D)}catch(e){if(window.console)console.warn(e)}try{coverBanner(D)}catch(e){if(window.console)console.warn(e)}copyButtons();accordion();addHooks(hooks);keepCopy(D);}
     else{if(T.init)T.init({B:D,v:v,money:money,fmt:fmt,$:$});copyButtons();if(PAGE==='score')countUp();}
   }
 
@@ -410,7 +424,10 @@ footer .conf{color:var(--rose);font-weight:700}
   // ---- 5. The short "why this step matters" line under each step title
   function addHooks(H){
     document.querySelectorAll('article.day').forEach(function(a){var d=a.getAttribute('data-day');
-      a.querySelectorAll('.acc').forEach(function(x){var k=x.getAttribute('data-k');var t=H[k]||{cb:'Your page looks like a real business before anyone reads a word.',lk:'Your first customers already know you. Launch day is when they find out.',gi:'Introduce yourself like a neighbor, not an ad. That\'s the post people answer.',gm:'10 minutes a day in your groups finds jobs nobody else answered.',rb:'The dentist trick: the next visit is booked before you walk out the door.'}[k.split('-')[1]]||'';if(!t)return;var h=x.querySelector('summary h3');
+      a.querySelectorAll('.acc').forEach(function(x){var k=x.getAttribute('data-k');var t=H[k]||{cb:'Your page looks like a real business before anyone reads a word.',lk:'Your first customers already know you. Launch day is when they find out.',gi:'Introduce yourself like a neighbor, not an ad. That\'s the post people answer.',gm:'10 minutes a day in your groups finds jobs nobody else answered.',rb:'The dentist trick: the next visit is booked before you walk out the door.'}[k.split('-')[1]]||'';var h=x.querySelector('summary h3');var ht=h?h.textContent:'';
+        // Day 3: the privacy step was added later, so give it and the auto-reply step their own hooks.
+        if(/Look like a pro/i.test(ht))t='Buyers check your profile first. Show the pro, hide the family.';else if(/automatic reply/i.test(ht))t='Every message gets answered, even when you\'re busy on a job.';
+        if(!t)return;
         var s=document.createElement('small');s.className='hook';s.textContent=t;h.appendChild(s);});});
   }
 
@@ -428,13 +445,33 @@ footer .conf{color:var(--rose);font-weight:700}
   }
 })();
 
+
+  // ---- Their 12-point score (from the research), with the day of the plan that fixes each gap.
+  function scoreCard(D){
+    var it=D.score_items||[];if(!it.length)return;
+    var anchor=document.querySelector('.jobs')||document.querySelector('.hero');if(!anchor)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var MAP=[[/price by the load|posted up front/i,'Day 1 fixes this'],[/marketplace/i,'Day 4 fixes this'],[/photo/i,'Day 5 fixes this'],[/rating|review/i,'Day 7 fixes this'],[/business name/i,'Day 3 fixes this'],[/domain and business email/i,'Day 3 gets you a free business email'],
+      [/showing up where/i,'Days 3 and 4 fix this'],[/follow-up/i,'Day 2 fixes this'],[/referral|past-customer/i,'Days 2 and 7 fix this'],[/regulars/i,'Day 7 fixes this'],[/door hanger/i,'Day 5 fixes this'],[/business number/i,'Day 1 covers the basics'],
+      [/website|instant price|online booking/i,'We do this for you in Neighborhood Authority']];
+    var tot=0,rows='';
+    it.forEach(function(x){var lab=x[0],p=+x[2]||0,mx=+x[3]||0;tot+=p;
+      var c=p>=mx?'have':p>0?'part':'miss',w=p>=mx?'Have it':p>0?'Started':'Missing',fix='';
+      if(p<mx){for(var i=0;i<MAP.length;i++){if(MAP[i][0].test(lab)){fix=MAP[i][1];break}}}
+      rows+='<div class="scRow"><div>'+esc(lab)+(fix?'<small>'+esc(fix)+'</small>':'')+'</div><span class="scChip '+c+'">'+w+'</span></div>'});
+    var sec=document.createElement('section');sec.className='card scoreCard';
+    sec.innerHTML='<details><summary><span class="eyebrow">Your business score</span><span class="scTop"><b>'+tot+'</b> out of 100</span><span class="scSee">See where jobs slip away, and which day fixes each one ›</span></summary>'+
+      '<p>We scored '+esc(D.biz_short||D.biz||'your business')+' on the '+it.length+' things that decide if a neighbor books you or the next business. Every gap below is a job slipping away today.</p><div class="scList">'+rows+'</div></details>';
+    anchor.parentNode.insertBefore(sec,anchor);
+  }
+
   // ---- My Jobs Tracker: leads, quotes, booked and paid jobs, saved on this phone. No sign-up.
   function jobsTracker(D){
     var hero=document.querySelector('.hero');if(!hero)return;
     var KEY='jobs-'+(D.slug||'me'),jobs=[];
     function load(){try{jobs=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){jobs=jobs||[]}}
     function save(){try{localStorage.setItem(KEY,JSON.stringify(jobs))}catch(e){}}
-    var SRC=['Door hanger','Rubber band flyer','Partner card','Zillow list','New neighbor postcard','Community board','Neighbor heads-up','Share card','HOA or apartment','Realtor','Landlord','Supply counter','Inspector or insurance','Fundraiser prize','Yard sign','Car magnet','Facebook group','Facebook page','Nextdoor','Marketplace','Past customer','Friend sent them','Other'];
+    var SRC=['Facebook group','Marketplace','Past customer','Friend sent them','Facebook page','Nextdoor','Door hanger','Realtor','Landlord','Rubber band flyer','Partner card','Zillow list','New neighbor postcard','Community board','Neighbor heads-up','Share card','HOA or apartment','Supply counter','Inspector or insurance','Fundraiser prize','Yard sign','Car magnet','Other'];
     var ST=['Lead','Quoted','Booked','Paid','Lost'];
     var COL={Lead:'#2f4a86',Quoted:'#8a3a7a',Booked:'#c83266',Paid:'#1f7a5a',Lost:'#8a8490'};
     function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -458,6 +495,21 @@ footer .conf{color:var(--rose);font-weight:700}
       '<p style="margin-top:10px">New phone? Open this page there, tap below and pick your saved spreadsheet.</p><label class="jRestore">Restore from my spreadsheet<input type="file" accept=".csv,text/csv" hidden></label>'+
       '<p style="margin-top:14px"><b>Put it on your home screen so it opens like an app.</b><br>iPhone: open this page in Safari, tap the Share button, then <b>Add to Home Screen</b>.<br>Android: open it in Chrome, tap the 3 dots, then <b>Add to Home screen</b>.</p></details>';
     hero.parentNode.insertBefore(sec,hero.nextSibling);
+    // My Jobs as its own app: ?view=jobs shows only the tracker, with its own home-screen name. Same phone storage, so nothing moves.
+    var QS=new URLSearchParams(location.search),PK=(QS.get('k')||'').replace(/[^a-f0-9]/gi,''),VIEW=QS.get('view')==='jobs';
+    var planUrl=location.pathname+(PK?'?k='+PK:''),jobsUrl=location.pathname+'?'+(PK?'k='+PK+'&':'')+'view=jobs';
+    var home='<p class="jHome"><b>Put My Jobs on your home screen so it opens like an app.</b><br>iPhone: in Safari, tap the Share button, then <b>Add to Home Screen</b>.<br>Android: in Chrome, tap the 3 dots, then <b>Add to Home screen</b>.</p>';
+    var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+    if(VIEW){
+      document.body.classList.add('jobsOnly');document.title='My Jobs';
+      var mt=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(mt)mt.setAttribute('content','My Jobs');
+      sec.querySelector('.eyebrow').textContent=(D.biz_short||D.biz||'My Jobs');sec.querySelector('h2').textContent='My Jobs';
+      sec.insertAdjacentHTML('beforeend',(standalone?'':home)+'<a class="jPlan" href="'+planUrl+'">Open my 7-day plan</a>');
+      window.scrollTo(0,0);
+    }else{
+      sec.classList.add('compact');
+      sec.querySelector('.jSum').insertAdjacentHTML('afterend','<a class="jOpen" href="'+jobsUrl+'">Open My Jobs</a><p class="jHint">It opens on its own screen. Add it to your home screen and it works like its own app, right next to your texts.</p>');
+    }
     var form=sec.querySelector('.jForm'),list=sec.querySelector('.jList'),editing=-1,filter='Open';
     var FIL=['Open','Booked','Paid','All'];
     var fw=sec.querySelector('.jFilter');FIL.forEach(function(f){var b=document.createElement('button');b.type='button';b.textContent=f;b.addEventListener('click',function(){filter=f;draw()});fw.appendChild(b)});
@@ -529,6 +581,9 @@ footer .conf{color:var(--rose);font-weight:700}
     try{groupMine(D)}catch(e){if(window.console)console.warn(e)}
     try{rebook(D)}catch(e){if(window.console)console.warn(e)}
     try{bonusPlays(D)}catch(e){if(window.console)console.warn(e)}
+    try{day5Print(D)}catch(e){if(window.console)console.warn(e)}
+    // No past town (or the same town): drop the "include people from [past town]" line so it never reads blank.
+    if(!D.past_town||String(D.past_town).toLowerCase()===String(D.town||'').toLowerCase()){[].forEach.call(document.querySelectorAll('.step li'),function(li){li.innerHTML=li.innerHTML.replace(/\s*Include people from [^.]*\.?/,'')})}
     // The page step used to say to use a photo for the cover. Point it at the banner instead.
     [].slice.call(h.parentNode.querySelectorAll('li')).forEach(function(li){li.innerHTML=li.innerHTML.replace(/For the cover,[^.<]*\.?/,'For the cover, use the banner in the next step.')});
     // Nextdoor page step: use the Nextdoor cover saved on Day 3.
@@ -634,6 +689,27 @@ footer .conf{color:var(--rose);font-weight:700}
   }
 
   // ---- Rebook before you leave: like the dentist, the next visit is set before the job ends.
+
+  // ---- Day 5: the door hanger and cards are already made in the vault, so point there instead of sending them to a print shop with words.
+  function openPlay(name){
+    var d=[].slice.call(document.querySelectorAll('.card.bonus details')).filter(function(x){var h=x.querySelector('h3');return h&&h.textContent.indexOf(name)===0})[0];
+    if(!d)return;d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function day5Print(D){
+    var day=document.querySelector('article.day[data-day="5"]');if(!day)return;
+    var step=[].slice.call(day.querySelectorAll(':scope > .step')).filter(function(x){var h=x.querySelector('h3');return h&&/door hangers printed/i.test(h.textContent)})[0];
+    if(!step)return;
+    var num=(step.querySelector('h3').textContent.match(/^\s*(\d+)\./)||[,'2'])[1];
+    step.innerHTML='<h3>'+num+'. Get your door hangers and cards printed</h3>'+
+      '<p>Your door hanger is already made, with your name, what you do and your number on it. So are your business cards. They\'re in the Secret Vault below.</p>'+
+      '<ol><li>Tap <b>Open my door hanger</b>. Pick a color, tap <b>Make my door hanger</b>, then tap <b>Save it</b>.</li>'+
+      '<li>Take the saved file to <b>Staples</b>, <b>FedEx Office</b> or <b>Office Depot</b>, or upload it to <b>Vistaprint</b>. Order 100 to start.</li>'+
+      '<li>Tap <b>Open my business card</b> and do the same. Order 250. You need them on Day 6.</li>'+
+      '<li>Tight on cash? The <b>Rubber Band Play</b> makes 50 flyers for under $4 on any printer.</li></ol>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="copy mk d5Go" data-p="The Door Hanger Play">Open my door hanger</button><button type="button" class="copy mk d5Go" data-p="The Neighbor Heads-Up Play">Open my business card</button><button type="button" class="copy mk d5Go" data-p="The Rubber Band Play">Open the Rubber Band Play</button></div>';
+    [].forEach.call(step.querySelectorAll('.d5Go'),function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openPlay(b.getAttribute('data-p'))})});
+  }
+
   function rebook(D){
     var day=document.querySelector('article.day[data-day="7"]');if(!day)return;
     var firstStep=day.querySelector(':scope > .step');if(!firstStep)return;
@@ -644,6 +720,8 @@ footer .conf{color:var(--rose);font-weight:700}
     // One-time trades: when to check back and why.
     var ONE={junk:['3 months','If anything has piled up again, garage, attic or yard, text me a photo and I\'ll get you a price.'],moving:['6 months','If you, a friend or anyone at work is moving soon, I\'d love to help. Neighbors get first pick of my schedule.'],decks:['12 months','Decks need a fresh seal about once a year to stay looking new. Want me to come take a look?'],handyman:['3 months','Got anything new on your to-do list? Send it over and I\'ll knock it out in one trip.'],painting:['6 months','Thinking about another room? Text me a photo and I\'ll get you a price.'],flooring:['6 months','Thinking about another room? Text me a photo and I\'ll get you a price.']};
     function say(lbl,txt){return '<div class="say"><span class="lbl">'+lbl+'</span><p>'+txt+'</p><button class="copy" type="button">Copy</button></div>'}
+    // Same standing-schedule discount the trade plan quotes on Day 1 and Day 2 (cleaning plans say $15).
+    var OFF='$'+(D.regular_off||(D.trade==='cleaning'?15:10));
     var R=REC[D.trade],O=ONE[D.trade]||['3 months','If you need anything else done, text me and I\'ll get you a price.'],html;
     if(R){
       html='<p>When you go to the dentist, they book your next cleaning before you leave. Do the same thing. A customer on a schedule pays you '+(R[0]==='every week'?'52':R[0]==='every 2 weeks'?'26':R[0]==='every 3 months'?'4':'2')+' times a year without you finding them again.</p>'+
@@ -652,9 +730,9 @@ footer .conf{color:var(--rose);font-weight:700}
         '<li>If they say yes, put it in your calendar on repeat, and add their name and address.</li>'+
         '<li>The day before every visit, send the reminder text.</li>'+
         '<li>If they say "not now," send the follow-up text 3 days later. Ask once more, then let it go.</li></ol>'+
-        say('Ask before you leave',R[1]+' Most of my customers keep their '+R[2]+' with a visit '+R[0]+'. I have [day] the [date] open at this same time. Want me to hold it for you? If you set up a regular schedule, I take $10 off every visit.')+
+        say('Ask before you leave',R[1]+' Most of my customers keep their '+R[2]+' with a visit '+R[0]+'. I have [day] the [date] open at this same time. Want me to hold it for you? If you set up a regular schedule, I take '+OFF+' off every visit.')+
         say('Reminder text, the day before','Hi [name]! It\'s '+first+' with '+biz+'. Just a reminder I\'ll see you tomorrow at [time]. Reply here if anything changes. See you then!')+
-        say('If they said "not now," 3 days later','Hi [name]! Thanks again for having me. I still have [day] the [date] open if you\'d like me to keep your '+R[2]+'. Want me to hold it? The $10 off still stands if you set up a regular schedule.');
+        say('If they said "not now," 3 days later','Hi [name]! Thanks again for having me. I still have [day] the [date] open if you\'d like me to keep your '+R[2]+'. Want me to hold it? The '+OFF+' off still stands if you set up a regular schedule.');
     }else{
       html='<p>When you go to the dentist, they book your next visit before you leave. Your work doesn\'t repeat on a schedule, so you set the next touch instead. One text at the right time brings them back before they search for someone else.</p>'+
         '<ol><li>Before you leave, say the words below so they expect to hear from you.</li>'+
@@ -830,10 +908,10 @@ footer .conf{color:var(--rose);font-weight:700}
         say('Ask the manager','Hi! I\'m '+first+', and I run '+biz+' here in '+town+'. Could I put a flyer on your community board? I\'ll keep it neat and swap it out every couple of weeks.')+
         '<p class="tip">Skip putting cards on parked cars in the grocery store lot. Many towns fine it as litter, and shoppers find it annoying. The board gets you seen without the risk.</p>'+tplBox('flyer')+PRINT],
       ['The Neighbor Heads-Up Play','Meet the neighbors before you even start.',
-        '<p>Before a job, a quick, friendly heads-up to the houses next door turns noise and a truck in the street into your next customers.</p><ol><li>The day before a job, knock on the 2 houses on each side, or leave a card if no one answers.</li><li>Say the words below and hand them a card.</li><li>Write down anyone who sounds interested and text them after your job.</li></ol>'+
-        say('What to say at the door','Hi! I\'m '+first+' with '+biz+'. I\'ll be working at your neighbor\'s place tomorrow, so I wanted to give you a heads-up about my truck. If you ever need '+need+', here\'s my card. I can give you a price while I\'m on the street.')+tplBox('card')+PRINT],
+        '<p>Before a job, a quick, friendly heads-up to the houses next door turns the noise and your car out front into your next customers.</p><ol><li>The day before a job, knock on the 2 houses on each side, or leave a card if no one answers.</li><li>Say the words below and hand them a card.</li><li>Write down anyone who sounds interested and text them after your job.</li></ol>'+
+        say('What to say at the door','Hi! I\'m '+first+' with '+biz+'. I\'ll be working at your neighbor\'s place tomorrow, so I wanted to give you a heads-up in case you see my car out front. If you ever need '+need+', here\'s my card. I can give you a price while I\'m on the street.')+tplBox('card')+PRINT],
       ['The Two-Card Handoff Play','Every person you talk to becomes two chances.',
-        '<p>Hand every customer, neighbor and store clerk two cards: one to keep, one to give away. People pass along a card they were asked to share.</p><ol><li>Keep 20 cards in your truck and 5 in your wallet.</li><li>Every time you hand out a card, hand out two and say the words below.</li></ol>'+
+        '<p>Hand every customer, neighbor and store clerk two cards: one to keep, one to give away. People pass along a card they were asked to share.</p><ol><li>Keep 20 cards in your car and 5 in your wallet.</li><li>Every time you hand out a card, hand out two and say the words below.</li></ol>'+
         say('Say it with the cards','Here\'s two of my cards. One for you, and one for anyone you know who needs '+need+'. I\'d really appreciate it.')+'<p>Print these instead of plain cards for this play.</p>'+tplBox('handoff')+PRINT],
       ['The Get Legit Play','Landlords, HOAs and agents hire the pro who looks official.',
         '<p>Property managers, HOAs and realtors will ask "Are you insured?" before they ever call you back. This play takes about one afternoon and unlocks the bigger plays in this vault. Do it in this order.</p><ol><li><b>Get your free EIN</b>, your business tax number, at IRS.gov. Search "apply for EIN online". It\'s free and takes about 10 minutes. Skip any site that charges you for it.</li><li><b>Form your LLC on your state\'s website.</b> Search "[your state] Secretary of State LLC". You only pay the state fee, and it usually takes a few days. Want it done for you? Bizee (it used to be called Incfile) is a trusted option. Skip the extras you don\'t need.</li><li><b>Open a business bank account</b> with your EIN and LLC papers, so job money stays separate from your own.</li><li><b>Get general liability insurance.</b> For a small service business it often runs about $30 to $60 a month. Ask for a certificate of insurance (COI) you can send as a PDF.</li><li>Fill in the vendor info sheet below and keep a photo of it on your phone. When anyone asks, text it with your COI.</li></ol>'+
