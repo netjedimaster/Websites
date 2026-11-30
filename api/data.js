@@ -46,7 +46,8 @@ module.exports = (req, res) => {
   if (!/^[a-z0-9-]+$/.test(B.trade || '')) return send(res, 500, '/* bad file */');
 
   if (page === 'plan') {
-    if (!keyOk(slug, q.k)) return send(res, 403, 'window.PLAN_DENIED=true;');
+    // A sample plan ("sample": true in its file) opens without a code so the team can demo the real thing.
+    if (B.sample !== true && !keyOk(slug, q.k)) return send(res, 403, 'window.PLAN_DENIED=true;');
     let trade;
     try { trade = fs.readFileSync(path.join(DATA, 'trades', B.trade + '.js'), 'utf8'); } catch (e) { return send(res, 500, '/* missing trade */'); }
     return send(res, 200, 'window.BUYER=' + JSON.stringify(B) + ';\n' + trade);
