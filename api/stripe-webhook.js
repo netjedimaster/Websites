@@ -1,7 +1,7 @@
 // Stripe calls this when someone pays. We check it's really Stripe, then hand the buyer to GHL
 // (contact, tag, plan link text and email, ping to Phyllena) through a GHL inbound webhook.
 const crypto = require('crypto');
-const { planKey, siteUrl, buyerFirst } = require('./_plan');
+const { planKey, siteUrl, buyerFirst, readyToken } = require('./_plan');
 
 function readRaw(req) {
   return new Promise((ok, no) => { const c = []; req.on('data', d => c.push(d)); req.on('end', () => ok(Buffer.concat(c))); req.on('error', no); });
@@ -41,6 +41,17 @@ async function handler(req, res) {
   if (process.env.GHL_WEBHOOK_URL) {
     const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     if (!r.ok) { console.error('GHL webhook failed', r.status); res.statusCode = 500; return res.end('ghl failed'); } // Stripe retries
+  }
+  // A cold Kickstart sale (bought on /kickstart, no plan file yet): ring the plan builder so the plan gets researched and built now.
+  // Only the slug, first name, business, trade, town and Stripe session id go out. No phone or email.
+  if (payload.tag === 'kickstart-buyer' && process.env.PLAN_BUILDER_TOKEN) {
+    const fireUrl = process.env.PLAN_BUILDER_URL || 'https://api.anthropic.com/v1/claude_code/routines/trig_015fecP9dSRBQ5aT9tTEyupH/fire';
+    const ready = readyToken(slug);
+    const text = `New Kickstart sale. slug=${slug} | first=${payload.first_name} | biz=${payload.biz} | trade=${payload.trade} | town=${payload.town} | session=${s.id} | ready=${ready}`;
+    try {
+      const f = await fetch(fireUrl, { method: 'POST', headers: { Authorization: `Bearer ${process.env.PLAN_BUILDER_TOKEN}`, 'anthropic-beta': 'experimental-cc-routine-2026-04-01', 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+      if (!f.ok) console.error('plan builder fire failed', f.status);
+    } catch (e) { console.error('plan builder fire error', e.message); }
   }
   console.log('paid', slug);
   res.statusCode = 200; res.end('ok');
