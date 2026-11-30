@@ -45,7 +45,7 @@ async function handler(req, res) {
   // A cold Kickstart sale (bought on /kickstart, no plan file yet): ring the plan builder so the plan gets researched and built now.
   // Only the slug, first name, business, trade, town, service (for "Something else") and Stripe session id go out. No phone or email.
   if (payload.tag === 'kickstart-buyer' && process.env.PLAN_BUILDER_TOKEN) {
-    const fireUrl = process.env.PLAN_BUILDER_URL || 'https://api.anthropic.com/v1/claude_code/routines/trig_015fecP9dSRBQ5aT9tTEyupH/fire';
+    const fireUrl = process.env.PLAN_BUILDER_URL || 'https://api.anthropic.com/v1/claude_code/routines/trig_019tiDG6yNbURPzLKoeWmoqQ/fire';
     const ready = readyToken(slug);
     const text = `New Kickstart sale. slug=${slug} | first=${payload.first_name} | biz=${payload.biz} | trade=${payload.trade} | town=${payload.town} | session=${s.id} | ready=${ready}` + (payload.service ? ` | service=${payload.service}` : '');
     try {
