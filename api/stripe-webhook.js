@@ -28,13 +28,15 @@ async function handler(req, res) {
   const site = siteUrl(req), key = planKey(slug), cd = s.customer_details || {};
   const offer = (s.metadata && s.metadata.offer) || 'plan';
   const setup = offer === 'setup';
+  // Direct tier sales from a plan page (e.g. Whole Town from the Get Legit Play) carry the slug too. Tag them by tier, never as a plan buyer.
+  const direct = /^(na|wt)-(setup|monthly)$/.test(offer) ? offer.replace('-', '_') : '';
   const payload = {
-    event: setup ? 'na_setup_paid' : offer === 'monthly' ? 'na_monthly_started' : 'booked_solid_paid', offer, slug,
+    event: direct ? direct + (offer.endsWith('setup') ? '_paid' : '_started') : setup ? 'na_setup_paid' : offer === 'monthly' ? 'na_monthly_started' : 'booked_solid_paid', offer, slug, zip: (s.metadata && s.metadata.zip) || '',
     name: cd.name || buyerFirst(slug) || '', first_name: (cd.name || '').trim().split(' ')[0] || buyerFirst(slug) || 'there', email: cd.email || '', phone: cd.phone || '',
     amount: (s.amount_total || 0) / 100,
     plan_url: `${site}/p/${slug}?k=${key}`, upgrade_url: `${site}/u/${slug}?k=${key}`,
     source: (s.metadata && s.metadata.source) || '', biz: (s.metadata && s.metadata.biz) || '', trade: (s.metadata && s.metadata.trade) || '', town: (s.metadata && s.metadata.town) || '',
-    tag: s.metadata && s.metadata.source === 'kickstart' && offer === 'plan' ? 'kickstart-buyer' : setup ? 'na-setup-paid' : offer === 'monthly' ? 'na-monthly' : 'booked-solid-buyer', stripe_session: s.id,
+    tag: direct ? offer + '-paid' : s.metadata && s.metadata.source === 'kickstart' && offer === 'plan' ? 'kickstart-buyer' : setup ? 'na-setup-paid' : offer === 'monthly' ? 'na-monthly' : 'booked-solid-buyer', stripe_session: s.id,
   };
   if (process.env.GHL_WEBHOOK_URL) {
     const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });

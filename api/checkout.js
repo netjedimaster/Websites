@@ -24,7 +24,15 @@ module.exports = async (req, res) => {
   const site = siteUrl(req);
   const back = (msg) => { res.statusCode = 400; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end(msg + ' Text Phyllena at (704) 741-3167 and she will send a fresh link.'); };
   const direct = DIRECT[String((req.query && req.query.o) || '')];
-  if (direct) return directCheckout(direct);
+  if (direct) {
+    // One business per trade per ZIP. A buyer coming from their plan page gives a ZIP; if that trade is taken there, stop before payment.
+    const zip = String((req.query && req.query.zip) || '').replace(/\D/g, '').slice(0, 5);
+    if (zip && !direct.monthly && SLUG_RE.test(slug)) {
+      const t = spotTaken(slug, zip);
+      if (t) return takenPage(zip, t);
+    }
+    return directCheckout(direct, zip);
+  }
   if (String((req.query && req.query.o) || '') === 'ks') return kickstartCheckout();
   if (!SLUG_RE.test(slug)) return back('This checkout link is missing your name code.');
   try {
@@ -84,8 +92,24 @@ module.exports = async (req, res) => {
   } catch (e) { console.error(e); back('Checkout is not working right now.'); }
 
   // Direct sale after a call: setup as a one-time payment, or the monthly plan as a subscription.
-  function directCheckout(d) {
+  // api/_data/taken.json lists claimed spots: [{"trade":"cleaning","zip":"28027"}]. Update it whenever a NA or Whole Town spot is sold.
+  function spotTaken(s, zip) {
+    try {
+      const file = require('fs').readFileSync(require('path').join(__dirname, '_data', 'b', s + '.js'), 'utf8');
+      const m = file.match(/"trade"\s*:\s*"([a-z-]+)"/);
+      if (!m) return '';
+      const list = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '_data', 'taken.json'), 'utf8'));
+      return list.some((x) => x.trade === m[1] && String(x.zip) === zip) ? m[1] : '';
+    } catch (e) { return ''; }
+  }
+  function takenPage(zip, trade) {
+    res.statusCode = 200; res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    const body = encodeURIComponent(`WAITING LIST ${trade} ${zip}`);
+    res.end(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Spot taken</title></head><body style="font-family:system-ui,sans-serif;max-width:520px;margin:40px auto;padding:0 16px;line-height:1.6;color:#2b2530;background:#fff"><h1 style="color:#173663">That spot is taken right now.</h1><p>We only work with one ${trade.replace(/-/g, ' ')} business in ZIP code ${zip}, and someone already has it. You were not charged.</p><p>Want first dibs if it opens up, or a spot in a ZIP next door?</p><p><a href="sms:+17047413167?&body=${body}" style="display:inline-block;background:#c83266;color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 18px">Put me on the waiting list</a></p></body></html>`);
+  }
+  function directCheckout(d, zip) {
     const f = new URLSearchParams();
+    if (zip) { f.set('metadata[zip]', zip); if (!d.monthly) f.set('payment_intent_data[metadata][zip]', zip); }
     f.set('mode', d.monthly ? 'subscription' : 'payment');
     f.set('line_items[0][price_data][currency]', 'usd');
     f.set('line_items[0][price_data][unit_amount]', String(d.cents));
@@ -94,14 +118,17 @@ module.exports = async (req, res) => {
     if (d.desc) f.set('line_items[0][price_data][product_data][description]', d.desc);
     f.set('line_items[0][quantity]', '1');
     f.set('metadata[offer]', d.offer);
+    // From a buyer's plan page (?b=<person-link>): tag the sale so Phyllena knows which Kickstart buyer upgraded.
+    const from = SLUG_RE.test(slug) && require('fs').existsSync(require('path').join(__dirname, '_data', 'b', slug + '.js')) ? slug : '';
+    if (from) { f.set('client_reference_id', from); f.set('metadata[slug]', from); f.set(d.monthly ? 'subscription_data[metadata][slug]' : 'payment_intent_data[metadata][slug]', from); }
     if (d.monthly) f.set('subscription_data[metadata][offer]', d.offer);
     else { f.set('payment_intent_data[metadata][offer]', d.offer); f.set('customer_creation', 'always'); }
     f.set('phone_number_collection[enabled]', 'true');
     f.set('custom_text[submit][message]', d.monthly
       ? `$${d.cents / 100} a month, month to month. Cancel anytime. By paying, you agree to get texts and emails from Phyllena Management about your account. Reply STOP to opt out.`
-      : 'By paying, you agree to get texts and emails from Phyllena Management about your setup. Message and data rates may apply. Reply STOP to opt out.');
+      : 'We only take one business per trade in each ZIP code. We confirm yours is open within 1 business day, or refund you in full. By paying, you agree to get texts and emails from Phyllena Management about your setup. Message and data rates may apply. Reply STOP to opt out.');
     f.set('success_url', d.monthly ? `${site}/welcome/live.html?t=${d.tier}` : `${site}/welcome/?t=${d.tier}`);
-    f.set('cancel_url', d.monthly ? `${site}/welcome/live.html?t=${d.tier}&c=1` : 'https://phyllenamanagement.com/');
+    f.set('cancel_url', d.monthly ? `${site}/welcome/live.html?t=${d.tier}&c=1` : from ? `${site}/p/${from}?k=${planKey(from)}` : 'https://phyllenamanagement.com/');
     return go(f);
   }
 
