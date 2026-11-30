@@ -270,7 +270,7 @@ footer .conf{color:var(--rose);font-weight:700}
     </tbody></table></div>
   </div>
 
-  <div class="step">
+  <div class="step" data-tier="na">
     <h3>Make your Nextdoor business page, then text us the link</h3>
     <p>Nextdoor checks your home address, so this one has to come from your own account. Neighbors trust Nextdoor recommendations more than anything else, so this is where your review cards will send happy customers.</p>
     <ol>
@@ -355,7 +355,7 @@ footer .conf{color:var(--rose);font-weight:700}
     D.form_button=/^https:\/\//.test(C.form_url||'')?'<a class="btn" href="'+esc(C.form_url)+'" target="_blank" rel="noopener">Open my onboarding form</a>':'<p class="warn">We\'ll text you the link to your onboarding form. Mark this step done once you\'ve sent it.</p>';
     document.title='Kickoff plan · '+(C.biz||'');
     app.innerHTML=TPL.replace(/\{\{(\w+)\}\}/g,function(_,k){return D[k]==null?'':D[k]});
-    if(C.tier!=='wt')app.querySelectorAll('[data-tier="wt"]').forEach(function(e){e.remove()});
+    app.querySelectorAll('[data-tier]').forEach(function(e){if(e.getAttribute('data-tier')!==(C.tier==='wt'?'wt':'na'))e.remove()});
     accordion();copyButtons();
   }
   function accordion(){
