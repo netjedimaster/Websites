@@ -594,7 +594,8 @@ footer .conf{color:var(--rose);font-weight:700}
     var img=box.querySelector('.cbImg'),dl=box.querySelector('.cbDl'),nd=box.querySelector('.cbNd');
     THEMES.forEach(function(th,i){var b=document.createElement('button');b.type='button';b.textContent=th[0];
       b.style.cssText='border:2px solid '+th[1]+';background:'+th[1]+';color:#fff;border-radius:999px;padding:6px 14px;font:700 14px var(--body,sans-serif);cursor:pointer';
-      b.addEventListener('click',function(){draw(i)});sw.appendChild(b);});
+      b.addEventListener('click',function(){draw(i);pickOn(sw,i)});sw.appendChild(b);});
+    pickOn(sw,0);
     function fit(ctx,txt,font,max,size){do{ctx.font=font.replace('S',size+'px')}while(ctx.measureText(txt).width>max&&--size>20);return size}
     // Facebook: 1640x924 (16:9, what computers show), with everything inside the middle 1280x624, which phones and the
     // older 2.63:1 crop both keep. Nextdoor business page cover: 1156x650 (16:9), content in the middle 70%.
@@ -705,6 +706,9 @@ footer .conf{color:var(--rose);font-weight:700}
     var vis=stepIn(6,/drop off your card/i);
     if(vis)vis.insertAdjacentHTML('beforeend','<p class="tip"><b>Cards not here yet?</b> Send the email-only version to everyone today, so you don\'t lose the day. Then stop by the offices the day your cards arrive.</p>');
   }
+
+  // Color pickers: show which color is picked, so a tap always visibly does something.
+  function pickOn(sw,i){[].forEach.call(sw.querySelectorAll('button'),function(btn,j){var on=j===i;btn.setAttribute('aria-pressed',on?'true':'false');btn.style.boxShadow=on?'0 0 0 3px #fff,0 0 0 5px '+btn.style.borderColor:'none';btn.textContent=btn.textContent.replace(/^\u2713 /,'');if(on)btn.textContent='\u2713 '+btn.textContent;})}
 
   function day5Print(D){
     var day=document.querySelector('article.day[data-day="5"]');if(!day)return;
@@ -962,7 +966,10 @@ footer .conf{color:var(--rose);font-weight:700}
     var sw=sec.querySelector('.bpSw');
     THEMES.forEach(function(th,i){var b=document.createElement('button');b.type='button';b.textContent=th[0];
       b.style.cssText='border:2px solid '+th[1]+';background:'+th[1]+';color:#fff;border-radius:999px;padding:6px 14px;font:700 14px var(--body,sans-serif);cursor:pointer';
-      b.addEventListener('click',function(){theme=i;sec.querySelectorAll('.tpl').forEach(function(el){if(!el.querySelector('img').hidden)make(el)})});sw.appendChild(b);});
+      b.addEventListener('click',function(){theme=i;pickOn(sw,i);var n=0;sec.querySelectorAll('details[open] .tpl, .tpl img:not([hidden])').forEach(function(x){var el=x.classList.contains('tpl')?x:x.closest('.tpl');if(el){make(el);n++}});
+        var msg=sec.querySelector('.bpMsg');if(msg)msg.textContent=n?th[0]+' it is. Your open templates are updated. Scroll down to see them.':th[0]+' it is. Now open any play below and tap its Make button.';});sw.appendChild(b);});
+    sw.insertAdjacentHTML('afterend','<p class="bpMsg tip" aria-live="polite" style="margin:0"></p>');
+    pickOn(sw,theme);
     // Black and white: draw on a black theme, then flip it so the page is white and the text is black. Saves ink on any printer.
     function ink(c){var x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height),p=d.data;for(var n=0;n<p.length;n+=4){p[n]=255-p[n];p[n+1]=255-p[n+1];p[n+2]=255-p[n+2]}x.putImageData(d,0,0)}
     function make(el){var k=el.getAttribute('data-t'),c=TPL[k].draw();if(THEMES[theme][0]==='Black and white'&&k!=='rubber'&&k!=='vendor')ink(c);var u=c.toDataURL('image/png'),img=el.querySelector('img'),a=el.querySelector('.dl');img.src=u;img.hidden=false;a.href=u;a.hidden=false;}
