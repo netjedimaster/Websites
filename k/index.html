@@ -220,6 +220,20 @@ footer .conf{color:var(--rose);font-weight:700}
   </div>
 
   <div class="step">
+    <h3>Make a free business email</h3>
+    <p>Already have an email you only use for the business? Skip this step and put it on your onboarding form. Otherwise, make one now so customer and business emails never mix with your personal ones. It's free.</p>
+    <ol>
+      <li>Open the <b>Gmail</b> app (or go to gmail.com).</li>
+      <li>Tap your <b>profile picture</b> in the top right, then <b>Add another account</b>, then <b>Google</b>.</li>
+      <li>Tap <b>Create account</b>, then <b>For my personal use</b>.</li>
+      <li>Type your first and last name and tap <b>Next</b>.</li>
+      <li>When it asks for an address, tap <b>Create your own Gmail address</b> and type your business name with no spaces, like <b>{{gmail_hint}}</b>. If it's taken, add your town to the end.</li>
+      <li>Make a password you'll remember and finish the steps. Keep the password to yourself.</li>
+      <li>Text the new address to Phyllena at <b>(704) 741-3167</b>. Replies from customers and partners will land here.</li>
+    </ol>
+  </div>
+
+  <div class="step">
     <h3>Look like a pro, keep your family private</h3>
     <p>Customers tap your name on Facebook to see who you are. Make the public part look like a business owner and lock the rest to friends. About 10 minutes. (Facebook moves menus around sometimes. If a name is a little different on your phone, pick the closest one.)</p>
     <p><b>Part 1: what customers see</b></p>
@@ -265,6 +279,7 @@ footer .conf{color:var(--rose);font-weight:700}
       <tr><th>Page name</th><td>{{biz}}</td></tr>
       <tr><th>Bio</th><td>{{trade_line}} in {{town}} and nearby. Instant price and booking online.</td></tr>
       <tr><th>Service area</th><td>{{area}}</td></tr>
+      <tr><th>Email</th><td>Your new business Gmail</td></tr>
       <tr><th>Phone</th><td>Your cell for now. When your new business number is ready, we'll text you to swap it in.</td></tr>
       <tr><th>Button</th><td>Send message</td></tr>
     </tbody></table></div>
@@ -351,6 +366,7 @@ footer .conf{color:var(--rose);font-weight:700}
   function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function start(C){
     var D={};for(var k in C)D[k]=esc(C[k]);
+    D.gmail_hint=esc((C.biz||'yourbusiness').toLowerCase().replace(/[^a-z0-9]/g,''))+'@gmail.com';
     D.tier_name=C.tier==='wt'?'WHOLE TOWN':'NEIGHBORHOOD AUTHORITY';
     D.form_button=/^https:\/\//.test(C.form_url||'')?'<a class="btn" href="'+esc(C.form_url)+'" target="_blank" rel="noopener">Open my onboarding form</a>':'<p class="warn">We\'ll text you the link to your onboarding form. Mark this step done once you\'ve sent it.</p>';
     document.title='Kickoff plan · '+(C.biz||'');
