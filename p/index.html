@@ -585,15 +585,15 @@ footer .conf{color:var(--rose);font-weight:700}
     function txt(o,s,y,size,weight,color,maxW){var x=o.x,n=size;do{x.font=weight+' '+n+'px '+F}while(x.measureText(s).width>(maxW||o.W*0.86)&&--n>8);x.fillStyle=color;x.fillText(s,o.W/2,y);return n}
     function wrap(o,s,y,size,weight,color,maxW,lh){var x=o.x;x.font=weight+' '+size+'px '+F;var words=String(s).split(' '),lines=[],cur='';words.forEach(function(w){var t=cur?cur+' '+w:w;if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);x.fillStyle=color;lines.forEach(function(l,i){x.fillText(l,o.W/2,y+i*size*(lh||1.25))});return y+lines.length*size*(lh||1.25)}
     function pill(o,s,cy,size){var x=o.x;x.font='800 '+size+'px '+F;var w=x.measureText(s).width+size*1.6,h=size*1.7,px=o.W/2-w/2,py=cy-h/2,r=h/2;x.fillStyle=o.th[3];x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.fill();x.fillStyle=o.th[1];x.fillText(s,o.W/2,cy+size*0.05)}
-    function hangerDraw(proof){var o=cv(1275,3300),u=12.75,x=o.x,w='#fff',s=o.th[3];
+    function hangerDraw(proof,hi,fine,key){hi=hi||'HI NEIGHBOR!';fine=fine||'This street only. Ends: ________';key=key||'NEIGHBOR';var o=cv(1275,3300),u=12.75,x=o.x,w='#fff',s=o.th[3];
         x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=6;x.beginPath();x.arc(o.W/2,330,190,0,7);x.stroke();
-        txt(o,'HI NEIGHBOR!',820,6.5*u,'800',s);
+        txt(o,hi,820,6.5*u,'800',s,o.W*0.9);
         var y=990;HEAD.split('|').forEach(function(l){y=wrap(o,l,y,11*u,'800',w,o.W*0.9,1.08)});
         y=wrap(o,proof,y+30,4.6*u,'600','rgba(255,255,255,.92)',o.W*0.86);
         var bx=70,by=y+50,bw=o.W-140,bh=560;rr(x,bx,by,bw,bh,40);x.fillStyle=s;x.fill();
         txt(o,'$20 OFF',by+160,20*u,'800',o.th[1],bw*0.86);txt(o,'YOUR FIRST VISIT',by+320,5.4*u,'800',o.th[1],bw*0.86);
-        x.font='700 '+(3.6*u)+'px '+F;x.fillStyle=o.th[1];x.fillText('This street only. Ends: ________',o.W/2,by+460);
-        y=by+bh+100;txt(o,'TEXT "NEIGHBOR" TO CLAIM IT',y,5.2*u,'800',w);pill(o,T.phone,y+215,9.5*u);
+        x.font='700 '+(3.6*u)+'px '+F;x.fillStyle=o.th[1];x.fillText(fine,o.W/2,by+460);
+        y=by+bh+100;txt(o,'TEXT "'+key+'" TO CLAIM IT',y,5.2*u,'800',w,o.W*0.92);pill(o,T.phone,y+215,9.5*u);
         txt(o,T.name,y+440,6.5*u,'800',w);txt(o,T.line,y+540,3.4*u,'700',s);if(T.first)txt(o,'Ask for '+T.first,y+640,4*u,'700',w);
         txt(o,'Serving '+T.area,o.H-110,3*u,'600','rgba(255,255,255,.85)');return o.c}
     function sheet(W,H,kick,head,sub,foot){var o=cv(W,H),u=W/100;
@@ -606,6 +606,8 @@ footer .conf{color:var(--rose);font-weight:700}
       // 4.25 x 11 in door hanger at 300 dpi. Top 2.5 in left plain for the hole the print shop cuts.
       hangerCold:{file:'door-hanger-cold.png',size:'cold door hanger (no job nearby yet)',draw:function(){return hangerDraw('Based right here in '+T.town+'. Taking new homes on your street this week.')}},
       hanger:{file:'door-hanger.png',size:'4.25 x 11 in door hanger',draw:function(){return hangerDraw('We just finished a job on your street. Ask your neighbor how it went.')}},
+      // Welcome hanger for homes that just sold (Zillow Hit List Play).
+      welcome:{file:'welcome-hanger.png',size:'4.25 x 11 in welcome door hanger',draw:function(){return hangerDraw('New to the street? We\'re the local pros your neighbors already use. Here\'s a welcome gift.','WELCOME HOME!','New neighbors only. Ends: ________','WELCOME')}},
       // 8.5 x 11 in plain paper, 2 flyers per sheet, black ink only so any printer works.
       rubber:{file:'rubber-band-flyers.png',size:'8.5 x 11 in sheet (2 flyers, black and white)',draw:function(){var c=document.createElement('canvas');c.width=2550;c.height=3300;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,2550,3300);x.textAlign='center';x.textBaseline='middle';
         var o={c:c,x:x,W:2550,H:3300},k='#000';
@@ -701,6 +703,12 @@ footer .conf{color:var(--rose);font-weight:700}
       ['The New Neighbor Play','Be the first business a new homeowner hears from.',
         '<p>People who just bought a home hire more help in their first 90 days than at any other time, and they don\'t have a go-to yet. Be first.</p><ol><li>Open Zillow or Redfin, search '+town+' and filter to <b>Recently sold</b> in the last 30 days.</li><li>Write down 10 addresses close to where you already work.</li><li>Print welcome postcards from the template below. On the back, hand-write the note below, the address, and add a postcard stamp.</li><li><b>Mail it with a stamp.</b> Never drop anything in a mailbox yourself. It\'s against federal law, and a stamped card gets read anyway.</li><li>Do 10 every week. It takes 15 minutes.</li></ol>'+
         say('Hand-write on the back','Welcome to the neighborhood! I\'m '+first+' and I live right here in '+town+'. If you need '+need+' while you settle in, text me and I\'ll take $20 off your first visit.')+tplBox('postcard')+PRINT],
+      ['The Zillow Hit List Play','20 minutes a week finds the homes that need you right now.',
+        '<p>Every home for sale, for rent or just sold in your area is a job waiting to happen. Zillow shows you all of them on one map, for free. You never message anyone through Zillow. You use it as your list, then reach the right person the right way.</p><ol><li>Open the Zillow app, search '+town+' and zoom the map to the streets you already work.</li><li><b>For sale:</b> tap a listing, scroll to the listing agent\'s name and number. Newest listings first. Those homes need '+need+' before photos and showings.</li><li><b>For rent:</b> switch the filter to Rentals. The place is empty between tenants. Note the landlord or property manager on the listing.</li><li><b>Recently sold:</b> switch to Sold, last 30 days. A new family is moving in and has no go-to pro yet.</li><li>Write 5 of each in your phone notes. Then work the list with the words below, one person at a time.</li></ol>'+
+        say('Call or email a listing agent','Hi! I\'m '+first+' with '+biz+' here in '+town+'. I saw your new listing on [street]. If it needs '+need+' before photos or showings, I can get there this week and work around your deadline. Want my number to keep on file?')+
+        say('Call a landlord or property manager','Hi! I\'m '+first+' with '+biz+' here in '+town+'. I saw your rental on [street] is open. Every empty day costs you rent, so if you need '+need+' to get it ready, I can be there this week. Can I send you a price?')+
+        '<p><b>Just sold:</b> wait until you see a moving truck or cars in the driveway, then hang the welcome hanger below on the front door handle. Never put it in or on the mailbox.</p>'+
+        '<p class="tip">Keep it one person at a time, by hand. No mass texts, and never use Zillow\'s contact button to pitch. That reaches the agent as a fake buyer lead and burns the bridge.</p>'+tplBox('welcome')+PRINT],
       ['The Community Board Play','Get your number in front of every shopper in town, for free.',
         '<p>Most grocery stores, coffee shops, laundromats, hardware stores and libraries have a community board. A flyer with tear-off tabs works for weeks.</p><ol><li>Print 10 tear-off flyers from the template below.</li><li>Go when it\'s slow, mid-morning on a weekday. Ask for the manager.</li><li>Ask with the words below. Most say yes.</li><li>Tear off 2 tabs yourself before you leave. A flyer with tabs missing looks popular.</li><li>Check back every 2 weeks. Replace it when the tabs are gone.</li></ol>'+
         say('Ask the manager','Hi! I\'m '+first+', and I run '+biz+' here in '+town+'. Could I put a flyer on your community board? I\'ll keep it neat and swap it out every couple of weeks.')+
