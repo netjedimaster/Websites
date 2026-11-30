@@ -138,7 +138,8 @@ module.exports = async (req, res) => {
     const clean = (v, n) => String(v || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
     const first = clean(q.first, 40), biz = clean(q.biz, 80), town = clean(q.town, 60);
     const trade = String(q.trade || '').toLowerCase().replace(/[^a-z-]/g, '').slice(0, 30);
-    if (!first || !town || !trade) { res.statusCode = 303; res.setHeader('Location', `${site}/kickstart/?missing=1`); return res.end(); }
+    const service = trade === 'other' ? clean(q.service, 40).replace(/[^A-Za-z0-9 &'-]/g, '').trim() : '';
+    if (!first || !town || !trade || (trade === 'other' && !service)) { res.statusCode = 303; res.setHeader('Location', `${site}/kickstart/?missing=1`); return res.end(); }
     const nm = first.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '').slice(0, 16) || 'owner';
     const s = `ks-${nm}-${require('crypto').randomBytes(4).toString('hex').slice(0, 6)}`;
     const f = new URLSearchParams();
@@ -152,6 +153,7 @@ module.exports = async (req, res) => {
     f.set('line_items[0][quantity]', '1');
     f.set('client_reference_id', s);
     const meta = { slug: s, offer: 'plan', source: 'kickstart', first, biz, trade, town };
+    if (service) meta.service = service;
     for (const [k, v] of Object.entries(meta)) { f.set(`metadata[${k}]`, v); f.set(`payment_intent_data[metadata][${k}]`, v); }
     f.set('phone_number_collection[enabled]', 'true');
     f.set('customer_creation', 'always');
