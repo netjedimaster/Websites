@@ -569,6 +569,10 @@ footer .conf{color:var(--rose);font-weight:700}
     var ASK={junk:'Text a photo for a fast price',cleaning:'Text for a fast price',decks:'Text a photo for a free quote',lawn:'Text your address for a fast price','pressure-washing':'Text a photo for a fast price',handyman:'Text a photo of the job',moving:'Text your move date for a price',painting:'Text a photo for a free quote',flooring:'Text a photo for a free quote',pest:'Text for a fast price',pool:'Text for a fast price'};
     var NEED={junk:'something hauled off',cleaning:'a cleaner',decks:'deck work',lawn:'lawn care','pressure-washing':'pressure washing',handyman:'a handyman',moving:'help moving',painting:'a painter',flooring:'flooring work',pest:'pest control',pool:'pool service'};
     var T={name:D.biz_short||D.biz||'',line:D.banner_line||LINES[D.trade]||'',need:NEEDU[D.trade]||'NEED A HAND?',ask:ASK[D.trade]||'Text for a fast price',area:D.area_and||D.town||'',phone:D.phone||'(your number)',town:D.town||''};
+    var HEADS={junk:'JUNK GONE.|TODAY.',cleaning:'COME HOME|TO CLEAN.',decks:'LOVE YOUR|BACKYARD|AGAIN.',lawn:'BEST LAWN|ON THE STREET.','pressure-washing':'MAKE IT LOOK|NEW AGAIN.',handyman:'YOUR TO-DO|LIST, DONE.',moving:'MOVING?|WE LIFT.|YOU RELAX.',painting:'A FRESH NEW|LOOK, FAST.',flooring:'FLOORS|YOU\'LL LOVE.',pest:'BUGS OUT.|PEACE IN.',pool:'SWIM.|DON\'T SCRUB.'};
+    var SHORTS={junk:'JUNK REMOVAL',cleaning:'HOUSE CLEANING',decks:'DECKS & FENCES',lawn:'LAWN CARE','pressure-washing':'PRESSURE WASHING',handyman:'HANDYMAN',moving:'LOCAL MOVING',painting:'HOUSE PAINTING',flooring:'FLOORING',pest:'PEST CONTROL',pool:'POOL SERVICE'};
+    var HEAD=HEADS[D.trade]||'YOUR TO-DO|LIST, DONE.',SHORT=SHORTS[D.trade]||String(T.name).toUpperCase();
+    function rr(x,px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()}
     var first=esc(D.first),biz=esc(D.biz),town=esc(D.town),need=NEED[D.trade]||'help';
     var PARTNERS={electrical:'plumbers, HVAC techs and handymen',plumbing:'electricians, HVAC techs and handymen',hvac:'electricians, plumbers and handymen',roofing:'gutter cleaners, painters and pressure washers',junk:'cleaners, movers and realtors',cleaning:'junk removal crews, carpet cleaners and movers',decks:'pressure washers, painters and landscapers',lawn:'pressure washers, gutter cleaners and pool techs','pressure-washing':'lawn crews, painters and window cleaners',handyman:'cleaners, painters and junk removal crews',moving:'cleaners, junk removal crews and realtors',painting:'pressure washers, handymen and flooring installers',flooring:'painters, cleaners and handymen',pest:'lawn crews, pool techs and cleaners',pool:'lawn crews, pest control and pressure washers'};
     var partners=PARTNERS[D.trade]||'other local trades your customers also hire';
@@ -583,14 +587,17 @@ footer .conf{color:var(--rose);font-weight:700}
     function pill(o,s,cy,size){var x=o.x;x.font='800 '+size+'px '+F;var w=x.measureText(s).width+size*1.6,h=size*1.7,px=o.W/2-w/2,py=cy-h/2,r=h/2;x.fillStyle=o.th[3];x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.fill();x.fillStyle=o.th[1];x.fillText(s,o.W/2,cy+size*0.05)}
     var TPL={
       // 4.25 x 11 in door hanger at 300 dpi. Top 2.5 in left plain for the hole the print shop cuts.
-      hanger:{file:'door-hanger.png',size:'4.25 x 11 in door hanger',draw:function(){var o=cv(1275,3300),u=1275/100,w='#fff',s=o.th[3];
-        o.x.strokeStyle='rgba(255,255,255,.35)';o.x.lineWidth=6;o.x.beginPath();o.x.arc(o.W/2,330,190,0,7);o.x.stroke();
-        txt(o,'HI NEIGHBOR!',820,11*u,'800',s);
-        var y=wrap(o,'I just finished a job on your street.',1000,6*u,'600',w,o.W*0.84);
-        y=wrap(o,'Since I\'m already nearby, I\'m taking 2 more neighbors this week.',y+40,5*u,'500','rgba(255,255,255,.9)',o.W*0.84);
-        txt(o,T.name,y+260,10*u,'800',w);txt(o,T.line,y+400,4.2*u,'700',s);
-        txt(o,T.ask,y+720,5.4*u,'600',w);pill(o,T.phone,y+1000,9*u);
-        txt(o,'Serving '+T.area,o.H-220,3.6*u,'600','rgba(255,255,255,.85)');return o.c}},
+      hanger:{file:'door-hanger.png',size:'4.25 x 11 in door hanger',draw:function(){var o=cv(1275,3300),u=12.75,x=o.x,w='#fff',s=o.th[3];
+        x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=6;x.beginPath();x.arc(o.W/2,330,190,0,7);x.stroke();
+        txt(o,'HI NEIGHBOR!',820,6.5*u,'800',s);
+        var y=990;HEAD.split('|').forEach(function(l){y=wrap(o,l,y,11*u,'800',w,o.W*0.9,1.08)});
+        y=wrap(o,'We just finished a job on your street. Ask your neighbor how it went.',y+30,4.6*u,'600','rgba(255,255,255,.92)',o.W*0.86);
+        var bx=70,by=y+50,bw=o.W-140,bh=640;rr(x,bx,by,bw,bh,40);x.fillStyle=s;x.fill();
+        txt(o,'$20 OFF',by+190,20*u,'800',o.th[1],bw*0.86);txt(o,'NEIGHBORS ONLY. FIRST 10 THIS WEEK.',by+370,3.7*u,'800',o.th[1],bw*0.9);
+        x.font='700 '+(3.6*u)+'px '+F;x.fillStyle=o.th[1];x.fillText('Offer ends: ____________',o.W/2,by+520);
+        y=by+bh+120;txt(o,'TEXT "NEIGHBOR" TO BOOK',y,5.2*u,'800',w);pill(o,T.phone,y+230,9.5*u);
+        txt(o,T.name,y+500,6.5*u,'800',w);txt(o,T.line,y+610,3.4*u,'700',s);
+        txt(o,'Serving '+T.area,o.H-110,3*u,'600','rgba(255,255,255,.85)');return o.c}},
       // 3.5 x 2 in business card at 300 dpi.
       card:{file:'business-card.png',size:'3.5 x 2 in business card',draw:function(){var o=cv(1050,600),u=10.5;
         txt(o,T.name,170,8*u,'800','#fff');txt(o,T.line,265,3.6*u,'700',o.th[3]);pill(o,T.phone,385,5*u);txt(o,'Serving '+T.area,510,2.8*u,'600','rgba(255,255,255,.85)');return o.c}},
@@ -630,13 +637,13 @@ footer .conf{color:var(--rose);font-weight:700}
         txt(o,'ANOTHER HAPPY HOME BY',520,6*u,'700',o.th[3]);txt(o,T.name,900,13*u,'800','#fff');txt(o,T.line,1200,5*u,'700','rgba(255,255,255,.9)');pill(o,T.phone,1700,11*u);txt(o,T.ask,2250,5*u,'600','#fff');return o.c}},
       // 24 x 12 in car magnet at 150 dpi.
       magnet:{file:'car-magnet.png',size:'24 x 12 in car magnet',draw:function(){var o=cv(3600,1800),u=36;
-        txt(o,T.name,420,13*u,'800','#fff');txt(o,T.line,720,5.5*u,'700',o.th[3]);pill(o,T.phone,1150,8.5*u);txt(o,'Serving '+T.area,1600,4*u,'600','rgba(255,255,255,.85)');return o.c}}
+        txt(o,T.name,230,5*u,'800',o.th[3]);txt(o,SHORT.replace('|',' '),620,15*u,'800','#fff',o.W*0.92);pill(o,T.phone,1110,10*u);txt(o,'TEXT FOR A FAST PRICE',1620,5*u,'800','#fff');return o.c}}
     };
     function tplBox(key){return '<div class="tpl" data-t="'+key+'" style="display:grid;gap:8px"><button type="button" class="copy mk">Make my '+TPL[key].size+'</button><img alt="" hidden style="width:100%;max-height:420px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#fff"><a class="copy dl" hidden download="'+TPL[key].file+'" href="#" style="text-align:center;text-decoration:none">Save it</a></div>'}
     var PRINT='<p>Take the saved file to <b>Staples</b>, <b>FedEx Office</b> or <b>Office Depot</b>, or upload it to a print site like <b>Vistaprint</b>, and ask for this exact size. It\'s already set to the right size and print quality.</p>';
     var plays=[
       ['The Door Hanger Play','Turn one job into the whole street.',
-        '<p>The neighbors who just watched you work are your easiest yes. After every job, hang 10.</p><ol><li>Order 100 door hangers from the template below. They say you just finished a job on their street, and that\'s the magic: proof from next door.</li><li>When you finish a job, hang one on the 5 houses on each side of your customer, and the 5 across the street if you can.</li><li><b>Hang it on the door handle. Never in or on a mailbox.</b> That\'s against federal law. If it\'s an HOA neighborhood, check its rules first.</li><li>Never name your customer or their house number.</li><li>Write the day you hung them in your Notes. Most calls come in within 3 days.</li></ol>'+tplBox('hanger')+PRINT],
+        '<p>The neighbors who just watched you work are your easiest yes. After every job, hang 10.</p><ol><li>Order 100 door hangers from the template below. They say you just finished a job on their street, and that\'s the magic: proof from next door.</li><li>When you finish a job, hang one on the 5 houses on each side of your customer, and the 5 across the street if you can.</li><li><b>Hang it on the door handle. Never in or on a mailbox.</b> That\'s against federal law. If it\'s an HOA neighborhood, check its rules first.</li><li>Before you hang them, write a date 7 days out on the Offer ends line. A deadline is what makes people text today instead of someday.</li><li>Honor $20 off for the first 10 neighbors who text "NEIGHBOR". Any text with that word came from your hangers, so you know it\'s working.</li><li>Never name your customer or their house number.</li><li>Write the day you hung them in your Notes. Most calls come in within 3 days.</li></ol>'+tplBox('hanger')+PRINT],
       ['The Partner Play','Double your reach by teaming up with a trusted pro.',
         '<p>Your customers also hire '+partners+'. When a pro they love recommends someone, the trust transfers. Team up with one business: they leave your card after every job, you leave theirs. Now two crews are handing out your name, and every customer who loved their work already half trusts you.</p><ol><li>Pick 2 or 3 of those businesses with strong reviews. Look on Facebook, Marketplace, Nextdoor and Google. Your name goes on their work, so only partner with pros you\'d hire yourself.</li><li>Send the Messenger opener below. If they don\'t reply in 3 days, send the follow-up.</li><li>Meet for 10 minutes, swap 25 cards each, and make partner cards from the template below so your card says who you trust.</li><li>After every job, hand over their card with the words below.</li><li>Text your partner every time you send them a customer. Keep it even, and it keeps working for years.</li></ol>'+
         say('Messenger opener','Hi '+'[their name]'+'! I\'m '+first+' with '+biz+' here in '+town+'. I saw your reviews and you clearly do great work. My customers ask me all the time if I know someone good for what you do. Would you be open to recommending each other? I leave your card after my jobs, you leave mine after yours. No fees, just two local businesses looking out for each other.')+
