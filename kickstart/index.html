@@ -46,6 +46,15 @@ section{background:var(--bg);border-radius:22px;box-shadow:var(--shadow);padding
 .days b{font-family:var(--display);color:var(--navy);font-size:16px}
 .days span:last-child{font-size:14.5px;color:var(--muted)}
 .get{margin:0;padding-left:20px;display:grid;gap:6px}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;column-gap:12px;row-gap:2px}
+.steps li::before{content:counter(s);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800}
+.steps b{font-family:var(--display);color:var(--navy);font-size:16px}
+.steps span{font-size:14.5px;color:var(--muted)}
+.ex{background:var(--rose-soft);border-radius:14px;padding:14px 16px;display:grid;gap:6px}
+.ex b{font-family:var(--display);color:var(--rose);font-size:15px}
+.ex ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:14.5px}
+.punch{font-family:var(--display);font-size:17px;color:var(--navy)}
 .me{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
 .me img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 8%;background:var(--rose-soft)}
 .me h3{font-size:18px}.me small{color:var(--muted);font-size:13px;display:block;margin-bottom:6px}
@@ -93,8 +102,8 @@ footer a{color:inherit}
 <div class="hero" id="top">
   <span class="eyebrow">Neighborhood Kickstart</span>
   <h1>Get booked by your own neighbors in 7 days.</h1>
-  <p>A step-by-step plan built for your business and your town. About 30 minutes a day. No ads, no website needed.</p>
-  <div class="pills"><span>$97 one time</span><span>7 days</span><span>Money-back guarantee</span></div>
+  <p>Not a course. Not a template. A 7-day plan we research and build for <b>your trade</b> in <b>your town</b>: your groups, your prices, your realtors, your words. About 30 minutes a day. No ads.</p>
+  <div class="pills"><span>Built for your area</span><span>$97 one time</span><span>Money-back guarantee</span></div>
   <a class="btn" href="#buy">Start my 7 days</a>
 </div>
 
@@ -105,6 +114,24 @@ footer a{color:inherit}
     <div class="lose"><b>What most owners do</b><ul><li>Post and wait</li><li>Answer hours later</li><li>Let quiet prices go</li><li>Leave after the job</li></ul></div>
     <div class="win"><b>What the busy ones do</b><ul><li>Answer in seconds</li><li>Follow up every price</li><li>Hit the 10 doors around every job</li><li>Get sent work by realtors</li></ul></div>
   </div>
+</section>
+
+<section>
+  <span class="eyebrow">How we build your plan</span>
+  <h2>Before you get one step, we study your town.</h2>
+  <p>Every plan goes through the same 6-step build. That's why two owners in two towns never get the same plan.</p>
+  <ol class="steps">
+    <li><b>We score your business</b><span>12 things that decide if a neighbor books you or the next guy: your name, photos, how fast you answer, follow-up, repeat work. You see exactly where jobs slip away.</span></li>
+    <li><b>We find where your neighbors ask</b><span>The local groups in your area where people ask for your trade every week. Picked by size, with the day each one allows business posts.</span></li>
+    <li><b>We price your work for your area</b><span>What jobs like yours actually pay around you, low to high. You stop guessing and stop leaving money on the table.</span></li>
+    <li><b>We look up who sends steady work</b><span>The realtors with the most sales in your town and the property managers with rentals there. Names, offices, emails, and who to visit vs. email.</span></li>
+    <li><b>We check your name</b><span>If another business near you has a name like yours, we tell you, and how to stand out so neighbors find you, not them.</span></li>
+    <li><b>We write it all in your name</b><span>Every text, post, email and door hanger, with your business, your town and your prices filled in. You copy and send.</span></li>
+  </ol>
+  <div class="ex"><b>From a real plan, a cleaner near Concord, NC:</b>
+    <ul><li>6 neighbor groups picked, one just for new movers who need move-in cleans</li><li>Home cleans priced at $176 to $308 for her area</li><li>4 top agents with 23 to 74 local sales each, plus 3 property managers</li><li>A name clash with another cleaner caught before it cost her calls</li><li>6 shops on one street for a weekly cleaning contract</li></ul>
+  </div>
+  <p class="punch">The research alone takes us hours per town. You get it done, and in your hands in 1 business day.</p>
 </section>
 
 <section>
@@ -124,6 +151,8 @@ footer a{color:inherit}
 <section>
   <span class="eyebrow">What you get</span>
   <ul class="get">
+    <li>Your town researched for you: groups, prices, realtors, property managers</li>
+    <li>Your business scored on 12 things, so you know what to fix first</li>
     <li>Your own private plan page, built for your business and your town</li>
     <li>Tap-by-tap phone steps: which app, which button</li>
     <li>Every text, post, email and door hanger written for you. Just copy.</li>
