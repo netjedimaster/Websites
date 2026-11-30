@@ -21,4 +21,10 @@ function buyerFirst(slug) {
     return m ? m[1] : '';
   } catch (e) { return ''; }
 }
-module.exports = { planKey, siteUrl, SLUG_RE, buyerFirst };
+// One-time code the plan builder uses to say "this plan is live, text the buyer". Same secret, different label, so it can't open the plan.
+function readyToken(slug) {
+  const secret = process.env.PLAN_SECRET;
+  if (!secret) throw new Error('PLAN_SECRET is not set');
+  return crypto.createHmac('sha256', secret).update('ready:' + slug).digest('hex').slice(0, 16);
+}
+module.exports = { planKey, siteUrl, SLUG_RE, buyerFirst, readyToken };
