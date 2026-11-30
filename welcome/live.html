@@ -16,7 +16,7 @@ h1{font-family:var(--display);color:var(--navy);font-size:28px;line-height:1.2;m
 <h1>You're live<span class="nm"></span>!</h1>
 <p>Your monthly plan is active. Missed-call texts, price follow-ups and booking reminders are running for you now.</p>
 <p>Your first monthly report comes on the 1st, so you can see every job it brought in.</p>
-<p class="muted">$297 a month, month to month. Cancel anytime by texting Phyllena.</p>
+<p class="muted"><span class="mo">$297</span> a month, month to month. Cancel anytime by texting Phyllena.</p>
 </section>
 <section class="card" id="cx" hidden>
 <h1>No problem<span class="nm"></span>.</h1>
@@ -25,4 +25,5 @@ h1{font-family:var(--display);color:var(--navy);font-size:28px;line-height:1.2;m
 <p class="muted" style="text-align:center">Questions? Text Phyllena at (704) 741-3167.</p>
 </div>
 <script>try{var q=new URLSearchParams(location.search),n=q.get('n');if(n&&/^[A-Za-z' -]{1,30}$/.test(n))document.querySelectorAll('.nm').forEach(function(e){e.textContent=', '+n});if(q.get('c')){document.getElementById('ok').hidden=true;document.getElementById('cx').hidden=false}}catch(e){}</script>
+<script>try{if(new URLSearchParams(location.search).get('t')==='wt')document.querySelectorAll('.mo').forEach(function(e){e.textContent='$497'})}catch(e){}</script>
 </body></html>
