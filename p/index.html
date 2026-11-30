@@ -251,7 +251,7 @@ footer .conf{color:var(--rose);font-weight:700}
     app.innerHTML=fill(T.body,D);
     var hd=document.querySelector('header');if(hd)hd.innerHTML=fill(hd.innerHTML,D);
     var hooks={};for(var hk in T.hooks)hooks[hk]=fill(T.hooks[hk],D);
-    if(PAGE==='plan'){core(D,T);try{coverBanner(D)}catch(e){if(window.console)console.warn(e)}accordion();addHooks(hooks);keepCopy(D);}
+    if(PAGE==='plan'){core(D,T);try{coverBanner(D)}catch(e){if(window.console)console.warn(e)}copyButtons();accordion();addHooks(hooks);keepCopy(D);}
     else{if(T.init)T.init({B:D,v:v,money:money,fmt:fmt,$:$});copyButtons();if(PAGE==='score')countUp();}
   }
 
@@ -334,6 +334,7 @@ footer .conf{color:var(--rose);font-weight:700}
   }
   function copyButtons(){
     document.querySelectorAll('.copy').forEach(function(b){
+      if(b.getAttribute('data-cb')||b.tagName!=='BUTTON'||b.classList.contains('mk')||!b.parentNode.querySelector('p'))return;b.setAttribute('data-cb','1');
       b.addEventListener('click',function(){
         var t=b.parentNode.querySelector('p').innerText;
         function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)}
@@ -419,6 +420,7 @@ footer .conf{color:var(--rose);font-weight:700}
     try{groupIntro(D)}catch(e){if(window.console)console.warn(e)}
     try{groupMine(D)}catch(e){if(window.console)console.warn(e)}
     try{rebook(D)}catch(e){if(window.console)console.warn(e)}
+    try{bonusPlays(D)}catch(e){if(window.console)console.warn(e)}
     // The page step used to say to use a photo for the cover. Point it at the banner instead.
     [].slice.call(h.parentNode.querySelectorAll('li')).forEach(function(li){li.innerHTML=li.innerHTML.replace(/For the cover,[^.<]*\.?/,'For the cover, use the banner in the next step.')});
     // Nextdoor page step: use the Nextdoor cover saved on Day 3.
@@ -556,6 +558,139 @@ footer .conf{color:var(--rose);font-weight:700}
     var box=document.createElement('div');box.className='step';box.setAttribute('data-x','rb');
     box.innerHTML='<h3>Rebook before you leave</h3>'+html;
     day.insertBefore(box,firstStep);
+  }
+
+  // ---- Bonus plays: offline moves with print-ready templates made from their name, trade, town and phone.
+  function bonusPlays(D){
+    var anchor=document.querySelector('.next')||document.getElementById('phase');if(!anchor)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var LINES={junk:'Junk removal · Cleanouts · Hauling',cleaning:'Home cleaning · Deep cleans · Move-outs',decks:'Decks · Fences · Repairs',lawn:'Mowing · Edging · Yard cleanups','pressure-washing':'Driveways · Siding · Decks',handyman:'Repairs · Installs · Odd jobs',moving:'Local moves · Loading · Hauling',painting:'Interior · Exterior · Touch-ups',flooring:'Install · Repair · Refinish',pest:'Bugs · Rodents · Prevention',pool:'Weekly service · Cleaning · Repairs'};
+    var NEEDU={junk:'JUNK GONE?',cleaning:'A CLEAN HOME?',decks:'DECK WORK?',lawn:'LAWN CARE?','pressure-washing':'PRESSURE WASHING?',handyman:'A HANDYMAN?',moving:'MOVING HELP?',painting:'A PAINTER?',flooring:'NEW FLOORS?',pest:'PEST CONTROL?',pool:'POOL SERVICE?'};
+    var ASK={junk:'Text a photo for a fast price',cleaning:'Text for a fast price',decks:'Text a photo for a free quote',lawn:'Text your address for a fast price','pressure-washing':'Text a photo for a fast price',handyman:'Text a photo of the job',moving:'Text your move date for a price',painting:'Text a photo for a free quote',flooring:'Text a photo for a free quote',pest:'Text for a fast price',pool:'Text for a fast price'};
+    var NEED={junk:'something hauled off',cleaning:'a cleaner',decks:'deck work',lawn:'lawn care','pressure-washing':'pressure washing',handyman:'a handyman',moving:'help moving',painting:'a painter',flooring:'flooring work',pest:'pest control',pool:'pool service'};
+    var T={name:D.biz_short||D.biz||'',line:D.banner_line||LINES[D.trade]||'',need:NEEDU[D.trade]||'NEED A HAND?',ask:ASK[D.trade]||'Text for a fast price',area:D.area_and||D.town||'',phone:D.phone||'(your number)',town:D.town||''};
+    var first=esc(D.first),biz=esc(D.biz),town=esc(D.town),need=NEED[D.trade]||'help';
+    var PARTNERS={electrical:'plumbers, HVAC techs and handymen',plumbing:'electricians, HVAC techs and handymen',hvac:'electricians, plumbers and handymen',roofing:'gutter cleaners, painters and pressure washers',junk:'cleaners, movers and realtors',cleaning:'junk removal crews, carpet cleaners and movers',decks:'pressure washers, painters and landscapers',lawn:'pressure washers, gutter cleaners and pool techs','pressure-washing':'lawn crews, painters and window cleaners',handyman:'cleaners, painters and junk removal crews',moving:'cleaners, junk removal crews and realtors',painting:'pressure washers, handymen and flooring installers',flooring:'painters, cleaners and handymen',pest:'lawn crews, pool techs and cleaners',pool:'lawn crews, pest control and pressure washers'};
+    var partners=PARTNERS[D.trade]||'other local trades your customers also hire';
+    var THEMES=[['Navy','#173663','#2f4a86','#ffd3e2'],['Black','#121212','#2b2b2b','#f5c542'],['Green','#0f4d3a','#1f7a5a','#d9f99d'],['Rose','#8a1f47','#c83266','#ffe4ee']];
+    var theme=0;
+    var F='"Plus Jakarta Sans",Manrope,system-ui,sans-serif';
+    function say(lbl,txt){return '<div class="say"><span class="lbl">'+lbl+'</span><p>'+txt+'</p><button class="copy" type="button">Copy</button></div>'}
+    // Drawing helpers. u = one unit of size, so the same layout works at any print size.
+    function cv(W,H){var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');var th=THEMES[theme];var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,th[1]);g.addColorStop(1,th[2]);x.fillStyle=g;x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle';return {c:c,x:x,th:th,W:W,H:H}}
+    function txt(o,s,y,size,weight,color,maxW){var x=o.x,n=size;do{x.font=weight+' '+n+'px '+F}while(x.measureText(s).width>(maxW||o.W*0.86)&&--n>8);x.fillStyle=color;x.fillText(s,o.W/2,y);return n}
+    function wrap(o,s,y,size,weight,color,maxW,lh){var x=o.x;x.font=weight+' '+size+'px '+F;var words=String(s).split(' '),lines=[],cur='';words.forEach(function(w){var t=cur?cur+' '+w:w;if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);x.fillStyle=color;lines.forEach(function(l,i){x.fillText(l,o.W/2,y+i*size*(lh||1.25))});return y+lines.length*size*(lh||1.25)}
+    function pill(o,s,cy,size){var x=o.x;x.font='800 '+size+'px '+F;var w=x.measureText(s).width+size*1.6,h=size*1.7,px=o.W/2-w/2,py=cy-h/2,r=h/2;x.fillStyle=o.th[3];x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.fill();x.fillStyle=o.th[1];x.fillText(s,o.W/2,cy+size*0.05)}
+    var TPL={
+      // 4.25 x 11 in door hanger at 300 dpi. Top 2.5 in left plain for the hole the print shop cuts.
+      hanger:{file:'door-hanger.png',size:'4.25 x 11 in door hanger',draw:function(){var o=cv(1275,3300),u=1275/100,w='#fff',s=o.th[3];
+        o.x.strokeStyle='rgba(255,255,255,.35)';o.x.lineWidth=6;o.x.beginPath();o.x.arc(o.W/2,330,190,0,7);o.x.stroke();
+        txt(o,'HI NEIGHBOR!',820,11*u,'800',s);
+        var y=wrap(o,'I just finished a job on your street.',1000,6*u,'600',w,o.W*0.84);
+        y=wrap(o,'Since I\'m already nearby, I\'m taking 2 more neighbors this week.',y+40,5*u,'500','rgba(255,255,255,.9)',o.W*0.84);
+        txt(o,T.name,y+260,10*u,'800',w);txt(o,T.line,y+400,4.2*u,'700',s);
+        txt(o,T.ask,y+720,5.4*u,'600',w);pill(o,T.phone,y+1000,9*u);
+        txt(o,'Serving '+T.area,o.H-220,3.6*u,'600','rgba(255,255,255,.85)');return o.c}},
+      // 3.5 x 2 in business card at 300 dpi.
+      card:{file:'business-card.png',size:'3.5 x 2 in business card',draw:function(){var o=cv(1050,600),u=10.5;
+        txt(o,T.name,170,8*u,'800','#fff');txt(o,T.line,265,3.6*u,'700',o.th[3]);pill(o,T.phone,385,5*u);txt(o,'Serving '+T.area,510,2.8*u,'600','rgba(255,255,255,.85)');return o.c}},
+      // 3.5 x 2 in partner card at 300 dpi: your brand on top, a blank to hand-write the partner you trust.
+      partner:{file:'partner-card.png',size:'3.5 x 2 in partner card',draw:function(){var o=cv(1050,600),u=10.5,x=o.x;
+        txt(o,'A PRO I TRUST',70,3.2*u,'800',o.th[3]);
+        x.fillStyle='#fff';x.fillRect(60,115,o.W-120,250);x.fillStyle=o.th[1];x.textAlign='left';x.font='600 '+(2.6*u)+'px '+F;
+        x.fillText('Name:',95,175);x.fillText('Does:',95,255);x.fillText('Phone:',95,335);
+        x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=3;[190,270,350].forEach(function(y){x.beginPath();x.moveTo(250,y);x.lineTo(o.W-95,y);x.stroke()});
+        x.textAlign='center';txt(o,'Recommended by '+T.name,440,3.4*u,'800','#fff');pill(o,T.phone,530,3.4*u);return o.c}},
+      // 8.5 x 11 in flyer with 8 tear-off tabs, at 300 dpi.
+      flyer:{file:'tear-off-flyer.png',size:'8.5 x 11 in flyer with tear-off tabs',draw:function(){var o=cv(2550,3300),u=25.5,x=o.x,w='#fff',s=o.th[3];
+        txt(o,'NEED',380,10*u,'800',s);txt(o,T.need,620,13*u,'800',w);
+        txt(o,T.name,1000,8*u,'800',w);txt(o,T.line,1170,4*u,'700',s);
+        var y=wrap(o,'Local, friendly and on time. I live right here in '+T.town+'.',1400,4*u,'500','rgba(255,255,255,.92)',o.W*0.8);
+        txt(o,T.ask,y+120,4.4*u,'600',w);pill(o,T.phone,y+340,6.5*u);
+        var top=2640,tw=o.W/8;x.fillStyle='#fff';x.fillRect(0,top,o.W,o.H-top);x.setLineDash([18,14]);x.strokeStyle='#999';x.lineWidth=4;
+        x.beginPath();x.moveTo(0,top);x.lineTo(o.W,top);x.stroke();
+        for(var i=1;i<8;i++){x.beginPath();x.moveTo(i*tw,top);x.lineTo(i*tw,o.H);x.stroke();}
+        x.setLineDash([]);
+        for(var j=0;j<8;j++){x.save();x.translate(j*tw+tw/2,top+(o.H-top)/2);x.rotate(-Math.PI/2);x.fillStyle=o.th[1];x.textAlign='center';
+          x.font='800 64px '+F;var nm=T.name;while(x.measureText(nm).width>560&&nm.length>4)nm=nm.slice(0,-1);x.fillText(nm,0,-45);x.font='700 70px '+F;x.fillText(T.phone,0,45);x.restore();}
+        return o.c}},
+      // 6 x 4 in postcard front at 300 dpi. Back stays blank for the address, stamp and a handwritten note.
+      postcard:{file:'welcome-postcard.png',size:'6 x 4 in welcome postcard',draw:function(){var o=cv(1800,1200),u=18;
+        txt(o,'WELCOME TO THE NEIGHBORHOOD!',190,6.4*u,'800',o.th[3]);txt(o,T.name,420,9*u,'800','#fff');txt(o,T.line,560,3.8*u,'700','rgba(255,255,255,.9)');
+        txt(o,'$20 off your first visit',740,5*u,'700','#fff');pill(o,T.phone,930,6*u);txt(o,'Your neighbor in '+T.town,1110,3*u,'600','rgba(255,255,255,.85)');return o.c}},
+      // 7 x 3 in gift certificate at 300 dpi, with blank lines to fill in by hand.
+      cert:{file:'gift-certificate.png',size:'7 x 3 in gift certificate',draw:function(){var o=cv(2100,900),u=21,x=o.x;
+        x.strokeStyle=o.th[3];x.lineWidth=8;x.strokeRect(40,40,o.W-80,o.H-80);
+        txt(o,'GIFT CERTIFICATE',170,7*u,'800',o.th[3]);txt(o,T.name,320,6*u,'800','#fff');txt(o,T.line,425,2.8*u,'700','rgba(255,255,255,.9)');
+        x.font='600 '+(2.8*u)+'px '+F;x.fillStyle='#fff';x.textAlign='left';x.fillText('Good for:',180,560);x.fillText('Value: $',180,680);x.fillText('Expires:',1150,680);
+        x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=4;[[440,585,1920],[420,705,1050],[1380,705,1920]].forEach(function(l){x.beginPath();x.moveTo(l[0],l[1]);x.lineTo(l[2],l[1]);x.stroke()});
+        x.textAlign='center';txt(o,'Book it: '+T.phone,800,3.4*u,'800','#fff');return o.c}},
+      // 24 x 18 in yard sign at 150 dpi.
+      sign:{file:'yard-sign.png',size:'24 x 18 in yard sign',draw:function(){var o=cv(3600,2700),u=36;
+        txt(o,'ANOTHER HAPPY HOME BY',520,6*u,'700',o.th[3]);txt(o,T.name,900,13*u,'800','#fff');txt(o,T.line,1200,5*u,'700','rgba(255,255,255,.9)');pill(o,T.phone,1700,11*u);txt(o,T.ask,2250,5*u,'600','#fff');return o.c}},
+      // 24 x 12 in car magnet at 150 dpi.
+      magnet:{file:'car-magnet.png',size:'24 x 12 in car magnet',draw:function(){var o=cv(3600,1800),u=36;
+        txt(o,T.name,420,13*u,'800','#fff');txt(o,T.line,720,5.5*u,'700',o.th[3]);pill(o,T.phone,1150,8.5*u);txt(o,'Serving '+T.area,1600,4*u,'600','rgba(255,255,255,.85)');return o.c}}
+    };
+    function tplBox(key){return '<div class="tpl" data-t="'+key+'" style="display:grid;gap:8px"><button type="button" class="copy mk">Make my '+TPL[key].size+'</button><img alt="" hidden style="width:100%;max-height:420px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#fff"><a class="copy dl" hidden download="'+TPL[key].file+'" href="#" style="text-align:center;text-decoration:none">Save it</a></div>'}
+    var PRINT='<p>Take the saved file to <b>Staples</b>, <b>FedEx Office</b> or <b>Office Depot</b>, or upload it to a print site like <b>Vistaprint</b>, and ask for this exact size. It\'s already set to the right size and print quality.</p>';
+    var plays=[
+      ['The Door Hanger Play','Turn one job into the whole street.',
+        '<p>The neighbors who just watched you work are your easiest yes. After every job, hang 10.</p><ol><li>Order 100 door hangers from the template below. They say you just finished a job on their street, and that\'s the magic: proof from next door.</li><li>When you finish a job, hang one on the 5 houses on each side of your customer, and the 5 across the street if you can.</li><li><b>Hang it on the door handle. Never in or on a mailbox.</b> That\'s against federal law. If it\'s an HOA neighborhood, check its rules first.</li><li>Never name your customer or their house number.</li><li>Write the day you hung them in your Notes. Most calls come in within 3 days.</li></ol>'+tplBox('hanger')+PRINT],
+      ['The Partner Play','Double your reach by teaming up with a trusted pro.',
+        '<p>Your customers also hire '+partners+'. When a pro they love recommends someone, the trust transfers. Team up with one business: they leave your card after every job, you leave theirs. Now two crews are handing out your name, and every customer who loved their work already half trusts you.</p><ol><li>Pick 2 or 3 of those businesses with strong reviews. Look on Facebook, Marketplace, Nextdoor and Google. Your name goes on their work, so only partner with pros you\'d hire yourself.</li><li>Send the Messenger opener below. If they don\'t reply in 3 days, send the follow-up.</li><li>Meet for 10 minutes, swap 25 cards each, and make partner cards from the template below so your card says who you trust.</li><li>After every job, hand over their card with the words below.</li><li>Text your partner every time you send them a customer. Keep it even, and it keeps working for years.</li></ol>'+
+        say('Messenger opener','Hi '+'[their name]'+'! I\'m '+first+' with '+biz+' here in '+town+'. I saw your reviews and you clearly do great work. My customers ask me all the time if I know someone good for what you do. Would you be open to recommending each other? I leave your card after my jobs, you leave mine after yours. No fees, just two local businesses looking out for each other.')+
+        say('Follow-up after 3 days','Hey, just floating this back up. I\'ve already got a couple of customers who could use you. Want to grab a coffee this week and swap cards?')+
+        say('At the door after a job','Before I go, if you ever need '+'[their service]'+', this is who I trust. Tell them I sent you and they\'ll take care of you.')+tplBox('partner')+PRINT],
+      ['The New Neighbor Play','Be the first business a new homeowner hears from.',
+        '<p>People who just bought a home hire more help in their first 90 days than at any other time, and they don\'t have a go-to yet. Be first.</p><ol><li>Open Zillow or Redfin, search '+town+' and filter to <b>Recently sold</b> in the last 30 days.</li><li>Write down 10 addresses close to where you already work.</li><li>Print welcome postcards from the template below. On the back, hand-write the note below, the address, and add a postcard stamp.</li><li><b>Mail it with a stamp.</b> Never drop anything in a mailbox yourself. It\'s against federal law, and a stamped card gets read anyway.</li><li>Do 10 every week. It takes 15 minutes.</li></ol>'+
+        say('Hand-write on the back','Welcome to the neighborhood! I\'m '+first+' and I live right here in '+town+'. If you need '+need+' while you settle in, text me and I\'ll take $20 off your first visit.')+tplBox('postcard')+PRINT],
+      ['The Community Board Play','Get your number in front of every shopper in town, for free.',
+        '<p>Most grocery stores, coffee shops, laundromats, hardware stores and libraries have a community board. A flyer with tear-off tabs works for weeks.</p><ol><li>Print 10 tear-off flyers from the template below.</li><li>Go when it\'s slow, mid-morning on a weekday. Ask for the manager.</li><li>Ask with the words below. Most say yes.</li><li>Tear off 2 tabs yourself before you leave. A flyer with tabs missing looks popular.</li><li>Check back every 2 weeks. Replace it when the tabs are gone.</li></ol>'+
+        say('Ask the manager','Hi! I\'m '+first+', and I run '+biz+' here in '+town+'. Could I put a flyer on your community board? I\'ll keep it neat and swap it out every couple of weeks.')+
+        '<p class="tip">Skip putting cards on parked cars in the grocery store lot. Many towns fine it as litter, and shoppers find it annoying. The board gets you seen without the risk.</p>'+tplBox('flyer')+PRINT],
+      ['The Neighbor Heads-Up Play','Meet the neighbors before you even start.',
+        '<p>Before a job, a quick, friendly heads-up to the houses next door turns noise and a truck in the street into your next customers.</p><ol><li>The day before a job, knock on the 2 houses on each side, or leave a card if no one answers.</li><li>Say the words below and hand them a card.</li><li>Write down anyone who sounds interested and text them after your job.</li></ol>'+
+        say('What to say at the door','Hi! I\'m '+first+' with '+biz+'. I\'ll be working at your neighbor\'s place tomorrow, so I wanted to give you a heads-up about my truck. If you ever need '+need+', here\'s my card. I can give you a price while I\'m on the street.')+tplBox('card')+PRINT],
+      ['The Two-Card Handoff Play','Every person you talk to becomes two chances.',
+        '<p>Hand every customer, neighbor and store clerk two cards: one to keep, one to give away. People pass along a card they were asked to share.</p><ol><li>Keep 20 cards in your truck and 5 in your wallet.</li><li>Every time you hand out a card, hand out two and say the words below.</li></ol>'+
+        say('Say it with the cards','Here\'s two of my cards. One for you, and one for anyone you know who needs '+need+'. I\'d really appreciate it.')],
+      ['The HOA and Apartment Play','One yes from a manager opens up a whole community.',
+        '<p>HOA boards and apartment complexes control hundreds of homes, a newsletter and a list of vendors residents call. Apartments also have units turning over every month, and each one needs work fast before the next tenant moves in.</p><ol><li>List the 5 biggest apartment complexes and HOA neighborhoods in '+town+'. Search Google Maps for "apartments" and "HOA management".</li><li>Walk into apartment leasing offices mid-morning, Tuesday to Thursday, with cards and a box of donuts. Ask for the maintenance supervisor\'s name.</li><li>For HOAs, email the management company or board with the words below and ask for a spot in the next newsletter.</li><li>Answer fast and show up on time. One good job gets you on their call list.</li><li>Stop by or check in every month. Out of sight is out of mind.</li></ol>'+
+        say('At the leasing office','Hi! I\'m '+first+' with '+biz+' here in '+town+'. When you have units turning over between tenants and need '+need+', I can be there the same week. Who handles that for you? I\'d love to leave my card.')+
+        say('Email the HOA','Hi! I\'m '+first+', and I run '+biz+' here in '+town+'. A lot of your residents need '+need+', and I\'d love to be someone they can trust. Could I offer your community $20 off and be listed in your next newsletter or vendor list? Happy to send my insurance and references.')],
+      ['The Realtor Make-Ready Play','One agent can send you 2 jobs a month, every month.',
+        '<p>Agents need homes ready before listing photos, and they need it done fast. The agent who finds a reliable pro keeps calling them. This is on top of the realtors on your Day 6 list.</p><ol><li>Drive your area and write down 3 agents from "For Sale" and "Coming Soon" yard signs. Coming Soon is gold: the house isn\'t ready yet.</li><li>Text each one the words below the same day.</li><li>When one calls, beat their deadline. Send a before and after photo they can use.</li></ol>'+
+        say('Text a listing agent','Hi! I\'m '+first+' with '+biz+' in '+town+'. I saw your sign on [street]. If your listings ever need '+need+' before photos or a showing, I can get there fast and work around your deadline. Can I send you my info to keep on file?')],
+      ['The Landlord Turnover Play','Small landlords need help every time a tenant leaves.',
+        '<p>Landlords with 1 to 10 rentals don\'t have a maintenance crew. Every move-out, they need it cleaned, hauled, painted, fixed or mowed before the next tenant, and they lose money every empty day.</p><ol><li>Find them: "For Rent" yard signs with a personal number, Zillow rentals listed by owner, and "for rent" posts on Facebook Marketplace in '+town+'.</li><li>Text or message 5 a week with the words below.</li><li>Ask for a quick review after the job and you\'ll get the next turnover too.</li></ol>'+
+        say('Message a landlord','Hi! I\'m '+first+' with '+biz+' here in '+town+'. I saw your rental listing. When a tenant moves out and you need '+need+' fast to get it rented again, I can be there the same week. Want me to send my number to keep on file?')],
+      ['The Supply Counter Play','Get the people your customers ask for help to send them to you.',
+        '<p>Every day, people ask the staff at the hardware store, paint store, pool supply or feed store "do you know someone who can do this for me?" Be the name they say.</p><ol><li>Pick 3 counters your customers visit: the Pro Desk at Home Depot or Lowe\'s, a local hardware, paint, pool or garden store.</li><li>Go at a slow time, buy something small and say the words below.</li><li>Ask if you can leave 10 cards at the counter. Come back every 2 weeks with more, and say thanks by name.</li></ol>'+
+        say('At the counter','Hi! I\'m '+first+' with '+biz+' here in '+town+'. I bet people ask you all the time if you know someone for '+need+'. I\'d love to be that person. Could I leave a few cards with you? I\'ll take great care of anyone you send.')],
+      ['The Inspector and Insurance Play','Get referrals from people who find problems all day.',
+        '<p>Home inspectors and insurance agents see problems every day, and their clients always ask "who can fix this?" They want someone reliable to point to.</p><ol><li>Search Google Maps for "home inspector" and "insurance agency" in '+town+'. Pick 5 with good reviews.</li><li>Email or call with the words below.</li><li>Every time they send someone, text a thank-you. Drop off cards once a month.</li></ol>'+
+        say('Email an inspector or agent','Hi! I\'m '+first+', and I run '+biz+' here in '+town+'. Your clients probably ask who they can call for '+need+'. I\'d love to be someone you can trust to send them to. I answer fast, show up on time and I\'ll treat them like family. Could I drop off a few cards?')],
+      ['The Fundraiser Prize Play','Get your name read out in front of hundreds of local families.',
+        '<p>Schools, churches, PTAs and youth sports teams run raffles and silent auctions all year and always need prizes. Donate one service and your business gets printed in the program, announced and thanked. The winner becomes a customer.</p><ol><li>Make a gift certificate from the template below. Fill it in by hand.</li><li>Email or call the school office, church office or team parent with the words below.</li><li>Ask them to list your business and number in the program or newsletter.</li><li>When the winner books, ask them for a review and give them two cards.</li><li>Bigger version: offer $10 of every job booked this month by their families to the cause. They\'ll promote you to everyone.</li></ol>'+
+        say('Offer a prize','Hi! I\'m '+first+' and I run '+biz+' here in '+town+'. I\'d love to donate a gift certificate for your next raffle or auction. All I ask is that you list my business in the program. Who should I drop it off with?')+tplBox('cert')+PRINT],
+      ['The Yard Sign Play','Let a happy customer\'s yard sell for you.',
+        '<p>A sign in a happy customer\'s yard for a week tells every driver on the street who did the work.</p><ol><li>Order 2 yard signs from the template below.</li><li>Put one in the yard while you work, every job. Then after a job they love, ask with the words below to leave it a week. Offer $10 off their next visit as a thank-you.</li><li>Pick it up after 7 days. Check HOA rules first.</li></ol>'+
+        say('Ask a happy customer','I\'m so glad you love it! Would you mind if I put a small sign in your yard for a week? It really helps me get known on your street. I\'ll take $10 off your next visit as a thank-you.')+tplBox('sign')+PRINT],
+      ['The Car Magnet Play','Your car becomes a billboard everywhere you drive.',
+        '<p>Every parking lot, stoplight and driveway becomes an ad. A pair of magnets costs less than one small job.</p><ol><li>Order 2 magnets from the template below, one for each front door.</li><li>Wash and dry the door first, then press the magnet flat.</li><li>Take them off before a car wash, and once a week wipe under them so the paint stays clean.</li></ol>'+tplBox('magnet')+PRINT]
+    ];
+    var sec=document.createElement('section');sec.className='card bonus';
+    sec.innerHTML='<div class="eyebrow">Bonus: The Secret Vault Plays</div><h2>'+plays.length+' plays we only show our Kickstart community</h2><p>Keep these between us. Do them any time, as often as you like. Each one has the exact steps and the words to say, and 8 come with a print-ready template with your name, what you do and your number already on it.</p>'+
+      '<div class="cbSw bpSw" role="group" aria-label="Template color" style="display:flex;gap:8px;flex-wrap:wrap"></div>'+
+      plays.map(function(p,i){return '<details class="step acc"'+(i===0?' open':'')+'><summary><h3>'+p[0]+'<small class="hook">'+p[1]+'</small></h3><span class="chev">›</span></summary><div class="accbody">'+p[2]+'</div></details>'}).join('');
+    anchor.parentNode.insertBefore(sec,anchor.nextSibling);
+    var sw=sec.querySelector('.bpSw');
+    THEMES.forEach(function(th,i){var b=document.createElement('button');b.type='button';b.textContent=th[0];
+      b.style.cssText='border:2px solid '+th[1]+';background:'+th[1]+';color:#fff;border-radius:999px;padding:6px 14px;font:700 14px var(--body,sans-serif);cursor:pointer';
+      b.addEventListener('click',function(){theme=i;sec.querySelectorAll('.tpl').forEach(function(el){if(!el.querySelector('img').hidden)make(el)})});sw.appendChild(b);});
+    function make(el){var c=TPL[el.getAttribute('data-t')].draw(),u=c.toDataURL('image/png'),img=el.querySelector('img'),a=el.querySelector('.dl');img.src=u;img.hidden=false;a.href=u;a.hidden=false;}
+    sec.querySelectorAll('.tpl .mk').forEach(function(b){b.addEventListener('click',function(){var el=b.parentNode;var go=function(){make(el)};if(document.fonts&&document.fonts.load)document.fonts.load('800 60px "Plus Jakarta Sans"').then(go,go);else go();})});
   }
 </script>
 </body></html>
