@@ -339,7 +339,8 @@ footer a{color:inherit}
       </select></label>
       <label>Town you work in<input name="town" autocomplete="address-level2" maxlength="60" placeholder="e.g. Concord, NC" required></label>
     </div>
-    <div class="err" id="err" role="alert">Fill in your first name, what you do and your town.</div>
+    <label id="svcWrap" hidden>What service do you offer?<input name="service" maxlength="40" placeholder="e.g. Window cleaning"></label>
+    <div class="err" id="err" role="alert">Fill in your first name, what you do and your town. Picked "Something else"? Tell us your service.</div>
     <button class="btn" type="submit">Get my 7-day plan, $97</button>
   </form>
   <p class="fine">Secure checkout. Card, debit, Apple Pay, Google Pay, Cash App and more. Not a subscription.</p>
@@ -371,9 +372,12 @@ footer a{color:inherit}
   }
   var f=document.getElementById('f'),err=document.getElementById('err');
   if(q.get('missing')==='1')err.classList.add('on');
+  var svc=document.getElementById('svcWrap');
+  function other(){var on=f.trade.value==='other';svc.hidden=!on;f.service.disabled=!on;}
+  f.trade.addEventListener('change',other);other();
   f.addEventListener('submit',function(e){
-    var ok=f.first.value.trim()&&f.trade.value&&f.town.value.trim();
-    if(!ok){e.preventDefault();err.classList.add('on');(f.first.value.trim()?(f.trade.value?f.town:f.trade):f.first).focus();return;}
+    var ok=f.first.value.trim()&&f.trade.value&&f.town.value.trim()&&(f.trade.value!=='other'||f.service.value.trim());
+    if(!ok){e.preventDefault();err.classList.add('on');(!f.first.value.trim()?f.first:!f.trade.value?f.trade:!f.town.value.trim()?f.town:f.service).focus();return;}
     err.classList.remove('on');
     if(!f.biz.value.trim())f.biz.disabled=true;
   });
