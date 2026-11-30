@@ -92,14 +92,14 @@ module.exports = async (req, res) => {
   } catch (e) { console.error(e); back('Checkout is not working right now.'); }
 
   // Direct sale after a call: setup as a one-time payment, or the monthly plan as a subscription.
-  // api/_data/taken.json lists claimed spots: [{"trade":"cleaning","zip":"28027"}]. Update it whenever a NA or Whole Town spot is sold.
+  // api/_data/taken.json lists claimed spots: [{"trade":"cleaning","zips":["28027"],"status":"Taken"}]. Synced from Phyllena's desk (Taken + On hold).
   function spotTaken(s, zip) {
     try {
       const file = require('fs').readFileSync(require('path').join(__dirname, '_data', 'b', s + '.js'), 'utf8');
       const m = file.match(/"trade"\s*:\s*"([a-z-]+)"/);
       if (!m) return '';
       const list = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '_data', 'taken.json'), 'utf8'));
-      return list.some((x) => x.trade === m[1] && String(x.zip) === zip) ? m[1] : '';
+      return list.some((x) => x.trade === m[1] && [].concat(x.zips || x.zip || []).map(String).includes(zip)) ? m[1] : '';
     } catch (e) { return ''; }
   }
   function takenPage(zip, trade) {
