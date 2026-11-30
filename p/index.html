@@ -507,8 +507,9 @@ footer .conf{color:var(--rose);font-weight:700}
       sec.insertAdjacentHTML('beforeend',(standalone?'':home)+'<a class="jPlan" href="'+planUrl+'">Open my 7-day plan</a>');
       window.scrollTo(0,0);
     }else{
-      sec.classList.add('compact');
-      sec.querySelector('.jSum').insertAdjacentHTML('afterend','<a class="jOpen" href="'+jobsUrl+'">Open My Jobs</a><p class="jHint">It opens on its own screen. Add it to your home screen and it works like its own app, right next to your texts.</p>');
+      // Bo 11/30: the tracker is its own app, not part of the plan. The plan keeps only a one-line link at the bottom.
+      sec.style.display='none';
+      var ft=document.querySelector('footer');if(ft)ft.insertAdjacentHTML('afterbegin','<span>Your My Jobs tracker has its own link: <a href="'+jobsUrl+'">open My Jobs</a>.</span>');
     }
     var form=sec.querySelector('.jForm'),list=sec.querySelector('.jList'),editing=-1,filter='Open';
     var FIL=['Open','Booked','Paid','All'];
