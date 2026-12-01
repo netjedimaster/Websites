@@ -20,13 +20,13 @@ iframe{width:100%;min-height:720px;border:0;border-radius:12px;background:#fff}
 <section class="card">
 <span class="ok">Payment received</span>
 <h1>You're in<span id="nm"></span>. Let's build it.</h1>
-<p>Your setup is paid. We also texted and emailed you this calendar link, so you can come back to it.</p>
+<p><span id="paid">Your setup is paid.</span> We also texted and emailed you this calendar link, so you can come back to it.</p>
 <h2>What happens next</h2>
 <ol>
 <li><b>Today:</b> pick a time below for your 30-minute kickoff call.</li>
 <li><b>On the call:</b> we go over your prices, your photos and the web address you want, and start your business texting number.</li>
-<li><b>Week 1:</b> your website with instant price and booking goes live.</li>
-<li><b>About week 3:</b> your texting number is approved, everything turns on, and your <span class="mo">$297</span> a month starts. Not before.</li>
+<li><b>Week 1:</b> we build your website with instant price and booking, and you preview it.</li>
+<li><b>About week 3, launch day:</b> your texting number is approved, your site goes live, everything turns on, and <span id="due">your <span class="mo">$297</span> a month starts</span>. Not before.</li>
 </ol>
 </section>
 <section class="card">
@@ -37,5 +37,6 @@ iframe{width:100%;min-height:720px;border:0;border-radius:12px;background:#fff}
 <p class="muted" style="text-align:center">Questions? Text Phyllena at (704) 741-3167.</p>
 </div>
 <script>try{var n=new URLSearchParams(location.search).get('n');if(n&&/^[A-Za-z' -]{1,30}$/.test(n))document.getElementById('nm').textContent=', '+n;}catch(e){}</script>
+<script>try{if(new URLSearchParams(location.search).get('h')==='1'){document.getElementById('paid').textContent='The first $150 of your setup is paid. The other $150 and your first $297 month are due on launch day.';document.getElementById('due').innerHTML='the other $150 and your first $297 month are due';}}catch(e){}</script>
 <script>try{if(new URLSearchParams(location.search).get('t')==='wt')document.querySelectorAll('.mo').forEach(function(e){e.textContent='$497'})}catch(e){}</script>
 </body></html>
