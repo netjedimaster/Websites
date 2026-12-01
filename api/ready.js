@@ -28,7 +28,7 @@ module.exports = async (req, res) => {
     event: 'kickstart_plan_ready', tag: 'kickstart-plan-ready', slug,
     name: cd.name || m.first || '', first_name: (cd.name || m.first || 'there').trim().split(' ')[0], email: cd.email || '', phone: cd.phone || '',
     biz: m.biz || '', trade: m.trade || '', town: m.town || '',
-    plan_url: `${site}/p/${slug}?k=${planKey(slug)}`, jobs_url: `${site}/p/${slug}?k=${planKey(slug)}&view=jobs`,
+    plan_url: `${site}/p/${slug}?k=${planKey(slug)}`, jobs_url: `${site}/p/${slug}?k=${planKey(slug)}&view=jobs`, upgrade_url: `${site}/u/${slug}?k=${planKey(slug)}`, offer: 'plan_ready',
   };
   if (!process.env.GHL_WEBHOOK_URL) return send(res, 500, 'no GHL webhook');
   const g = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
