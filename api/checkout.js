@@ -1,7 +1,10 @@
 // GET /api/checkout?b=<person-link>          ->  $97 Booked Solid Plan checkout. After paying: upgrade offer.
-// GET /api/checkout?b=<person-link>&o=setup  ->  Neighborhood Authority setup for a $97 buyer: $300 ($397 minus the $97)
-//                                               within 14 days of buying the plan (30 days for plans bought before Dec 1 2026), else $397.
-// GET /api/checkout?b=<person-link>&o=monthly ->  $297 a month subscription. Phyllena texts this link on launch day.
+// GET /api/checkout?b=<person-link>&o=setup  ->  Neighborhood Authority setup for a $97 buyer: $300 ($397 minus the $97), split in two:
+//                                               $150 now, $150 on launch day (added to the first monthly payment below). Only within 14 days
+//                                               of buying the plan (30 days for plans bought before Dec 1 2026); after that $397 in full.
+// GET /api/checkout?b=<person-link>&o=monthly ->  $297 a month subscription. Phyllena texts this link on launch day. If they paid the
+//                                               $150 first half, this checkout also charges the other $150 today. Their site, number and
+//                                               door hangers go live only after this is paid.
 // Direct links for owners who skip the $97 plan (Phyllena sends these after the sales call, no person-link needed):
 // GET /api/checkout?o=na          ->  $397 Neighborhood Authority setup     GET /api/checkout?o=na-monthly ->  $297 a month
 // GET /api/checkout?o=wt          ->  $697 Whole Town setup                 GET /api/checkout?o=wt-monthly ->  $497 a month
@@ -53,13 +56,21 @@ module.exports = async (req, res) => {
       f.set('line_items[0][price_data][recurring][interval]', 'month');
       f.set('line_items[0][price_data][product_data][name]', 'Neighborhood Authority monthly');
       f.set('line_items[0][quantity]', '1');
+      // Paid only the first $150 of setup? The second half rides on the first monthly payment.
+      if (await paidFirstHalf(slug)) {
+        f.set('line_items[1][price_data][currency]', 'usd');
+        f.set('line_items[1][price_data][unit_amount]', '15000');
+        f.set('line_items[1][price_data][product_data][name]', 'Neighborhood Authority setup, second half');
+        f.set('line_items[1][quantity]', '1');
+        f.set('metadata[setup_second_half]', '1');
+      }
       f.set('client_reference_id', slug);
       f.set('metadata[slug]', slug);
       f.set('metadata[offer]', 'monthly');
       f.set('subscription_data[metadata][slug]', slug);
       f.set('subscription_data[metadata][offer]', 'monthly');
       f.set('phone_number_collection[enabled]', 'true');
-      f.set('custom_text[submit][message]', '$297 a month, month to month. Cancel anytime. By paying, you agree to get texts and emails from Phyllena Management about your account. Reply STOP to opt out.');
+      f.set('custom_text[submit][message]', '$297 a month, month to month. Cancel anytime. Your site, number and door hangers go live once this is paid. By paying, you agree to get texts and emails from Phyllena Management about your account. Reply STOP to opt out.');
       f.set('success_url', `${site}/welcome/live.html?n=${encodeURIComponent(buyerFirst(slug))}`);
       f.set('cancel_url', `${site}/welcome/live.html?n=${encodeURIComponent(buyerFirst(slug))}&c=1`);
       return go(f);
@@ -69,9 +80,12 @@ module.exports = async (req, res) => {
       f.set('line_items[0][price]', process.env.STRIPE_PRICE_ID);
     } else {
       f.set('line_items[0][price_data][currency]', 'usd');
-      f.set('line_items[0][price_data][unit_amount]', setup ? String(await setupCents(slug)) : '9700');
-      f.set('line_items[0][price_data][product_data][name]', setup ? 'Neighborhood Authority setup' : '7-Day Booked Solid Plan');
-      if (setup) f.set('line_items[0][price_data][product_data][description]', 'Website with instant price and booking, business texting number, door hangers. $297 a month starts the day you launch.');
+      const cents = setup ? await setupCents(slug) : 9700;
+      f.set('line_items[0][price_data][product_data][name]', !setup ? '7-Day Booked Solid Plan' : cents === 15000 ? 'Neighborhood Authority setup, first half' : 'Neighborhood Authority setup');
+      f.set('line_items[0][price_data][unit_amount]', String(cents));
+      if (setup) f.set('line_items[0][price_data][product_data][description]', cents === 15000
+        ? 'Website with instant price and booking, business texting number, door hangers. The other $150 and your first $297 month are due the day you launch.'
+        : 'Website with instant price and booking, business texting number, door hangers. $297 a month starts the day you launch.');
     }
     f.set('line_items[0][quantity]', '1');
     f.set('client_reference_id', slug);
@@ -181,8 +195,18 @@ module.exports = async (req, res) => {
       if (!r.ok || !Array.isArray(j.data) || !j.data.length) return 30000;
       const bought = Math.min(...j.data.map(p => p.created)) * 1000;
       const days = bought < Date.UTC(2026, 11, 1) ? 30 : 14;
-      return Date.now() - bought <= days * 86400000 ? 30000 : 39700;
-    } catch (e) { console.error(e); return 30000; }
+      return Date.now() - bought <= days * 86400000 ? 15000 : 39700;
+    } catch (e) { console.error(e); return 15000; }
+  }
+
+  // True when this buyer paid the $150 first half of setup (so launch day owes the other $150).
+  async function paidFirstHalf(s) {
+    try {
+      const q = encodeURIComponent(`metadata['slug']:'${s}' AND metadata['offer']:'setup' AND status:'succeeded'`);
+      const r = await fetch(`${STRIPE}/v1/payment_intents/search?query=${q}&limit=10`, { headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` } });
+      const j = await r.json();
+      return r.ok && Array.isArray(j.data) && j.data.some((p) => p.amount === 15000);
+    } catch (e) { console.error(e); return false; }
   }
 
   async function go(f) {
