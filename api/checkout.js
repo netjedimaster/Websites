@@ -5,6 +5,7 @@
 // Direct links for owners who skip the $97 plan (Phyllena sends these after the sales call, no person-link needed):
 // GET /api/checkout?o=na          ->  $397 Neighborhood Authority setup     GET /api/checkout?o=na-monthly ->  $297 a month
 // GET /api/checkout?o=wt          ->  $697 Whole Town setup                 GET /api/checkout?o=wt-monthly ->  $497 a month
+// Add &trade=<trade>&zip=<zip> to o=na or o=wt (public Compare page): stops before payment if that trade+ZIP is taken.
 // GET /api/checkout?o=ks&first=&biz=&trade=&town=  ->  $97 Neighborhood Kickstart from the general /kickstart page (no score page first).
 //                                               Makes a new person-link ks-<name>-<random>. The plan is researched after payment and goes
 //                                               up at /p/<link> once api/_data/b/<link>.js is added; until then that link says it is being built.
@@ -27,11 +28,13 @@ module.exports = async (req, res) => {
   if (direct) {
     // One business per trade per ZIP. A buyer coming from their plan page gives a ZIP; if that trade is taken there, stop before payment.
     const zip = String((req.query && req.query.zip) || '').replace(/\D/g, '').slice(0, 5);
-    if (zip && !direct.monthly && SLUG_RE.test(slug)) {
-      const t = spotTaken(slug, zip);
+    // From the public Compare page the owner picks a trade instead of having a person-link.
+    const tq = String((req.query && req.query.trade) || '').toLowerCase().replace(/[^a-z-]/g, '').slice(0, 30);
+    if (zip && !direct.monthly && (SLUG_RE.test(slug) || tq)) {
+      const t = spotTaken(slug, zip, tq);
       if (t) return takenPage(zip, t);
     }
-    return directCheckout(direct, zip);
+    return directCheckout(direct, zip, tq);
   }
   if (String((req.query && req.query.o) || '') === 'ks') return kickstartCheckout();
   if (!SLUG_RE.test(slug)) return back('This checkout link is missing your name code.');
@@ -93,13 +96,18 @@ module.exports = async (req, res) => {
 
   // Direct sale after a call: setup as a one-time payment, or the monthly plan as a subscription.
   // api/_data/taken.json lists claimed spots: [{"trade":"cleaning","zips":["28027"],"status":"Taken"}]. Synced from Phyllena's desk (Taken + On hold).
-  function spotTaken(s, zip) {
+  function spotTaken(s, zip, tq) {
     try {
-      const file = require('fs').readFileSync(require('path').join(__dirname, '_data', 'b', s + '.js'), 'utf8');
-      const m = file.match(/"trade"\s*:\s*"([a-z-]+)"/);
-      if (!m) return '';
+      let trade = '';
+      if (SLUG_RE.test(s)) {
+        const file = require('fs').readFileSync(require('path').join(__dirname, '_data', 'b', s + '.js'), 'utf8');
+        const m = file.match(/"trade"\s*:\s*"([a-z-]+)"/);
+        if (m) trade = m[1];
+      }
+      if (!trade) trade = tq || '';
+      if (!trade) return '';
       const list = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '_data', 'taken.json'), 'utf8'));
-      return list.some((x) => x.trade === m[1] && [].concat(x.zips || x.zip || []).map(String).includes(zip)) ? m[1] : '';
+      return list.some((x) => x.trade === trade && [].concat(x.zips || x.zip || []).map(String).includes(zip)) ? trade : '';
     } catch (e) { return ''; }
   }
   function takenPage(zip, trade) {
@@ -107,9 +115,10 @@ module.exports = async (req, res) => {
     const body = encodeURIComponent(`WAITING LIST ${trade} ${zip}`);
     res.end(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Spot taken</title></head><body style="font-family:system-ui,sans-serif;max-width:520px;margin:40px auto;padding:0 16px;line-height:1.6;color:#2b2530;background:#fff"><h1 style="color:#173663">That spot is taken right now.</h1><p>We only work with one ${trade.replace(/-/g, ' ')} business in ZIP code ${zip}, and someone already has it. You were not charged.</p><p>Want first dibs if it opens up, or a spot in a ZIP next door?</p><p><a href="sms:+17047413167?&body=${body}" style="display:inline-block;background:#c83266;color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 18px">Put me on the waiting list</a></p></body></html>`);
   }
-  function directCheckout(d, zip) {
+  function directCheckout(d, zip, tq) {
     const f = new URLSearchParams();
     if (zip) { f.set('metadata[zip]', zip); if (!d.monthly) f.set('payment_intent_data[metadata][zip]', zip); }
+    if (tq) { f.set('metadata[trade]', tq); if (!d.monthly) f.set('payment_intent_data[metadata][trade]', tq); }
     f.set('mode', d.monthly ? 'subscription' : 'payment');
     f.set('line_items[0][price_data][currency]', 'usd');
     f.set('line_items[0][price_data][unit_amount]', String(d.cents));
