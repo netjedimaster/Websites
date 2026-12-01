@@ -23,20 +23,40 @@ async function handler(req, res) {
   const ev = JSON.parse(raw.toString('utf8'));
   if (ev.type !== 'checkout.session.completed') { res.statusCode = 200; return res.end('ignored'); }
   const s = ev.data.object;
-  const slug = s.client_reference_id || (s.metadata && s.metadata.slug);
-  if (!slug || s.payment_status !== 'paid') { res.statusCode = 200; return res.end('not paid'); }
-  const site = siteUrl(req), key = planKey(slug), cd = s.customer_details || {};
-  const offer = (s.metadata && s.metadata.offer) || 'plan';
-  const setup = offer === 'setup';
-  // Direct tier sales from a plan page (e.g. Whole Town from the Get Legit Play) carry the slug too. Tag them by tier, never as a plan buyer.
+  if (s.payment_status !== 'paid') { res.statusCode = 200; return res.end('not paid'); }
+  const m = s.metadata || {};
+  const offer = m.offer || 'plan';
+  // Direct tier sales (Compare page, or Whole Town from a plan page). From Compare they carry no slug.
   const direct = /^(na|wt)-(setup|monthly)$/.test(offer) ? offer.replace('-', '_') : '';
+  const slug = s.client_reference_id || m.slug || '';
+  if (!slug && !direct) { res.statusCode = 200; return res.end('no slug'); }
+  const site = siteUrl(req), key = slug ? planKey(slug) : '', cd = s.customer_details || {};
+  const tier = direct ? offer.slice(0, 2) : (offer === 'setup' || offer === 'monthly') ? 'na' : '';
+  const isSetup = offer === 'setup' || /-setup$/.test(offer);
+  const isMonthly = offer === 'monthly' || /-monthly$/.test(offer);
+  const amount = (s.amount_total || 0) / 100;
+  // Business name and plan file (score-page buyers have a plan file before they pay; cold /kickstart buyers don't yet).
+  let file = '';
+  try { if (slug) file = require('fs').readFileSync(require('path').join(__dirname, '_data', 'b', slug + '.js'), 'utf8'); } catch (e) { file = ''; }
+  const fileBiz = (file.match(/"biz":\s*"([^"]{1,80})"/) || [])[1] || '';
+  const planReady = offer === 'plan' && m.source !== 'kickstart' && !!file;
+  // The last line of the welcome email, so one email fits all three setups.
+  const launchNote = !isSetup ? ''
+    : offer === 'setup' && amount <= 150 ? 'The first $150 of your setup is in. The other $150 and your first $297 month are due on launch day, when your business number is live, about 3 weeks from now. Nothing goes live before then.'
+    : tier === 'wt' ? 'Your setup is paid. Your $497 a month starts on launch day, when your business number is live, about 3 weeks from now.'
+    : 'Your setup is paid. Your $297 a month starts on launch day, when your business number is live, about 3 weeks from now.';
+  const first = (cd.name || '').trim().split(' ')[0] || m.first || (slug && buyerFirst(slug)) || 'there';
   const payload = {
-    event: direct ? direct + (offer.endsWith('setup') ? '_paid' : '_started') : setup ? 'na_setup_paid' : offer === 'monthly' ? 'na_monthly_started' : 'booked_solid_paid', offer, slug, zip: (s.metadata && s.metadata.zip) || '',
-    name: cd.name || buyerFirst(slug) || '', first_name: (cd.name || '').trim().split(' ')[0] || buyerFirst(slug) || 'there', email: cd.email || '', phone: cd.phone || '',
-    amount: (s.amount_total || 0) / 100,
-    plan_url: `${site}/p/${slug}?k=${key}`, upgrade_url: `${site}/u/${slug}?k=${key}`,
-    source: (s.metadata && s.metadata.source) || '', biz: (s.metadata && s.metadata.biz) || '', trade: (s.metadata && s.metadata.trade) || '', service: (s.metadata && s.metadata.service) || '', town: (s.metadata && s.metadata.town) || '',
-    tag: direct ? offer + '-paid' : s.metadata && s.metadata.source === 'kickstart' && offer === 'plan' ? 'kickstart-buyer' : setup ? 'na-setup-paid' : offer === 'monthly' ? 'na-monthly' : 'booked-solid-buyer', stripe_session: s.id,
+    // GHL routes on "offer": plan (cold Kickstart, plan being built), plan_ready (plan exists, send the link now),
+    // setup (any setup paid: split, NA or WT), launch (first monthly payment, they're live). offer_detail keeps the exact product.
+    event: planReady ? 'kickstart_plan_ready' : direct ? direct + (isSetup ? '_paid' : '_started') : offer === 'setup' ? 'na_setup_paid' : offer === 'monthly' ? 'na_monthly_started' : 'booked_solid_paid',
+    offer: planReady ? 'plan_ready' : isSetup ? 'setup' : isMonthly ? 'launch' : offer, offer_detail: offer, tier,
+    slug, zip: m.zip || '', trade: m.trade || (file.match(/"trade":\s*"([a-z-]+)"/) || [])[1] || '',
+    name: cd.name || (slug && buyerFirst(slug)) || '', first_name: first, email: cd.email || '', phone: cd.phone || '',
+    amount, monthly_price: tier === 'wt' ? 497 : tier === 'na' ? 297 : '', launch_note: launchNote,
+    plan_url: slug ? `${site}/p/${slug}?k=${key}` : '', jobs_url: slug ? `${site}/p/${slug}?k=${key}&view=jobs` : '', upgrade_url: slug ? `${site}/u/${slug}?k=${key}` : '',
+    source: m.source || '', biz: m.biz || fileBiz || 'your business', service: m.service || '', town: m.town || '',
+    tag: direct ? offer + '-paid' : planReady ? 'kickstart-plan-ready' : m.source === 'kickstart' && offer === 'plan' ? 'kickstart-buyer' : isSetup ? 'na-setup-paid' : isMonthly ? 'na-monthly' : 'booked-solid-buyer', stripe_session: s.id,
   };
   if (process.env.GHL_WEBHOOK_URL) {
     const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -47,13 +67,13 @@ async function handler(req, res) {
   if (payload.tag === 'kickstart-buyer' && process.env.PLAN_BUILDER_TOKEN) {
     const fireUrl = process.env.PLAN_BUILDER_URL || 'https://api.anthropic.com/v1/claude_code/routines/trig_019tiDG6yNbURPzLKoeWmoqQ/fire';
     const ready = readyToken(slug);
-    const text = `New Kickstart sale. slug=${slug} | first=${payload.first_name} | biz=${payload.biz} | trade=${payload.trade} | town=${payload.town} | session=${s.id} | ready=${ready}` + (payload.service ? ` | service=${payload.service}` : '');
+    const text = `New Kickstart sale. slug=${slug} | first=${payload.first_name} | biz=${m.biz || ""} | trade=${payload.trade} | town=${payload.town} | session=${s.id} | ready=${ready}` + (payload.service ? ` | service=${payload.service}` : '');
     try {
       const f = await fetch(fireUrl, { method: 'POST', headers: { Authorization: `Bearer ${process.env.PLAN_BUILDER_TOKEN}`, 'anthropic-beta': 'experimental-cc-routine-2026-04-01', 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
       if (!f.ok) console.error('plan builder fire failed', f.status);
     } catch (e) { console.error('plan builder fire error', e.message); }
   }
-  console.log('paid', slug);
+  console.log('paid', slug || offer);
   res.statusCode = 200; res.end('ok');
 }
 module.exports = handler;

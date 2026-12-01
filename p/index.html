@@ -286,6 +286,9 @@ footer .conf{color:var(--rose);font-weight:700}
   }
 
   function show(D,T){
+    // The $97 credit runs 14 days from the day the plan was built (30 for plans built before Dec 1, 2026). Checkout allows a few extra days.
+    try{var bt=new Date((D.built||'')+' 12:00');if(!isNaN(bt)){var cd=new Date(bt.getTime()+(bt<new Date('Dec 1, 2026')?30:14)*864e5);D.credit_ends=cd.toLocaleDateString('en-US',{month:'long',day:'numeric'});}}catch(e){}
+    if(!D.credit_ends)D.credit_ends='14 days after your plan arrived';
     if(T.prepare)T.prepare(D);
     document.title=fill(T.title,D);
     app.innerHTML=fill(T.body,D);

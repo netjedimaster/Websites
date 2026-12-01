@@ -1,4 +1,4 @@
-// GET /api/checkout?b=<person-link>          ->  $97 Booked Solid Plan checkout. After paying: upgrade offer.
+// GET /api/checkout?b=<person-link>          ->  $97 Neighborhood Kickstart checkout. After paying: upgrade offer.
 // GET /api/checkout?b=<person-link>&o=setup  ->  Neighborhood Authority setup for a $97 buyer: $300 ($397 minus the $97), split in two:
 //                                               $150 now, $150 on launch day (added to the first monthly payment below). Only within 14 days
 //                                               of buying the plan (30 days for plans bought before Dec 1 2026); after that $397 in full.
@@ -76,12 +76,14 @@ module.exports = async (req, res) => {
       return go(f);
     }
     f.set('mode', 'payment');
+    let half = false;
     if (!setup && process.env.STRIPE_PRICE_ID) {
       f.set('line_items[0][price]', process.env.STRIPE_PRICE_ID);
     } else {
       f.set('line_items[0][price_data][currency]', 'usd');
       const cents = setup ? await setupCents(slug) : 9700;
-      f.set('line_items[0][price_data][product_data][name]', !setup ? '7-Day Booked Solid Plan' : cents === 15000 ? 'Neighborhood Authority setup, first half' : 'Neighborhood Authority setup');
+      half = setup && cents === 15000;
+      f.set('line_items[0][price_data][product_data][name]', !setup ? 'Neighborhood Kickstart (7-day plan)' : cents === 15000 ? 'Neighborhood Authority setup, first half' : 'Neighborhood Authority setup');
       f.set('line_items[0][price_data][unit_amount]', String(cents));
       if (setup) f.set('line_items[0][price_data][product_data][description]', cents === 15000
         ? 'Website with instant price and booking, business texting number, door hangers. The other $150 and your first $297 month are due the day you launch.'
@@ -99,7 +101,7 @@ module.exports = async (req, res) => {
     f.set('custom_text[submit][message]', 'By paying, you agree to get texts and emails from Phyllena Management about your plan and setup. Message and data rates may apply. Reply STOP to opt out.');
     if (setup) {
       // Thank-you page: "Payment received", what happens next, and the kickoff call calendar.
-      f.set('success_url', `${site}/welcome/?n=${encodeURIComponent(buyerFirst(slug))}`);
+      f.set('success_url', `${site}/welcome/?n=${encodeURIComponent(buyerFirst(slug))}${half ? '&h=1' : ''}`);
       f.set('cancel_url', `${site}/u/${slug}?k=${key}`);
     } else {
       f.set('success_url', `${site}/u/${slug}?k=${key}&paid=1`);
@@ -171,7 +173,7 @@ module.exports = async (req, res) => {
     else {
       f.set('line_items[0][price_data][currency]', 'usd');
       f.set('line_items[0][price_data][unit_amount]', '9700');
-      f.set('line_items[0][price_data][product_data][name]', '7-Day Booked Solid Plan');
+      f.set('line_items[0][price_data][product_data][name]', 'Neighborhood Kickstart (7-day plan)');
     }
     f.set('line_items[0][quantity]', '1');
     f.set('client_reference_id', s);
@@ -186,15 +188,16 @@ module.exports = async (req, res) => {
     return go(f);
   }
 
-  // $300 within the credit window after buying the $97 plan, otherwise the full $397. If Stripe can't be checked, the buyer gets the credit.
+  // $150 now (the $300 split in two) within the credit window after buying the $97 plan, otherwise the full $397. If Stripe can't be checked, the buyer gets the credit.
   async function setupCents(s) {
     try {
       const q = encodeURIComponent(`metadata['slug']:'${s}' AND metadata['offer']:'plan' AND status:'succeeded'`);
       const r = await fetch(`${STRIPE}/v1/payment_intents/search?query=${q}&limit=10`, { headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` } });
       const j = await r.json();
-      if (!r.ok || !Array.isArray(j.data) || !j.data.length) return 30000;
+      if (!r.ok || !Array.isArray(j.data) || !j.data.length) return 15000;
       const bought = Math.min(...j.data.map(p => p.created)) * 1000;
-      const days = bought < Date.UTC(2026, 11, 1) ? 30 : 14;
+      // 14 days on every page and reminder, counted from plan delivery. Checkout allows 17 from payment so a late plan never costs the buyer the credit.
+      const days = bought < Date.UTC(2026, 11, 1) ? 30 : 17;
       return Date.now() - bought <= days * 86400000 ? 15000 : 39700;
     } catch (e) { console.error(e); return 15000; }
   }
