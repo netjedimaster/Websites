@@ -2,6 +2,7 @@
 // (contact, tag, plan link text and email, ping to Phyllena) through a GHL inbound webhook.
 const crypto = require('crypto');
 const { planKey, siteUrl, buyerFirst, readyToken } = require('./_plan');
+const { townWithState } = require('./_town');
 
 function readRaw(req) {
   return new Promise((ok, no) => { const c = []; req.on('data', d => c.push(d)); req.on('end', () => ok(Buffer.concat(c))); req.on('error', no); });
@@ -55,7 +56,7 @@ async function handler(req, res) {
     name: cd.name || (slug && buyerFirst(slug)) || '', first_name: first, email: cd.email || '', phone: cd.phone || '',
     amount, monthly_price: tier === 'wt' ? 497 : tier === 'na' ? 297 : '', launch_note: launchNote,
     plan_url: slug ? `${site}/p/${slug}?k=${key}` : '', jobs_url: slug ? `${site}/p/${slug}?k=${key}&view=jobs` : '', upgrade_url: slug ? `${site}/u/${slug}?k=${key}` : '',
-    source: m.source || '', biz: m.biz || fileBiz || 'your business', service: m.service || '', town: m.town || '',
+    source: m.source || '', biz: m.biz || fileBiz || 'your business', service: m.service || '', town: townWithState(m.town, cd.address),
     tag: direct ? offer + '-paid' : planReady ? 'kickstart-plan-ready' : m.source === 'kickstart' && offer === 'plan' ? 'kickstart-buyer' : isSetup ? 'na-setup-paid' : isMonthly ? 'na-monthly' : 'booked-solid-buyer', stripe_session: s.id,
   };
   if (process.env.GHL_WEBHOOK_URL) {
