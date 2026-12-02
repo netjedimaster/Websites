@@ -56,7 +56,8 @@ module.exports = async (req, res) => {
   const tradeLabel = clean(pick(b, 'trade', 'Your trade'), 40).toLowerCase();
   const town = clean(pick(b, 'city', 'town'), 60);
   const website = clean(pick(b, 'website'), 100, /[^A-Za-z0-9./:_-]/g).replace(/^https?:\/\//i, '');
-  const smsOk = /^(yes|true|on|1)$/i.test(pick(b, 'sms_ok', 'consent_transactional', 'Consent Transactional').trim());
+  const smsRaw = String(pick(b, 'sms_ok', 'consent_transactional', 'Consent Transactional') || '').trim();
+  const smsOk = !!smsRaw && !/^(no|false|off|0|\[\]|null|undefined)$/i.test(smsRaw);
   if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return send(res, 200, 'skipped: no email');
   if (!biz) return send(res, 200, 'skipped: no business name');
 
