@@ -65,15 +65,22 @@ async function handler(req, res) {
   // A cold Kickstart sale (bought on /kickstart, no plan file yet): ring the plan builder so the plan gets researched and built now.
   // Only the slug, first name, business, trade, town, service (for "Something else") and Stripe session id go out. No phone or email.
   let fire = '';
-  if (payload.tag === 'kickstart-buyer') fire = process.env.PLAN_BUILDER_TOKEN ? 'sent' : 'no-token';
-  if (payload.tag === 'kickstart-buyer' && process.env.PLAN_BUILDER_TOKEN) {
+  const builderToken = (process.env.PLAN_BUILDER_TOKEN || '').trim(); // a pasted token can carry a stray space or line break
+  if (payload.tag === 'kickstart-buyer') fire = builderToken ? 'sent' : 'no-token';
+  if (payload.tag === 'kickstart-buyer' && builderToken) {
     const fireUrl = process.env.PLAN_BUILDER_URL || 'https://api.anthropic.com/v1/claude_code/routines/trig_019tiDG6yNbURPzLKoeWmoqQ/fire';
     const ready = readyToken(slug);
     const text = `New Kickstart sale. slug=${slug} | first=${payload.first_name} | biz=${m.biz || ""} | trade=${payload.trade} | town=${payload.town} | session=${s.id} | ready=${ready}` + (payload.service ? ` | service=${payload.service}` : '');
     try {
-      const f = await fetch(fireUrl, { method: 'POST', headers: { Authorization: `Bearer ${process.env.PLAN_BUILDER_TOKEN}`, 'anthropic-beta': 'experimental-cc-routine-2026-04-01', 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+      const f = await fetch(fireUrl, { method: 'POST', headers: { Authorization: `Bearer ${builderToken}`, 'anthropic-beta': 'experimental-cc-routine-2026-04-01', 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
       fire = String(f.status);
-      if (!f.ok) console.error('plan builder fire failed', f.status);
+      if (!f.ok) {
+        // Show the API's own error type and message (never the token) so a failure is readable in Stripe.
+        let why = '';
+        try { const j = await f.json(); why = [j && j.error && j.error.type, j && j.error && j.error.message].filter(Boolean).join(': '); } catch (e) { why = ''; }
+        if (why) fire += ' ' + why.replace(/sk-ant-[A-Za-z0-9_-]+/g, '[token]').slice(0, 200);
+        console.error('plan builder fire failed', fire);
+      }
     } catch (e) { fire = 'error'; console.error('plan builder fire error', e.message); }
   }
   console.log('paid', slug || offer);
