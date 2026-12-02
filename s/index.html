@@ -124,6 +124,13 @@ footer{border-top:0;padding:4px}
 .rv p{margin:0;font-size:15px}.rv .rvLbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);display:block}
 .rv .rvBeat{background:var(--blush,#fbf4f7);border-radius:10px;padding:8px 10px}.rv .rvBeat .rvLbl{color:var(--rose)}
 @media print{.rivals{break-inside:avoid}}
+.locked{display:grid;gap:12px}.locked h2{margin:0}
+.lkList{display:grid;gap:10px}
+.lk{border:1px dashed #c9cede;border-radius:14px;padding:12px 14px;display:grid;gap:6px;background:var(--soft)}
+.lk b{display:flex;gap:8px;align-items:flex-start;color:var(--navy);font-family:var(--display);font-size:15px}
+.lk b svg{flex:none;margin-top:2px}
+.lk .blur{filter:blur(5px);user-select:none;color:var(--muted);font-size:14px;pointer-events:none}
+.lkCta{display:inline-block;justify-self:start;background:var(--rose);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px}
 </style></head><body>
 <div class="wrap">
   
@@ -193,7 +200,7 @@ footer{border-top:0;padding:4px}
     var hd=document.querySelector('header');if(hd)hd.innerHTML=fill(hd.innerHTML,D);
     var hooks={};for(var hk in T.hooks)hooks[hk]=fill(T.hooks[hk],D);
     if(PAGE==='plan'){core(D,T);accordion();addHooks(hooks);keepCopy(D);}
-    else{if(T.init)T.init({B:D,v:v,money:money,fmt:fmt,$:$});copyButtons();if(PAGE==='score'){countUp();try{rivals(D,'score')}catch(e){if(window.console)console.warn(e)}}}
+    else{if(T.init)T.init({B:D,v:v,money:money,fmt:fmt,$:$});copyButtons();if(PAGE==='score'){countUp();try{rivals(D,'score')}catch(e){if(window.console)console.warn(e)}try{locked(D)}catch(e){if(window.console)console.warn(e)}}}
   }
 
   // Score dial: count from 0 up to their score while the ring fills.
@@ -221,6 +228,27 @@ footer{border-top:0;padding:4px}
       sec.innerHTML='<span class="eyebrow">Who you\'re up against</span><h2>The '+R.length+' businesses '+town+' calls instead of you, and how you beat each one</h2><p>We studied the '+(R.length===1?'business':R.length+' businesses')+' in your trade closest to you. Here is what each does well, where each is weak, and the move that takes their customers.</p><div class="rvList">'+rows+'</div>';
       anchor.parentNode.insertBefore(sec,anchor);
     }
+  }
+
+  // ---- What the paid plan unlocks: locked teaser cards, so the score shows what's still waiting.
+  function locked(D){
+    var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var town=esc(D.town||'your town'),biz=esc(D.biz_short||D.biz||'your business'),pro=esc(D.pro||'pro in your trade');
+    var n=(D.competitors||[]).filter(function(r){return r&&r.name}).length||3;
+    var lock='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+    var items=[
+      ['Where each of your '+n+' competitors is weak, and the move that takes their customers','They answer slow on weekends and have no text back, so you'],
+      ['The '+town+' Facebook groups where neighbors ask for a '+pro+' every week','Group name, 14,200 members, business posts on Tuesday'],
+      ['The top realtors and property managers near you, already looked up','Agent name, office address, email, homes sold last 3 years'],
+      ['Your prices for '+town+', set so every job pays you','A normal job here runs $___ to $___'],
+      ['The word-for-word texts that win back prices that went quiet','Hi, it\'s ___. Still want that price? I have an opening'],
+    ];
+    var rows='';items.forEach(function(x){rows+='<div class="lk"><b>'+lock+'<span>'+x[0]+'</span></b><span class="blur" aria-hidden="true">'+esc(x[1])+'</span></div>';});
+    var sec=document.createElement('section');sec.className='locked';
+    sec.innerHTML='<h2>Still locked in your plan</h2><p>We started on '+biz+' for this score. Your Kickstart plan finishes the research and unlocks all of this, built for '+town+'.</p><div class="lkList">'+rows+'</div><a class="lkCta" href="'+esc(fill(D.checkout_url||'/api/checkout?b={{slug}}',D))+'">Unlock my plan. $97</a>';
+    var hs=document.querySelectorAll('section h2'),before=null;
+    for(var i=0;i<hs.length;i++){if(/^\s*4\.|how you fix it/i.test(hs[i].textContent)){before=hs[i].parentNode;break}}
+    if(!before)return;before.parentNode.insertBefore(sec,before);
   }
 
   function countUp(){

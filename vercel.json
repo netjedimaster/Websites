@@ -49,6 +49,9 @@
     },
     "api/score-ready.js": {
       "includeFiles": "api/_data/b/**"
+    },
+    "api/ready.js": {
+      "includeFiles": "api/_data/b/**"
     }
   }
 }

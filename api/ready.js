@@ -14,9 +14,11 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') return send(res, 405, 'POST only');
   const q = req.query || {};
   const slug = String(q.b || '').toLowerCase(), sid = String(q.s || ''), t = String(q.t || '').toLowerCase();
-  if (!SLUG_RE.test(slug) || !/^ks-/.test(slug) || !/^cs_[A-Za-z0-9_]+$/.test(sid)) return send(res, 400, 'bad request');
+  if (!SLUG_RE.test(slug) || !/^(ks|fs)-/.test(slug) || !/^cs_[A-Za-z0-9_]+$/.test(sid)) return send(res, 400, 'bad request');
   if (!same(t, readyToken(slug))) return send(res, 403, 'bad code');
-  if (!fs.existsSync(path.join(__dirname, '_data', 'b', slug + '.js'))) return send(res, 409, 'plan not deployed yet');
+  let planFile = '';
+  try { planFile = fs.readFileSync(path.join(__dirname, '_data', 'b', slug + '.js'), 'utf8'); } catch (e) { return send(res, 409, 'plan not deployed yet'); }
+  if (/"light":\s*true/.test(planFile)) return send(res, 409, 'plan not deployed yet'); // still only the free score
   const base = (process.env.STRIPE_API_BASE || 'https://api.stripe.com').replace(/\/$/, '');
   const r = await fetch(`${base}/v1/checkout/sessions/${encodeURIComponent(sid)}`, { headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` } });
   if (!r.ok) return send(res, 502, 'stripe lookup failed');

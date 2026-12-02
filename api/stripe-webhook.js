@@ -39,7 +39,9 @@ async function handler(req, res) {
   let file = '';
   try { if (slug) file = require('fs').readFileSync(require('path').join(__dirname, '_data', 'b', slug + '.js'), 'utf8'); } catch (e) { file = ''; }
   const fileBiz = (file.match(/"biz":\s*"([^"]{1,80})"/) || [])[1] || '';
-  const planReady = offer === 'plan' && m.source !== 'kickstart' && !!file;
+  // A free score file ("light": true) has only the score research; paying for the plan sends it back to the score builder to finish.
+  const light = /"light":\s*true/.test(file);
+  const planReady = offer === 'plan' && m.source !== 'kickstart' && !!file && !light;
   // The last line of the welcome email, so one email fits all three setups.
   const launchNote = !isSetup ? ''
     : offer === 'setup' && amount <= 150 ? 'The first $150 of your setup is in. The other $150 and your first $297 month are due on launch day, when your business number is live, about 3 weeks from now. Nothing goes live before then.'
@@ -56,7 +58,7 @@ async function handler(req, res) {
     amount, monthly_price: tier === 'wt' ? 497 : tier === 'na' ? 297 : '', launch_note: launchNote,
     plan_url: slug ? `${site}/p/${slug}?k=${key}` : '', jobs_url: slug ? `${site}/p/${slug}?k=${key}&view=jobs` : '', upgrade_url: slug ? `${site}/u/${slug}?k=${key}` : '',
     source: m.source || '', biz: m.biz || fileBiz || 'your business', service: m.service || '', town: m.town || '',
-    tag: direct ? offer + '-paid' : planReady ? 'kickstart-plan-ready' : m.source === 'kickstart' && offer === 'plan' ? 'kickstart-buyer' : isSetup ? 'na-setup-paid' : isMonthly ? 'na-monthly' : 'booked-solid-buyer', stripe_session: s.id,
+    tag: direct ? offer + '-paid' : planReady ? 'kickstart-plan-ready' : (m.source === 'kickstart' || light) && offer === 'plan' ? 'kickstart-buyer' : isSetup ? 'na-setup-paid' : isMonthly ? 'na-monthly' : 'booked-solid-buyer', stripe_session: s.id,
   };
   if (process.env.GHL_WEBHOOK_URL) {
     const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -66,8 +68,8 @@ async function handler(req, res) {
   // Only the slug, first name, business, trade, town, service (for "Something else") and Stripe session id go out. No phone or email.
   let fire = '';
   const builderToken = (process.env.PLAN_BUILDER_TOKEN || '').trim(); // a pasted token can carry a stray space or line break
-  if (payload.tag === 'kickstart-buyer') fire = builderToken ? 'sent' : 'no-token';
-  if (payload.tag === 'kickstart-buyer' && builderToken) {
+  if (payload.tag === 'kickstart-buyer' && !light) fire = builderToken ? 'sent' : 'no-token';
+  if (payload.tag === 'kickstart-buyer' && !light && builderToken) {
     const fireUrl = process.env.PLAN_BUILDER_URL || 'https://api.anthropic.com/v1/claude_code/routines/trig_01UTRGeVpvjPEPx1ETb9x9NX/fire';
     const ready = readyToken(slug);
     const text = `New Kickstart sale. slug=${slug} | first=${payload.first_name} | biz=${m.biz || ""} | trade=${payload.trade} | town=${payload.town} | session=${s.id} | ready=${ready}` + (payload.service ? ` | service=${payload.service}` : '');
@@ -82,6 +84,19 @@ async function handler(req, res) {
         console.error('plan builder fire failed', fire);
       }
     } catch (e) { fire = 'error'; console.error('plan builder fire error', e.message); }
+  }
+  // A free score buyer: the score builder researches the full plan into their existing file, then calls /api/ready.
+  if (payload.tag === 'kickstart-buyer' && light) {
+    const scoreToken = (process.env.SCORE_BUILDER_TOKEN || '').trim();
+    fire = scoreToken && process.env.SCORE_BUILDER_URL ? 'sent' : 'no-token';
+    if (fire === 'sent') {
+      const text = `Free score upgrade. slug=${slug} | session=${s.id} | ready=${readyToken(slug)}`;
+      try {
+        const f = await fetch(process.env.SCORE_BUILDER_URL, { method: 'POST', headers: { Authorization: `Bearer ${scoreToken}`, 'anthropic-beta': 'experimental-cc-routine-2026-04-01', 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+        fire = String(f.status);
+        if (!f.ok) console.error('score builder upgrade fire failed', fire);
+      } catch (e) { fire = 'error'; console.error('score builder upgrade fire error', e.message); }
+    }
   }
   console.log('paid', slug || offer);
   // Stripe shows this body on each delivery, so the plan builder result is visible there (status code only, no secrets).
