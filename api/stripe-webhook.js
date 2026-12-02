@@ -48,7 +48,7 @@ async function handler(req, res) {
     : offer === 'setup' && amount <= 150 ? 'The first $150 of your setup is in. The other $150 and your first $297 month are due on launch day, when your business number is live, about 3 weeks from now. Nothing goes live before then.'
     : tier === 'wt' ? 'Your setup is paid. Your $497 a month starts on launch day, when your business number is live, about 3 weeks from now.'
     : 'Your setup is paid. Your $297 a month starts on launch day, when your business number is live, about 3 weeks from now.';
-  const first = (cd.name || '').trim().split(' ')[0] || m.first || (slug && buyerFirst(slug)) || 'there';
+  const first = m.first || (cd.name || '').trim().split(' ')[0] || (slug && buyerFirst(slug)) || 'there'; // the name they typed on our form, not the cardholder (a spouse often pays)
   const payload = {
     // GHL routes on "offer": plan (cold Kickstart, plan being built), plan_ready (plan exists, send the link now),
     // setup (any setup paid: split, NA or WT), launch (first monthly payment, they're live). offer_detail keeps the exact product.
