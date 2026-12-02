@@ -72,3 +72,60 @@ For each file in `m/c/` with `"active": true`:
 6. Open one pull request for all clients that month, titled
    "Whole Town maps <Month YYYY>", listing each client's report link and their
    headline. Bo reviews and merges. Phyllena texts each client their link.
+
+## Results from HighLevel (feeds the money box)
+
+Every client sub-account is cloned from the HighLevel snapshot
+"Phyllena Client - Booked Jobs Tracking". It holds:
+
+- Pipeline **Booked Jobs**: Quote Sent > Booked > Done > Paid.
+- Opportunity field **Job Source** (Missed call text back, Quote follow-up,
+  Website booking, Google, Referral, Rebook, Win-back, Owner booked).
+- Contact field **Last Touch**: each automation that texts someone sets it
+  (first removing them from "Booked Jobs - Touch Expiry"), and it clears after
+  14 days. A booking inside 14 days credits that touch; no touch = Website
+  booking. Owner-entered jobs use Owner booked.
+- Tags `missed-call` (every missed inbound call) and `quote-sent` (owner or
+  quote form marks a quote; creates the Quote Sent card).
+- Custom values **Average Job Value** and **Texting Live Date** (set both at
+  launch; the date as YYYY-MM-DD the day texting goes live).
+
+Any new automation we add for a client (Google, referral, rebook, win-back)
+must stamp Last Touch the same way, or its jobs land as Website booking.
+
+Monthly, before writing the report, for each active client read the client's
+sub-account through the HighLevel API (token in the routine's environment as
+`HL_TOKEN_<SLUG>`; never in the repo) and write
+`m/results/<slug>/<YYYY-MM>.json` for the month just ended:
+
+```json
+{
+  "jobs": 0, "revenue": 0,
+  "missed_booked": 0, "missed_total": 0,
+  "quotes_won": 0, "quotes_total": 0,
+  "counted_jobs": ["opportunity ids"],
+  "counted_missed": ["contact ids"],
+  "counted_quotes": ["opportunity ids"]
+}
+```
+
+- `jobs`: Booked Jobs cards now in Booked, Done or Paid (status not lost) whose
+  id is not in any earlier month's `counted_jobs`. List them in `counted_jobs`.
+- `revenue`: `jobs` x Average Job Value. Never actual prices.
+- `missed_total`: contacts tagged `missed-call` not in an earlier
+  `counted_missed`. `missed_booked`: new jobs with Job Source Missed call text
+  back.
+- `quotes_total`: cards that reached Quote Sent, not in an earlier
+  `counted_quotes`. `quotes_won`: new jobs with Job Source Quote follow-up.
+- First month for a client: count only cards created on or after Texting Live
+  Date.
+
+## 60-day guarantee check (same monthly run)
+
+For each client whose Texting Live Date is 60+ days ago and who has not been
+checked yet: add up `jobs` from every results file since that date, leaving
+out Owner booked. If the total is 0, put this at the top of the monthly pull
+request: "GUARANTEE: <biz> had no traced booked job in 60 days. Next month is
+free." Then add `"guarantee_checked": "<date>", "guarantee_met": false` (or
+true) to `m/c/<slug>.js` so it is checked once. Bo decides the credit; we
+never tell the client before he does.
