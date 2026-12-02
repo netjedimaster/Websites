@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Your Whole Town report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Whole Town monthly map. Data: /m/c/<slug>.js (window.WTMAP). Built by the monthly run, see m/RUN.md.
+   VOICE work: monthly client report, styled like phyllenamanagement.com and the scorecards
+   IDEA the scorecard's sequel: what we got you, how far you moved, what's next
+   PICTURE real street map with the client's rank at each search spot and the move since last month
+   COLOUR light only (Bo): white + #F7F7FA bands, navy #1F3A8A, rose #C63F68, navy-to-purple panel
+   TYPE Plus Jakarta Sans 800 + Manrope
+   LAYOUT hero text left, results card right; progress band; bands alternate white and tint */
+:root{color-scheme:light;--navy:#1F3A8A;--bg:#F7F7FA;--surface:#FFFFFF;--ink:#111A2E;--muted:#5B6479;--line:#E4E6EE;--rose:#C63F68;--rose-soft:#FCEAF0;--tint:#EEF2FA;--star:#F5B42A;--gold-ink:#9A6A06;--gold-soft:#FDF3DC;--good:#1F8A55;--good-soft:#E3F4EA;--warn:#B86E00;--warn-soft:#FDF0DC;--bad:#B3261E;--bad-soft:#FCE8E6;--purple:#5A3F86;--display:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;--body:Manrope,"Segoe UI",system-ui,sans-serif;--shadow:0 1px 2px rgba(14,27,56,.06),0 12px 32px rgba(14,27,56,.08)}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1080px;margin:0 auto;padding-block:clamp(40px,6vw,64px);display:grid;gap:24px}
+.white{background:var(--surface)}.tint{background:var(--tint)}
+h1,h2,h3{font-family:var(--display);margin:0;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,54px);line-height:1.04;font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(26px,3.8vw,40px);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+h3{font-size:18px;font-weight:700}
+p{margin:0;max-width:64ch}
+.muted{color:var(--muted)}
+.grad{background:linear-gradient(90deg,var(--rose),var(--purple) 55%,var(--navy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{font:700 15px var(--body);color:var(--rose)}
+.sample{background:var(--gold-soft);color:var(--gold-ink);border-bottom:1px solid #F3E1B5}
+.sample .inner{padding-block:10px;font-size:14px}
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .inner{padding-block:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.logo{width:170px;height:auto;display:block}
+.chip{font:600 14px var(--body);padding:8px 16px;border-radius:99px;background:var(--rose);color:#fff;white-space:nowrap}
+.hero{background:radial-gradient(60% 80% at 85% 20%,rgba(198,63,104,.10),transparent 70%),radial-gradient(50% 70% at 70% 90%,rgba(31,58,138,.10),transparent 70%),linear-gradient(180deg,#FBFBFD,var(--bg))}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:center}
+.heroText{display:grid;gap:20px}
+.badge{justify-self:start;font-size:14px;padding:7px 16px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}
+.badge b{color:var(--rose)}
+.hi{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.hi img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.hi p{font-size:16px}
+.hi small{display:block;color:var(--muted);margin-top:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:24px;display:grid;gap:14px;align-content:start}
+.cardHead{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 15px var(--body)}
+.cardHead span{font-weight:600;font-size:13px;color:var(--rose);background:var(--rose-soft);padding:4px 12px;border-radius:99px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res div{background:var(--bg);border-radius:14px;padding:12px 14px}
+.res b{display:block;font:800 clamp(26px,3vw,32px)/1.1 var(--display);letter-spacing:-.02em}
+.res b.m{color:var(--good)}
+.res span{font-size:14px;color:var(--muted)}
+.up,.dn,.eqd{display:inline-block;font:700 13px var(--body);padding:2px 8px;border-radius:99px;white-space:nowrap;vertical-align:middle}
+.up{background:var(--good-soft);color:var(--good)}.dn{background:var(--bad-soft);color:var(--bad)}.eqd{background:var(--line);color:var(--muted)}
+.lock{font-size:14px;color:var(--rose);font-weight:700;text-align:center;border-top:1px solid var(--line);padding-top:12px}
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
+.prog .card{padding:18px 20px;gap:8px}
+.ba{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ba s{color:var(--muted);font:700 20px var(--display);text-decoration-thickness:2px}
+.ba b{font:800 clamp(30px,3.4vw,38px)/1 var(--display);letter-spacing:-.02em;color:var(--navy)}
+.prog .lbl{font-size:15px;color:var(--muted)}
+.done{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+.done .card{padding:18px 20px;gap:6px;font-size:16px;box-shadow:none}
+.tag{justify-self:start;font:700 12px var(--body);padding:3px 10px;border-radius:99px;background:var(--good-soft);color:var(--good)}
+.tag.next{background:var(--gold-soft);color:var(--gold-ink)}
+.mapGrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+.map{position:relative;aspect-ratio:1400/1092;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#eee}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.osm{font-size:12px;color:var(--muted);margin-top:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.legend{display:flex;gap:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.figs{display:grid;gap:14px}
+.figs .card{padding:18px 20px;gap:4px}
+.figs b{font:800 clamp(30px,3.4vw,40px)/1 var(--display);color:var(--navy);letter-spacing:-.02em}
+.figs b.r{color:var(--rose)}
+.figs span{font-size:15px;color:var(--muted)}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td:first-child,th:first-child{text-align:left;white-space:normal}
+tr.you td{background:var(--rose-soft);font-weight:700}
+.rk{display:inline-grid;place-items:center;min-width:34px;height:30px;border-radius:8px;font-weight:800;font-variant-numeric:tabular-nums}
+.g{background:var(--good-soft);color:var(--good)}.w{background:var(--warn-soft);color:var(--warn)}.b{background:var(--bad-soft);color:var(--bad)}
+.mv{display:block;font-size:12px;font-weight:700;margin-top:2px}
+.mv.u{color:var(--good)}.mv.d{color:var(--bad)}.mv.s{color:var(--muted);font-weight:500}
+.small{font-size:13px;color:var(--muted)}
+.mom{display:grid;gap:2px}
+.mrow,.mhead{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:12px;align-items:center}
+.mrow{padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mhead{font-size:13px;color:var(--muted)}
+.mhead .ms,.bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;text-align:center}
+.bars{align-items:end;height:46px}
+.bars div{background:var(--navy);border-radius:4px 4px 0 0;min-height:2px}
+.bars div.z{background:var(--line)}
+.mrow.you .nm{color:var(--rose);font-weight:800}
+.mrow.you .bars div{background:var(--rose)}
+.mrow.you .bars div.z{background:var(--line)}
+.tot{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.tot small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.list{border-top:5px solid var(--good)}
+.list.lose{border-top-color:var(--bad)}
+.list ul{margin:0;padding-left:18px;font-size:16px}
+.list li{margin-bottom:10px}
+.focus{border-radius:24px;background:linear-gradient(120deg,#1F3A8A 0%,#2C3F95 45%,#5A3F86 100%);color:#fff;padding:clamp(22px,4vw,40px);display:grid;gap:22px;box-shadow:var(--shadow)}
+.focus h2{color:#fff}
+.focus .kicker{color:#FBD3DF}
+.fTop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:end}
+.goal{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);border-radius:18px;padding:18px 20px}
+.goal b{display:block;font:800 clamp(44px,6vw,64px)/1 var(--display);color:var(--star)}
+.goal span{color:#DCE3F7;font-size:15px}
+.focus p{color:#DCE3F7}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.step{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);border-radius:14px;padding:14px 16px;font-size:16px;color:#EEF1F8}
+.step b{display:block;color:var(--star);margin-bottom:4px}
+.after{border-top:1px solid rgba(255,255,255,.2);padding-top:16px;font-size:15px;color:#DCE3F7}
+.after b{color:#fff}
+.eq{text-align:center;font:800 clamp(18px,2.4vw,24px) var(--display);letter-spacing:-.02em}
+footer .inner{padding-block:28px;font-size:13px;color:var(--muted)}
+@media(max-width:860px){.heroGrid,.mapGrid,.two,.fTop{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.map{aspect-ratio:1/1}table{font-size:13px}th,td{padding:8px 4px}.mrow,.mhead{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4em}}
+</style>
+</head><body>
+<div id="app"><div class="band"><div class="inner"><p class="muted">Loading your report…</p></div></div></div>
+<script>(function(){
+'use strict';
+var m=location.pathname.match(/\/m\/([a-z0-9-]+)\/?$/i);
+var q=new URLSearchParams(location.search);
+var SLUG=(m&&m[1])||q.get('c')||'sample-concord-cleaning-7k2p';
+var s=document.createElement('script');s.src='/m/c/'+SLUG+'.js';
+s.onload=function(){try{render(window.WTMAP)}catch(e){fail()}};s.onerror=fail;document.head.appendChild(s);
+function fail(){document.getElementById('app').innerHTML='<div class="band"><div class="inner"><h2>We couldn\'t find this report.</h2><p class="muted">Text Phyllena at 704-741-3167 and she\'ll send you a fresh link.</p></div></div>'}
+
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function cls(r){return !r||r>7?'b':r>3?'w':'g'}
+function col(r){return {g:'#1F8A55',w:'#B86E00',b:'#B3261E'}[cls(r)]}
+function mv(now,was){return (was||11)-(now||11)} // + = moved up
+function mi(a,b){var R=3958.8,t=Math.PI/180,dl=(b.lat-a.lat)*t,dg=(b.lng-a.lng)*t,x=Math.pow(Math.sin(dl/2),2)+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.pow(Math.sin(dg/2),2);return 2*R*Math.asin(Math.sqrt(x))}
+function money(n){return '$'+Number(n).toLocaleString('en-US')}
+function li(a){return (a||[]).map(function(x){return '<li><b>'+esc(x.b)+'</b> '+esc(x.t)+'</li>'}).join('')}
+
+function render(D){
+  var C=D.client,months=D.months||[];
+  var key=q.get('m'),i=months.length-1;
+  if(key){for(var j=0;j<months.length;j++)if(months[j].month===key)i=j}
+  var M=months[i],L=i>0?months[i-1]:null;
+  document.title=(C.biz_short||C.biz)+' · '+M.label+' report';
+  var you=M.biz.filter(function(b){return b.you})[0];
+  var lastOf=function(id){if(!L)return null;return L.biz.filter(function(b){return b.id===id})[0]||null};
+  var ly=lastOf(you.id);
+  var spots=C.spots;
+  var h='';
+
+  if(C.sample)h+='<div class="band sample"><div class="inner">'+esc(C.sample)+'</div></div>';
+  h+='<div class="band top"><div class="inner"><img class="logo" src="/media/phyllena-logo.png" alt="Phyllena Management LLC"><span class="chip">'+esc(M.label)+' report</span></div></div>';
+
+  // hero
+  var R=M.results;
+  h+='<header class="band hero"><div class="inner heroGrid"><div class="heroText"><span class="badge">Whole Town report · <b>'+esc(C.biz)+'</b>, '+esc(C.town)+' '+esc(C.st)+'</span>';
+  h+='<h1>'+esc(M.headline)+'</h1><p class="muted" style="font-size:19px">'+(L?'Here\'s what we got you, how far you moved against every '+esc(C.trade_noun||'business')+' around you, and what we\'re going after next.':'Here\'s where you stand against every '+esc(C.trade_noun||'business')+' around you today, and the plan to move up.')+'</p>';
+  if(M.note)h+='<div class="hi"><img src="/media/phyllena-face.jpg" alt="Phyllena Parker"><p>'+esc(M.note)+'<small>Phyllena Parker · 704-741-3167</small></p></div>';
+  h+='</div><div class="card"><div class="cardHead">'+esc(M.covers)+' results <span>'+(L?'vs '+esc(L.covers):'Starting point')+'</span></div>';
+  if(R){
+    var LR=L&&L.results;
+    var up=function(n,o){if(!LR||o==null)return '';var d=n-o;return d>0?' <span class="up">▲ '+d+'</span>':d<0?' <span class="dn">▼ '+(-d)+'</span>':''};
+    h+='<div class="res"><div><b>'+R.jobs+'</b><span>jobs booked through your number and site</span>'+up(R.jobs,LR&&LR.jobs)+'</div><div><b class="m">'+money(R.revenue)+'</b><span>from those jobs'+(C.avg_job?' at your '+money(C.avg_job)+' average':'')+'</span></div><div><b>'+R.missed_booked+' of '+R.missed_total+'</b><span>missed calls texted back and booked</span>'+up(R.missed_booked,LR&&LR.missed_booked)+'</div><div><b>'+R.quotes_won+' of '+R.quotes_total+'</b><span>quotes won by our follow-up texts</span>'+up(R.quotes_won,LR&&LR.quotes_won)+'</div></div>';
+  }else{
+    h+='<p class="muted" style="font-size:16px">Your booked-jobs numbers start showing here once your texting and booking are live.</p>';
+  }
+  if(C.zips&&C.zips.length)h+='<div class="lock">Your locked ZIPs: '+esc(C.zips.join(' and '))+'. No other '+esc(C.trade_noun||'business')+' we work with can have them.</div>';
+  h+='</div></div></header>';
+
+  // progress
+  var prog=spots.map(function(sp){var now=you.r[sp.id],was=ly?ly.r[sp.id]:undefined;return {lbl:sp.name+' rank',now:now?'#'+now:'Not top 10',was:was===undefined?null:(was?'#'+was:'Not top 10'),d:ly?mv(now,was):0,none:!now&&!was,first:!ly}});
+  prog.push({lbl:'Google reviews',now:you.rv,was:ly?ly.rv:null,d:ly?you.rv-ly.rv:0,rev:1,first:!ly});
+  h+='<section class="band white"><div class="inner"><div><div class="kicker">Your progress</div><h2>'+(L?'Where you were last month, and where you are now':'Your starting point')+'</h2>'+(L?'':'<p class="muted" style="margin-top:8px">This is where you start. Every report from here shows how far you moved.</p>')+'</div><div class="prog">';
+  prog.forEach(function(x){
+    var pill=x.first?'':x.d>0?'<span class="up">▲ '+(x.rev?'+'+x.d:x.d+' spot'+(x.d>1?'s':''))+'</span>':x.d<0?'<span class="dn">▼ '+(-x.d)+'</span>':'<span class="eqd">'+(x.none?'Still out':'Holding')+'</span>';
+    h+='<div class="card"><div class="lbl">'+esc(x.lbl)+'</div><div class="ba">'+(x.was!=null&&!x.none&&x.was!==x.now?'<s>'+esc(x.was)+'</s>':'')+'<b>'+esc(x.now)+'</b></div><div>'+pill+'</div></div>';
+  });
+  h+='</div>';
+  if(M.done&&M.done.length)h+='<div class="done">'+M.done.map(function(x){return '<div class="card"><span class="tag'+(/done/i.test(x.tag)?'':' next')+'">'+esc(x.tag)+'</span>'+esc(x.t)+'</div>'}).join('')+'</div>';
+  h+='</div></section>';
+
+  // be seen
+  var ranked=spots.map(function(sp){return {sp:sp,r:you.r[sp.id],d:ly?mv(you.r[sp.id],ly.r[sp.id]):0,was:ly?ly.r[sp.id]:0}}).filter(function(x){return x.r}).sort(function(a,b){return a.r-b.r});
+  var out=spots.filter(function(sp){return !you.r[sp.id]});
+  var fig=function(x,first){return '<div class="card"><b'+(first?' class="r"':'')+'>#'+x.r+(x.d>0?' <span class="up">▲ '+x.d+'</span>':x.d<0?' <span class="dn">▼ '+(-x.d)+'</span>':'')+'</b><span>'+esc(x.sp.name)+(x.d&&x.was?', '+(x.d>0?'up':'down')+' from #'+x.was:'')+(first?'. Top 3 gets most of the calls.':'')+'</span></div>'};
+  h+='<section class="band tint"><div class="inner"><div><div class="kicker">Be Seen</div><h2>Where neighbors find you</h2><p class="muted" style="margin-top:8px">We searched "'+esc(M.keyword)+'" on phones from '+spots.length+' spots around you. Each spot shows where you land in the list now'+(L?', and how far you moved since last month':'')+'.</p></div>';
+  h+='<div class="mapGrid"><div><div class="map" id="map" role="img" aria-label="Street map with your rank at each search spot and competitor locations"></div><div class="osm"><span class="legend"><span><i style="background:var(--good)"></i>Top 3</span><span><i style="background:var(--warn)"></i>4 to 7</span><span><i style="background:var(--bad)"></i>8 or lower</span><span><i style="background:var(--rose)"></i>Your shop</span><span><i style="background:var(--navy)"></i>Competitor</span></span><span>Map data © OpenStreetMap contributors</span></div></div><div class="figs">';
+  ranked.slice(0,2).forEach(function(x,k){h+=fig(x,k===0)});
+  h+='<div class="card"><b>'+out.length+' of '+spots.length+'</b><span>'+(out.length?'Spots where you\'re '+(L?'still ':'')+'not in the top 10 ('+esc(out.map(function(s){return s.name}).join(', '))+')':'Spots where you\'re not in the top 10. You show up everywhere.')+'</span></div></div></div>';
+  var th='<thead><tr><th>Business</th><th>Miles away</th><th>Rating</th><th>Reviews</th>'+spots.map(function(s){return '<th>'+esc(s.name)+'</th>'}).join('')+'</tr></thead><tbody>';
+  M.biz.forEach(function(b){
+    var lb=lastOf(b.id),dv=lb?b.rv-lb.rv:null;
+    th+='<tr'+(b.you?' class="you"':'')+'><td>'+esc(b.n)+(b.you?' (you)':'')+'</td><td>'+(b.you?'·':mi(you,b).toFixed(1))+'</td><td>'+(b.rt!=null?Number(b.rt).toFixed(1):'–')+'</td><td>'+b.rv+(dv==null?'':'<span class="mv '+(dv>0?'u':'s')+'">+'+dv+'</span>')+'</td>';
+    spots.forEach(function(sp){var r=b.r[sp.id],w=lb?lb.r[sp.id]:undefined,d=lb?mv(r,w):0;
+      th+='<td><span class="rk '+cls(r)+'">'+(r||'–')+'</span>'+(!lb||(!r&&!w)?'':d>0?'<span class="mv u">▲ '+d+'</span>':d<0?'<span class="mv d">▼ '+(-d)+'</span>':'<span class="mv s">no change</span>')+'</td>'});
+    th+='</tr>';
+  });
+  h+='<div class="tbl"><table>'+th+'</tbody></table></div><p class="small">'+(L?'Small arrows show the move since last month. ':'')+'A dash means not in the top 10. Rank can shift day to day, so we watch the trend month to month.</p></div></section>';
+
+  // be trusted
+  var mx=1;M.biz.forEach(function(b){(b.m||[]).forEach(function(v){if(v>mx)mx=v})});
+  var tm=M.trend_months||[];
+  h+='<section class="band white"><div class="inner"><div><div class="kicker">Be Trusted</div><h2>Who\'s getting new reviews</h2><p class="muted" style="margin-top:8px">Reviews added each month, '+esc(tm[0]||'')+' to '+esc(tm[tm.length-1]||'')+'. Fresh reviews are one of the things that decide who lands in the top 3.</p></div><div class="card mom"><div class="mhead"><span></span><span class="ms">'+tm.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</span><span style="text-align:right">'+tm.length+' months</span></div>';
+  M.biz.forEach(function(b){var a=b.m||[],t=a.reduce(function(p,c){return p+c},0);
+    h+='<div class="mrow'+(b.you?' you':'')+'"><span class="nm">'+esc(b.you?'You':b.s)+'</span><div class="bars">'+a.map(function(v,k){return '<div class="'+(v?'':'z')+'" style="height:'+(v?Math.max(8,v/mx*100):4)+'%" title="'+esc(tm[k])+': '+v+'"></div>'}).join('')+'</div><div class="tot">'+t+'<small>'+(a[a.length-1]||0)+' in '+esc(tm[tm.length-1]||'')+'</small></div></div>'});
+  h+='</div></div></section>';
+
+  // be chosen
+  if((M.winning&&M.winning.length)||(M.losing&&M.losing.length))h+='<section class="band tint"><div class="inner"><div><div class="kicker">Be Chosen</div><h2>Where you\'re winning and losing</h2></div><div class="two"><div class="card list"><h3>Winning</h3><ul>'+li(M.winning)+'</ul></div><div class="card list lose"><h3>Losing</h3><ul>'+li(M.losing)+'</ul></div></div></div></section>';
+
+  // focus
+  var F=M.focus;
+  if(F)h+='<section class="band white"><div class="inner"><div class="focus"><div class="fTop"><div><div class="kicker">Next month\'s focus · '+esc(F.pillar)+'</div><h2>'+esc(F.title)+'</h2><p style="margin-top:10px">'+esc(F.why)+'</p></div><div class="goal"><b>'+esc(F.goal)+'</b><span>'+esc(F.goal_note)+'</span></div></div><div class="steps"><div class="step"><b>We do</b>'+esc(F.we)+'</div><div class="step"><b>You do</b>'+esc(F.you)+'</div><div class="step"><b>We measure</b>'+esc(F.measure)+'</div></div>'+(F.next?'<div class="after"><b>Coming up next:</b> '+esc(F.next)+'</div>':'')+'<div class="eq">Be Seen + Be Trusted + Be Chosen = Booked Jobs</div></div></div></section>';
+
+  h+='<footer class="band"><div class="inner">Prepared by Phyllena Management for '+esc(C.biz)+'. Rankings, ratings and review counts come from public Google Maps listings, checked '+esc(M.checked)+(L?', compared with our '+esc(L.checked)+' check':'')+'. Questions? Text Phyllena at 704-741-3167.</div></footer>';
+  document.getElementById('app').innerHTML=h;
+  drawMap(C,M,you,ly);
+}
+
+function drawMap(C,M,you,ly){
+  var box=document.getElementById('map'),MB=C.map;if(!box||!MB)return;
+  var merc=function(lat){var r=lat*Math.PI/180;return Math.log(Math.tan(r)+1/Math.cos(r))};
+  var P=function(p){return [(p.lng-MB.W)/(MB.E-MB.W)*MB.w,(merc(MB.N)-merc(p.lat))/(merc(MB.N)-merc(MB.S))*MB.h]};
+  var draw=function(){
+    var k=1/Math.max(box.clientWidth/MB.w,box.clientHeight/MB.h,1e-6),narrow=box.clientWidth<520,f=13*k,R=(narrow?17:22)*k;
+    var t=function(x,y,str,o){return '<text x="'+x+'" y="'+y+'" font-size="'+(o.fs||f)+'" font-weight="'+(o.fw||700)+'" text-anchor="'+(o.a||'middle')+'" fill="'+(o.c||'#111A2E')+'" stroke="#fff" stroke-width="'+(4*k)+'" paint-order="stroke" font-family="Manrope,sans-serif">'+esc(str)+'</text>'};
+    var s='<image href="'+esc(MB.img)+'" x="0" y="0" width="'+MB.w+'" height="'+MB.h+'"/>';
+    C.spots.forEach(function(sp){var p=P(sp);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+R*3.2+'" fill="'+col(you.r[sp.id])+'" opacity=".13"/>'});
+    M.biz.forEach(function(b){if(b.you)return;var p=P(b),o=b.o||[1,0],d=10*k;
+      s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+6*k+'" fill="#1F3A8A" stroke="#fff" stroke-width="'+2*k+'"/>';
+      if(narrow&&b.hide_narrow)return;
+      var dx=b.near_spot?R*1.25:d;
+      s+=t(p[0]+o[0]*dx,p[1]+o[1]*(d+4*k)+(o[1]>=0?4*k:0),b.s,{a:o[0]>0?'start':o[0]<0?'end':'middle',c:'#1F3A8A',fw:600,fs:f*.95})});
+    C.spots.forEach(function(sp){var p=P(sp),x=p[0],y=p[1],r=you.r[sp.id],c=col(r),d=ly?mv(r,ly.r[sp.id]):0;
+      s+='<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="#fff" stroke="'+c+'" stroke-width="'+3.5*k+'"/>'+t(x,y+R*.36,r?'#'+r:'–',{fs:R,fw:800,c:c})+t(x,y+R+f*1.25,sp.name,{fw:800});
+      if(d){var bx=x+R*.8,by=y-R*.9,bw=f*2.6,bh=f*1.5;s+='<rect x="'+bx+'" y="'+(by-bh/2)+'" width="'+bw+'" height="'+bh+'" rx="'+bh/2+'" fill="'+(d>0?'#1F8A55':'#B3261E')+'" stroke="#fff" stroke-width="'+1.5*k+'"/><text x="'+(bx+bw/2)+'" y="'+(by+f*.38)+'" font-size="'+f*.95+'" font-weight="800" text-anchor="middle" fill="#fff" font-family="Manrope,sans-serif">'+(d>0?'▲':'▼')+Math.abs(d)+'</text>'}});
+    var p=P(you),yx=p[0],yy=p[1],hh=26*k;
+    s+='<path d="M'+yx+' '+yy+' C'+(yx-hh*.35)+' '+(yy-hh*.5)+' '+(yx-hh*.5)+' '+(yy-hh*.7)+' '+(yx-hh*.5)+' '+(yy-hh*.95)+' A'+hh*.5+' '+hh*.5+' 0 1 1 '+(yx+hh*.5)+' '+(yy-hh*.95)+' C'+(yx+hh*.5)+' '+(yy-hh*.7)+' '+(yx+hh*.35)+' '+(yy-hh*.5)+' '+yx+' '+yy+'Z" fill="#C63F68" stroke="#fff" stroke-width="'+2.5*k+'"/><circle cx="'+yx+'" cy="'+(yy-hh*.95)+'" r="'+hh*.18+'" fill="#fff"/>'+t(yx-hh*.7,yy-hh*1.1,'Your shop',{a:'end',c:'#C63F68',fw:800});
+    box.innerHTML='<svg viewBox="0 0 '+MB.w+' '+MB.h+'" preserveAspectRatio="xMidYMid slice">'+s+'</svg>';
+  };
+  if(window.ResizeObserver){var ro=new ResizeObserver(draw);ro.observe(box)}else draw();
+}
+})();</script>
+</body></html>
