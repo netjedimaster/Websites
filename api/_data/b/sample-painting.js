@@ -39,6 +39,32 @@ window.BUYER={
  "price_low": 350,
  "price_high": 600,
  "price_mid": 450,
+ "competitors": [
+  {
+   "name": "Maplewood Painting",
+   "where": "Concord, about 5 miles",
+   "ahead": "Shows up first on Google with 100+ reviews, so most neighbors call them first.",
+   "strong": "Lots of reviews and a real website. They look established.",
+   "weak": "Booked weeks out, and new customers wait a day or more for a price.",
+   "beat": "Answer every \"how much?\" the same hour with a clear starting price (Day 1) and post open dates in the town groups (Day 4). You win everyone who can't wait."
+  },
+  {
+   "name": "Nestwell Painting Co.",
+   "where": "Kannapolis, about 6 miles",
+   "ahead": "Posts in every local Facebook group, so their name is everywhere.",
+   "strong": "Posts often with plenty of photos.",
+   "weak": "No reviews you can check, and they never follow up on quotes.",
+   "beat": "Follow up on every quote with the Day 2 words, and ask every happy customer for a review (Day 7). Reviews beat posts."
+  },
+  {
+   "name": "Oak Hollow Painting",
+   "where": "Harrisburg, about 8 miles",
+   "ahead": "Neighbors recommend them by name on Nextdoor.",
+   "strong": "Word of mouth on Nextdoor.",
+   "weak": "Hard to reach: no business page, slow replies, no weekend answers.",
+   "beat": "Be easy to find and fast to answer: business page, business number and same-hour replies (Days 1 and 3). The neighbor who can't reach them books you."
+  }
+ ],
  "score_items": [
   [
    "Logo",

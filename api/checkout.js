@@ -26,7 +26,7 @@ const DIRECT = {
 module.exports = async (req, res) => {
   const slug = String((req.query && req.query.b) || '').toLowerCase();
   const site = siteUrl(req);
-  const back = (msg) => { res.statusCode = 400; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end(msg + ' Email Phyllena at pparker@phyllenamanagement.com with KICKSTART in the subject and she will send a fresh link.'); };
+  const back = (msg) => { res.statusCode = 400; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end(msg + ' Email Phyllena at hello@phyllenamanagement.com with KICKSTART in the subject and she will send a fresh link.'); };
   const direct = DIRECT[String((req.query && req.query.o) || '')];
   if (direct) {
     // One business per trade per ZIP. A buyer coming from their plan page gives a ZIP; if that trade is taken there, stop before payment.

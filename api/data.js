@@ -67,5 +67,7 @@ module.exports = (req, res) => {
   }
   const out = {};
   for (const k of keep) if (B[k] != null) out[k] = B[k];
+  // Score page teaser: who they're up against and why those businesses are ahead. Weak spots and the moves that beat them stay in the paid plan.
+  if (page === 'score' && Array.isArray(B.competitors)) out.competitors = B.competitors.slice(0, 3).map(c => ({ name: c.name, where: c.where, ahead: c.ahead }));
   return send(res, 200, 'window.BUYER=' + JSON.stringify(out) + ';');
 };

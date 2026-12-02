@@ -48,6 +48,32 @@ window.BUYER={
  "price_high": 1300,
  "price_mid": 1050,
  "day4_groups_line": "Over 4,800 neighbors in just two of your local groups.",
+ "competitors": [
+  {
+   "name": "Timberline Deckworks",
+   "where": "Concord, about 7 miles",
+   "ahead": "Top of Google with 90 reviews and a big gallery of new decks.",
+   "strong": "Beautiful photos of big custom builds.",
+   "weak": "Only wants big new builds. Repairs, staining and small fixes wait weeks or get no reply.",
+   "beat": "Own repairs, restains and small fixes (Day 1 prices). Fast answers win those jobs, and many turn into a new deck later."
+  },
+  {
+   "name": "Lakeside Outdoor Living Co.",
+   "where": "Mooresville, about 20 miles",
+   "ahead": "Runs ads, so their name pops up in feeds.",
+   "strong": "Polished brand and ads.",
+   "weak": "Far away, and their minimum job is high. Harrisburg neighbors with a rotten board don't call them.",
+   "beat": "Be the local name in the Harrisburg groups and on Nextdoor (Days 3 and 4), and let realtors know you fix decks before a sale (Day 6)."
+  },
+  {
+   "name": "Cedar Run Carpentry",
+   "where": "Harrisburg, about 3 miles",
+   "ahead": "Neighbors recommend him by name in the town group.",
+   "strong": "Word of mouth in town.",
+   "weak": "No business page, no photos, and hard to reach. People who hear his name can't find him.",
+   "beat": "Make yourself easy to find and book: business page, photos and a business number (Days 3 and 5). The neighbor who can't reach Cedar Run books you."
+  }
+ ],
  "score_items": [
   [
    "Posts on Marketplace",

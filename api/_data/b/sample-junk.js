@@ -50,6 +50,32 @@ window.BUYER={
  "emailonly_note": "<p>For the 3 email-only names (Trent, Gabrielle and TouchPoint), use this one instead, since you didn't stop by. For TouchPoint, start it with \"Hi there\" because that email goes to their front office.</p>",
  "score_date": "Nov 28, 2026",
  "score_expires": "Dec 28, 2026",
+ "competitors": [
+  {
+   "name": "Haulbright Junk Removal",
+   "where": "Charlotte, about 15 miles",
+   "ahead": "Top of Google with 300 reviews and big ads, so they get the first call.",
+   "strong": "Big brand, trucks on the road, lots of reviews.",
+   "weak": "Price by phone only after a visit, and they're often booked 2 to 3 days out.",
+   "beat": "Quote from a photo in minutes and offer same-day or next-day pickup (Day 1). Speed and a clear price beat a big name for a garage cleanout."
+  },
+  {
+   "name": "Clearpath Junk Co.",
+   "where": "Concord, about 3 miles",
+   "ahead": "Busy on Facebook Marketplace with a listing almost every day.",
+   "strong": "Posts constantly, so people see the name.",
+   "weak": "Listings have no prices and no photos of finished jobs. People message and wait.",
+   "beat": "Post your Marketplace listings with a starting price and before and after photos (Days 4 and 5), and answer inside the hour."
+  },
+  {
+   "name": "Two Oaks Trailer Hauling",
+   "where": "Kannapolis, about 6 miles",
+   "ahead": "Cheap prices, so bargain hunters call them first.",
+   "strong": "Low prices.",
+   "weak": "No reviews, no business page, no insurance shown. Realtors and property managers won't use them.",
+   "beat": "Show your insurance and reviews (Days 3 and 7) and go after the realtors and property managers on your list (Day 6). They pay more and send repeat work."
+  }
+ ],
  "score_items": [
   [
    "Posts on Marketplace",
