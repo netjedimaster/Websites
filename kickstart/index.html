@@ -347,7 +347,7 @@ footer a{color:inherit}
         <option value="pool">Pool cleaning</option>
         <option value="other">Something else</option>
       </select></label>
-      <label>Town you work in<input name="town" autocomplete="address-level2" maxlength="60" placeholder="e.g. Concord, NC" required></label>
+      <label>Town and state you work in<input name="town" autocomplete="address-level2" maxlength="60" placeholder="e.g. Concord, NC" pattern=".*,\s*[A-Za-z]{2}\.?\s*" title="Add your state, like Concord, NC" required></label>
     </div>
     <label id="svcWrap" hidden>What service do you offer?<input name="service" maxlength="40" placeholder="e.g. Window cleaning"></label>
     <div class="err" id="err" role="alert">Fill in your first name, what you do and your town. Picked "Something else"? Tell us your service.</div>

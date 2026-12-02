@@ -15,11 +15,15 @@
     {
       "source": "/k/:slug([a-z0-9-]+)",
       "destination": "/k/index.html"
+    },
+    {
+      "source": "/m/:slug([a-z0-9-]+)",
+      "destination": "/m/index.html"
     }
   ],
   "headers": [
     {
-      "source": "/(p|s|u|k|trades)/(.*)",
+      "source": "/(p|s|u|k|m|trades)/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
