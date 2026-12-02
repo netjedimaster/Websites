@@ -64,17 +64,21 @@ async function handler(req, res) {
   }
   // A cold Kickstart sale (bought on /kickstart, no plan file yet): ring the plan builder so the plan gets researched and built now.
   // Only the slug, first name, business, trade, town, service (for "Something else") and Stripe session id go out. No phone or email.
+  let fire = '';
+  if (payload.tag === 'kickstart-buyer') fire = process.env.PLAN_BUILDER_TOKEN ? 'sent' : 'no-token';
   if (payload.tag === 'kickstart-buyer' && process.env.PLAN_BUILDER_TOKEN) {
     const fireUrl = process.env.PLAN_BUILDER_URL || 'https://api.anthropic.com/v1/claude_code/routines/trig_019tiDG6yNbURPzLKoeWmoqQ/fire';
     const ready = readyToken(slug);
     const text = `New Kickstart sale. slug=${slug} | first=${payload.first_name} | biz=${m.biz || ""} | trade=${payload.trade} | town=${payload.town} | session=${s.id} | ready=${ready}` + (payload.service ? ` | service=${payload.service}` : '');
     try {
       const f = await fetch(fireUrl, { method: 'POST', headers: { Authorization: `Bearer ${process.env.PLAN_BUILDER_TOKEN}`, 'anthropic-beta': 'experimental-cc-routine-2026-04-01', 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+      fire = String(f.status);
       if (!f.ok) console.error('plan builder fire failed', f.status);
-    } catch (e) { console.error('plan builder fire error', e.message); }
+    } catch (e) { fire = 'error'; console.error('plan builder fire error', e.message); }
   }
   console.log('paid', slug || offer);
-  res.statusCode = 200; res.end('ok');
+  // Stripe shows this body on each delivery, so the plan builder result is visible there (status code only, no secrets).
+  res.statusCode = 200; res.end(fire ? `ok plan-builder=${fire}` : 'ok');
 }
 module.exports = handler;
 module.exports.config = { api: { bodyParser: false } };
