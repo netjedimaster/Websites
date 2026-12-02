@@ -20,3 +20,7 @@ Phyllena sends these after the sales call. No person-link needed.
 - Whole Town monthly ($497/mo, send on launch day): https://go.phyllenamanagement.com/api/checkout?o=wt-monthly
 
 $97 buyers upgrade from their own plan page: setup is $300 within 14 days of buying (30 days for plans bought before Dec 1 2026), then $397.
+
+## Whole Town monthly map (/m/)
+
+`/m/<slug>` is a Whole Town client's monthly report: results, progress since last month, a street map of their Google rank at 4 search spots vs their closest competitors, and next month's focus. Data lives in `m/c/<slug>.js`; how to run the kickoff check and the monthly update is in `m/RUN.md`. Sample: https://go.phyllenamanagement.com/m/sample-concord-cleaning-7k2p
