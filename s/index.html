@@ -148,7 +148,7 @@ footer{border-top:0;padding:4px}
     if(window.PLAN_DENIED){fail('This link\'s private code doesn\'t match. Use the link from your receipt text or email.');return;}
     if(!window.BUYER){fail('The link may have a typo.');return;}
     if(PAGE==='plan'){start(window.BUYER,window.TRADE);return;}
-    load(BASE+'trades/'+window.BUYER.trade+'-'+PAGE+'.js',function(){start(window.BUYER,window.TRADE)});
+    load(BASE+'trades/'+(window.BUYER.page_tpl||window.BUYER.trade)+'-'+PAGE+'.js',function(){start(window.BUYER,window.TRADE)});
   });
 
   // ---- 2. Fill {{tokens}} from the buyer file (two passes, so blocks can hold tokens)
