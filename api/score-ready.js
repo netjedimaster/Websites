@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
   const get = k => (file.match(new RegExp('"' + k + '":\\s*"([^"]{1,80})"')) || [])[1] || '';
   const first = get('first') || String(who.n || 'there').trim().split(' ')[0];
   const payload = {
-    event: 'free_score_ready', offer: 'score_ready', tag: 'free-score-ready', slug,
+    event: who.s ? 'free_score_ready_sms' : 'free_score_ready', offer: 'score_ready', tag: 'free-score-ready', slug,
     name: who.n || first, first_name: first, email: who.e, phone: who.p || '', sms_ok: who.s ? 'yes' : 'no', contact_id: who.id || '',
     biz: get('biz') || 'your business', trade: get('trade'), town: get('town'),
     score_url: `${siteUrl(req)}/s/${slug}`, score_expires: get('score_expires'),
