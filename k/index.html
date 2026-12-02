@@ -199,7 +199,7 @@ footer .conf{color:var(--rose);font-weight:700}
   <div class="eyebrow">Your progress</div>
   <div class="num"><span id="doneN">0</span> of <span id="allN">0</span></div>
   <div class="bar"><i id="bar"></i></div>
-  <small>Your progress saves on this phone. Questions on any step? Email <a href="mailto:pparker@phyllenamanagement.com">pparker@phyllenamanagement.com</a>.</small>
+  <small>Your progress saves on this phone. Questions on any step? Email <a href="mailto:hello@phyllenamanagement.com">hello@phyllenamanagement.com</a>.</small>
 </section>
 
 <article class="card day" data-day="k">
@@ -306,7 +306,7 @@ footer .conf{color:var(--rose);font-weight:700}
       <li><b>Square:</b> on a computer, go to <b>Customers</b>, then <b>Directory</b>, then <b>Export customers</b>.</li>
       <li><b>Jobber, Housecall Pro or another job app:</b> look for <b>Clients</b> or <b>Customers</b>, then <b>Export</b>.</li>
       <li><b>No app?</b> Type the names, emails and phone numbers you have into a note on your phone.</li>
-      <li>Email the file or the note to <b>pparker@phyllenamanagement.com</b> with the subject <b>Past customers, {{biz}}</b>.</li>
+      <li>Email the file or the note to <b>hello@phyllenamanagement.com</b> with the subject <b>Past customers, {{biz}}</b>.</li>
     </ol>
   </div>
 
@@ -335,7 +335,7 @@ footer .conf{color:var(--rose);font-weight:700}
     <ol>
       <li>Write down the suppliers you buy from (lumber yard, supply house, rental shop).</li>
       <li>Add any teams, schools, churches or events you sponsor or help, and any local groups you belong to.</li>
-      <li>Email the list to <b>pparker@phyllenamanagement.com</b> with the subject <b>Local links, {{biz}}</b>.</li>
+      <li>Email the list to <b>hello@phyllenamanagement.com</b> with the subject <b>Local links, {{biz}}</b>.</li>
     </ol>
   </div>
 </article>
@@ -347,7 +347,7 @@ footer .conf{color:var(--rose);font-weight:700}
 
 <footer>
   <span class="conf">Built for {{biz}} only. Please don't share this link.</span>
-  <span>Questions? Email pparker@phyllenamanagement.com</span>
+  <span>Questions? Email hello@phyllenamanagement.com</span>
   <span>&copy; 2026 Phyllena Management</span>
 </footer>
 </template>
@@ -357,7 +357,7 @@ footer .conf{color:var(--rose);font-weight:700}
   var q=new URLSearchParams(location.search).get('c');
   var SLUG=((q||(m&&m[1]!=='index'?m[1]:''))||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
   var app=document.getElementById('app'),TPL=document.getElementById('tpl').innerHTML;
-  function fail(msg){app.innerHTML='<div class="card"><h2>We couldn\'t find that kickoff plan.</h2><p>'+msg+'</p><p>Email pparker@phyllenamanagement.com and we\'ll send a fresh link.</p></div>';}
+  function fail(msg){app.innerHTML='<div class="card"><h2>We couldn\'t find that kickoff plan.</h2><p>'+msg+'</p><p>Email hello@phyllenamanagement.com and we\'ll send a fresh link.</p></div>';}
   if(!SLUG){fail('This link is missing the last part.');return;}
   var s=document.createElement('script');s.src='/k/c/'+SLUG+'.js';
   s.onerror=function(){fail('The link may have a typo.')};
