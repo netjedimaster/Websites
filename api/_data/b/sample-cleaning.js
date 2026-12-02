@@ -39,6 +39,32 @@ window.BUYER={
  "price_low": 176,
  "price_high": 308,
  "price_mid": 220,
+ "competitors": [
+  {
+   "name": "Maple & Mop Cleaning",
+   "where": "Concord, about 4 miles from you",
+   "ahead": "Shows up first on Google with 140 reviews, so most neighbors call them before anyone else.",
+   "strong": "140 Google reviews and a real website with a booking button. They look established.",
+   "weak": "Booked 2 to 3 weeks out, and new customers wait a day or more for a price. People who need a clean this week give up.",
+   "beat": "Answer every \"how much?\" the same hour with your price by the room (Day 1), and post \"openings this week\" in the town groups (Day 4). You win the people who can't wait."
+  },
+  {
+   "name": "Nestwell Home Cleaning",
+   "where": "Kannapolis, about 6 miles",
+   "ahead": "Posts in every Concord Facebook group, so their name is everywhere.",
+   "strong": "Posts often and has lots of before and after photos.",
+   "weak": "No reviews anywhere you can check, and they never follow up on quotes. One message, then silence.",
+   "beat": "Follow up on every quote at 2 days and 7 days with the words in Day 2, and ask every happy customer for a review (Day 7). Reviews beat posts."
+  },
+  {
+   "name": "Tidewell Home Services",
+   "where": "Harrisburg, about 8 miles",
+   "ahead": "Has a Nextdoor page with 30 recommendations from neighbors.",
+   "strong": "Neighbors recommend them by name on Nextdoor.",
+   "weak": "Only does weekly regulars, with no one-time or move-out cleans, and doesn't answer weekends.",
+   "beat": "Own the one-time, move-out and weekend jobs they turn away (Days 3 and 4), then turn those customers into regulars with the rebook text (Day 7)."
+  }
+ ],
  "score_items": [
   [
    "Logo",

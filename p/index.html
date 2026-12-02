@@ -70,6 +70,13 @@ h3{font-size:16px}
 .scRow small{display:block;color:var(--muted);font-size:12.5px}
 .scChip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}.scChip.have{background:#e5f4ec;color:#1f7a5a}.scChip.part{background:#fff4d6;color:#8a6100}.scChip.miss{background:#fde8ee;color:#c83266}
 @media print{.scoreCard{display:none}}
+.rivals{display:grid;gap:12px}.rivals h2,.rivals h3{margin:0}
+.rvList{display:grid;gap:10px}
+.rv{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px;background:#fff}
+.rv .rvName{font-weight:800;color:var(--navy);font-size:16px}.rv .rvName small{font-weight:500;color:var(--muted);font-size:13px;margin-left:6px}
+.rv p{margin:0;font-size:15px}.rv .rvLbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);display:block}
+.rv .rvBeat{background:var(--blush,#fbf4f7);border-radius:10px;padding:8px 10px}.rv .rvBeat .rvLbl{color:var(--rose)}
+@media print{.rivals{break-inside:avoid}}
 .jobs{display:grid;gap:14px}
 .jSum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .jSum div{background:var(--soft,#fbf4f7);border-radius:12px;padding:10px;display:grid;text-align:center;line-height:1.2}
@@ -235,7 +242,7 @@ footer .conf{color:var(--rose);font-weight:700}
   var SLUG=(q||(m&&m[1]!=='index'?m[1]:'')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
   var app=document.getElementById('app');
   function fail(msg){document.querySelectorAll('.who span').forEach(function(e){e.textContent='Your 7-day strategy'});app.innerHTML='<div class="card"><h2>We couldn\'t find that plan.</h2><p>'+msg+'</p><p>Email Phyllena at <a href="mailto:pparker@phyllenamanagement.com?subject=KICKSTART%20question">pparker@phyllenamanagement.com</a> and she\'ll send you a fresh link.</p></div>';}
-  function pending(){document.querySelectorAll('.who span').forEach(function(e){e.textContent='Your 7-day strategy'});app.innerHTML='<div class="card"><h2>You\'re in. Your plan is being built.</h2><p>We\'re looking up your town right now: the neighbor groups, the realtors and property managers, and the going prices for your work. Your plan goes up at this same link within 1 business day, and we\'ll text and email you the moment it\'s ready.</p><p>Questions? Email Phyllena at <a href="mailto:pparker@phyllenamanagement.com?subject=KICKSTART%20question">pparker@phyllenamanagement.com</a>.</p></div>';}
+  function pending(){document.querySelectorAll('.who span').forEach(function(e){e.textContent='Your 7-day strategy'});app.innerHTML='<div class="card"><h2>You\'re in. Your plan is being built.</h2><p>We\'re studying you, your town and your competition right now: who you\'re up against and how to beat them, the neighbor groups, the realtors and property managers, and the going prices for your work. Your plan goes up at this same link within 1 business day, and we\'ll text and email you the moment it\'s ready.</p><p><b>One thing to do now:</b> add pparker@phyllenamanagement.com to your email contacts, so your plan and daily steps don\'t land in junk.</p><p>Questions? Email Phyllena at <a href="mailto:pparker@phyllenamanagement.com?subject=KICKSTART%20question">pparker@phyllenamanagement.com</a>.</p></div>';}
   if(!SLUG){fail('This link is missing the last part.');return;}
   window.__fill=function(str,B){return fill(str,B)};
   function load(src,ok){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){fail('The link may have a typo.')};document.head.appendChild(s);}
@@ -294,8 +301,8 @@ footer .conf{color:var(--rose);font-weight:700}
     app.innerHTML=fill(T.body,D);
     var hd=document.querySelector('header');if(hd)hd.innerHTML=fill(hd.innerHTML,D);
     var hooks={};for(var hk in T.hooks)hooks[hk]=fill(T.hooks[hk],D);
-    if(PAGE==='plan'){core(D,T);try{jobsTracker(D)}catch(e){if(window.console)console.warn(e)}try{scoreCard(D)}catch(e){if(window.console)console.warn(e)}try{coverBanner(D)}catch(e){if(window.console)console.warn(e)}copyButtons();accordion();addHooks(hooks);keepCopy(D);}
-    else{if(T.init)T.init({B:D,v:v,money:money,fmt:fmt,$:$});copyButtons();if(PAGE==='score')countUp();}
+    if(PAGE==='plan'){core(D,T);try{jobsTracker(D)}catch(e){if(window.console)console.warn(e)}try{scoreCard(D)}catch(e){if(window.console)console.warn(e)}try{rivals(D,'plan')}catch(e){if(window.console)console.warn(e)}try{coverBanner(D)}catch(e){if(window.console)console.warn(e)}copyButtons();accordion();addHooks(hooks);keepCopy(D);}
+    else{if(T.init)T.init({B:D,v:v,money:money,fmt:fmt,$:$});copyButtons();if(PAGE==='score'){countUp();try{rivals(D,'score')}catch(e){if(window.console)console.warn(e)}}}
   }
 
   // Score dial: count from 0 up to their score while the ring fills.
@@ -466,6 +473,32 @@ footer .conf{color:var(--rose);font-weight:700}
     sec.innerHTML='<details><summary><span class="eyebrow">Your business score</span><span class="scTop"><b>'+tot+'</b> out of 100</span><span class="scSee">See where jobs slip away, and which day fixes each one ›</span></summary>'+
       '<p>We scored '+esc(D.biz_short||D.biz||'your business')+' on the '+it.length+' things that decide if a neighbor books you or the next business. Every gap below is a job slipping away today.</p><div class="scList">'+rows+'</div></details>';
     anchor.parentNode.insertBefore(sec,anchor);
+  }
+
+  // ---- Who you're up against: the 3 closest businesses in their trade (from the research).
+  // Score page shows the teaser (who's ahead and why). The plan shows strengths, weak spots and the move that beats each one.
+  function rivals(D,mode){
+    var R=(D.competitors||[]).filter(function(r){return r&&r.name}).slice(0,3);if(!R.length)return;
+    var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var who=esc(D.biz_short||D.biz||'you'),town=esc(D.town||'your town'),rows='';
+    R.forEach(function(r){
+      var head='<div class="rvName">'+esc(r.name)+(r.where?'<small>'+esc(r.where)+'</small>':'')+'</div>';
+      if(mode==='score')rows+='<div class="rv">'+head+(r.ahead?'<p>'+esc(r.ahead)+'</p>':'')+'</div>';
+      else rows+='<div class="rv">'+head+(r.strong?'<p><span class="rvLbl">What they do well</span>'+esc(r.strong)+'</p>':'')+(r.weak?'<p><span class="rvLbl">Where they\'re weak</span>'+esc(r.weak)+'</p>':'')+(r.beat?'<p class="rvBeat"><span class="rvLbl">How you beat them</span>'+esc(r.beat)+'</p>':'')+'</div>';
+    });
+    var sec=document.createElement('section');
+    if(mode==='score'){
+      sec.className='rivals';
+      sec.innerHTML='<h2>Who you\'re up against</h2><p>When a neighbor in '+town+' looks for help, these are the names they find before '+who+'.</p><div class="rvList">'+rows+'</div><p><b>Your Kickstart plan shows where each one is weak and the exact move that beats them.</b></p>';
+      var hs=document.querySelectorAll('section h2'),after=null;
+      for(var i=0;i<hs.length;i++){if(/^\s*2\.|your (town|neighborhood)/i.test(hs[i].textContent)){after=hs[i].parentNode;break}}
+      if(!after)return;after.parentNode.insertBefore(sec,after.nextSibling);
+    }else{
+      var anchor=document.querySelector('.jobs')||document.querySelector('.hero');if(!anchor)return;
+      sec.className='card rivals';
+      sec.innerHTML='<span class="eyebrow">Who you\'re up against</span><h2>The '+R.length+' businesses '+town+' calls instead of you, and how you beat each one</h2><p>We studied the '+(R.length===1?'business':R.length+' businesses')+' in your trade closest to you. Here is what each does well, where each is weak, and the move that takes their customers.</p><div class="rvList">'+rows+'</div>';
+      anchor.parentNode.insertBefore(sec,anchor);
+    }
   }
 
   // ---- My Jobs Tracker: leads, quotes, booked and paid jobs, saved on this phone. No sign-up.
