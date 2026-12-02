@@ -68,7 +68,7 @@ async function handler(req, res) {
   const builderToken = (process.env.PLAN_BUILDER_TOKEN || '').trim(); // a pasted token can carry a stray space or line break
   if (payload.tag === 'kickstart-buyer') fire = builderToken ? 'sent' : 'no-token';
   if (payload.tag === 'kickstart-buyer' && builderToken) {
-    const fireUrl = process.env.PLAN_BUILDER_URL || 'https://api.anthropic.com/v1/claude_code/routines/trig_019tiDG6yNbURPzLKoeWmoqQ/fire';
+    const fireUrl = process.env.PLAN_BUILDER_URL || 'https://api.anthropic.com/v1/claude_code/routines/trig_01Ka7m7WThLbvanvnVU5CFXA/fire';
     const ready = readyToken(slug);
     const text = `New Kickstart sale. slug=${slug} | first=${payload.first_name} | biz=${m.biz || ""} | trade=${payload.trade} | town=${payload.town} | session=${s.id} | ready=${ready}` + (payload.service ? ` | service=${payload.service}` : '');
     try {
