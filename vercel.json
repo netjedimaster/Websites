@@ -50,6 +50,12 @@
     },
     "api/stripe-webhook.js": {
       "includeFiles": "api/_data/b/**"
+    },
+    "api/score-ready.js": {
+      "includeFiles": "api/_data/b/**"
+    },
+    "api/ready.js": {
+      "includeFiles": "api/_data/b/**"
     }
   }
 }

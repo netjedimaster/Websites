@@ -44,6 +44,8 @@ module.exports = (req, res) => {
     return send(res, 404, '/* not found */');
   }
   if (!/^[a-z0-9-]+$/.test(B.trade || '')) return send(res, 500, '/* bad file */');
+  // A free score file ("light": true) only has the score research. Once they pay, the plan is researched into the same file.
+  if (B.light === true && page !== 'score') return (page === 'upgrade' || keyOk(slug, q.k)) ? send(res, 200, 'window.PLAN_PENDING=true;') : send(res, 403, 'window.PLAN_DENIED=true;');
 
   if (page === 'plan') {
     // A sample plan ("sample": true in its file) opens without a code so the team can demo the real thing.
@@ -54,8 +56,12 @@ module.exports = (req, res) => {
   }
 
   // Score or upgrade: only the fields that page uses, followed through nested tokens.
-  let tpl = '';
-  try { tpl = fs.readFileSync(path.join(ROOT, 'trades', B.trade + '-' + page + '.js'), 'utf8'); } catch (e) { return send(res, 500, '/* missing page */'); }
+  let tpl = '', tplName = B.trade;
+  try { tpl = fs.readFileSync(path.join(ROOT, 'trades', B.trade + '-' + page + '.js'), 'utf8'); } catch (e) {
+    // Trades without their own score page (free scores for any trade) use the general one, worded from the file's service and pro.
+    if (page !== 'score') return send(res, 500, '/* missing page */');
+    try { tpl = fs.readFileSync(path.join(ROOT, 'trades', 'any-score.js'), 'utf8'); tplName = 'any'; } catch (e2) { return send(res, 500, '/* missing page */'); }
+  }
   const keep = tokens(tpl, new Set(ALWAYS));
   let grew = true;
   while (grew) {
@@ -66,6 +72,7 @@ module.exports = (req, res) => {
     }
   }
   const out = {};
+  if (tplName !== B.trade) out.page_tpl = tplName;
   for (const k of keep) if (B[k] != null) out[k] = B[k];
   // Score page teaser: who they're up against and why those businesses are ahead. Weak spots and the moves that beat them stay in the paid plan.
   if (page === 'score' && Array.isArray(B.competitors)) out.competitors = B.competitors.slice(0, 3).map(c => ({ name: c.name, where: c.where, ahead: c.ahead }));

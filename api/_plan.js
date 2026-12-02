@@ -27,4 +27,29 @@ function readyToken(slug) {
   if (!secret) throw new Error('PLAN_SECRET is not set');
   return crypto.createHmac('sha256', secret).update('ready:' + slug).digest('hex').slice(0, 16);
 }
-module.exports = { planKey, siteUrl, SLUG_RE, buyerFirst, readyToken };
+// Free scores: the "score is live" code, and the lead's contact details sealed so the score builder carries them without reading them.
+function scoreReadyToken(slug) {
+  const secret = process.env.PLAN_SECRET;
+  if (!secret) throw new Error('PLAN_SECRET is not set');
+  return crypto.createHmac('sha256', secret).update('score-ready:' + slug).digest('hex').slice(0, 16);
+}
+function sealKey() {
+  const secret = process.env.PLAN_SECRET;
+  if (!secret) throw new Error('PLAN_SECRET is not set');
+  return crypto.createHash('sha256').update('contact-seal:' + secret).digest();
+}
+function seal(obj) {
+  const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', sealKey(), iv);
+  const ct = Buffer.concat([c.update(JSON.stringify(obj), 'utf8'), c.final()]);
+  return Buffer.concat([iv, c.getAuthTag(), ct]).toString('base64url');
+}
+function unseal(str) {
+  try {
+    const b = Buffer.from(String(str || ''), 'base64url');
+    if (b.length < 29) return null;
+    const d = crypto.createDecipheriv('aes-256-gcm', sealKey(), b.subarray(0, 12));
+    d.setAuthTag(b.subarray(12, 28));
+    return JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString('utf8'));
+  } catch (e) { return null; }
+}
+module.exports = { planKey, siteUrl, SLUG_RE, buyerFirst, readyToken, scoreReadyToken, seal, unseal };
