@@ -89,11 +89,12 @@ body:'<style>'+
 '<a class="ubtn" href="{{u_yes}}">Yes, do it for me. Pay $150 today</a></div>'+
 '<a class="uno" href="{{u_no_url}}">{{u_no}}</a>'+
 '<p class="tip" style="text-align:center;margin:0">Either way, your Kickstart plan is yours to keep.</p></section>',
-init:function(){
+init:function(o){
+  var PRO=(o&&o.B&&o.B.u_pro)||'pro';
   var a=document.querySelector('.uno');if(!a||a.getAttribute('href')!=='#done')return;
   a.addEventListener('click',function(e){e.preventDefault();
     var m=document.querySelector('header#top');var box=document.createElement('section');box.className='card';
-    box.innerHTML='<h2>You\'re all set.</h2><p>Your Kickstart plan is being built. It lands by text and email within 1 business day, at the link we send you.</p><p>Add hello@phyllenamanagement.com to your email contacts so it doesn\'t land in junk.</p>';
+    box.innerHTML='<h2>You\'re all set. We\'re doing real work on your business right now.</h2><p>We\'re studying your town, your competitors and your prices. We\'re finding the neighbor groups where people ask for a '+PRO+' every week, and the realtors and property managers who need one. Nothing off the shelf. Your plan lands by text and email within 1 business day.</p><p>Add hello@phyllenamanagement.com to your email contacts so it doesn\'t land in junk.</p>';
     var n=m.nextSibling;while(n){var x=n.nextSibling;n.parentNode.removeChild(n);n=x;}
     m.parentNode.appendChild(box);window.scrollTo(0,0);});
 }};
