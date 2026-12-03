@@ -38,7 +38,7 @@ prepare:function(D){
     '<div class="qdtiles"'+(per===1?' style="grid-template-columns:repeat(2,minmax(0,1fr))"':'')+'><div><b class="qsn">'+cap+'</b><span>'+esc(unit)+'</span></div>'+(per===1?'':'<div><b class="qsj">'+(+F.jobs||cap)+'</b><span>'+esc(W.jobs||'jobs')+' a month</span></div>')+'<div><b class="qsc">Just you</b><span>your crew</span></div></div>'+
     '<label for="qslr">Slide it. How many '+esc(unit.replace(/ a month$/,''))+' could you have?</label>'+
     '<input type="range" id="qslr" min="1" max="'+(cap*3)+'" step="1" value="'+cap+'">'+
-    '<div class="qhire" hidden></div><p class="qslnote">One person can handle about '+cap+' '+esc(unit)+'. Past that, you keep about half of each extra '+esc(W.job||'job')+' after paying your help.</p></div>':'';
+    '<div class="qhire" hidden></div><p class="qslnote">You can handle about '+cap+' '+esc(unit)+' on your own. After that, you\'d pay a helper about half of each '+esc(W.job||'job')+', and these numbers already take that out.</p></div>':'';
   D.q_moneylede='A standard '+town+' '+esc(W.job||'job')+' pays '+F.low+' to '+F.high+'. Here\'s the math at '+F.mid+', the middle of that range. How to fill that schedule is in your plan.';
   var dc=function(n){var k=fx.filter(function(f){return f[3].indexOf('Day '+n)>-1}),c=k.filter(function(f){return f[0]==='c'}).length;return k.length?'Fixes '+k.length+(k.length===1?' item':' items')+(c?', '+c+' critical':''):'Builds on the days before'};
   var done=fx.filter(function(f){return f[3]==='Done'}).length;
