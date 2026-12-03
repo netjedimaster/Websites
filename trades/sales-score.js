@@ -50,6 +50,36 @@ prepare:function(D){
   D.q_val=val.map(function(v,i){return '<tr class="'+(i===val.length-1?'tot':'')+'"><td>'+v[0]+'</td><td>'+v[1]+'</td></tr>'}).join('');
   D.q_hold=esc(D.score_expires||'');D.q_hold_short=esc(String(D.score_expires||'').replace(/,\s*\d{4}$/,''));
   D.q_pro=pro;D.q_town=town;D.q_biz=biz;
+  // Kickstart ($97) by default. Desk tag 'na' or 'wt' = a named business: sell done-for-you instead, never the $97.
+  var T=X.tier,job=esc(W.job||'job');
+  D.q_why='<div class="qwhy"><b>Why is some of this blurred?</b> Because these moves only work while the '+pro+' down the street doesn\'t know them. We only share them with owners in our Kickstart community. Want to see exactly what you get first? <a href="'+D.q_sample+'">Open a sample plan</a>. And if you do all 7 days and don\'t get a single new call in 30 days, you get your $97 back.</div>';
+  D.q_cta='<div class="qcta"><h2>Give your business a chance. Dominate the competition.</h2><p>Your Kickstart plan fixes this whole list, built for '+biz+' in '+town+'. Your prices, your streets, and the exact words to copy.</p><a class="qbtn" href="#qbuy">Fix my business. $97</a><div class="small">One time. Less than one job. 30-day money-back guarantee.</div></div>';
+  D.q_steps='<div class="qcard"><h2>Your 7 steps, and what each one fixes</h2><p class="qlede">No ads. Go at your own pace. Do it all in a weekend or one step a day. Every step knocks items off the list above, and everything unlocks the second you pay.</p><div class="qdays">'+D.q_days+'</div></div>';
+  D.q_valhead='Everything you get today';
+  D.q_price='<div class="qprice"><div style="font-weight:700">Your price today</div><div class="qbig">$97</div><div><s>$2,901</s> if you hired it all out</div><a class="qbtn" href="{{checkout_url}}" style="display:block">Yes, fix my business. $97</a><div class="qguar"><a href="'+D.q_sample+'">See a sample plan first</a><br><b>30-day guarantee.</b> Do all 7 days. If you don\'t get a single new call or message in 30 days, I refund your $97.</div>';
+  D.q_small='<p style="font-size:13px;color:var(--muted);margin:14px 0 0">One-time $97. Not a subscription. Card, debit, Apple Pay, Google Pay and more, through a secure checkout. Rather ask first? <a href="mailto:hello@phyllenamanagement.com?subject=KICKSTART%20question" style="color:inherit;font-weight:700">Email Phyllena</a> and she\'ll answer.</p>';
+  D.q_sticky='<div class="qsticky" id="qsticky" hidden><div><b>Unlock my fixes</b><span>Held until '+D.q_hold_short+'</span></div><a class="qbtn" href="#qbuy">$97</a></div>';
+  if(T==='na'||T==='wt'){
+    var NA=T==='na',plan=NA?'Neighborhood Authority':'Whole Town',setup=NA?'$397':'$697',mo=NA?'$297':'$497',tot=NA?'$11,851':'$21,701';
+    var R=X.repeat,call='sms:+17047413167?&body='+encodeURIComponent('CALL '+(D.score_biz||D.biz||'')+' '+(D.first||''));
+    D.q_money=D.q_money.replace('Win your first '+job+' and the $97 plan has paid for itself.','One booked '+job+' a week more than covers your monthly.');
+    D.q_fixes=D.q_fixes.replace(/Unlocks the second you pay|Done for you in our full service/g,'We fix this for you');
+    D.q_why='<div class="qwhy"><b>Why is some of this blurred?</b> Because these moves only work while the '+pro+' down the street doesn\'t know them. With '+plan+', you don\'t get a to-do list. We build it and run it for you, and we only take one '+pro+' per ZIP code.</div>';
+    D.q_cta='<div class="qcta"><h2>'+(NA?'Never lose another job to a competitor.':'Become the name your whole town calls first.')+'</h2><p>'+plan+' fixes this whole list for '+biz+' in '+town+'. We build it, we run it, and you get back to work.</p><a class="qbtn" href="#qbuy">Lock my ZIP code</a><div class="small">One '+pro+' per ZIP code. A booked '+job+' in 60 days, or your next month is free.</div></div>';
+    var how=[['THIS WEEK','Lock your ZIP','Pay your setup and the spot is yours. A 10-minute kickoff call with Phyllena the same week.'],['WEEKS 1 TO 3','We build it','Your website'+(NA?', business number and follow-up':', business number, follow-up and town pages')+'. Your number gets approved for texting, usually in 1 to 3 weeks.'],['LAUNCH DAY','It goes live','Your number goes live and your '+mo+' a month starts. Not a day before.'],['60 DAYS LATER','The guarantee','No booked '+job+' traced to what we set up? Your next month is free.']];
+    D.q_steps='<div class="qcard"><h2>What happens after you lock your ZIP</h2><p class="qlede">You keep working. We do the building.</p><div class="qdays">'+how.map(function(h){return '<div class="qdy"><div class="d">'+h[0]+'</div><h3>'+h[1]+'</h3><div class="fixed">'+h[2]+'</div></div>'}).join('')+'</div></div>';
+    var V=[['Your own website, built for your business','$3,000'],['Instant price on your site','$600'],['Online booking, day and night','$600'],['Your business texting number','$300'],['Missed-call text back in seconds','$600'],['Every price followed up until they book or say no','$1,200'],['A reminder the day before every '+job,'$300'],['Rating requests after every '+job,'$600'],['Custom door hangers and cards, first batch on us','$400'],['A money report every month','$300']];
+    if(NA)V=V.concat([[R?'Rebook text after every '+job:'Referral text after every '+job,'$600'],['3 Marketplace listings written for you','$450'],['Everything in the Kickstart plan, included','$2,901']]);
+    else V=[['Built to put you in the top 3 when your town searches','$2,000'],['A page for each town you serve','$1,500'],['50+ directory listings','$500'],['Referral program','$750'],['Rebook text after every '+job,'$500'],['Win-back texts to past customers','$500'],['Calendar Fill: specials that send themselves','$750'],['Realtor and property manager intros','$1,500'],['3 Marketplace listings + weekly reminder','$300'],['Crew Playbook','$750'],['Monthly competitor map','$500'],['Every review answered in your voice','$300'],['Everything in Neighborhood Authority, included','$8,950'],['Everything in the Kickstart plan, included','$2,901']];
+    V.push(['Total value',tot]);
+    D.q_val=V.map(function(v,i){return '<tr class="'+(i===V.length-1?'tot':'')+'"><td>'+v[0]+'</td><td>'+v[1]+'</td></tr>'}).join('');
+    D.q_valhead='What we build for you';
+    D.q_price='<div class="qprice"><div style="font-weight:700">'+plan+'</div><div class="qbig">'+mo+'<small style="font-size:.45em">/month</small></div><div>+ '+setup+' one-time setup</div><div><s>'+tot+'</s> value</div>'+
+      '<form action="/api/checkout" method="get" class="qzip"><input type="hidden" name="o" value="'+T+'"><input type="hidden" name="b" value="'+esc(D.slug||'')+'"><label for="qz">Your ZIP code</label><input id="qz" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required placeholder="28027"><button class="qbtn" type="submit" style="display:block;width:100%">Lock my ZIP. '+setup+' setup</button></form>'+
+      '<div class="qguar"><a href="'+call+'">Rather talk first? Text Phyllena for a 10-minute call</a><br><b>60-day guarantee.</b> No booked '+job+' from what we set up within 60 days of launch, and your next month is free.</div>';
+    D.q_small='<p style="font-size:13px;color:var(--muted);margin:14px 0 0">'+setup+' setup today. Your '+mo+' a month starts on launch day, when your business number is live, about 3 weeks from now. If someone already has your ZIP, you\'re told before you pay.</p>';
+    D.q_sticky='<div class="qsticky" id="qsticky" hidden><div><b>Lock your ZIP</b><span>Held until '+D.q_hold_short+'</span></div><a class="qbtn" href="#qbuy">'+setup+'</a></div>';
+  }
 },
 body:'<style>'+
 ':root{--ink:#2b2530;--muted:#756b78;--line:#efe3e9;--qsoft:#fbf4f7;--rose:#C83266;--roseb:#fbe6ee;--navy:#173663;--plum:#8a3a7a;--plumb:#f3e7f1;--good:#1f8a5b;--goodb:#e7f5ee;--grad:linear-gradient(135deg,#173663 0%,#2f4a86 40%,#8a3a7a 72%,#c83266 100%);--qshadow:0 1px 2px rgba(120,40,70,.05),0 12px 32px rgba(160,50,90,.08)}'+
@@ -98,6 +128,7 @@ body:'<style>'+
 '@keyframes qpop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}'+
 '.qlk{background:var(--qsoft);border-radius:16px;padding:16px}.qlk.t{background:var(--roseb)}.qlk .qbig{font-size:28px;color:var(--rose)}.qlk p{margin:6px 0 0;font-size:15px;color:var(--muted)}'+
 '.qcta{background:var(--grad);color:#fff;text-align:center;border-radius:26px;box-shadow:0 18px 40px rgba(40,50,110,.25);padding:clamp(28px,5vw,52px) clamp(20px,4vw,40px)}'+
+'.qzip{display:grid;gap:8px;margin-top:6px}.qzip label{font-weight:700;font-size:14px}.qzip input[name=zip]{font:18px inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;width:100%}'+
 '.qcta h2{font-size:clamp(30px,5.6vw,46px);color:#fff;max-width:16ch;margin:0 auto}.qcta p{font-size:18px;max-width:52ch;margin:16px auto 0;color:#f1edf6}.qcta .small{font-size:14px;color:#e9e4f2;margin-top:12px}'+
 '.qdays{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}'+
 '.qdy{border:1px solid var(--line);border-radius:16px;padding:16px}.qdy .d{font:800 13px "Plus Jakarta Sans",sans-serif;color:var(--rose)}.qdy h3{font-size:18px;margin:4px 0 8px}.qdy .fixed{font-size:14px;color:var(--good);font-weight:700}'+
@@ -132,21 +163,18 @@ body:'<style>'+
 '<div class="qcard"><h2>Who\'s taking your jobs</h2><p class="qlede">These are the names {{q_town}} neighbors find before they ever hear of you.</p><div class="qrivals">{{q_rivals}}</div>{{q_vs}}<div class="qlockcard">{{q_lk1}}</div></div>'+
 '<div class="qcard" id="qfix"><h2>Fix these now, or keep losing jobs</h2><p class="qlede">This is everything missing from {{q_biz}}, worst first. Each one is a job going to someone else right now. The fixes stay blurred until you unlock your plan.</p>'+
 '<div class="qtally">{{q_tally}}</div>'+
-'<div class="qwhy"><b>Why is some of this blurred?</b> Because these moves only work while the {{q_pro}} down the street doesn\'t know them. We only share them with owners in our Kickstart community. Want to see exactly what you get first? <a href="{{q_sample}}">Open a sample plan</a>. And if you do all 7 days and don\'t get a single new call in 30 days, you get your $97 back.</div>'+
+'{{q_why}}'+
 '<ul class="qfixes">{{q_fixes}}</ul></div>'+
 '<div class="qcard"><h2>What a full schedule pays you</h2><p class="qlede">{{q_moneylede}}</p>{{q_money}}{{q_slider}}</div>'+
-'<div class="qcta"><h2>Give your business a chance. Dominate the competition.</h2><p>Your Kickstart plan fixes this whole list, built for {{q_biz}} in {{q_town}}. Your prices, your streets, and the exact words to copy.</p><a class="qbtn" href="#qbuy">Fix my business. $97</a><div class="small">One time. Less than one job. 30-day money-back guarantee.</div></div>'+
-'<div class="qcard"><h2>Your 7 steps, and what each one fixes</h2><p class="qlede">No ads. Go at your own pace. Do it all in a weekend or one step a day. Every step knocks items off the list above, and everything unlocks the second you pay.</p><div class="qdays">{{q_days}}</div></div>'+
-'<div class="qcard qstack" id="qbuy"><div><h2 style="margin-bottom:14px">Everything you get today</h2><table class="qval"><tbody>{{q_val}}</tbody></table></div>'+
-'<div class="qprice"><div style="font-weight:700">Your price today</div><div class="qbig">$97</div><div><s>$2,901</s> if you hired it all out</div>'+
-'<a class="qbtn" href="{{checkout_url}}" style="display:block">Yes, fix my business. $97</a>'+
-'<div class="qguar"><a href="{{q_sample}}">See a sample plan first</a><br><b>30-day guarantee.</b> Do all 7 days. If you don\'t get a single new call or message in 30 days, I refund your $97.</div>'+
-'<div class="qspot">We only take one {{q_pro}} per ZIP code for our done-for-you service. Your spot is held until {{q_hold}}. After that, it goes to the next {{q_pro}} who asks.</div>'+
+'{{q_cta}}'+
+'{{q_steps}}'+
+'<div class="qcard qstack" id="qbuy"><div><h2 style="margin-bottom:14px">{{q_valhead}}</h2><table class="qval"><tbody>{{q_val}}</tbody></table></div>'+
+'{{q_price}}'+'<div class="qspot">We only take one {{q_pro}} per ZIP code for our done-for-you service. Your spot is held until {{q_hold}}. After that, it goes to the next {{q_pro}} who asks.</div>'+
 '<div class="qme"><img src="/media/phyllena-face.jpg" alt="Phyllena Parker"><div><b style="color:var(--ink)">Phyllena Parker, MBA</b><br>I co-own a brand with over $1 million in sales. I looked at your business myself.</div></div>'+
-'<p style="font-size:13px;color:var(--muted);margin:14px 0 0">One-time $97. Not a subscription. Card, debit, Apple Pay, Google Pay and more, through a secure checkout. Rather ask first? <a href="mailto:hello@phyllenamanagement.com?subject=KICKSTART%20question" style="color:inherit;font-weight:700">Email Phyllena</a> and she\'ll answer.</p></div></div>'+
+'{{q_small}}</div></div>'+
 '<div class="qfoot">Numbers come from our own local research, checked by hand for {{q_town}}. Money math is an estimate on typical numbers, not a promise.</div>'+
 '</div>'+
-'<div class="qsticky" id="qsticky" hidden><div><b>Unlock my fixes</b><span>Held until {{q_hold_short}}</span></div><a class="qbtn" href="#qbuy">$97</a></div>',
+'{{q_sticky}}',
 init:function(A){
   var sl=document.querySelector('.qsl');
   if(sl){var r=sl.querySelector('input'),k=+sl.dataset.kept,cap=+sl.dataset.cap,per=+sl.dataset.per,h=sl.querySelector('.qhire'),last=0,
