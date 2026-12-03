@@ -43,7 +43,9 @@ module.exports = async (req, res) => {
   if (!SLUG_RE.test(slug)) return back('This checkout link is missing your name code.');
   try {
     // Only people with a page can check out.
-    if (!require('fs').existsSync(require('path').join(__dirname, '_data', 'b', slug + '.js'))) return back('We could not find your plan.');
+    // A buyer from the general Kickstart page has no file until the plan is built: setup is open to them once Stripe shows their $97.
+    if (!require('fs').existsSync(require('path').join(__dirname, '_data', 'b', slug + '.js'))
+      && !(/^ks-/.test(slug) && String((req.query && req.query.o) || '') === 'setup' && await paidPlan(slug))) return back('We could not find your plan.');
     const key = planKey(slug);
     const offer = String((req.query && req.query.o) || '');
     const setup = offer === 'setup';
@@ -183,7 +185,8 @@ module.exports = async (req, res) => {
     f.set('phone_number_collection[enabled]', 'true');
     f.set('customer_creation', 'always');
     f.set('custom_text[submit][message]', 'By paying, you agree to get texts and emails from Phyllena Management about your plan and setup. Message and data rates may apply. Reply STOP to opt out.');
-    f.set('success_url', `${site}/kickstart/?paid=1&n=${encodeURIComponent(first)}`);
+    // Straight to the one-time done-for-you offer, like every other $97 buyer. Its 'No thanks' opens their plan page ("being built" until it lands).
+    f.set('success_url', `${site}/u/${s}?k=${planKey(s)}&paid=1&t=${encodeURIComponent(trade)}&w=${encodeURIComponent(town)}&n=${encodeURIComponent(first)}`);
     f.set('cancel_url', `${site}/kickstart/`);
     return go(f);
   }
@@ -200,6 +203,16 @@ module.exports = async (req, res) => {
       const days = bought < Date.UTC(2026, 11, 1) ? 30 : 17;
       return Date.now() - bought <= days * 86400000 ? 15000 : 39700;
     } catch (e) { console.error(e); return 15000; }
+  }
+
+  // True when Stripe shows this person-link paid for the $97 plan.
+  async function paidPlan(s) {
+    try {
+      const q = encodeURIComponent(`metadata['slug']:'${s}' AND metadata['offer']:'plan' AND status:'succeeded'`);
+      const r = await fetch(`${STRIPE}/v1/payment_intents/search?query=${q}&limit=1`, { headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` } });
+      const j = await r.json();
+      return r.ok && Array.isArray(j.data) && j.data.length > 0;
+    } catch (e) { console.error(e); return false; }
   }
 
   // True when this buyer paid the $150 first half of setup (so launch day owes the other $150).

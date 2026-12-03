@@ -52,8 +52,13 @@ module.exports = (req, res) => {
   let B;
   try { B = readBuyer(slug); } catch (e) {
     // A Kickstart buyer from the general page: paid, plan still being researched.
-    if (/^ks-/.test(slug) && page !== 'score' && (page === 'upgrade' || keyOk(slug, q.k))) return send(res, 200, 'window.PLAN_PENDING=true;');
-    return send(res, 404, '/* not found */');
+    // Right after paying they land on the one-time upgrade offer, worded from what they typed on the Kickstart page (passed along in the link).
+    if (/^ks-/.test(slug) && page === 'upgrade') {
+      const w = (v, n) => String(v || '').replace(/[^A-Za-z0-9 &'.,-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+      const t = String(q.t || '').toLowerCase().replace(/[^a-z-]/g, '').slice(0, 30);
+      B = { light: true, trade: /^(cleaning|junk|decks|lawn|pool|pest|pressure-washing|moving|painting|flooring|handyman)$/.test(t) ? t : 'other', first: w(q.n, 40) || slug.split('-')[1] || '', town: w(q.w, 60) };
+    } else if (/^ks-/.test(slug) && page === 'plan' && keyOk(slug, q.k)) return send(res, 200, 'window.PLAN_PENDING=true;');
+    else return send(res, 404, '/* not found */');
   }
   if (!/^[a-z0-9-]+$/.test(B.trade || '')) return send(res, 500, '/* bad file */');
   // A free score file ("light": true) only has the score research. Once they pay, the plan is researched into the same file.
