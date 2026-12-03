@@ -177,6 +177,8 @@ footer .conf{color:var(--rose);font-weight:700}
 .acc>summary::-webkit-details-marker{display:none}
 .acc>summary h3{margin:0;flex:1}
 .acc>summary .tick{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
+.acc>summary .tick{cursor:pointer;width:28px;height:28px;border-color:#d9c3cf}
+.acc>summary .tick:hover{border-color:var(--good)}
 .acc.done>summary .tick{background:var(--good);border-color:var(--good)}
 .acc>summary .chev{color:var(--muted);transition:transform .15s}
 .acc[open]>summary .chev{transform:rotate(90deg)}
@@ -421,8 +423,14 @@ footer .conf{color:var(--rose);font-weight:700}
         d.appendChild(sm);d.appendChild(body);
         step.parentNode.replaceChild(d,step);
         if(st[id])d.classList.add('done');
+        // Tapping the circle marks the step done (or undone) without opening it.
+        t.setAttribute('role','checkbox');t.setAttribute('tabindex','0');t.setAttribute('aria-label','Mark this step done');
+        function flip(e){e.preventDefault();e.stopPropagation();var on=!d.classList.contains('done');if(on)st[id]=1;else delete st[id];save();d.classList.toggle('done',on);t.setAttribute('aria-checked',on?'true':'false');}
+        t.setAttribute('aria-checked',st[id]?'true':'false');
+        t.addEventListener('click',flip);
+        t.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter')flip(e);});
         b.addEventListener('click',function(){
-          st[id]=1;save();d.classList.add('done');d.open=false;
+          st[id]=1;save();d.classList.add('done');t.setAttribute('aria-checked','true');d.open=false;
           var nx=d.nextElementSibling;
           while(nx&&!(nx.classList&&nx.classList.contains('acc')))nx=nx.nextElementSibling;
           if(nx){nx.open=true;nx.scrollIntoView({behavior:'smooth',block:'start'});}
