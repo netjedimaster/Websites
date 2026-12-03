@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { planKey, siteUrl, SLUG_RE, readyToken } = require('./_plan');
+const { shortFor, shortCode } = require('./_short');
 
 function send(res, code, body) { res.statusCode = code; res.setHeader('Content-Type', 'text/plain'); res.setHeader('Cache-Control', 'no-store'); res.end(body); }
 function same(a, b) { a = String(a || ''); b = String(b || ''); return a.length === b.length && a.length > 0 && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b)); }
@@ -26,11 +27,14 @@ module.exports = async (req, res) => {
   const owner = s.client_reference_id || (s.metadata && s.metadata.slug);
   if (owner !== slug || s.payment_status !== 'paid') return send(res, 403, 'session does not match');
   const cd = s.customer_details || {}, m = s.metadata || {}, site = siteUrl(req);
+  // Short plan link: /p/<business>-<code>. Falls back to the long link if the file has no business name.
+  const sh = shortFor(slug);
+  const shortPlan = sh ? `${site}/p/${sh}-${shortCode(slug)}` : `${site}/p/${slug}?k=${planKey(slug)}`;
   const payload = {
     event: 'kickstart_plan_ready', tag: 'kickstart-plan-ready', slug,
     name: cd.name || m.first || '', first_name: (cd.name || m.first || 'there').trim().split(' ')[0], email: cd.email || '', phone: cd.phone || '',
     biz: m.biz || 'your business', trade: m.trade || '', town: m.town || '',
-    plan_url: `${site}/p/${slug}?k=${planKey(slug)}`, jobs_url: `${site}/p/${slug}?k=${planKey(slug)}&view=jobs`, upgrade_url: `${site}/u/${slug}?k=${planKey(slug)}`, offer: 'plan_ready',
+    plan_url: shortPlan, jobs_url: `${shortPlan}${shortPlan.includes('?') ? '&' : '?'}view=jobs`, upgrade_url: `${site}/u/${slug}?k=${planKey(slug)}`, offer: 'plan_ready',
   };
   if (!process.env.GHL_WEBHOOK_URL) return send(res, 500, 'no GHL webhook');
   const g = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });

@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { planKey, SLUG_RE } = require('./_plan');
+const { resolve } = require('./_short');
 
 const DATA = path.join(__dirname, '_data');
 const ROOT = path.join(__dirname, '..');
@@ -19,7 +20,7 @@ function tokens(str, out) {
   String(str).replace(/\b[BD]\.([a-z_0-9]+)/gi, (_, k) => { out.add(k); return ''; });
   return out;
 }
-function send(res, code, body) {
+function sendRaw(res, code, body) {
   res.statusCode = code;
   res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
@@ -33,10 +34,20 @@ function keyOk(slug, k) {
 }
 
 module.exports = (req, res) => {
+  let send = sendRaw;
   const q = req.query || {};
-  const slug = String(q.b || '').toLowerCase();
+  const asked = String(q.b || '').toLowerCase();
   const page = String(q.page || '');
-  if (!SLUG_RE.test(slug) || !['score', 'upgrade', 'plan'].includes(page)) return send(res, 400, '/* bad request */');
+  if (!SLUG_RE.test(asked) || !['score', 'upgrade', 'plan'].includes(page)) return send(res, 400, '/* bad request */');
+  // Short links (/s/<business>, /p/<business>-<code>) point at the real file. The page is told the real slug and key so it carries on as before.
+  const r = resolve(asked);
+  const slug = r ? r.slug : asked;
+  if (r && r.paid) q.k = planKey(slug);
+  if (r && (slug !== asked || r.paid)) {
+    const canon = 'window.CANON=' + JSON.stringify(r.paid ? { slug, k: q.k } : { slug }) + ';\n';
+    const raw = send;
+    send = (res2, code, body) => raw(res2, code, code === 200 || code === 403 ? canon + body : body);
+  }
   let B;
   try { B = readBuyer(slug); } catch (e) {
     // A Kickstart buyer from the general page: paid, plan still being researched.
