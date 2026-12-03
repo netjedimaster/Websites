@@ -14,6 +14,22 @@ function num(n) { return Math.round(n).toLocaleString('en-US'); }
 function merc(lat) { const r = lat * Math.PI / 180; return Math.log(Math.tan(r) + 1 / Math.cos(r)); }
 const sum = a => a.reduce((s, x) => s + (+x || 0), 0);
 
+// Neighborhood Authority money (Bo 12/3): their own leads leaking, not Google searches (Google is Whole Town).
+// About 2 people reach out for every job booked. 1 in 4 calls is missed on a job and most of those call the next name:
+// text-back wins back half, and half of those book. Half of all prices given go quiet; a follow-up wins back 1 in 10.
+// Shared by the NA score page and the upgrade page after a $97 buy, so both always show the same numbers.
+function naLeaks(trade, ticket, jobsMonth, visits) {
+  ticket = +ticket || 0;
+  visits = +visits || VISITS[trade] || 1.5;
+  const value = ticket * visits;
+  const nJobs = +jobsMonth || Math.round((JOBS[trade] || 30) / 2);
+  const asks = nJobs * 2;
+  const n1 = asks * 0.25 * 0.5 * 0.5, n2 = asks * 0.5 * 0.1;
+  const nList = Math.round(nJobs * 0.5 * 12 / 2), n3 = nList * 2 * 0.03;
+  const l1 = Math.round(n1 * value), l2 = Math.round(n2 * value), l3 = Math.round(n3 * ticket);
+  return { ticket, value, visits, nJobs, asks, n1, n2, nList, n3, l1, l2, l3, month: l1 + l2 + l3, break_even: ticket ? Math.ceil(297 / ticket) : 0 };
+}
+
 function buildWT(B) {
   const W = B.wt || {}, trade = B.trade || 'other';
   const NA = B.tier === 'na';
@@ -92,14 +108,10 @@ function buildWT(B) {
   const list = Math.round(jobs * 0.5 * 12 / 2);
   const c3 = list * 2 * 0.03;
   const l3 = Math.round(c3 * ticket);
-  // Neighborhood Authority (Bo 12/3): their own leads leaking, not Google searches (Google is Whole Town).
-  // About 2 people reach out for every job booked. 1 in 4 calls is missed on a job and most of those call the next name:
-  // text-back wins back half, and half of those book. Half of all prices given go quiet; a follow-up wins back 1 in 10.
-  const nJobs = +W.jobs_month || Math.round((JOBS[trade] || 30) / 2);
-  const asks = nJobs * 2;
-  const n1 = asks * 0.25 * 0.5 * 0.5, n2 = asks * 0.5 * 0.1;
-  const nList = Math.round(nJobs * 0.5 * 12 / 2), n3 = nList * 2 * 0.03;
-  const N = NA ? { l1: Math.round(n1 * value), l2: Math.round(n2 * value), l3: Math.round(n3 * ticket) } : null;
+  // Neighborhood Authority: their own leads leaking (see naLeaks).
+  const NL = naLeaks(trade, ticket, W.jobs_month, visits);
+  const { nJobs, asks, n1, n2, nList, n3 } = NL;
+  const N = NA ? { l1: NL.l1, l2: NL.l2, l3: NL.l3 } : null;
   const month = NA ? N.l1 + N.l2 + N.l3 : l1 + l2 + l3;
   const perMonthReviews = Math.round(jobs * 0.1);
   const lead = topR[0];
@@ -245,4 +257,4 @@ function buildWT(B) {
   };
 }
 
-module.exports = { buildWT };
+module.exports = { buildWT, naLeaks, VISIT_WORDS };
