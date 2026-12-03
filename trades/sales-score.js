@@ -108,12 +108,21 @@ prepare:function(D){
     D.q_vs='';
     D.q_lk1=L+'<span>Also locked: where each one is weak and the exact moves that take their customers. With Whole Town, we run those moves for you.</span>';
     D.q_fixlede='Everything holding '+biz+' back, worst first. With Whole Town you don\'t get a to-do list. We fix every one of these for you.';
+    // Slider (Bo 12/3): how many new customers a month do you want? Starts at the leak total, crew pop past one crew's load.
+    var n0=(+K.c1||0)+(+K.c2||0),num=function(v){return +String(v).replace(/[^\d.]/g,'')||0},per0=n0?(num(K.l1)+num(K.l2))/n0:0,fl=Math.round((n0-Math.floor(n0))*10)/10||1;
+    var wsl=n0&&per0?'<div class="qsl wsl" data-per="'+per0.toFixed(2)+'" data-rep="'+num(K.l3)+'" data-tk="'+num(K.ticket)+'" data-cap="'+num(K.jobs)+'" data-jl="'+jobs+'">'+
+      '<div class="qdtop"><span class="qdeye">What winning '+town+' pays you</span><div class="qsm">'+K.month+'</div><div class="qdper">a month</div><div class="qdyr"><b class="qsy">'+K.year+'</b> a year</div><div class="wseq">'+K.l1+' + '+K.l2+' + '+K.l3+'</div><div class="qdream"></div></div>'+
+      '<div class="qdtiles"><div><b class="qsn">'+Math.round(n0)+'</b><span>new customers</span></div><div><b class="qsj">0</b><span>extra '+jobs+'</span></div><div><b class="qsc">Your crew</b><span>on the job</span></div></div>'+
+      '<label for="qslr">Slide it. How many new customers a month do you want from '+town+'?</label>'+
+      '<input type="range" id="qslr" min="'+fl+'" max="'+Math.max(6,Math.ceil(n0*3))+'" step="1" value="'+n0.toFixed(1)+'">'+
+      '<div class="qhire" hidden></div><p class="qslnote">This is what customers pay you, before supplies and crew pay. One crew handles about '+K.jobs+' '+jobs+' a month, so past that it\'s time to add one.</p></div>'
+      :'<div class="wsum">'+K.l1+' + '+K.l2+' + '+K.l3+' = <b>'+K.month+' a month</b>, or <b>'+K.year+' a year</b></div>';
     var lk=function(n,t,amt,lines){return '<div class="wleak"><div class="wlh"><span>LEAK #'+n+'</span><b>'+t+'</b><em>'+amt+'<small>/mo</small></em></div><p>'+lines+'</p></div>'};
     D.q_moneycard='<div class="qcard" id="qleaks"><h2>The three money leaks</h2><p class="qlede">Where '+biz+' loses money every month, worked out from your own searches and reviews. Estimates on typical numbers, not promises.</p>'+
       lk(1,'Searches you\'re missing',K.l1,'You\'re not in the top 3 for about <b>'+K.missed+'</b> searches a month. Top 3 gets about 10% of those, 30% call, 50% book = <b>'+K.c1+' customers a month</b>. Each is worth about <b>'+K.value+'</b> in the first year.')+
       lk(2,'No automated review system',K.l2,'You got <b>'+K.reviews_now+'</b> new reviews in 3 months. '+lead+' has <b>'+K.lead_rv+'</b>. A text after every '+job+' gets you about <b>'+K.reviews_could+' a month</b>. In the <b>'+K.shown+'</b> searches where you already show, 5% more picking you = <b>'+K.c2+' customers a month</b> at '+K.value+'.')+
       lk(3,'No repeat customer system',K.l3,'About '+K.jobs+' '+jobs+' a month and half say yes to texts = a list of about <b>'+K.list+'</b> in year one. 2 texts a month, 3% book = <b>'+K.c3+' extra '+jobs+' a month</b> at '+K.ticket+'.')+
-      '<div class="wsum">'+K.l1+' + '+K.l2+' + '+K.l3+' = <b>'+K.month+' a month</b>, or <b>'+K.year+' a year</b></div>'+
+      wsl+
       '<p class="wnote">'+esc(K.visit_words)+' Average '+job+' '+K.ticket+'. Your real numbers will change this, and we use them on your kickoff call.</p></div>';
     D.q_price=D.q_price.replace('<form ','<div class="wroi">Break even at <b>'+K.break_even+' '+(K.break_even===1?job:jobs)+' a month</b>. Leaks #2 and #3 alone are about <b>'+K.extra+' extra customers a month</b>.</div><form ');
   }
@@ -197,6 +206,7 @@ body:'<style>'+
 '.wpil li.y em{background:var(--goodb);color:var(--good)}.wpil li.p em{background:var(--plumb);color:var(--plum)}.wpil li.n em{background:var(--roseb);color:var(--rose)}.wpil li span{display:block;color:var(--muted);font-size:14px}.wpil li small{color:var(--muted);font-weight:700}'+
 '.wleak{border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}.wlh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}.wlh span{font:800 12px "Plus Jakarta Sans",sans-serif;color:var(--rose);letter-spacing:.08em}.wlh b{grid-column:1;font:800 18px "Plus Jakarta Sans",sans-serif}.wlh em{grid-column:2;grid-row:1/3;font:800 26px "Plus Jakarta Sans",sans-serif;color:var(--rose);font-style:normal;white-space:nowrap}.wlh em small{font-size:14px}'+
 '.wleak p{margin:8px 0 0;font-size:15px;color:var(--muted)}.wleak p b{color:var(--ink)}'+
+'.wsl{margin-top:16px}.wseq{margin-top:6px;font-size:14px;opacity:.85}'+
 '.wsum{margin-top:16px;background:var(--grad);color:#fff;border-radius:16px;padding:16px;text-align:center;font-size:16px}.wsum b{font:800 20px "Plus Jakarta Sans",sans-serif}.wnote{font-size:13px;color:var(--muted);margin:12px 0 0}'+
 '.wroi{background:#fff;border-radius:14px;padding:12px;margin:14px 0 4px;font-size:15px}'+
 '@media(max-width:520px){.wpin b{display:none}.wpin.me b{display:block}.wspot{font-size:10px;padding:2px 6px}}'+
@@ -231,7 +241,19 @@ body:'<style>'+
 '{{q_sticky}}',
 init:function(A){
   var sl=document.querySelector('.qsl');
-  if(sl){var r=sl.querySelector('input'),k=+sl.dataset.kept,cap=+sl.dataset.cap,per=+sl.dataset.per,h=sl.querySelector('.qhire'),last=0,
+  if(sl&&sl.classList.contains('wsl')){var r=sl.querySelector('input'),per=+sl.dataset.per,rep=+sl.dataset.rep,tk=+sl.dataset.tk||1,cap=+sl.dataset.cap||40,h=sl.querySelector('.qhire'),last=-1,first=true,
+    m=function(n){return '$'+Math.round(n).toLocaleString('en-US')},ORD=['','a','a second','a third','a fourth','a fifth','a sixth','a seventh','an eighth'];
+    var wcalc=function(){var n=+r.value,mo=n*per+rep,jb=Math.round(mo/tk),cr=Math.floor(jb/cap);
+      if(!first){sl.querySelector('.qsm').textContent=m(mo);sl.querySelector('.qsy').textContent=m(mo*12);sl.querySelector('.wseq').textContent=m(n*per)+' from new customers + '+m(rep)+' from repeat '+sl.dataset.jl;}
+      first=false;
+      sl.querySelector('.qsn').textContent=Math.round(n);sl.querySelector('.qsj').textContent=jb;sl.querySelector('.qsc').textContent=cr?'You + '+cr+(cr===1?' crew':' crews'):'Your crew';
+      var DR=[[1500,'That\'s a truck payment covered, every month.'],[3000,'That\'s a new full-time hire paid for.'],[5000,'That\'s a second truck on the road.'],[8334,'That\'s a six-figure year on top of what you make now.'],[12000,'That\'s the biggest name in town, and it\'s yours.'],[1e12,'Trucks with your name on them, all over town. Nobody else gets a look.']],dr='';
+      for(var i=0;i<DR.length;i++){if(mo<DR[i][0]){dr=DR[i][1];break;}}
+      var de=sl.querySelector('.qdream');if(de.textContent!==dr){de.textContent=dr;de.style.animation='none';void de.offsetWidth;de.style.animation='';}
+      if(cr!==last){last=cr;h.hidden=!cr;if(cr){h.innerHTML='Time to add '+(ORD[cr]||cr+'th')+' crew.<small>That\'s about '+jb+' extra '+sl.dataset.jl+' a month. Our rebook and Calendar Fill texts keep every crew busy.</small>';h.style.animation='none';void h.offsetWidth;h.style.animation='';}}
+    };
+    r.addEventListener('input',wcalc);wcalc();}
+  else if(sl){var r=sl.querySelector('input'),k=+sl.dataset.kept,cap=+sl.dataset.cap,per=+sl.dataset.per,h=sl.querySelector('.qhire'),last=0,
     m=function(n){return '$'+Math.round(n).toLocaleString('en-US')},
     HIRE=['','Time to hire your first helper.','Time to hire your second helper. You\'re running a crew now.'],
     calc=function(){var n=+r.value,solo=Math.min(n,cap),extra=Math.max(0,n-cap),mo=(solo*per*k)+(extra*per*k*0.5);
