@@ -34,7 +34,7 @@ prepare:function(D){
   var kept=+String(F.kept||'').replace(/[^\d]/g,'')||0,cap=+F.count||0,per=cap?(+F.jobs||cap)/cap:1;
   var unit=String(F.count_label||(W.jobs||'jobs')+' a month');
   D.q_slider=kept&&cap?'<div class="qsl" data-kept="'+kept+'" data-cap="'+cap+'" data-per="'+per+'">'+
-    '<div class="qdtop"><span class="qdeye">Your income dashboard</span><div class="qsm">'+F.month+'</div><div class="qdper">a month</div><div class="qdyr"><b class="qsy">'+F.year+'</b> a year</div></div>'+
+    '<div class="qdtop"><span class="qdeye">Your income dashboard</span><div class="qsm">'+F.month+'</div><div class="qdper">a month</div><div class="qdyr"><b class="qsy">'+F.year+'</b> a year</div><div class="qdream"></div></div>'+
     '<div class="qdtiles"'+(per===1?' style="grid-template-columns:repeat(2,minmax(0,1fr))"':'')+'><div><b class="qsn">'+cap+'</b><span>'+esc(unit)+'</span></div>'+(per===1?'':'<div><b class="qsj">'+(+F.jobs||cap)+'</b><span>'+esc(W.jobs||'jobs')+' a month</span></div>')+'<div><b class="qsc">Just you</b><span>your crew</span></div></div>'+
     '<label for="qslr">Slide it. How many '+esc(unit.replace(/ a month$/,''))+' could you have?</label>'+
     '<input type="range" id="qslr" min="1" max="'+(cap*3)+'" step="1" value="'+cap+'">'+
@@ -90,6 +90,7 @@ body:'<style>'+
 '.qsl{margin-top:18px;background:var(--grad);color:#fff;border-radius:22px;padding:22px 18px;display:grid;gap:16px;box-shadow:0 18px 40px rgba(40,50,110,.25)}'+
 '.qdtop{text-align:center}.qdeye{font:800 12px "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.85}'+
 '.qsl .qsm{font:800 clamp(52px,15vw,84px) "Plus Jakarta Sans",sans-serif;line-height:1;margin-top:6px;color:#fff;font-variant-numeric:tabular-nums}.qdper{font-size:16px;opacity:.9}.qdyr{margin-top:6px;font-size:16px}.qdyr b{font:800 22px "Plus Jakarta Sans",sans-serif}'+
+'.qdream{margin-top:12px;font:700 17px/1.35 "Plus Jakarta Sans",sans-serif;background:rgba(255,255,255,.16);border-radius:12px;padding:10px 12px;animation:qpop .35s ease-out}'+
 '.qdtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.qdtiles div{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 6px}.qdtiles b{display:block;font:800 clamp(18px,5vw,24px) "Plus Jakarta Sans",sans-serif}.qdtiles span{font-size:12px;opacity:.85}'+
 '.qsl label{font:800 17px "Plus Jakarta Sans",sans-serif;color:#fff;text-align:center}.qsl input{width:100%;accent-color:#fff;height:34px}'+
 '.qhire{background:#fff;color:#C83266;border-radius:14px;padding:12px 14px;font-weight:800;text-align:center;animation:qpop .35s ease-out}.qhire small{display:block;font-weight:600;opacity:.9;margin-top:2px}.qslnote{margin:0;font-size:13px;color:#fff;opacity:.8;text-align:center}'+
@@ -153,10 +154,13 @@ init:function(A){
     calc=function(){var n=+r.value,solo=Math.min(n,cap),extra=Math.max(0,n-cap),mo=(solo*per*k)+(extra*per*k*0.5);
       sl.querySelector('.qsn').textContent=n;var qj=sl.querySelector('.qsj');if(qj)qj.textContent=Math.round(n*per);sl.querySelector('.qsm').textContent=m(mo);sl.querySelector('.qsy').textContent=m(mo*12);
       sl.querySelector('.qsc').textContent=n>cap*2?'You + 2':n>cap?'You + 1':'Just you';
+      var DR=[[1500,'That\'s your truck payment and groceries covered, every month.'],[3000,'That\'s enough to quit the side job and do this full time.'],[5000,'A full-time income on your own schedule. No boss but you.'],[8334,'Real vacations with the family, paid in cash, every year.'],[12000,'A six-figure year. Money in savings, bills never a worry.'],[1e12,'You\'re not a one-person shop anymore. Trucks with your name on them, all over town.']],dr='';
+      for(var i=0;i<DR.length;i++){if(mo<DR[i][0]){dr=DR[i][1];break;}}
+      var de=sl.querySelector('.qdream');if(de.textContent!==dr){de.textContent=dr;de.style.animation='none';void de.offsetWidth;de.style.animation='';}
       var lvl=n>cap*2?2:n>cap?1:0;
       if(lvl!==last){last=lvl;h.hidden=!lvl;if(lvl){h.innerHTML=HIRE[lvl]+'<small>Your plan shows you how to keep the calendar this full.</small>';h.style.animation='none';void h.offsetWidth;h.style.animation='';}}
     };
-    r.addEventListener('input',calc);}
+    r.addEventListener('input',calc);calc();}
   var st=document.getElementById('qsticky'),hero=document.getElementById('qhero'),buy=document.getElementById('qbuy');
   if(!st||!hero||!buy||!window.IntersectionObserver)return;
   var past=false,at=false,upd=function(){st.hidden=!(past&&!at)};
