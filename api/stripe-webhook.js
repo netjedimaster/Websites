@@ -1,7 +1,7 @@
 // Stripe calls this when someone pays. We check it's really Stripe, then hand the buyer to GHL
 // (contact, tag, plan link text and email, ping to Phyllena) through a GHL inbound webhook.
 const crypto = require('crypto');
-const { planKey, siteUrl, buyerName, readyToken } = require('./_plan');
+const { planKey, siteUrl, buyerName, readyToken, launchKey } = require('./_plan');
 const { townWithState } = require('./_town');
 const { shortFor, shortCode } = require('./_short');
 
@@ -62,6 +62,8 @@ async function handler(req, res) {
     name: who.name, first_name: first, email: cd.email || '', phone: cd.phone || '',
     amount, monthly_price: tier === 'wt' ? 497 : tier === 'na' ? 297 : '', launch_note: launchNote,
     plan_url: planLink, jobs_url: planLink ? `${planLink}${planLink.includes('?') ? '&' : '?'}view=jobs` : '', upgrade_url: slug ? `${site}/u/${slug}?k=${key}` : '',
+    // Setup paid: Phyllena's one-tap launch-day charge (saved card). Internal only, never in a customer text.
+    launch_url: isSetup && s.payment_intent ? `${site}/api/launch?pi=${s.payment_intent}&t=${launchKey(s.payment_intent)}` : '',
     source: m.source || '', biz: m.biz || fileBiz || 'your business', service: m.service || '', town: townWithState(m.town, cd.address),
     tag: direct ? offer + '-paid' : planReady ? 'kickstart-plan-ready' : (m.source === 'kickstart' || light) && offer === 'plan' ? 'kickstart-buyer' : isSetup ? 'na-setup-paid' : isMonthly ? 'na-monthly' : 'booked-solid-buyer', stripe_session: s.id,
   };

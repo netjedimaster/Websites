@@ -37,6 +37,12 @@ function readyToken(slug) {
   if (!secret) throw new Error('PLAN_SECRET is not set');
   return crypto.createHmac('sha256', secret).update('ready:' + slug).digest('hex').slice(0, 16);
 }
+// Launch-day charge link for Phyllena (api/launch.js), keyed to the setup payment. Same secret, its own label.
+function launchKey(pi) {
+  const secret = process.env.PLAN_SECRET;
+  if (!secret) throw new Error('PLAN_SECRET is not set');
+  return crypto.createHmac('sha256', secret).update('launch:' + pi).digest('hex').slice(0, 16);
+}
 // Free scores: the "score is live" code, and the lead's contact details sealed so the score builder carries them without reading them.
 function scoreReadyToken(slug) {
   const secret = process.env.PLAN_SECRET;
@@ -62,4 +68,4 @@ function unseal(str) {
     return JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString('utf8'));
   } catch (e) { return null; }
 }
-module.exports = { planKey, siteUrl, SLUG_RE, buyerFirst, buyerName, readyToken, scoreReadyToken, seal, unseal };
+module.exports = { launchKey, planKey, siteUrl, SLUG_RE, buyerFirst, buyerName, readyToken, scoreReadyToken, seal, unseal };

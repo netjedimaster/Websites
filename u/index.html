@@ -165,6 +165,9 @@ footer .conf{color:var(--rose);font-weight:700}
   var KQ=(new URLSearchParams(location.search).get('k')||'').toLowerCase().replace(/[^a-f0-9]/g,'');
   if(PAGE==='plan'&&!KQ){fail('This link is missing its private code. Use the link from your receipt text or email.');return;}
   var QS=new URLSearchParams(location.search),FW=PAGE==='upgrade'&&/^ks-/.test(SLUG)?['t','w','n'].map(function(k){return QS.get(k)?'&'+k+'='+encodeURIComponent(QS.get(k)):''}).join(''):'';
+  // The $97 receipt Stripe adds to the link right after paying: the upgrade offer reads it to show the one-time price.
+  if(PAGE==='upgrade'&&/^cs_[A-Za-z0-9_]+$/.test(QS.get('s')||''))FW+='&s='+encodeURIComponent(QS.get('s'));
+  if(PAGE==='upgrade'&&QS.get('preview')==='1')FW+='&preview=1';
   load('/api/data?b='+encodeURIComponent(SLUG)+'&page='+PAGE+(PAGE==='plan'?'&k='+KQ:'')+FW,function(){
     if(window.PLAN_DENIED){fail('This link\'s private code doesn\'t match. Use the link from your receipt text or email.');return;}
     if(window.PLAN_PENDING){pending();return;}

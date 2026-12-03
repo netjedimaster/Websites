@@ -1,4 +1,5 @@
-// GET /api/data?b=<person>&page=score|upgrade|plan[&k=<code>]
+// GET /api/data?b=<person>&page=score|upgrade|plan[&k=<code>][&s=<$97 receipt>][&preview=1]
+// Upgrade page: preview=1 shows the right-after-buying price for the team's own look (checkout still charges the real price).
 // Serves a person's data as a script. Score and upgrade pages only get the fields their page shows.
 // The plan (person research + plan template) is only sent when the private paid code matches.
 const fs = require('fs');
@@ -7,6 +8,7 @@ const crypto = require('crypto');
 const { planKey, SLUG_RE } = require('./_plan');
 const { resolve } = require('./_short');
 const { build: buildScore, upgrade: buildUpgrade } = require('./_score');
+const { setupDeal } = require('./_deal');
 
 const DATA = path.join(__dirname, '_data');
 const ROOT = path.join(__dirname, '..');
@@ -34,7 +36,7 @@ function keyOk(slug, k) {
   try { return /^[a-f0-9]{16}$/.test(k) && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(planKey(slug))); } catch (e) { return false; }
 }
 
-module.exports = (req, res) => {
+module.exports = async (req, res) => {
   let send = sendRaw;
   const q = req.query || {};
   const asked = String(q.b || '').toLowerCase();
@@ -96,7 +98,7 @@ module.exports = (req, res) => {
   for (const k of keep) if (B[k] != null) out[k] = B[k];
   // Score page teaser: who they're up against and why those businesses are ahead. Weak spots and the moves that beat them stay in the paid plan.
   // Sales score page: the fix list, risk and money math are worked out here, so the names of the fixes never reach the browser.
-  if (tplName === 'sales') { out.sx = buildScore(B); if (page === 'upgrade') { out.pending = B.light === true; out.up = buildUpgrade(B); delete out.sx.fixes; delete out.sx.competitors; delete out.sx.wt; } delete out.score_items; delete out.competitors; return send(res, 200, 'window.BUYER=' + JSON.stringify(out) + ';'); }
+  if (tplName === 'sales') { out.sx = buildScore(B); if (page === 'upgrade') { out.pending = B.light === true; out.up = buildUpgrade(B); out.up.deal = B.sample === true || q.preview === '1' ? { mode: 'once', cents: 15000, until: '' } : await setupDeal(slug, String(q.s || '')); delete out.sx.fixes; delete out.sx.competitors; delete out.sx.wt; } delete out.score_items; delete out.competitors; return send(res, 200, 'window.BUYER=' + JSON.stringify(out) + ';'); }
   if (page === 'score' && tplName !== 'sales' && Array.isArray(B.competitors)) out.competitors = B.competitors.slice(0, 3).map(c => ({ name: c.name, where: c.where, ahead: c.ahead }));
   return send(res, 200, 'window.BUYER=' + JSON.stringify(out) + ';');
 };

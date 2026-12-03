@@ -30,6 +30,23 @@ prepare:function(D){
   // No thanks: open their plan page (it shows "being built" until the plan lands). Without the private code, show a thank-you here instead.
   D.u_no_url=K?'/p/'+encodeURIComponent(D.slug)+'?k='+K:'#done';
 
+  // ---- The real price (api/_deal.js, Bo 12/3: the one-time offer is really one-time).
+  // once = this page right after buying: $150 now + $150 on launch day. credit = a later visit in the 14 days: $300 up front. full = $397.
+  var DL=U.deal||{mode:'once'},DM=DL.mode==='once'?'once':DL.mode==='credit'?'credit':'full',until=esc(DL.until||'');
+  var sid=(new URLSearchParams(location.search).get('s')||'').replace(/[^A-Za-z0-9_]/g,'');
+  D.u_yes+=(sid?'&s='+sid:'')+(U.zip?'&zip='+encodeURIComponent(U.zip):'')+(/^ks-/.test(D.slug||'')?'&trade='+encodeURIComponent(D.trade||''):'');
+  D.u_p=DM==='once'?'$150':DM==='credit'?'$300':'$397';
+  D.u_strike=DM==='full'?'':'<s>$397</s> ';
+  D.u_ottk=DM==='once'?'One-time offer':DM==='credit'?'Your Kickstart credit':'Done-for-you setup';
+  D.u_otts=DM==='once'?'$11,851 of done-for-you work, '+D.u_seal_lc+'. Your $97 already comes off.':DM==='credit'?'$11,851 of done-for-you work. Your $97 comes off'+(until?' until '+until:'')+'.':'$11,851 of done-for-you work.';
+  D.u_offban=DM==='once'?'ONE-TIME OFFER':DM==='credit'?'YOUR $97 CREDIT'+(until?' ENDS '+until.toUpperCase():''):'DONE-FOR-YOU SETUP';
+  D.u_setupline=DM==='full'?'':'<div>Setup <s style="color:var(--muted)">$397</s></div>';
+  D.u_terms1=(DM==='once'?'Your $97 already comes off. The other $150 is due on launch day, with your first $297 month, once your texting number is live. About 3 weeks from now. Not before.':DM==='credit'?'Your $97 already comes off. Your $297 a month starts on launch day, once your texting number is live. About 3 weeks from now. Not before.':'Your $297 a month starts on launch day, once your texting number is live. About 3 weeks from now. Not before.')+' We keep your card on file for that day and text you before we charge it.';
+  D.u_terms2='Month to month. Cancel anytime.'+(DM==='once'?' This $150 start is only on this page. Leave it, and setup is $300 paid up front for 14 days, then the full $397.':DM==='credit'?' Your $97 counts toward setup'+(until?' until '+until:' for 14 days')+'. After that, setup is the full $397.':'');
+  D.u_stickyk=DM==='once'?'One-time offer':DM==='credit'?'Kickstart credit':'Done-for-you setup';
+  // One per ZIP: no ZIP on file (buyers straight from /kickstart), so the buy buttons ask for it first and checkout checks it's open.
+  D.u_zipsheet=U.zip?'':'<div class="uzip" id="uzip" hidden><form><b>What ZIP code do you work in most?</b><span>We only take one '+pro+' per ZIP code. We check yours is open before you pay.</span><input id="uzipi" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="ZIP code" required><button type="submit">Continue to checkout</button><a href="#" id="uzipx">Not now</a></form></div>';
+
   // ---- Dial (Bo 12/3): free score buyers see the same Failure Risk dial as their score page. Buyers straight from /kickstart have no score yet.
   D.u_risk=X.risk==null?0:X.risk;D.u_level=esc(X.risk_level||'HIGH');D.u_needle=(-90+D.u_risk*1.8).toFixed(1);
   D.u_ticks='<line x1="60.0" y1="168.0" x2="48.0" y2="168.0" class="gtk M"/><line x1="56.3" y1="151.6" x2="50.4" y2="150.6" class="gtk"/><line x1="60.1" y1="135.6" x2="54.4" y2="133.7" class="gtk"/><line x1="66.4" y1="120.3" x2="61.1" y2="117.6" class="gtk"/><line x1="75.1" y1="106.3" x2="70.2" y2="102.8" class="gtk"/><line x1="89.3" y1="97.3" x2="80.8" y2="88.8" class="gtk M"/><text x="97.8" y="109.8" text-anchor="middle" class="gtl">25</text><line x1="98.3" y1="83.1" x2="94.8" y2="78.2" class="gtk"/><line x1="112.3" y1="74.4" x2="109.6" y2="69.1" class="gtk"/><line x1="127.6" y1="68.1" x2="125.7" y2="62.4" class="gtk"/><line x1="143.6" y1="64.3" x2="142.6" y2="58.4" class="gtk"/><line x1="160.0" y1="68.0" x2="160.0" y2="56.0" class="gtk M"/><text x="160.0" y="84.0" text-anchor="middle" class="gtl">50</text><line x1="176.4" y1="64.3" x2="177.4" y2="58.4" class="gtk"/><line x1="192.4" y1="68.1" x2="194.3" y2="62.4" class="gtk"/><line x1="207.7" y1="74.4" x2="210.4" y2="69.1" class="gtk"/><line x1="221.7" y1="83.1" x2="225.2" y2="78.2" class="gtk"/><line x1="230.7" y1="97.3" x2="239.2" y2="88.8" class="gtk M"/><text x="222.2" y="109.8" text-anchor="middle" class="gtl">75</text><line x1="244.9" y1="106.3" x2="249.8" y2="102.8" class="gtk"/><line x1="253.6" y1="120.3" x2="258.9" y2="117.6" class="gtk"/><line x1="259.9" y1="135.6" x2="265.6" y2="133.7" class="gtk"/><line x1="263.7" y1="151.6" x2="269.6" y2="150.6" class="gtk"/><line x1="260.0" y1="168.0" x2="272.0" y2="168.0" class="gtk M"/>';
@@ -141,11 +158,13 @@ body:'<style>'+
 '.uloop{display:grid;gap:8px;margin:0;padding:0;list-style:none}.uloop li{background:#fbf4f7;border-radius:12px;padding:10px 12px;font-size:15px}'+
 '.uhero2{--rose:#C83266;background:var(--grad,linear-gradient(135deg,#173663 0%,#2f4a86 40%,#8a3a7a 72%,#c83266 100%));color:#fff;border-radius:22px;padding:18px;display:grid;gap:12px}.udialtxt{margin:0;text-align:center;font-size:15px;color:#e9e4f2}.qsl{margin-top:0}'+
 '.ume{display:flex;gap:12px;align-items:center;text-align:left;font-size:14px;color:#756b78}.ume img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}.ume b{color:#2b2530}'+
+'.uproof{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;font-size:14px;color:#fff;line-height:1.4}.uproof img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;flex:none;border:2px solid rgba(255,255,255,.6)}'+
+'.uzip{position:fixed;inset:0;z-index:60;background:rgba(23,54,99,.55);display:grid;place-items:end center;padding:16px}.uzip[hidden]{display:none}.uzip form{background:#fff;border-radius:20px;padding:20px;display:grid;gap:10px;width:100%;max-width:440px;color:#2b2530}.uzip b{font:800 19px "Plus Jakarta Sans",sans-serif;color:#173663}.uzip span{font-size:14px;color:#756b78}.uzip input{font:700 22px Manrope,sans-serif;letter-spacing:.12em;text-align:center;border:2px solid #efe3e9;border-radius:12px;padding:12px}.uzip button{font:800 17px "Plus Jakarta Sans",sans-serif;background:#C83266;color:#fff;border:0;border-radius:14px;padding:15px}.uzip a{text-align:center;color:#756b78;font-size:14px}'+
 '</style>'+
 '<header id="top"><img src="/media/pm-mark.png" alt="Phyllena Management"><div class="who"><b>Phyllena Management</b><span>Order confirmed</span></div></header>'+
 '<div class="ustep"><div class="on">✓ Step 1<small>Kickstart plan</small></div><div class="now">Step 2<small>Done-for-you system</small></div></div>'+
 '{{u_status}}'+
-'<section class="hero"><div class="uott"><span class="uottk">One-time offer</span><div class="uottp"><s>$397</s> $150 <small>today</small></div><span class="uotts">$11,851 of done-for-you work, {{u_seal_lc}}. Your $97 already comes off.</span><span class="uottz">Only one {{u_pro}} per ZIP code gets it. First come, first served.</span></div>'+
+'<section class="hero"><div class="uott"><span class="uottk">{{u_ottk}}</span><div class="uottp">{{u_strike}}{{u_p}} <small>today</small></div><span class="uotts">{{u_otts}}</span><span class="uottz">Only one {{u_pro}} per ZIP code gets it. First come, first served.</span></div>'+
 '<h1>{{u_first}}, you\'re in. Now here\'s what we didn\'t show you.</h1>'+
 '<p class="promise">Your plan is the surface.</p>'+
 '<p>It\'s what one person can do by hand, a little at a time, between {{u_jobs}}. The done-for-you system goes way past it. We build you things your plan can\'t:</p>'+
@@ -158,10 +177,11 @@ body:'<style>'+
 '<li><span><b>A money report every month</b> showing what it made you</span><em>$300</em></li>'+
 '<li><span><b>3 Marketplace listings</b> written for you</span><em>$450</em></li>'+
 '<li><span><b>Everything in your Kickstart plan</b>, still yours</span><em>$2,901</em></li>'+
-'<li class="ustot"><span>Total value</span><em><s>$11,851</s> $150 today</em></li></ul>'+
+'<li class="ustot"><span>Total value</span><em><s>$11,851</s> {{u_p}} today</em></li></ul>'+
 '<p>Then we wire it all together into one system that runs while you\'re {{u_busy}}.</p>'+
 '<p><b>That\'s the difference between a {{u_pro}} with a phone and a real business that grows without you working more hours.</b> Customers find you, book you and come back on their own, so you can hire help, add a crew and keep growing.</p>'+
-'<a class="ubtn" href="{{u_yes}}">Yes, build my system. $150 today</a>'+
+'<div class="uproof"><img src="/media/phyllena-face.jpg" alt="Phyllena Parker"><span><b>Phyllena Parker, MBA.</b> Over a million dollars in sales online. Now I build this system for local pros like you.</span></div>'+
+'<a class="ubtn" href="{{u_yes}}">Yes, build my system. {{u_p}} today</a>'+
 '<p class="uhint">Nothing else is charged until your texting is live. Backed by our 60-day promise.</p></section>'+
 '{{u_dial}}'+
 '<section class="card" style="display:grid;gap:14px">'+
@@ -179,7 +199,7 @@ body:'<style>'+
 '<p style="font:800 18px \'Plus Jakarta Sans\',sans-serif;color:var(--navy);margin:0">Don\'t believe me? Let me show you.</p>'+
 '<video src="/media/how-it-works.mp4" poster="/media/how-it-works-poster.jpg" controls playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000;display:block"></video>'+
 '<p class="tip" style="text-align:center;margin:0">Watch how it works (1 minute)</p>'+
-'<a class="ubtn" href="{{u_yes}}">Yes, do it for me. $150 today</a>'+'<p class="urr">Nothing else is charged until your texting is live. Backed by our 60-day promise.</p>'+'</section>'+
+'<a class="ubtn" href="{{u_yes}}">Yes, do it for me. {{u_p}} today</a>'+'<p class="urr">Nothing else is charged until your texting is live. Backed by our 60-day promise.</p>'+'</section>'+
 '<section class="card" style="display:grid;gap:14px">'+
 '<h2 style="margin:0">What running without it costs you</h2>'+
 '{{u_slider}}'+
@@ -189,7 +209,7 @@ body:'<style>'+
 '{{u_visit}}'+
 '<p style="margin:0"><b>Hiring someone part-time to answer your phone and chase prices: $1,200+ a month.</b> Our system never takes a day off, never forgets a follow-up and costs $297.</p>'+
 '<p class="unote">Estimates on typical numbers, not promises. Your real numbers will be different.</p>'+
-'<a class="ubtn" href="{{u_yes}}">Stop the leaks. $150 today</a>'+'<p class="urr">Nothing else is charged until your texting is live. Backed by our 60-day promise.</p>'+'</section>'+
+'<a class="ubtn" href="{{u_yes}}">Stop the leaks. {{u_p}} today</a>'+'<p class="urr">Nothing else is charged until your texting is live. Backed by our 60-day promise.</p>'+'</section>'+
 '<section class="card" style="display:grid;gap:12px"><h2>Picture this</h2>'+
 '<p style="margin:0">You finish a {{u_job}}, climb back in your truck, and the next one is already booked. The call you missed an hour ago got a text back and booked for Thursday. The price you sent last week got followed up and said yes. Your evenings are yours again.</p>'+
 '</section>'+
@@ -198,18 +218,19 @@ body:'<style>'+
 '<section class="card" style="display:grid;gap:14px">'+
 '{{u_cover}}'+
 '{{u_zip}}'+
-'<div class="uoffer" id="ubuy"><div class="uoffban">ONE-TIME OFFER</div>'+
+'<div class="uoffer" id="ubuy"><div class="uoffban">{{u_offban}}</div>'+
 '<div class="urecap">Your website + business texting number + missed-call text back + price follow-ups + online booking + reminders + {{u_rebook}} + rating requests + monthly money report</div>'+
-'<div style="font-weight:700">Total value <s style="color:var(--muted)">$11,851</s></div><div>Setup <s style="color:var(--muted)">$397</s></div><div class="big">$150 today</div>'+
-'<div>Your $97 already comes off. The other $150 is due on launch day, with your first $297 month, once your texting number is live. About 3 weeks from now. Not before.</div>'+
+'<div style="font-weight:700">Total value <s style="color:var(--muted)">$11,851</s></div>{{u_setupline}}<div class="big">{{u_p}} today</div>'+
+'<div>{{u_terms1}}</div>'+
 '<div style="color:var(--muted);font-size:14px">To turn on texting, the phone carriers need your legal business name and EIN. No EIN? You can register under your own name as the owner. Have it ready on day 1 and we handle the rest.</div>'+
-'<div style="color:var(--muted);font-size:14px">Month to month. Cancel anytime. Your $97 only counts toward setup for 14 days. After that, setup is the full $397.</div>'+
+'<div style="color:var(--muted);font-size:14px">{{u_terms2}}</div>'+
 '<div class="guar" style="padding:14px 16px;border-radius:14px;border:2px dashed #1f8a5b;text-align:center"><b style="font-size:18px">Our 60-day promise</b><p style="margin:6px 0 0">If your monthly report doesn\'t show at least one booked job from what we set up in your first 60 days of texting being live, your next month is free.</p></div>'+
-'<a class="ubtn ubig2" href="{{u_yes}}">Yes! Build my system. Pay $150 today</a></div>'+
-'<div class="ume"><img src="/media/phyllena-face.jpg" alt="Phyllena Parker"><div><b>Phyllena Parker, MBA</b><br>I co-own a brand with over $1 million in sales. Questions before you say yes? Text me at (704) 741-3167.</div></div>'+
+'<a class="ubtn ubig2" href="{{u_yes}}">Yes! Build my system. Pay {{u_p}} today</a></div>'+
+'<div class="ume"><img src="/media/phyllena-face.jpg" alt="Phyllena Parker"><div><b>Phyllena Parker, MBA</b><br>I\'ve done over a million dollars in sales online. Questions before you say yes? Text me at (704) 741-3167.</div></div>'+
 '<a class="uno" href="{{u_no_url}}">{{u_no}}</a>'+
 '<p class="tip" style="text-align:center;margin:0">Either way, your Kickstart plan is yours to keep.</p></section>'+
-'<div class="usticky" id="usticky" hidden><div><b>One-time offer</b><span><s>$397</s> $150 today</span></div><a href="{{u_yes}}">Yes, build it</a></div>',
+'{{u_zipsheet}}'+
+'<div class="usticky" id="usticky" hidden><div><b>{{u_stickyk}}</b><span>{{u_strike}}{{u_p}} today</span></div><a href="{{u_yes}}">Yes, build it</a></div>',
 init:function(o){
   var gz=document.getElementById('qgz');
   if(gz){var risk=+gz.dataset.risk||0,nd=gz.querySelector('.gnd'),ars=gz.querySelectorAll('.gar'),gn=gz.querySelector('.gn'),lv=gz.querySelector('.lvl'),
@@ -237,6 +258,12 @@ init:function(o){
   if(us&&uh&&ub&&window.IntersectionObserver){var past=false,at=false,up=function(){us.hidden=!(past&&!at)};
     new IntersectionObserver(function(e){past=!e[0].isIntersecting;up()}).observe(uh);
     new IntersectionObserver(function(e){at=e[0].isIntersecting;up()}).observe(ub);}
+  // ZIP first for buyers we have no ZIP for: any buy button opens the ZIP box, then checkout checks the spot is open.
+  var zs=document.getElementById('uzip');
+  if(zs){var zi=document.getElementById('uzipi'),zgo='';
+    [].forEach.call(document.querySelectorAll('a[href*="o=setup"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();zgo=a.getAttribute('href');zs.hidden=false;setTimeout(function(){zi.focus()},50);});});
+    zs.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var z=(zi.value||'').replace(/\D/g,'');if(z.length!==5){zi.focus();return;}location.href=zgo+'&zip='+z;});
+    document.getElementById('uzipx').addEventListener('click',function(e){e.preventDefault();zs.hidden=true;});}
   var PRO=(o&&o.B&&o.B.u_pro)||'pro';
   var a=document.querySelector('.uno');if(!a||a.getAttribute('href')!=='#done')return;
   a.addEventListener('click',function(e){e.preventDefault();
