@@ -7,6 +7,7 @@ prepare:function(D){
   var town=esc(D.town||'your town'),biz=esc(D.score_biz||D.biz||'your business'),pro=esc(W.pro||'pro'),cust=esc(W.cust||'neighbors');
   var L='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
   var C=X.competitors||[],fx=X.fixes||[];
+  D.q_zipline='';
   var SAMPLES={cleaning:1,junk:1,decks:1,lawn:1,'pressure-washing':1,handyman:1,moving:1,flooring:1,painting:1,pest:1,pool:1};
   D.q_sample='/p/sample-'+(SAMPLES[D.trade]?D.trade:'other');
   D.q_risk=X.risk==null?80:X.risk;D.q_level=X.risk_level||'HIGH';D.q_needle=(-90+D.q_risk*1.8).toFixed(1);D.q_ticks='<line x1="60.0" y1="168.0" x2="48.0" y2="168.0" class="gtk M"/><line x1="56.3" y1="151.6" x2="50.4" y2="150.6" class="gtk"/><line x1="60.1" y1="135.6" x2="54.4" y2="133.7" class="gtk"/><line x1="66.4" y1="120.3" x2="61.1" y2="117.6" class="gtk"/><line x1="75.1" y1="106.3" x2="70.2" y2="102.8" class="gtk"/><line x1="89.3" y1="97.3" x2="80.8" y2="88.8" class="gtk M"/><text x="97.8" y="109.8" text-anchor="middle" class="gtl">25</text><line x1="98.3" y1="83.1" x2="94.8" y2="78.2" class="gtk"/><line x1="112.3" y1="74.4" x2="109.6" y2="69.1" class="gtk"/><line x1="127.6" y1="68.1" x2="125.7" y2="62.4" class="gtk"/><line x1="143.6" y1="64.3" x2="142.6" y2="58.4" class="gtk"/><line x1="160.0" y1="68.0" x2="160.0" y2="56.0" class="gtk M"/><text x="160.0" y="84.0" text-anchor="middle" class="gtl">50</text><line x1="176.4" y1="64.3" x2="177.4" y2="58.4" class="gtk"/><line x1="192.4" y1="68.1" x2="194.3" y2="62.4" class="gtk"/><line x1="207.7" y1="74.4" x2="210.4" y2="69.1" class="gtk"/><line x1="221.7" y1="83.1" x2="225.2" y2="78.2" class="gtk"/><line x1="230.7" y1="97.3" x2="239.2" y2="88.8" class="gtk M"/><text x="222.2" y="109.8" text-anchor="middle" class="gtl">75</text><line x1="244.9" y1="106.3" x2="249.8" y2="102.8" class="gtk"/><line x1="253.6" y1="120.3" x2="258.9" y2="117.6" class="gtk"/><line x1="259.9" y1="135.6" x2="265.6" y2="133.7" class="gtk"/><line x1="263.7" y1="151.6" x2="269.6" y2="150.6" class="gtk"/><line x1="260.0" y1="168.0" x2="272.0" y2="168.0" class="gtk M"/>';
@@ -81,7 +82,7 @@ prepare:function(D){
       '<form action="/api/checkout" method="get" class="qzip"><input type="hidden" name="o" value="'+T+'"><input type="hidden" name="b" value="'+esc(D.slug||'')+'"><label for="qz">Your ZIP code</label><input id="qz" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required placeholder="28027"><button class="qbtn" type="submit" style="display:block;width:100%">Lock my ZIP. '+setup+' setup</button></form>'+
       '<div class="qguar"><a href="'+call+'">Rather talk first? Text Phyllena for a 10-minute call</a><br><b>60-day guarantee.</b> No booked '+job+' from what we set up within 60 days of launch, and your next month is free.</div>';
     D.q_holdline='One '+pro+' per ZIP. <b>First come, first served.</b>';
-    D.q_small='<p style="font-size:13px;color:var(--muted);margin:14px 0 0">'+setup+' setup today. Your '+mo+' a month starts on launch day, when your business number is live, about 3 weeks from now. If someone already has your ZIP, you\'re told before you pay.</p>';
+    D.q_small='<p style="font-size:13px;color:var(--muted);margin:14px 0 0">'+setup+' setup today. Your '+mo+' a month starts on launch day, when your business number is live, about 3 weeks from now. If someone already has your ZIP, you\'re told before you pay.</p><p style="font-size:13px;color:var(--muted);margin:8px 0 0">To turn on texting, the phone carriers need your legal business name and EIN. No EIN? You can register under your own name as the owner. Have it ready on day 1 and we handle the rest.</p>';
     D.q_sticky='<div class="qsticky" id="qsticky" hidden><div><b>Lock your ZIP</b><span>First come, first served</span></div><a class="qbtn" href="#qbuy">'+setup+'</a></div>';
   }
   // Whole Town Score (Bo 12/3): an owner who is already online gets the full Google scorecard. Map, real searches,
@@ -104,7 +105,21 @@ prepare:function(D){
     var card2='<div class="qcard"><h2>'+Z.total.toLocaleString('en-US')+' people a month search for a '+pro+' in '+esc(Z.area)+'</h2><p class="qlede">Real monthly searches from the last 12 months. These are '+cust+' ready to book this week.</p><ul class="wterms">'+terms+'</ul>'+(Z.cpc?'<div class="qlockcard" style="color:var(--navy);background:#eaf0fb">'+pro.charAt(0).toUpperCase()+pro.slice(1)+'s pay Google up to '+Z.cpc+' for one click on these searches. The top 3 on the map get those calls for free.</div>':'')+'</div>';
     var pil=Z.pillars.map(function(p){return '<div class="wpil"><div class="wph"><b>'+p.name+'</b><span>'+p.got+' / '+p.max+'</span></div><div class="wbar"><i style="width:'+Math.round(p.got/p.max*100)+'%"></i></div><ul>'+p.rows.map(function(r){return '<li class="'+r.st+'"><em>'+st(r.st)+'</em><div><b>'+esc(r.label)+'</b><span>'+esc(r.note)+'</span></div><small>'+r.got+'/'+r.max+'</small></li>'}).join('')+'</ul></div>'}).join('');
     var card3='<div class="qcard"><h2>Your Whole Town Score: '+Z.score+' of 100</h2><p class="qlede">Be Seen + Be Trusted + Be Chosen = booked jobs. 80 and up is the name a town calls first. You\'re at '+Z.score+': <b>'+esc(Z.band)+'</b>.</p><div class="wpils">'+pil+'</div></div>';
-    D.q_wt='{{q_wsl}}'+card1+card2+card3;
+    // Website check (Bo 12/3): 17 things a customer does on their site from a phone. Hard lines, only what we saw.
+    var S=Z.site_check,svc=esc(D.service||'local'),cardS='';
+    if(S){
+      var srow=function(r){return r.ok?'<li class="ok"><em>&#10003;</em><span>'+esc(r.t)+'</span></li>':'<li><span class="qpri '+r.p+'">'+P[r.p]+'</span><span>'+esc(r.t)+'</span></li>'};
+      var stat=[];
+      if(S.link_rival)stat.push('<div><b>'+(+S.links).toLocaleString('en-US')+'</b><span>sites point to yours. '+esc(S.link_rival.n)+' has '+(+S.link_rival.links).toLocaleString('en-US')+'.</span></div>');
+      if(S.kw_rival&&S.kw_top10!=null)stat.push('<div><b>'+S.kw_top10+'</b><span>searches where your site is on page 1 of Google. '+esc(S.kw_rival.n)+': '+S.kw_rival.kw+'.</span></div>');
+      cardS='<div class="qcard wsite"><h2>Your website was built to look good. It wasn\'t built to book '+jobs+'.</h2><p class="qlede">Your developer understood websites. We understand '+svc+' businesses. We opened '+esc(S.url)+' on a phone, the way a customer does, and checked '+S.total+' things that turn a visit into a booked '+job+'. It missed <b>'+S.missed+'</b>.</p>'+
+        (stat.length?'<div class="wstats">'+stat.join('')+'</div>':'')+
+        '<ul>'+S.rows.map(srow).join('')+'</ul><p class="wclose">We don\'t build pretty websites. We build the thing that books your '+jobs+'.</p></div>';
+    }
+    var free='<div class="wfree">Before you paid us a dollar, we mapped '+town+', counted your searches and '+esc(Z.free_part||'checked your listing like a customer would')+'. <b>That\'s the free part.</b></div>';
+    D.q_wt='{{q_wsl}}'+card1+card2+card3+cardS+free;
+    D.q_zipline='<b>We don\'t sell websites. We sell your ZIP code, and only one '+pro+' gets it.</b> ';
+    D.q_cta=D.q_cta.replace('Become the name your whole town calls first.','You don\'t hire us to do marketing. You hire us to take '+town+'.');
     D.q_rivals=rv.slice(0,3).map(function(c){return '<div class="qrv"><h3>'+esc(c.n)+'</h3>'+(c.best?'<div class="qwhere">#'+c.best.k+' in '+esc(c.best.s)+'</div>':'')+'<div class="qtag them">'+stars(c.rt)+c.rv+' reviews, '+c.r90+' new in 3 months</div><div class="qtag you">'+biz+': '+stars(Z.me.rt)+Z.me.rv+' reviews, '+Z.me.r90+' new</div><div class="qlock">'+L+'<span>Their weak spot and how we take their customers</span></div></div>'}).join('');
     D.q_vs='';
     D.q_lk1=L+'<span>Also locked: where each one is weak and the exact moves that take their customers. With Whole Town, we run those moves for you.</span>';
@@ -213,6 +228,11 @@ body:'<style>'+
 '.wpil li.y em{background:var(--goodb);color:var(--good)}.wpil li.p em{background:var(--plumb);color:var(--plum)}.wpil li.n em{background:var(--roseb);color:var(--rose)}.wpil li span{display:block;color:var(--muted);font-size:14px}.wpil li small{color:var(--muted);font-weight:700}'+
 '.wleak{border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}.wlh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}.wlh span{font:800 12px "Plus Jakarta Sans",sans-serif;color:var(--rose);letter-spacing:.08em}.wlh b{grid-column:1;font:800 18px "Plus Jakarta Sans",sans-serif}.wlh em{grid-column:2;grid-row:1/3;font:800 26px "Plus Jakarta Sans",sans-serif;color:var(--rose);font-style:normal;white-space:nowrap}.wlh em small{font-size:14px}'+
 '.wleak p{margin:8px 0 0;font-size:15px;color:var(--muted)}.wleak p b{color:var(--ink)}'+
+'.wsite ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.wsite li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:15px;line-height:1.45}'+
+'.wsite li.ok{background:var(--goodb);border-color:transparent;padding:9px 14px;font-size:14px;color:var(--ink)}.wsite li.ok em{font-style:normal;font-weight:800;color:var(--good)}'+
+'.wstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}.wstats div{background:var(--roseb);border-radius:14px;padding:12px 14px}.wstats b{display:block;font:800 30px "Plus Jakarta Sans",sans-serif;color:var(--rose);line-height:1.1}.wstats span{font-size:14px;color:var(--ink)}'+
+'.wclose{margin:16px 0 0;text-align:center;font:800 18px "Plus Jakarta Sans",sans-serif;color:var(--navy)}'+
+'.wfree{background:var(--navy);color:#fff;border-radius:20px;padding:18px 20px;font-size:16px;line-height:1.5;text-align:center}.wfree b{color:#fff}'+
 '.wsl{margin-top:0}.wseq{margin-top:6px;font-size:14px;opacity:.85}'+
 '.wsum{margin-top:16px;background:var(--grad);color:#fff;border-radius:16px;padding:16px;text-align:center;font-size:16px}.wsum b{font:800 20px "Plus Jakarta Sans",sans-serif}.wnote{font-size:13px;color:var(--muted);margin:12px 0 0}'+
 '.wroi{background:#fff;border-radius:14px;padding:12px;margin:14px 0 4px;font-size:15px}'+
@@ -247,7 +267,7 @@ body:'<style>'+
 '{{q_cta}}'+
 '{{q_steps}}'+
 '<div class="qcard qstack" id="qbuy"><div><h2 style="margin-bottom:14px">{{q_valhead}}</h2><table class="qval"><tbody>{{q_val}}</tbody></table></div>'+
-'{{q_price}}'+'<div class="qspot">We only take one {{q_pro}} per ZIP code for our done-for-you service. First come, first served. Once a {{q_pro}} in your ZIP signs up, it\'s taken, and everyone else goes on the waiting list.</div>'+
+'{{q_price}}'+'<div class="qspot">{{q_zipline}}We only take one {{q_pro}} per ZIP code for our done-for-you service. First come, first served. Once a {{q_pro}} in your ZIP signs up, it\'s taken, and everyone else goes on the waiting list.</div>'+
 '<div class="qme"><img src="/media/phyllena-face.jpg" alt="Phyllena Parker"><div><b style="color:var(--ink)">Phyllena Parker, MBA</b><br>I co-own a brand with over $1 million in sales. I looked at your business myself.</div></div>'+
 '{{q_small}}</div></div>'+
 '<div class="qfoot">Numbers come from our own local research, checked by hand for {{q_town}}. Money math is an estimate on typical numbers, not a promise.</div>'+

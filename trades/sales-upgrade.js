@@ -85,6 +85,7 @@ body:'<style>'+
 '<div class="uoffer"><span class="eyebrow">One-time offer</span>'+
 '<div style="font-weight:700">Total value <s style="color:var(--muted)">$11,851</s></div><div>Setup <s style="color:var(--muted)">$397</s></div><div class="big">$150 today</div>'+
 '<div>Your $97 already comes off. The other $150 is due on launch day, with your first $297 month, once your texting number is live. About 3 weeks from now. Not before.</div>'+
+'<div style="color:var(--muted);font-size:14px">To turn on texting, the phone carriers need your legal business name and EIN. No EIN? You can register under your own name as the owner. Have it ready on day 1 and we handle the rest.</div>'+
 '<div style="color:var(--muted);font-size:14px">Month to month. Cancel anytime. Your $97 only counts toward setup for 14 days. After that, setup is the full $397.</div>'+
 '<a class="ubtn" href="{{u_yes}}">Yes, do it for me. Pay $150 today</a></div>'+
 '<a class="uno" href="{{u_no_url}}">{{u_no}}</a>'+
