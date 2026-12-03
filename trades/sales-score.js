@@ -103,7 +103,7 @@ prepare:function(D){
     var card2='<div class="qcard"><h2>'+Z.total.toLocaleString('en-US')+' people a month search for a '+pro+' in '+esc(Z.area)+'</h2><p class="qlede">Real monthly searches from the last 12 months. These are '+cust+' ready to book this week.</p><ul class="wterms">'+terms+'</ul>'+(Z.cpc?'<div class="qlockcard" style="color:var(--navy);background:#eaf0fb">'+pro.charAt(0).toUpperCase()+pro.slice(1)+'s pay Google up to '+Z.cpc+' for one click on these searches. The top 3 on the map get those calls for free.</div>':'')+'</div>';
     var pil=Z.pillars.map(function(p){return '<div class="wpil"><div class="wph"><b>'+p.name+'</b><span>'+p.got+' / '+p.max+'</span></div><div class="wbar"><i style="width:'+Math.round(p.got/p.max*100)+'%"></i></div><ul>'+p.rows.map(function(r){return '<li class="'+r.st+'"><em>'+st(r.st)+'</em><div><b>'+esc(r.label)+'</b><span>'+esc(r.note)+'</span></div><small>'+r.got+'/'+r.max+'</small></li>'}).join('')+'</ul></div>'}).join('');
     var card3='<div class="qcard"><h2>Your Whole Town Score: '+Z.score+' of 100</h2><p class="qlede">Be Seen + Be Trusted + Be Chosen = booked jobs. 80 and up is the name a town calls first. You\'re at '+Z.score+': <b>'+esc(Z.band)+'</b>.</p><div class="wpils">'+pil+'</div></div>';
-    D.q_wt=card1+card2+card3;
+    D.q_wt='{{q_wsl}}'+card1+card2+card3;
     D.q_rivals=rv.slice(0,3).map(function(c){return '<div class="qrv"><h3>'+esc(c.n)+'</h3>'+(c.best?'<div class="qwhere">#'+c.best.k+' in '+esc(c.best.s)+'</div>':'')+'<div class="qtag them">'+stars(c.rt)+c.rv+' reviews, '+c.r90+' new in 3 months</div><div class="qtag you">'+biz+': '+stars(Z.me.rt)+Z.me.rv+' reviews, '+Z.me.r90+' new</div><div class="qlock">'+L+'<span>Their weak spot and how we take their customers</span></div></div>'}).join('');
     D.q_vs='';
     D.q_lk1=L+'<span>Also locked: where each one is weak and the exact moves that take their customers. With Whole Town, we run those moves for you.</span>';
@@ -115,14 +115,15 @@ prepare:function(D){
       '<div class="qdtiles"><div><b class="qsn">'+Math.round(n0)+'</b><span>new customers</span></div><div><b class="qsj">0</b><span>extra '+jobs+'</span></div><div><b class="qsc">Your crew</b><span>on the job</span></div></div>'+
       '<label for="qslr">Slide it. How many new customers a month do you want from '+town+'?</label>'+
       '<input type="range" id="qslr" min="'+fl+'" max="'+Math.max(6,Math.ceil(n0*3))+'" step="1" value="'+n0.toFixed(1)+'">'+
-      '<div class="qhire" hidden></div><p class="qslnote">This is what customers pay you, before supplies and crew pay. One crew handles about '+K.jobs+' '+jobs+' a month, so past that it\'s time to add one.</p></div>'
+      '<div class="qhire" hidden></div><p class="qslnote">This is what customers pay you, before supplies and crew pay. One crew handles about '+K.jobs+' '+jobs+' a month, so past that it\'s time to add one. Estimates on typical numbers, not promises.</p></div>'
       :'<div class="wsum">'+K.l1+' + '+K.l2+' + '+K.l3+' = <b>'+K.month+' a month</b>, or <b>'+K.year+' a year</b></div>';
+    D.q_wsl=wsl;
     var lk=function(n,t,amt,lines){return '<div class="wleak"><div class="wlh"><span>LEAK #'+n+'</span><b>'+t+'</b><em>'+amt+'<small>/mo</small></em></div><p>'+lines+'</p></div>'};
     D.q_moneycard='<div class="qcard" id="qleaks"><h2>The three money leaks</h2><p class="qlede">Where '+biz+' loses money every month, worked out from your own searches and reviews. Estimates on typical numbers, not promises.</p>'+
       lk(1,'Searches you\'re missing',K.l1,'You\'re not in the top 3 for about <b>'+K.missed+'</b> searches a month. Top 3 gets about 10% of those, 30% call, 50% book = <b>'+K.c1+' customers a month</b>. Each is worth about <b>'+K.value+'</b> in the first year.')+
       lk(2,'No automated review system',K.l2,'You got <b>'+K.reviews_now+'</b> new reviews in 3 months. '+lead+' has <b>'+K.lead_rv+'</b>. A text after every '+job+' gets you about <b>'+K.reviews_could+' a month</b>. In the <b>'+K.shown+'</b> searches where you already show, 5% more picking you = <b>'+K.c2+' customers a month</b> at '+K.value+'.')+
       lk(3,'No repeat customer system',K.l3,'About '+K.jobs+' '+jobs+' a month and half say yes to texts = a list of about <b>'+K.list+'</b> in year one. 2 texts a month, 3% book = <b>'+K.c3+' extra '+jobs+' a month</b> at '+K.ticket+'.')+
-      wsl+
+      '<div class="wsum">'+K.l1+' + '+K.l2+' + '+K.l3+' = <b>'+K.month+' a month</b>, or <b>'+K.year+' a year</b></div>'+
       '<p class="wnote">'+esc(K.visit_words)+' Average '+job+' '+K.ticket+'. Your real numbers will change this, and we use them on your kickoff call.</p></div>';
     D.q_price=D.q_price.replace('<form ','<div class="wroi">Break even at <b>'+K.break_even+' '+(K.break_even===1?job:jobs)+' a month</b>. Leaks #2 and #3 alone are about <b>'+K.extra+' extra customers a month</b>.</div><form ');
   }
@@ -206,7 +207,7 @@ body:'<style>'+
 '.wpil li.y em{background:var(--goodb);color:var(--good)}.wpil li.p em{background:var(--plumb);color:var(--plum)}.wpil li.n em{background:var(--roseb);color:var(--rose)}.wpil li span{display:block;color:var(--muted);font-size:14px}.wpil li small{color:var(--muted);font-weight:700}'+
 '.wleak{border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}.wlh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}.wlh span{font:800 12px "Plus Jakarta Sans",sans-serif;color:var(--rose);letter-spacing:.08em}.wlh b{grid-column:1;font:800 18px "Plus Jakarta Sans",sans-serif}.wlh em{grid-column:2;grid-row:1/3;font:800 26px "Plus Jakarta Sans",sans-serif;color:var(--rose);font-style:normal;white-space:nowrap}.wlh em small{font-size:14px}'+
 '.wleak p{margin:8px 0 0;font-size:15px;color:var(--muted)}.wleak p b{color:var(--ink)}'+
-'.wsl{margin-top:16px}.wseq{margin-top:6px;font-size:14px;opacity:.85}'+
+'.wsl{margin-top:0}.wseq{margin-top:6px;font-size:14px;opacity:.85}'+
 '.wsum{margin-top:16px;background:var(--grad);color:#fff;border-radius:16px;padding:16px;text-align:center;font-size:16px}.wsum b{font:800 20px "Plus Jakarta Sans",sans-serif}.wnote{font-size:13px;color:var(--muted);margin:12px 0 0}'+
 '.wroi{background:#fff;border-radius:14px;padding:12px;margin:14px 0 4px;font-size:15px}'+
 '@media(max-width:520px){.wpin b{display:none}.wpin.me b{display:block}.wspot{font-size:10px;padding:2px 6px}}'+
