@@ -59,7 +59,7 @@ function catalog(w, town, repeat) {
 
 // Competitor notes are written from public listings. The page never says where they came from.
 const SOURCES = /\s*\b(?:on|from|in|at) (?:the )?(?:BBB|Better Business Bureau|Thumbtack|Google(?: Maps)?|Yelp|Angi|Angie's List|HomeAdvisor|Nextdoor|Facebook|Bark|Porch|Houzz)\b/gi;
-function clean(s) { return String(s || '').replace(SOURCES, '').replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ').trim(); }
+function clean(s) { return String(s || '').replace(SOURCES, '').replace(/\s+,/g, ',').replace(/,\s*([.;]|$)/g, '$1').replace(/\s{2,}/g, ' ').trim(); }
 function factOf(c) {
   if (c.fact) return clean(c.fact);
   const a = String(c.ahead || '');

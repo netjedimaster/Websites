@@ -29,7 +29,7 @@ prepare:function(D){
   if(F.long&&F.count!==F.jobs)money.push([F.count,esc(F.count_label),esc(F.long.charAt(0).toUpperCase()+F.long.slice(1))+'. '+esc(F.how)]);
   money.push([F.jobs,esc(W.jobs||'jobs')+' a month',(F.long?'':esc(F.how)+' ')+'Each one keeps about '+F.kept+' after supplies and gas.']);
   money.push([F.month,'a month, full time',F.year+' a year. Win your first '+esc(W.job||'job')+' and the $97 plan has paid for itself.']);
-  D.q_money=money.map(function(m,i){return '<div class="'+(i===money.length-1?'qlk t':'qlk')+'"><div class="qbig">'+m[0]+'</div><b>'+m[1]+'</b><p>'+m[2]+'</p></div>'}).join('');
+  D.q_money='<div class="qmoney">'+money.map(function(m,i){return '<div class="'+(i===money.length-1?'qlk t':'qlk')+'"><div class="qbig">'+m[0]+'</div><b>'+m[1]+'</b><p>'+m[2]+'</p></div>'}).join('')+'</div>';
   // Slider: how many customers (or jobs a month) they could have. Past one person's full schedule, it's time to hire.
   var kept=+String(F.kept||'').replace(/[^\d]/g,'')||0,cap=+F.count||0,per=cap?(+F.jobs||cap)/cap:1;
   var unit=String(F.count_label||(W.jobs||'jobs')+' a month');
@@ -39,10 +39,11 @@ prepare:function(D){
     '<label for="qslr">Slide it. How many '+esc(unit.replace(/ a month$/,''))+' could you have?</label>'+
     '<input type="range" id="qslr" min="1" max="'+(cap*3)+'" step="1" value="'+cap+'">'+
     '<div class="qhire" hidden></div><p class="qslnote">You can handle about '+cap+' '+esc(unit)+' on your own. After that, you\'d pay a helper about half of each '+esc(W.job||'job')+', and these numbers already take that out.</p></div>':'';
-  D.q_moneylede='A standard '+town+' '+esc(W.job||'job')+' pays '+F.low+' to '+F.high+'. Here\'s the math at '+F.mid+', the middle of that range. How to fill that schedule is in your plan.';
+  D.q_moneylede='A standard '+town+' '+esc(W.job||'job')+' pays '+F.low+' to '+F.high+'. Here\'s the math at '+F.mid+', the middle of that range'+(D.q_slider?', and you keep about '+F.kept+' of each after supplies and gas':'')+'. How to fill that schedule is in your plan.';
+  if(D.q_slider)D.q_money='';
   var dc=function(n){var k=fx.filter(function(f){return f[3].indexOf('Day '+n)>-1}),c=k.filter(function(f){return f[0]==='c'}).length;return k.length?'Fixes '+k.length+(k.length===1?' item':' items')+(c?', '+c+' critical':''):'Builds on the days before'};
   var done=fx.filter(function(f){return f[3]==='Done'}).length;
-  var days=[['STEP 1','Never miss another call'],['STEP 2','The money already in your phone'],['STEP 3','Look like a real business by tonight'],['STEP 4','Be the first answer in your town'],['STEP 5','The 10-door trick'],['STEP 6','The jobs your competitors never ask for'],['STEP 7','Turn every '+esc(W.job||'job')+' into the next one']];
+  var days=[['STEP 1','Never miss another call'],['STEP 2','The money already in your phone'],['STEP 3','Look like a real business by tonight'],['STEP 4','Be the first answer in your town'],['STEP 5','Turn one '+esc(W.job||'job')+' into the whole street'],['STEP 6','The jobs your competitors never ask for'],['STEP 7','Turn every '+esc(W.job||'job')+' into the next one']];
   D.q_days=days.map(function(d,i){return '<div class="qdy"><div class="d">'+d[0]+'</div><h3>'+d[1]+'</h3><div class="fixed">'+dc(i+1)+'</div></div>'}).join('')+(done?'<div class="qdy na"><div class="d">NEXT</div><h3>Want it done for you?</h3><div class="fixed">The '+done+' item'+(done===1?'':'s')+' we build for you in our full service</div></div>':'');
   var B='<span class="qblur in"><i></i></span>';
   var val=[['We study '+biz+', '+town+' and your competition','$297'],['Where each competitor is weak, and the move that takes their customers','incl.'],['Your price-your-work calculator','$197'],['The Marketplace Domination play','$197'],['Your '+B+' pages, written word for word','$194'],['The '+B+' Mining play','$197'],['The '+B+' who need a '+pro+', already looked up','$197'],[X.repeat?'The '+B+' trick that turns one '+esc(W.job||'job')+' into '+esc(W.yearly||'a regular'):'The '+B+' trick that turns one job into three','$97'],['Launch Day, plus 3 setup plays: '+B,'$338'],['18 print-ready templates with your name and number','$396'],['My Jobs app + daily reminders','$294'],['BONUS: The Secret Vault, 17 offline plays','$497'],['What it would cost to hire it all out','$2,901']];
@@ -133,7 +134,7 @@ body:'<style>'+
 '<div class="qtally">{{q_tally}}</div>'+
 '<div class="qwhy"><b>Why is some of this blurred?</b> Because these moves only work while the {{q_pro}} down the street doesn\'t know them. We only share them with owners in our Kickstart community. Want to see exactly what you get first? <a href="{{q_sample}}">Open a sample plan</a>. And if you do all 7 days and don\'t get a single new call in 30 days, you get your $97 back.</div>'+
 '<ul class="qfixes">{{q_fixes}}</ul></div>'+
-'<div class="qcard"><h2>What a full schedule pays you</h2><p class="qlede">{{q_moneylede}}</p><div class="qmoney">{{q_money}}</div>{{q_slider}}</div>'+
+'<div class="qcard"><h2>What a full schedule pays you</h2><p class="qlede">{{q_moneylede}}</p>{{q_money}}{{q_slider}}</div>'+
 '<div class="qcta"><h2>Give your business a chance. Dominate the competition.</h2><p>Your Kickstart plan fixes this whole list, built for {{q_biz}} in {{q_town}}. Your prices, your streets, and the exact words to copy.</p><a class="qbtn" href="#qbuy">Fix my business. $97</a><div class="small">One time. Less than one job. 30-day money-back guarantee.</div></div>'+
 '<div class="qcard"><h2>Your 7 steps, and what each one fixes</h2><p class="qlede">No ads. Go at your own pace. Do it all in a weekend or one step a day. Every step knocks items off the list above, and everything unlocks the second you pay.</p><div class="qdays">{{q_days}}</div></div>'+
 '<div class="qcard qstack" id="qbuy"><div><h2 style="margin-bottom:14px">Everything you get today</h2><table class="qval"><tbody>{{q_val}}</tbody></table></div>'+
@@ -142,7 +143,7 @@ body:'<style>'+
 '<div class="qguar"><a href="{{q_sample}}">See a sample plan first</a><br><b>30-day guarantee.</b> Do all 7 days. If you don\'t get a single new call or message in 30 days, I refund your $97.</div>'+
 '<div class="qspot">We only take one {{q_pro}} per ZIP code for our done-for-you service. Your spot is held until {{q_hold}}. After that, it goes to the next {{q_pro}} who asks.</div>'+
 '<div class="qme"><img src="/media/phyllena-face.jpg" alt="Phyllena Parker"><div><b style="color:var(--ink)">Phyllena Parker, MBA</b><br>I co-own a brand with over $1 million in sales. I looked at your business myself.</div></div>'+
-'<p style="font-size:13px;color:var(--muted);margin:14px 0 0">One-time $97. Not a subscription. Card, debit, Apple Pay, Google Pay and more, through a secure checkout. Rather ask first? Reply PLAN and I\'ll answer.</p></div></div>'+
+'<p style="font-size:13px;color:var(--muted);margin:14px 0 0">One-time $97. Not a subscription. Card, debit, Apple Pay, Google Pay and more, through a secure checkout. Rather ask first? <a href="mailto:hello@phyllenamanagement.com?subject=KICKSTART%20question" style="color:inherit;font-weight:700">Email Phyllena</a> and she\'ll answer.</p></div></div>'+
 '<div class="qfoot">Numbers come from our own local research, checked by hand for {{q_town}}. Money math is an estimate on typical numbers, not a promise.</div>'+
 '</div>'+
 '<div class="qsticky" id="qsticky" hidden><div><b>Unlock my fixes</b><span>Held until {{q_hold_short}}</span></div><a class="qbtn" href="#qbuy">$97</a></div>',

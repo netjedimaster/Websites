@@ -3,6 +3,7 @@
 const crypto = require('crypto');
 const { planKey, siteUrl, buyerFirst, readyToken } = require('./_plan');
 const { townWithState } = require('./_town');
+const { shortFor, shortCode } = require('./_short');
 
 function readRaw(req) {
   return new Promise((ok, no) => { const c = []; req.on('data', d => c.push(d)); req.on('end', () => ok(Buffer.concat(c))); req.on('error', no); });
@@ -49,6 +50,9 @@ async function handler(req, res) {
     : tier === 'wt' ? 'Your setup is paid. Your $497 a month starts on launch day, when your business number is live, about 3 weeks from now.'
     : 'Your setup is paid. Your $297 a month starts on launch day, when your business number is live, about 3 weeks from now.';
   const first = (cd.name || '').trim().split(' ')[0] || m.first || (slug && buyerFirst(slug)) || 'there';
+  // Short plan link (/p/<business>-<code>) like the plan-ready text; long link if the file has no business name.
+  const sh = slug ? shortFor(slug) : '';
+  const planLink = !slug ? '' : sh ? `${site}/p/${sh}-${shortCode(slug)}` : `${site}/p/${slug}?k=${key}`;
   const payload = {
     // GHL routes on "offer": plan (cold Kickstart, plan being built), plan_ready (plan exists, send the link now),
     // setup (any setup paid: split, NA or WT), launch (first monthly payment, they're live). offer_detail keeps the exact product.
@@ -57,7 +61,7 @@ async function handler(req, res) {
     slug, zip: m.zip || '', trade: m.trade || (file.match(/"trade":\s*"([a-z-]+)"/) || [])[1] || '',
     name: cd.name || (slug && buyerFirst(slug)) || '', first_name: first, email: cd.email || '', phone: cd.phone || '',
     amount, monthly_price: tier === 'wt' ? 497 : tier === 'na' ? 297 : '', launch_note: launchNote,
-    plan_url: slug ? `${site}/p/${slug}?k=${key}` : '', jobs_url: slug ? `${site}/p/${slug}?k=${key}&view=jobs` : '', upgrade_url: slug ? `${site}/u/${slug}?k=${key}` : '',
+    plan_url: planLink, jobs_url: planLink ? `${planLink}${planLink.includes('?') ? '&' : '?'}view=jobs` : '', upgrade_url: slug ? `${site}/u/${slug}?k=${key}` : '',
     source: m.source || '', biz: m.biz || fileBiz || 'your business', service: m.service || '', town: townWithState(m.town, cd.address),
     tag: direct ? offer + '-paid' : planReady ? 'kickstart-plan-ready' : (m.source === 'kickstart' || light) && offer === 'plan' ? 'kickstart-buyer' : isSetup ? 'na-setup-paid' : isMonthly ? 'na-monthly' : 'booked-solid-buyer', stripe_session: s.id,
   };
