@@ -58,7 +58,7 @@ module.exports = (req, res) => {
   if (!/^[a-z0-9-]+$/.test(B.trade || '')) return send(res, 500, '/* bad file */');
   // A free score file ("light": true) only has the score research. Once they pay, the plan is researched into the same file.
   // The upgrade offer shows right away, even while the plan is still being built.
-  if (B.light === true && page === 'plan') return keyOk(slug, q.k) ? send(res, 200, 'window.PLAN_PENDING=true;') : send(res, 403, 'window.PLAN_DENIED=true;');
+  if (B.light === true && page === 'plan') return keyOk(slug, q.k) ? send(res, 200, 'window.PLAN_PENDING=true;window.PLAN_PRO=' + JSON.stringify(buildScore(B).words.pro || 'pro') + ';') : send(res, 403, 'window.PLAN_DENIED=true;');
 
   if (page === 'plan') {
     // A sample plan ("sample": true in its file) opens without a code so the team can demo the real thing.
