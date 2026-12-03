@@ -186,6 +186,11 @@ footer .conf{color:var(--rose);font-weight:700}
 .acc .accbody>p{margin:0}
 .acc .stepdone{justify-self:start;background:var(--good);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:700 15px var(--body);cursor:pointer}
 .acc.done .stepdone{background:var(--soft);color:var(--muted)}
+.acc>summary .lk{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--rose-soft);color:var(--rose)}
+.acc .lockbox{display:grid;gap:10px;justify-items:start;background:var(--blush);border:1px dashed #d9c3cf;border-radius:14px;padding:14px 16px;color:var(--ink)}
+.acc .lockbox>svg{color:var(--rose)}
+.acc .lockbox p{margin:0}
+.acc .lockbox .btn{text-decoration:none;display:inline-block}
 .acc .hook{display:block;font:500 13.5px/1.35 var(--body);color:var(--rose);margin-top:3px}
 .grow3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .grow3>div{background:var(--good-soft);border-radius:12px;padding:10px 4px;display:grid;text-align:center}
@@ -305,7 +310,7 @@ footer .conf{color:var(--rose);font-weight:700}
     app.innerHTML=fill(T.body,D);
     var hd=document.querySelector('header');if(hd)hd.innerHTML=fill(hd.innerHTML,D);
     var hooks={};for(var hk in T.hooks)hooks[hk]=fill(T.hooks[hk],D);
-    if(PAGE==='plan'){core(D,T);try{jobsTracker(D)}catch(e){if(window.console)console.warn(e)}try{scoreCard(D)}catch(e){if(window.console)console.warn(e)}try{rivals(D,'plan')}catch(e){if(window.console)console.warn(e)}try{coverBanner(D)}catch(e){if(window.console)console.warn(e)}copyButtons();accordion();addHooks(hooks);keepCopy(D);}
+    if(PAGE==='plan'){core(D,T);try{jobsTracker(D)}catch(e){if(window.console)console.warn(e)}try{scoreCard(D)}catch(e){if(window.console)console.warn(e)}try{rivals(D,'plan')}catch(e){if(window.console)console.warn(e)}try{coverBanner(D)}catch(e){if(window.console)console.warn(e)}copyButtons();accordion();addHooks(hooks);keepCopy(D);if(D.sample===true)try{sampleLock()}catch(e){if(window.console)console.warn(e)}}
     else{if(T.init)T.init({B:D,v:v,money:money,fmt:fmt,$:$});copyButtons();if(PAGE==='score'){countUp();try{rivals(D,'score')}catch(e){if(window.console)console.warn(e)}}}
   }
 
@@ -438,6 +443,20 @@ footer .conf{color:var(--rose);font-weight:700}
       });
       var accs=day.querySelectorAll('.acc');
       for(var k=0;k<accs.length;k++){if(!accs[k].classList.contains('done')){accs[k].open=true;break;}}
+    });
+  }
+
+  // ---- 4b. Sample plans are public, so every step and vault play shows its title and why it matters, but the exact steps stay locked.
+  function sampleLock(){
+    var ref='';try{var r=new URL(document.referrer);if(r.host===location.host&&/^\/s\//.test(r.pathname))ref=r.pathname+'#buy';}catch(e){}
+    var buy=ref||'/kickstart';
+    var LK='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg>';
+    document.querySelectorAll('.acc').forEach(function(d){
+      d.classList.add('locked');d.open=false;
+      var sm=d.querySelector(':scope > summary'),cv=sm&&sm.querySelector('.chev');
+      if(cv){var l=document.createElement('span');l.className='lk';l.title='Locked in the sample';l.innerHTML=LK;sm.insertBefore(l,cv);}
+      var body=d.querySelector(':scope > .accbody');if(!body)return;
+      body.innerHTML='<div class="lockbox">'+LK+'<p><b>This step is locked in the sample.</b> Your plan shows every step word for word, built for your business, your town and your prices.</p><a class="btn" href="'+buy+'">Get my plan. $97</a></div>';
     });
   }
 
