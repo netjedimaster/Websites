@@ -92,7 +92,7 @@ prepare:function(D){
     D.q_gsub='Your Whole Town Score is <b>'+Z.score+' of 100</b> ('+esc(Z.band)+'). We checked '+Z.spots.length+' spots around '+town+' and compared you with the '+(Z.rivals.length)+' '+pro+'s closest to you.';
     var rv=Z.rivals,top=rv[0]?esc(rv[0].n):'the competition';
     D.q_head=esc(D.first)+', '+town+' is calling '+top+' before '+biz+'.';
-    D.q_bleed='<div class="qbig">'+K.month+' a month</div><small>walks to your competitors. That\'s <b>'+K.year+' a year</b>. Searches you\'re missing '+K.l1+' + no review system '+K.l2+' + no repeat system '+K.l3+'. <a href="#qleaks" style="color:var(--rose);font-weight:700">See the math</a></small>';
+    D.q_bleed='<div class="qbig">'+K.month+' a month</div><small>in first-year customer value walks to your competitors. That\'s <b>'+K.year+' a year</b>. Searches you\'re missing '+K.l1+' + no review system '+K.l2+' + no repeat system '+K.l3+'. <a href="#qleaks" style="color:var(--rose);font-weight:700">See the math</a></small>';
     // Map: where you show up, spot by spot.
     var pins=(Z.pins||[]).filter(function(p){return p.x!=null&&p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100}).map(function(p){return '<span class="wpin'+(p.you?' me':'')+'" style="left:'+p.x+'%;top:'+p.y+'%"><i></i><b>'+(p.you?'You':esc(p.n))+'</b></span>'}).join('');
     var sp=(Z.spot_pins||[]).filter(function(p){return p.x!=null}).map(function(p){return '<span class="wspot" style="left:'+p.x+'%;top:'+p.y+'%">'+esc(p.name)+'</span>'}).join('');
@@ -111,15 +111,15 @@ prepare:function(D){
     // Slider (Bo 12/3): how many new customers a month do you want? Starts at the leak total, crew pop past one crew's load.
     var n0=(+K.c1||0)+(+K.c2||0),num=function(v){return +String(v).replace(/[^\d.]/g,'')||0},per0=n0?(num(K.l1)+num(K.l2))/n0:0,fl=Math.round((n0-Math.floor(n0))*10)/10||1;
     var wsl=n0&&per0?'<div class="qsl wsl" data-per="'+per0.toFixed(2)+'" data-rep="'+num(K.l3)+'" data-tk="'+num(K.ticket)+'" data-cap="'+num(K.jobs)+'" data-jl="'+jobs+'">'+
-      '<div class="qdtop"><span class="qdeye">What winning '+town+' pays you</span><div class="qsm">'+K.month+'</div><div class="qdper">a month</div><div class="qdyr"><b class="qsy">'+K.year+'</b> a year</div><div class="wseq">'+K.l1+' + '+K.l2+' + '+K.l3+'</div><div class="qdream"></div></div>'+
+      '<div class="qdtop"><span class="qdeye">What winning '+town+' pays you</span><div class="qsm">'+K.month+'</div><div class="qdper">a month, in first-year value</div><div class="qdyr"><b class="qsy">'+K.year+'</b> a year</div><div class="wseq">'+K.l1+' + '+K.l2+' + '+K.l3+'</div><div class="qdream"></div></div>'+
       '<div class="qdtiles"><div><b class="qsn">'+Math.round(n0)+'</b><span>new customers</span></div><div><b class="qsj">0</b><span>extra '+jobs+'</span></div><div><b class="qsc">Your crew</b><span>on the job</span></div></div>'+
       '<label for="qslr">Slide it. How many new customers a month do you want from '+town+'?</label>'+
       '<input type="range" id="qslr" min="'+fl+'" max="'+Math.max(6,Math.ceil(n0*3))+'" step="1" value="'+n0.toFixed(1)+'">'+
-      '<div class="qhire" hidden></div><p class="qslnote">This is what customers pay you, before supplies and crew pay. One crew handles about '+K.jobs+' '+jobs+' a month, so past that it\'s time to add one. Estimates on typical numbers, not promises.</p></div>'
+      '<div class="qhire" hidden></div><p class="qslnote">Each new customer counts at their first-year value, about '+K.value+' ('+K.visits+' '+(K.visits===1?job:jobs)+' at '+K.ticket+'). Before supplies and crew pay. One crew handles about '+K.jobs+' '+jobs+' a month, so past that it\'s time to add one. Estimates on typical numbers, not promises.</p></div>'
       :'<div class="wsum">'+K.l1+' + '+K.l2+' + '+K.l3+' = <b>'+K.month+' a month</b>, or <b>'+K.year+' a year</b></div>';
     D.q_wsl=wsl;
     var lk=function(n,t,amt,lines){return '<div class="wleak"><div class="wlh"><span>LEAK #'+n+'</span><b>'+t+'</b><em>'+amt+'<small>/mo</small></em></div><p>'+lines+'</p></div>'};
-    D.q_moneycard='<div class="qcard" id="qleaks"><h2>The three money leaks</h2><p class="qlede">Where '+biz+' loses money every month, worked out from your own searches and reviews. Estimates on typical numbers, not promises.</p>'+
+    D.q_moneycard='<div class="qcard" id="qleaks"><h2>The three money leaks</h2><p class="qlede">Where '+biz+' loses money every month, worked out from your own searches and reviews. New customers count at their first-year value. Estimates on typical numbers, not promises.</p>'+
       lk(1,'Searches you\'re missing',K.l1,'You\'re not in the top 3 for about <b>'+K.missed+'</b> searches a month. Top 3 gets about 10% of those, 30% call, 50% book = <b>'+K.c1+' customers a month</b>. Each is worth about <b>'+K.value+'</b> in the first year.')+
       lk(2,'No automated review system',K.l2,'You got <b>'+K.reviews_now+'</b> new reviews in 3 months. '+lead+' has <b>'+K.lead_rv+'</b>. A text after every '+job+' gets you about <b>'+K.reviews_could+' a month</b>. In the <b>'+K.shown+'</b> searches where you already show, 5% more picking you = <b>'+K.c2+' customers a month</b> at '+K.value+'.')+
       lk(3,'No repeat customer system',K.l3,'About '+K.jobs+' '+jobs+' a month and half say yes to texts = a list of about <b>'+K.list+'</b> in year one. 2 texts a month, 3% book = <b>'+K.c3+' extra '+jobs+' a month</b> at '+K.ticket+'.')+
