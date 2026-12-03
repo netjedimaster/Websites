@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { siteUrl, SLUG_RE, scoreReadyToken, unseal } = require('./_plan');
+const { shortFor } = require('./_short');
 
 function send(res, code, body) { res.statusCode = code; res.setHeader('Content-Type', 'text/plain'); res.setHeader('Cache-Control', 'no-store'); res.end(body); }
 function same(a, b) { a = String(a || ''); b = String(b || ''); return a.length === b.length && a.length > 0 && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b)); }
@@ -25,7 +26,7 @@ module.exports = async (req, res) => {
     event: who.s ? 'free_score_ready_sms' : 'free_score_ready', offer: 'score_ready', tag: 'free-score-ready', slug,
     name: who.n || first, first_name: first, email: who.e, phone: who.p || '', sms_ok: who.s ? 'yes' : 'no', contact_id: who.id || '',
     biz: get('biz') || 'your business', trade: get('trade'), town: get('town'),
-    score_url: `${siteUrl(req)}/s/${slug}`, score_expires: get('score_expires'),
+    score_url: `${siteUrl(req)}/s/${shortFor(slug) || slug}`, score_expires: get('score_expires'),
   };
   if (!process.env.GHL_WEBHOOK_URL) return send(res, 500, 'no GHL webhook');
   const g = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
