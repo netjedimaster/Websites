@@ -104,13 +104,40 @@ function buildWT(B) {
   if (!Y.prices) add('h', 'Show your price before they call:', 'Do this and people pick you before they ever call anyone else.');
   if (!Y.town_pages) add('h', 'One page for every town you serve:', 'Do this so the next town over finds you, not just your street.');
   if (!Y.hours) add('h', 'The listing fix that takes 2 minutes:', 'Do this so you show up when people search "open now".');
+  if (site && Y.mobile === false) add('c', 'Your website on a phone:', 'Do this so the people who tap your site from Google can actually book, not bounce to the next ' + (B.pro || 'pro') + '.');
+  if (Y.category_ok === false) add('c', 'The Google setting that hides you:', 'Do this and you start showing up for the searches your neighbors actually type.');
+  add('c', 'Text back every missed call in seconds:', 'Do this and the caller who hits your voicemail gets a text from you before they call the next name.');
   add('c', 'Turn past customers into this month\'s jobs:', 'Do this and the people who already paid you book again, without a single ad.');
   add('h', 'Get referrals on autopilot:', 'Do this so every happy customer sends you the next one.');
   add('h', 'The realtors and property managers who need you every week:', 'Do this and they send you move-out and turnover jobs all year.');
+  if (rt && rt < 4.8) add('h', 'Your star rating:', 'Do this and you climb into the 4.8 and up that people filter for.');
+  const firstRival = spots.map(sp => biz.filter(x => rank(x, sp.id) === 1)[0]).filter(x => x && !x.you)[0];
+  if (firstRival) add('h', 'Take #1 from ' + firstRival.n + ':', 'Do this and the calls they get today start coming to you.');
+  if (site && !Y.site_reviews) add('h', 'Put your reviews where people decide:', 'Do this and your site closes the deal your reviews already earned.');
+  add('h', 'Follow up on every price you give:', 'Do this and the people who said "let me think about it" book with you, not someone else.');
+  add('m', 'Win back customers who stopped booking:', 'Do this and the ones who drifted away come back without a single ad.');
+  add('m', 'Fill your slow weeks before they happen:', 'Do this and open spots on your calendar fill themselves with specials your customers asked for.');
+  add('m', 'Fresh photos and posts on Google every week:', 'Do this so Google sees you as the busy, active ' + (B.pro || 'pro') + ' in town.');
+  add('m', 'Answer every review within a day:', 'Do this so the next person reading sees an owner who cares.');
+  add('m', 'Your Crew Playbook:', 'Do this so every job looks like you did it yourself, even when you are not there.');
   add('m', 'Your monthly map of who is winning ' + (B.town || 'your town') + ':', 'Do this so you see every month who moved up, who moved down, and what we do next.');
 
+  const ORD = { c: 0, h: 1, m: 2 };
+  fix.sort((a, b) => ORD[a[0]] - ORD[b[0]]);
+  // What they already do well, only from what we checked.
+  const good = [];
+  if (rt >= 4.8) good.push(rt.toFixed(1) + ' stars on Google. People trust that.');
+  if (top3) good.push('Top 3 on the map in ' + top3 + ' of ' + spots.length + ' spots we checked.');
+  else if (shows) good.push('You show up in the top 10 in ' + shows + ' of ' + spots.length + ' spots we checked.');
+  if (avgTop && rv >= avgTop) good.push('More reviews than the top 3 average.');
+  if (Y.hours) good.push('Your hours are on Google, so you show up for "open now".');
+  if (Y.category_ok !== false && Y.category) good.push('Listed in the right category: ' + Y.category + '.');
+  if (site) good.push('Website linked on your Google listing.');
+  if (site && Y.mobile !== false) good.push('Your website works on a phone.');
+  if (Y.prices) good.push('Prices shown up front.');
+  if (Y.book) good.push('People can book or text you online.');
   return {
-    score, risk: 100 - score, band,
+    score, risk: 100 - score, band, good,
     pillars: [['Be Seen', seen], ['Be Trusted', trusted], ['Be Chosen', chosen]].map(([name, rows]) => ({ name, got: Math.round(pts(rows)), max: sum(rows.map(r => r.max)), rows })),
     searches: searches.slice(0, 6), total, cpc: cpc ? fmt(cpc) : '', area: W.search_area || B.town || '',
     keyword: W.keyword || '', checked: W.checked || B.score_date || '',
