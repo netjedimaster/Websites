@@ -1,7 +1,7 @@
 // Stripe calls this when someone pays. We check it's really Stripe, then hand the buyer to GHL
 // (contact, tag, plan link text and email, ping to Phyllena) through a GHL inbound webhook.
 const crypto = require('crypto');
-const { planKey, siteUrl, buyerFirst, readyToken } = require('./_plan');
+const { planKey, siteUrl, buyerName, readyToken } = require('./_plan');
 const { townWithState } = require('./_town');
 const { shortFor, shortCode } = require('./_short');
 
@@ -49,7 +49,7 @@ async function handler(req, res) {
     : offer === 'setup' && amount <= 150 ? 'The first $150 of your setup is in. The other $150 and your first $297 month are due on launch day, when your business number is live, about 3 weeks from now. Nothing goes live before then.'
     : tier === 'wt' ? 'Your setup is paid. Your $497 a month starts on launch day, when your business number is live, about 3 weeks from now.'
     : 'Your setup is paid. Your $297 a month starts on launch day, when your business number is live, about 3 weeks from now.';
-  const first = (cd.name || '').trim().split(' ')[0] || m.first || (slug && buyerFirst(slug)) || 'there';
+  const who = buyerName(cd, m, slug), first = who.first;
   // Short plan link (/p/<business>-<code>) like the plan-ready text; long link if the file has no business name.
   const sh = slug ? shortFor(slug) : '';
   const planLink = !slug ? '' : sh ? `${site}/p/${sh}-${shortCode(slug)}` : `${site}/p/${slug}?k=${key}`;
@@ -59,7 +59,7 @@ async function handler(req, res) {
     event: planReady ? 'kickstart_plan_ready' : direct ? direct + (isSetup ? '_paid' : '_started') : offer === 'setup' ? 'na_setup_paid' : offer === 'monthly' ? 'na_monthly_started' : 'booked_solid_paid',
     offer: planReady ? 'plan_ready' : isSetup ? 'setup' : isMonthly ? 'launch' : offer, offer_detail: offer, tier,
     slug, zip: m.zip || '', trade: m.trade || (file.match(/"trade":\s*"([a-z-]+)"/) || [])[1] || '',
-    name: cd.name || (slug && buyerFirst(slug)) || '', first_name: first, email: cd.email || '', phone: cd.phone || '',
+    name: who.name, first_name: first, email: cd.email || '', phone: cd.phone || '',
     amount, monthly_price: tier === 'wt' ? 497 : tier === 'na' ? 297 : '', launch_note: launchNote,
     plan_url: planLink, jobs_url: planLink ? `${planLink}${planLink.includes('?') ? '&' : '?'}view=jobs` : '', upgrade_url: slug ? `${site}/u/${slug}?k=${key}` : '',
     source: m.source || '', biz: m.biz || fileBiz || 'your business', service: m.service || '', town: townWithState(m.town, cd.address),

@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { planKey, siteUrl, SLUG_RE, readyToken } = require('./_plan');
+const { planKey, siteUrl, SLUG_RE, readyToken, buyerName } = require('./_plan');
 const { shortFor, shortCode } = require('./_short');
 
 function send(res, code, body) { res.statusCode = code; res.setHeader('Content-Type', 'text/plain'); res.setHeader('Cache-Control', 'no-store'); res.end(body); }
@@ -26,13 +26,13 @@ module.exports = async (req, res) => {
   const s = await r.json();
   const owner = s.client_reference_id || (s.metadata && s.metadata.slug);
   if (owner !== slug || s.payment_status !== 'paid') return send(res, 403, 'session does not match');
-  const cd = s.customer_details || {}, m = s.metadata || {}, site = siteUrl(req);
+  const cd = s.customer_details || {}, m = s.metadata || {}, site = siteUrl(req), who = buyerName(cd, m, slug);
   // Short plan link: /p/<business>-<code>. Falls back to the long link if the file has no business name.
   const sh = shortFor(slug);
   const shortPlan = sh ? `${site}/p/${sh}-${shortCode(slug)}` : `${site}/p/${slug}?k=${planKey(slug)}`;
   const payload = {
     event: 'kickstart_plan_ready', tag: 'kickstart-plan-ready', slug,
-    name: cd.name || m.first || '', first_name: (cd.name || m.first || 'there').trim().split(' ')[0], email: cd.email || '', phone: cd.phone || '',
+    name: who.name, first_name: who.first, email: cd.email || '', phone: cd.phone || '',
     biz: m.biz || 'your business', trade: m.trade || '', town: m.town || '',
     plan_url: shortPlan, jobs_url: `${shortPlan}${shortPlan.includes('?') ? '&' : '?'}view=jobs`, upgrade_url: `${site}/u/${slug}?k=${planKey(slug)}`, offer: 'plan_ready',
   };
