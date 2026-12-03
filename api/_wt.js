@@ -101,6 +101,10 @@ function buildWT(B) {
   const P = p => (M.W != null && p.lat != null) ? { x: +((p.lng - M.W) / (M.E - M.W) * 100).toFixed(2), y: +((merc(M.N) - merc(p.lat)) / (merc(M.N) - merc(M.S)) * 100).toFixed(2) } : null;
   const pins = biz.filter(b => b.lat != null).map(b => Object.assign({ n: b.n, you: !!b.you }, P(b)));
   const spotPins = spots.map(s => Object.assign({ name: s.name }, P(s)));
+  // Their ZIP, shaded (Bo 12/3): the real Census boundary of the ZIP they would lock.
+  const Zp = W.zip && Array.isArray(W.zip.poly) && M.W != null ? W.zip.poly.map(c => P({ lng: c[0], lat: c[1] })).filter(Boolean) : [];
+  const zip = Zp.length > 2 ? { code: String(W.zip.code), pts: Zp.map(q => q.x + ',' + q.y).join(' '),
+    cx: +Math.max(20, Math.min(80, Zp.reduce((t, q) => t + Math.max(0, Math.min(100, q.x)), 0) / Zp.length)).toFixed(2), cy: +Math.min(90, Math.max(...Zp.map(q => q.y)) + 3).toFixed(2) } : null;
   const where = spots.map(s => {
     const k = rank(me, s.id);
     const first = biz.filter(b => rank(b, s.id) === 1)[0];
@@ -197,7 +201,7 @@ function buildWT(B) {
     pillars: [['Be Seen', seen], ['Be Trusted', trusted], ['Be Chosen', chosen]].map(([name, rows]) => ({ name, got: Math.round(pts(rows)), max: sum(rows.map(r => r.max)), rows })),
     searches: searches.slice(0, 6), total, cpc: cpc ? fmt(cpc) : '', area: W.search_area || B.town || '',
     keyword: W.keyword || '', checked: W.checked || B.score_date || '',
-    spots: where, pins, spot_pins: spotPins, map: M.img ? { img: M.img, ratio: M.w && M.h ? +(M.h / M.w * 100).toFixed(2) : 75 } : null,
+    spots: where, pins, spot_pins: spotPins, zip, map: M.img ? { img: M.img, ratio: M.w && M.h ? +(M.h / M.w * 100).toFixed(2) : 75 } : null,
     rivals: rivals.slice().sort((a, b) => sum(spots.map(s => rank(a, s.id) || 99)) - sum(spots.map(s => rank(b, s.id) || 99))).slice(0, 4).map(b => ({ n: b.n, rt: b.rt, rv: b.rv, r90: r90(b), best: spots.reduce((m, s) => { const k = rank(b, s.id); return k && (!m || k < m.k) ? { k, s: s.name } : m; }, null) })),
     me: { rt, rv, r90: mine90 },
     leaks: {
