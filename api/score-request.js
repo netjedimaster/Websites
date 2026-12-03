@@ -60,6 +60,11 @@ module.exports = async (req, res) => {
   const smsOk = !!smsRaw && !/^(no|false|off|0|\[\]|null|undefined)$/i.test(smsRaw);
   if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return send(res, 200, 'skipped: no email');
   if (!biz) return send(res, 200, 'skipped: no business name');
+  // Spam gate: every score costs research credits, so skip what a real owner wouldn't send.
+  const tenDigits = phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  if (!/^[2-9]\d{9}$/.test(tenDigits)) return send(res, 200, 'skipped: no real phone');
+  if (/https?:|www\.|\.(com|net|ru|xyz)\b|[<>]/i.test(pick(b, 'biz', 'company_name', 'organization', 'business') + ' ' + pick(b, 'first', 'first_name'))) return send(res, 200, 'skipped: looks like spam');
+  if (first === 'there' && !town) return send(res, 200, 'skipped: no name or town');
 
   const [trade, service, pro] = TRADES[tradeLabel] || ['other', '', ''];
   const digits = phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
