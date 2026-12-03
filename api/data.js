@@ -57,7 +57,8 @@ module.exports = (req, res) => {
   }
   if (!/^[a-z0-9-]+$/.test(B.trade || '')) return send(res, 500, '/* bad file */');
   // A free score file ("light": true) only has the score research. Once they pay, the plan is researched into the same file.
-  if (B.light === true && page !== 'score') return (page === 'upgrade' || keyOk(slug, q.k)) ? send(res, 200, 'window.PLAN_PENDING=true;') : send(res, 403, 'window.PLAN_DENIED=true;');
+  // The upgrade offer shows right away, even while the plan is still being built.
+  if (B.light === true && page === 'plan') return keyOk(slug, q.k) ? send(res, 200, 'window.PLAN_PENDING=true;') : send(res, 403, 'window.PLAN_DENIED=true;');
 
   if (page === 'plan') {
     // A sample plan ("sample": true in its file) opens without a code so the team can demo the real thing.
@@ -70,7 +71,7 @@ module.exports = (req, res) => {
   // Score or upgrade: only the fields that page uses, followed through nested tokens.
   let tpl = '', tplName = B.trade;
   // Score pages: one sales page for every trade (trades/sales-score.js). Delete that file to fall back to the old per-trade pages.
-  if (page === 'score') { try { tpl = fs.readFileSync(path.join(ROOT, 'trades', 'sales-score.js'), 'utf8'); tplName = 'sales'; } catch (e) { tpl = ''; } }
+  if (page === 'score' || page === 'upgrade') { try { tpl = fs.readFileSync(path.join(ROOT, 'trades', 'sales-' + page + '.js'), 'utf8'); tplName = 'sales'; } catch (e) { tpl = ''; } }
   if (!tpl) try { tpl = fs.readFileSync(path.join(ROOT, 'trades', B.trade + '-' + page + '.js'), 'utf8'); } catch (e) {
     // Trades without their own score page (free scores for any trade) use the general one, worded from the file's service and pro.
     if (page !== 'score') return send(res, 500, '/* missing page */');
@@ -90,7 +91,7 @@ module.exports = (req, res) => {
   for (const k of keep) if (B[k] != null) out[k] = B[k];
   // Score page teaser: who they're up against and why those businesses are ahead. Weak spots and the moves that beat them stay in the paid plan.
   // Sales score page: the fix list, risk and money math are worked out here, so the names of the fixes never reach the browser.
-  if (tplName === 'sales') { out.sx = buildScore(B); delete out.score_items; delete out.competitors; return send(res, 200, 'window.BUYER=' + JSON.stringify(out) + ';'); }
+  if (tplName === 'sales') { out.sx = buildScore(B); if (page === 'upgrade') { out.pending = B.light === true; delete out.sx.fixes; delete out.sx.competitors; } delete out.score_items; delete out.competitors; return send(res, 200, 'window.BUYER=' + JSON.stringify(out) + ';'); }
   if (page === 'score' && Array.isArray(B.competitors)) out.competitors = B.competitors.slice(0, 3).map(c => ({ name: c.name, where: c.where, ahead: c.ahead }));
   return send(res, 200, 'window.BUYER=' + JSON.stringify(out) + ';');
 };

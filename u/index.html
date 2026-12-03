@@ -169,7 +169,7 @@ footer .conf{color:var(--rose);font-weight:700}
     if(window.PLAN_PENDING){pending();return;}
     if(!window.BUYER){fail('The link may have a typo.');return;}
     if(PAGE==='plan'){start(window.BUYER,window.TRADE);return;}
-    load(BASE+'trades/'+window.BUYER.trade+'-'+PAGE+'.js',function(){start(window.BUYER,window.TRADE)});
+    load(BASE+'trades/'+(window.BUYER.page_tpl||window.BUYER.trade)+'-'+PAGE+'.js',function(){start(window.BUYER,window.TRADE)});
   });
 
   // ---- 2. Fill {{tokens}} from the buyer file (two passes, so blocks can hold tokens)

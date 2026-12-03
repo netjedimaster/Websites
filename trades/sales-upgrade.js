@@ -1,0 +1,66 @@
+// Upgrade page right after a $97 buy, for every trade (Bo 12/3): one-time offer for the done-for-you service while the plan is built.
+// D.pending = true while the plan is still being researched (free score buyers). D.sx carries the trade words (api/_score.js).
+window.TRADE={v2:true,title:"{{first}}, one more thing",defaults:{},
+prepare:function(D){
+  var X=D.sx||{},W=X.words||{},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var pro=esc(W.pro||'pro'),job=esc(W.job||'job');
+  D.u_pro=pro;D.u_job=job;D.u_jobs=esc(W.jobs||'jobs');D.u_town=esc(D.town||'your town');D.u_first=esc(D.first||'');
+  var K=D.plan_key||'';
+  D.u_yes='/api/checkout?b='+encodeURIComponent(D.slug)+'&o=setup';
+  D.u_status=D.pending
+    ?'<div class="ustat"><b>Payment received.</b> We\'re studying your business, your town and your competition now. Your plan lands by text and email within 1 business day.</div>'
+    :'<div class="ustat"><b>Payment received. Your plan is ready.</b> <a href="/p/'+encodeURIComponent(D.slug)+(K?'?k='+K:'')+'">Open my plan</a></div>';
+  D.u_seal=D.pending?'While your plan is being built':'Your $97 counts toward setup';
+  D.u_next=X.repeat?'offered their next visit':'asked who else needs a '+pro;
+  D.u_no=D.pending?'No thanks, I\'ll wait for my plan':'No thanks, open my plan';
+  D.u_no_url=D.pending?'#top':'/p/'+encodeURIComponent(D.slug)+(K?'?k='+K:'');
+},
+body:'<style>'+
+'.ustat{background:#e7f5ee;color:#1f5a3f;border-radius:14px;padding:12px 14px;font-size:15px}.ustat a{color:#1f8a5b;font-weight:800}'+
+'.uloop{display:grid;gap:8px;margin:0;padding:0;list-style:none}.uloop li{background:#fbf4f7;border-radius:12px;padding:10px 12px;font-size:15px}'+
+'.ugot{display:grid;gap:0}.ugot .vr{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #efe3e9;padding:10px 0}.ugot .vr small{display:block;color:#756b78;font-size:13px}.ugot .vr em{font-style:normal;font-weight:800;color:#C83266;white-space:nowrap}'+
+'.uoffer{border:2px solid #C83266;border-radius:20px;padding:18px;display:grid;gap:10px;text-align:center;background:#fff}'+
+'.uoffer .eyebrow{justify-self:center}.uoffer .big{font:800 44px "Plus Jakarta Sans",sans-serif;color:#C83266;line-height:1}'+
+'.ubtn{display:block;background:#C83266;color:#fff;text-decoration:none;font:800 17px "Plus Jakarta Sans",sans-serif;padding:16px 20px;border-radius:14px;box-shadow:0 8px 20px rgba(200,50,102,.28)}'+
+'.uno{display:block;text-align:center;color:#756b78;font-size:15px;margin-top:6px}'+
+'</style>'+
+'<header id="top"><img src="/media/pm-mark.png" alt="Phyllena Management"><div class="who"><b>Phyllena Management</b><span>Order confirmed</span></div></header>'+
+'{{u_status}}'+
+'<section class="hero"><span class="seal"><b>ONE-TIME OFFER</b> {{u_seal}}</span>'+
+'<h1>{{u_first}}, you\'re in. Now here\'s what we didn\'t show you.</h1>'+
+'<p class="promise">Your plan is the surface.</p>'+
+'<p>It\'s what one person can do by hand, a little at a time, between jobs.</p></section>'+
+'<section class="card" style="display:grid;gap:14px">'+
+'<p>Our done-for-you service takes those same moves and multiplies them with our own system. Every missed call gets a text back in seconds. Every price you send gets followed up. Every one-time customer gets asked to come back. It all runs while you\'re on the job, so you spend less time on your phone, keep more of every dollar, and get to do what you do best.</p>'+
+'<p style="font:800 20px \'Plus Jakarta Sans\',sans-serif;color:var(--navy);margin:0">Don\'t believe me? Let me show you.</p>'+
+'<video src="/media/how-it-works.mp4" poster="/media/how-it-works-poster.jpg" controls playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000;display:block"></video>'+
+'<p class="tip" style="text-align:center;margin:0">Watch how it works (1 minute)</p>'+
+'<b style="font-family:var(--display);color:var(--navy);font-size:18px">One system, not a pile of tools</b>'+
+'<ul class="uloop">'+
+'<li><b>They find you</b> on your own website, a door hanger or a neighbor\'s referral.</li>'+
+'<li><b>They call and you miss it?</b> They get a text back in seconds.</li>'+
+'<li><b>They ask for a price?</b> It goes out by text and follows up on days 2, 7 and 14.</li>'+
+'<li><b>They book</b> on your site, even at 10 PM, straight onto your calendar.</li>'+
+'<li><b>The day before,</b> they get a reminder. You never show up to a locked door.</li>'+
+'<li><b>After the {{u_job}},</b> they\'re asked for a rating and {{u_next}}.</li>'+
+'<li><b>Their rating</b> brings the next neighbor, and the loop starts again.</li></ul>'+
+'<p style="margin:0"><b>You do the work. The system books the next one.</b></p></section>'+
+'<section class="card" style="display:grid;gap:12px"><h2>What we build for you</h2><div class="ugot">'+
+'<div class="vr"><span>Your own website, built for your business<small>Not off the shelf. Your web address, your colors, your photos, with instant price and online booking built in.</small></span><em>$3,000+</em></div>'+
+'<div class="vr"><span>Your business texting number<small>Missed calls get a text back. Prices get followed up. Customers get reminders.</small></span><em>included</em></div>'+
+'<div class="vr"><span>Rating requests after every {{u_job}}<small>The ratings that put you ahead of the names neighbors find first.</small></span><em>included</em></div>'+
+'<div class="vr"><span>Custom door hangers and cards<small>Designed with your name and best work, printed and shipped to you.</small></span><em>included</em></div>'+
+'<div class="vr"><span>A money report every month<small>Which calls, prices and bookings came from what we set up.</small></span><em>included</em></div>'+
+'<div class="vr"><span>Everything in your Kickstart plan<small>It stays yours. We take the busy work off your plate.</small></span><em>yours</em></div>'+
+'</div></section>'+
+'<section class="card" style="display:grid;gap:14px">'+
+'<div class="guar" style="padding:14px 16px;border-radius:14px;border:2px dashed #1f8a5b;text-align:center"><b style="font-size:18px">Our 60-day promise</b><p>If your monthly report doesn\'t show at least one booked job from what we set up in your first 60 days of texting being live, your next month is free.</p></div>'+
+'<p class="warn"><b>We only take one {{u_pro}} in each ZIP code for this service.</b> Once your ZIP is taken, the next {{u_pro}} goes on the waiting list.</p>'+
+'<div class="uoffer"><span class="eyebrow">One-time offer</span>'+
+'<div>Setup <s style="color:var(--muted)">$397</s></div><div class="big">$150 today</div>'+
+'<div>Your $97 already comes off. The other $150 is due on launch day, with your first $297 month, once your texting number is live. About 3 weeks from now. Not before.</div>'+
+'<div style="color:var(--muted);font-size:14px">Month to month. Cancel anytime. Your $97 only counts toward setup for 14 days. After that, setup is the full $397.</div>'+
+'<a class="ubtn" href="{{u_yes}}">Yes, do it for me. Pay $150 today</a></div>'+
+'<a class="uno" href="{{u_no_url}}">{{u_no}}</a>'+
+'<p class="tip" style="text-align:center;margin:0">Either way, your Kickstart plan is yours to keep.</p></section>',
+init:function(){}};
