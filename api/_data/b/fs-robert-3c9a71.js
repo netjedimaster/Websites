@@ -221,7 +221,17 @@ window.BUYER={
    "prices": false,
    "book": false,
    "site_reviews": false,
-   "town_pages": false
+   "town_pages": false,
+   "replies": 0.7,
+   "last_review": "2026-01",
+   "listings": {
+    "facebook": true,
+    "yelp": false,
+    "angi": false,
+    "nextdoor": false
+   },
+   "phone_mismatch": true,
+   "dead_site": true
   }
  }
 };

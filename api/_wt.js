@@ -29,28 +29,41 @@ function buildWT(B) {
   const spotPts = sum(spots.map(s => { const k = rank(me, s.id); return k >= 1 && k <= 3 ? 5 : k ? 2 : 0; }));
   const top3 = spots.filter(s => { const k = rank(me, s.id); return k >= 1 && k <= 3; }).length;
   const shows = spots.filter(s => rank(me, s.id) > 0).length;
+  const site = !!Y.site;
+  const LST = { facebook: 'Facebook', yelp: 'Yelp', angi: 'Angi', nextdoor: 'the neighbor app' };
+  const L = Y.listings || {}, lOn = Object.keys(LST).filter(k => L[k]), lOff = Object.keys(LST).filter(k => L[k] === false);
+  const linkR = rivals.filter(b => +b.links > 0).sort((a, b) => b.links - a.links)[0];
+  const links = +Y.links || 0;
+  const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' or ' + a[a.length - 1];
   const seen = [
-    row('Top 3 on the map when ' + (B.town || 'your town') + ' searches', spotPts * 20 / Math.max(20, spots.length * 5), 20, top3 ? 'Top 3 in ' + top3 + ' of ' + spots.length + ' spots we checked.' : shows ? 'You show up in ' + shows + ' of ' + spots.length + ' spots, but never in the top 3, where the calls go.' : 'Not in the top 10 anywhere we checked.'),
-    row('Website linked on your Google listing', Y.site ? 8 : 0, 8, Y.site ? 'Linked.' : 'No website on your listing, so Google has less reason to show you.'),
-    row('The right category', Y.category_ok === false ? 0 : 6, 6, Y.category_ok === false ? 'Your main category doesn\'t match what people search.' : 'Listed as ' + (Y.category || 'the right category') + '.'),
-    row('Hours listed', Y.hours ? 6 : 0, 6, Y.hours ? 'Listed.' : 'No hours, so you drop out of "open now" searches.'),
+    row('Top 3 on the map when ' + (B.town || 'your town') + ' searches', spotPts * 18 / Math.max(20, spots.length * 5), 18, top3 ? 'Top 3 in ' + top3 + ' of ' + spots.length + ' spots we checked.' : shows ? 'You show up in ' + shows + ' of ' + spots.length + ' spots, but never in the top 3, where the calls go.' : 'Not in the top 10 anywhere we checked.'),
+    row('Website linked on your Google listing', Y.site ? 6 : 0, 6, Y.site ? 'Linked.' : 'No website on your listing, so Google has less reason to show you.'),
+    row('The right category', Y.category_ok === false ? 0 : 4, 4, Y.category_ok === false ? 'Your main category doesn\'t match what people search.' : 'Listed as ' + (Y.category || 'the right category') + '.'),
+    row('Hours listed', Y.hours ? 4 : 0, 4, Y.hours ? 'Listed.' : 'No hours, so you drop out of "open now" searches.'),
+    row('Other sites that point to yours', !site ? 0 : linkR ? Math.min(1, links / linkR.links) * 4 : (links ? 4 : 0), 4, !site ? 'No website, so nothing can point to you.' : num(links) + ' sites point to yours.' + (linkR ? ' ' + linkR.n + ' has ' + num(linkR.links) + '. Google counts each one as a vote.' : '')),
+    row('Listed where neighbors check', lOn.length, 4, (lOn.length ? 'Found on ' + lOn.map(k => LST[k]).join(', ') + '.' : 'Not found on the sites neighbors check.') + (lOff.length && lOn.length ? ' Not on ' + andList(lOff.map(k => LST[k])) + '.' : '')),
   ];
   const topR = rivals.slice().sort((a, b) => (+b.rv || 0) - (+a.rv || 0)).slice(0, 3);
   const avgTop = topR.length ? sum(topR.map(b => b.rv)) / topR.length : 0;
   const bestRecent = rivals.reduce((m, b) => Math.max(m, r90(b)), 0);
   const rt = +me.rt || 0, rv = +me.rv || 0, mine90 = r90(me);
+  const reply = Math.max(0, Math.min(1, +Y.replies || 0));
+  const replyR = rivals.filter(b => b.reply != null && +b.reply > reply).sort((a, b) => b.reply - a.reply)[0];
+  const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const lastRev = /^\d{4}-\d{2}$/.test(Y.last_review || '') ? MON[+Y.last_review.slice(5) - 1] + (Y.last_review.slice(0, 4) !== String(new Date().getFullYear()) ? ' ' + Y.last_review.slice(0, 4) : '') : '';
   const trusted = [
-    row('Reviews compared to the top 3', avgTop ? Math.min(1, rv / avgTop) * 12 : 12, 12, num(rv) + ' reviews. The top 3 average ' + num(avgTop) + '.'),
-    row('Star rating', rt >= 4.8 ? 10 : rt >= 4.5 ? 7 : rt >= 4 ? 4 : 0, 10, rt ? rt.toFixed(1) + ' stars.' : 'No rating yet.'),
-    row('New reviews in the last 3 months', bestRecent ? Math.min(1, mine90 / bestRecent) * 13 : (mine90 ? 13 : 0), 13, mine90 + ' new in 3 months. ' + (bestRecent ? 'The busiest competitor got ' + bestRecent + '.' : '')),
+    row('Reviews compared to the top 3', avgTop ? Math.min(1, rv / avgTop) * 10 : 10, 10, num(rv) + ' reviews. The top 3 average ' + num(avgTop) + '.'),
+    row('Star rating', rt >= 4.8 ? 9 : rt >= 4.5 ? 6 : rt >= 4 ? 3 : 0, 9, rt ? rt.toFixed(1) + ' stars.' : 'No rating yet.'),
+    row('New reviews in the last 3 months', bestRecent ? Math.min(1, mine90 / bestRecent) * 11 : (mine90 ? 11 : 0), 11, mine90 + ' new in 3 months. ' + (lastRev && !mine90 ? 'Your last one was in ' + lastRev + '. ' : '') + (bestRecent ? 'The busiest competitor got ' + bestRecent + '.' : '')),
+    row('Answering your reviews', rv ? reply * 5 : 0, 5, rv ? 'You answered ' + Math.round(reply * 100) + '% of your reviews.' + (replyR ? ' ' + replyR.n + ' answers ' + Math.round(replyR.reply * 100) + '% of theirs.' : '') : 'No reviews to answer yet.'),
   ];
-  const site = !!Y.site;
   const chosen = [
-    row('Website that works on a phone', site && Y.mobile !== false ? 8 : 0, 8, site ? (Y.mobile === false ? 'Hard to use on a phone.' : 'Works on a phone.') : 'No website, so people who find you can\'t check you out.'),
+    row('Tap to call from your website', !site ? 0 : Y.tap ? 6 : Y.tel_any ? 3 : 0, 6, !site ? 'No website, so people who find you can\'t check you out.' : Y.tap ? 'One tap at the top of the page.' : Y.tel_any ? 'They have to scroll to find it.' : 'Your number is there, but they can\'t tap it.'),
     row('Prices or an instant quote', Y.prices ? 5 : 0, 5, Y.prices ? 'Shown.' : 'No prices, so people call the one that shows them.'),
-    row('Book or text online', Y.book ? 6 : 0, 6, Y.book ? 'Yes.' : 'No way to book or text, day or night.'),
-    row('Reviews shown on your site', Y.site_reviews ? 3 : 0, 3, Y.site_reviews ? 'Shown.' : 'Your best proof is hidden.'),
+    row('Book or text online', Y.book ? 6 : Y.text ? 3 : 0, 6, Y.book ? 'Yes.' : Y.text ? 'They can message you, but they can\'t book.' : 'No way to book or text, day or night.'),
+    row('Reviews shown on your site', Y.site_reviews ? (Y.stars_top ? 3 : 2) : 0, 3, Y.site_reviews ? (Y.stars_top ? 'Shown up top.' : 'Shown, but buried near the bottom.') : 'Your best proof is hidden.'),
     row('A page for each town you serve', Y.town_pages ? 3 : 0, 3, Y.town_pages ? 'Yes.' : 'No town pages, so nearby towns never see you.'),
+    row('Insured, with real photos', (Y.insured ? 1 : 0) + (site && !Y.stock ? 1 : 0), 2, !site ? 'No website to show it.' : (Y.insured ? 'Says you\'re insured. ' : 'Never says you\'re insured. ') + (Y.stock ? 'Uses stock photos.' : 'Real photos.')),
   ];
   const pts = a => sum(a.map(x => x.got));
   const score = Math.round(pts(seen) + pts(trusted) + pts(chosen));
@@ -118,10 +131,45 @@ function buildWT(B) {
   add('m', 'Win back customers who stopped booking:', 'Do this and the ones who drifted away come back without a single ad.');
   add('m', 'Fill your slow weeks before they happen:', 'Do this and open spots on your calendar fill themselves with specials your customers asked for.');
   add('m', 'Fresh photos and posts on Google every week:', 'Do this so Google sees you as the busy, active ' + (B.pro || 'pro') + ' in town.');
-  add('m', 'Answer every review within a day:', 'Do this so the next person reading sees an owner who cares.');
+  if (!(rv && reply < 0.5)) add('m', 'Answer every review within a day:', 'Do this so the next person reading sees an owner who cares.');
   add('m', 'Your Crew Playbook:', 'Do this so every job looks like you did it yourself, even when you are not there.');
   add('m', 'Your monthly map of who is winning ' + (B.town || 'your town') + ':', 'Do this so you see every month who moved up, who moved down, and what we do next.');
 
+  // ---- Deeper checks (Bo 12/3): links, Google rankings, review replies, listings, the website itself.
+  if (site && linkR && links < linkR.links / 2) add('h', 'Get ' + (B.town || 'local') + ' sites pointing to yours:', 'Do this and Google sees you as the real local ' + (B.pro || 'pro') + '. Right now ' + num(links) + ' sites point to you and ' + num(linkR.links) + ' point to ' + linkR.n + '.');
+  const kwR = rivals.filter(b => +b.kw_top10 > 0).sort((a, b) => b.kw_top10 - a.kw_top10)[0];
+  if (site && Y.kw_top10 != null && kwR && +Y.kw_top10 < kwR.kw_top10) add('h', 'Get your website on page 1 of Google:', 'Your site is on page 1 for ' + num(+Y.kw_top10) + ' searches. ' + kwR.n + (/s$/i.test(kwR.n) ? '\'' : '\'s') + ' is on page 1 for ' + num(kwR.kw_top10) + '. Do this and the people who skip the map find you too.');
+  if (rv && reply < 0.5) add('h', 'Answer every review within a day:', 'You answered ' + Math.round(reply * rv) + ' of your ' + num(rv) + ' reviews.' + (replyR ? ' ' + replyR.n + ' answers ' + Math.round(replyR.reply * 100) + '% of theirs.' : '') + ' Do this so the next person reading sees an owner who cares.');
+  if (lOff.length >= 2) add('h', 'Get listed where neighbors check before they hire:', 'Do this and the people who look you up on ' + andList(lOff.map(k => LST[k])) + ' find you, not just your competition.');
+  if (Y.phone_mismatch) add('c', 'One phone number everywhere:', 'Other sites list a different number than Google does. Do this so Google trusts you and nobody calls a dead line.');
+  if (Y.dead_site) add('c', 'Fix the dead link people still find:', 'Sites that list you still send people to a website that no longer loads. Do this so nobody gives up on you before they call.');
+  // The 17-point phone check, worst first. Lines only claim what we saw on their site.
+  const work = trade === 'cleaning' ? 'clean' : 'work';
+  const tapR = rivals.filter(b => b.tap).sort((a, b) => sum(spots.map(s => rank(a, s.id) || 99)) - sum(spots.map(s => rank(b, s.id) || 99)))[0];
+  const yr = new Date().getFullYear(), T = B.town || 'your town';
+  const C = site ? [
+    ['c', !!Y.tap, 'Tap to call at the top of the page.', 'Someone on their phone wants you right now. They can\'t tap to call you, so they tap ' + (tapR ? tapR.n : 'the next name on Google') + '.'],
+    ['c', !!Y.text, 'People can message you from the page.', 'Most people won\'t call a stranger. They\'ll text one. Your site doesn\'t let them.'],
+    ['c', !!Y.prices, 'Prices on the page.', 'No price means they call three companies. The one with a price on the page wins before you pick up.'],
+    ['c', !!Y.book, 'Online booking, day or night.', 'At 10 PM they\'re ready to book. Your site makes them wait for a call back.'],
+    ['c', Y.phone_match !== false, 'Same number as your Google listing.', 'Your website and your Google listing show two different numbers. Google notices. So do customers.'],
+    ['c', Y.town_title !== false, T + ' is in the headline Google shows for your site.', 'The headline Google shows for your site never says ' + T + '. So Google sends ' + T + ' to someone else.'],
+    ['c', Y.https !== false, 'Secure, no warning in the browser.', 'Chrome puts "Not secure" next to your name. Nobody lets "Not secure" into their house.'],
+    ['h', !!(Y.site_reviews && Y.stars_top), 'Your reviews show near the top.', Y.site_reviews ? 'You earned ' + num(rv) + (rt >= 4.8 ? ' five-star' : '') + ' reviews. Your site buries them where nobody scrolls.' : 'You earned ' + num(rv) + ' reviews. Your website hides every one of them.'],
+    ['h', !!Y.town_pages, 'A page for each town you serve.', 'You ' + work + ' all over the ' + (B.metro || T) + ' area. Your website lives in one town.'],
+    ['h', !!Y.schema, 'Google\'s hidden business card is filled in.', 'Google reads a hidden card on every site to learn who you are. Yours is blank.'],
+    ['h', !!Y.insured, 'Says you\'re insured.', 'They\'re letting a stranger into their home. Your site never says you\'re insured.'],
+    ['h', !Y.stock, 'Real photos, not stock.', 'Those are stock photos, not your crew, and people can tell. Real faces book jobs.'],
+    ['h', Y.cta_top !== false, 'A clear button on the first screen.', 'They have to scroll to figure out how to hire you. Most won\'t.'],
+    ['m', !(+Y.copyright && +Y.copyright < yr), 'Looks up to date.', 'Your site says \u00a9 ' + Y.copyright + '. To a customer, that reads "out of business."'],
+    ['m', !!Y.hours_site, 'Your hours are on the page.', '"Are they open Saturday?" Your site doesn\'t say.'],
+    ['m', !!Y.faq, 'Answers the questions people ask.', 'Every question your site doesn\'t answer is a call you have to take, or a job you lose.'],
+    ['m', !!Y.meta && !(+Y.meta_len > 170), 'A clean blurb under your name on Google.', Y.meta ? 'The blurb under your name on Google gets cut off mid-sentence.' : 'Google writes the blurb under your name, and it picked the worst sentence on your site.'],
+  ] : [];
+  const siteCheck = C.length ? { url: String(Y.site).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), missed: C.filter(x => !x[1]).length, total: C.length,
+    rows: C.filter(x => !x[1]).sort((a, b) => ({ c: 0, h: 1, m: 2 })[a[0]] - ({ c: 0, h: 1, m: 2 })[b[0]]).map(x => ({ p: x[0], ok: false, t: x[3] })).concat(C.filter(x => x[1]).map(x => ({ p: x[0], ok: true, t: x[2] }))),
+    links, link_rival: linkR ? { n: linkR.n, links: linkR.links } : null, kw_top10: Y.kw_top10 != null ? +Y.kw_top10 : null, kw_rival: kwR ? { n: kwR.n, kw: kwR.kw_top10 } : null } : null;
+  if (site && siteCheck.missed >= 3) add('c', 'A website built to book ' + (trade === 'cleaning' ? 'cleans' : 'jobs') + ', not just look good:', 'Your site missed ' + siteCheck.missed + ' of the ' + siteCheck.total + ' things a customer checks on a phone. Do this and the people who find you book you.');
   const ORD = { c: 0, h: 1, m: 2 };
   fix.sort((a, b) => ORD[a[0]] - ORD[b[0]]);
   // What they already do well, only from what we checked.
@@ -135,7 +183,15 @@ function buildWT(B) {
   if (site) good.push('Website linked on your Google listing.');
   if (site && Y.mobile !== false) good.push('Your website works on a phone.');
   if (Y.prices) good.push('Prices shown up front.');
-  if (Y.book) good.push('People can book or text you online.');
+  if (Y.book) good.push('People can book online.');
+  else if (Y.text) good.push('People can message you from your website.');
+  if (rv && reply >= 0.8) good.push('You answer ' + Math.round(reply * 100) + '% of your reviews. Owners who answer get picked.');
+  if (lOn.length >= 3) good.push('Listed on ' + lOn.map(k => LST[k]).join(', ') + '.');
+  else if (L.facebook) good.push('You have a Facebook page people can check.');
+  if (site && Y.tap) good.push('One tap to call you from your website.');
+  if (site && Y.https !== false) good.push('Your website is secure, no browser warning.');
+  if (site && Y.town_title === false && Y.h1_town) good.push('Your page says ' + T + ' right at the top.');
+  if (site && Y.cta_top !== false) good.push('A clear button on the first screen of your site.');
   return {
     score, risk: 100 - score, band, good,
     pillars: [['Be Seen', seen], ['Be Trusted', trusted], ['Be Chosen', chosen]].map(([name, rows]) => ({ name, got: Math.round(pts(rows)), max: sum(rows.map(r => r.max)), rows })),
@@ -151,7 +207,7 @@ function buildWT(B) {
       reviews_now: mine90, reviews_could: perMonthReviews, months_to_pass: monthsToPass, lead: lead ? lead.n : '', lead_rv: lead ? lead.rv : 0,
       break_even: breakEven, extra: (c2 + c3).toFixed(0),
     },
-    fixes: fix,
+    fixes: fix, site_check: siteCheck, free_part: site ? 'checked your site like a customer would' : 'checked your Google listing like a customer would',
   };
 }
 
