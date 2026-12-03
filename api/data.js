@@ -6,7 +6,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { planKey, SLUG_RE } = require('./_plan');
 const { resolve } = require('./_short');
-const { build: buildScore } = require('./_score');
+const { build: buildScore, upgrade: buildUpgrade } = require('./_score');
 
 const DATA = path.join(__dirname, '_data');
 const ROOT = path.join(__dirname, '..');
@@ -96,7 +96,7 @@ module.exports = (req, res) => {
   for (const k of keep) if (B[k] != null) out[k] = B[k];
   // Score page teaser: who they're up against and why those businesses are ahead. Weak spots and the moves that beat them stay in the paid plan.
   // Sales score page: the fix list, risk and money math are worked out here, so the names of the fixes never reach the browser.
-  if (tplName === 'sales') { out.sx = buildScore(B); if (page === 'upgrade') { out.pending = B.light === true; delete out.sx.fixes; delete out.sx.competitors; } delete out.score_items; delete out.competitors; return send(res, 200, 'window.BUYER=' + JSON.stringify(out) + ';'); }
+  if (tplName === 'sales') { out.sx = buildScore(B); if (page === 'upgrade') { out.pending = B.light === true; out.up = buildUpgrade(B); delete out.sx.fixes; delete out.sx.competitors; delete out.sx.wt; } delete out.score_items; delete out.competitors; return send(res, 200, 'window.BUYER=' + JSON.stringify(out) + ';'); }
   if (page === 'score' && tplName !== 'sales' && Array.isArray(B.competitors)) out.competitors = B.competitors.slice(0, 3).map(c => ({ name: c.name, where: c.where, ahead: c.ahead }));
   return send(res, 200, 'window.BUYER=' + JSON.stringify(out) + ';');
 };

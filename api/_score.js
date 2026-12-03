@@ -27,7 +27,9 @@ const FULL = {
 // Share of each job that goes to supplies, gas or materials, when the research didn't set one.
 const COST = { decks: 0.35, flooring: 0.35, painting: 0.25 };
 
-const { buildWT } = require('./_wt');
+const { buildWT, naLeaks, VISIT_WORDS } = require('./_wt');
+// Going price for a regular job when we know nothing yet (buyers straight from /kickstart). Same as the sample plans.
+const TICKET = { cleaning: 220, decks: 1050, flooring: 950, handyman: 190, junk: 350, lawn: 55, moving: 575, other: 280, painting: 450, pest: 125, pool: 45, 'pressure-washing': 325 };
 
 function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
 
@@ -148,4 +150,25 @@ function build(B) {
   return out;
 }
 
-module.exports = { build };
+// Upgrade page after a $97 buy (Bo 12/3): the Neighborhood Authority money from the same formula as the NA score page,
+// at the schedule their plan is built to get them to. Score buyers also get their rivals' names and what we found missing.
+const UP_ITEMS = /website|price|book|text|number|follow|repeat|one-time|turning|rating|review/i;
+function upgrade(B) {
+  const trade = B.trade || 'other';
+  const W = B.wt || {};
+  const ticket = +W.ticket || +B.price_mid || TICKET[trade] || TICKET.other;
+  const L = naLeaks(trade, ticket, W.jobs_month, W.visits);
+  const names = (Array.isArray(W.biz) && W.biz.length ? W.biz.filter(b => b && b.n && !b.you).sort((a, b) => (+b.rv || 0) - (+a.rv || 0)).map(b => b.n) : (Array.isArray(B.competitors) ? B.competitors.map(c => c && c.name) : []))
+    .filter(Boolean).slice(0, 3);
+  const items = Array.isArray(B.score_items) ? B.score_items : [];
+  const missing = items.filter(x => UP_ITEMS.test(x[0]) && (+x[2] || 0) < (+x[3] || 1) * 0.8).map(x => String(x[0])).slice(0, 5);
+  const zip = String(B.zip || (W.you && W.you.zip) || (W.zip && W.zip.code) || '').replace(/[^0-9]/g, '').slice(0, 5);
+  return {
+    month: fmt(L.month), l1: fmt(L.l1), l2: fmt(L.l2), l3: fmt(L.l3), ticket: fmt(ticket), value: fmt(L.value),
+    jobs: L.nJobs, asks: L.asks, missed: Math.round(L.asks * 0.25), c1: L.n1.toFixed(1), quiet: Math.round(L.asks * 0.5), c2: L.n2.toFixed(1),
+    list: L.nList, c3: L.n3.toFixed(1), break_even: L.break_even, visit_words: VISIT_WORDS[trade] || '',
+    rivals: names, missing, zip, researched: !!(names.length || missing.length),
+  };
+}
+
+module.exports = { build, upgrade };
