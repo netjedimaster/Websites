@@ -167,7 +167,7 @@ function upgrade(B) {
     month: fmt(L.month), l1: fmt(L.l1), l2: fmt(L.l2), l3: fmt(L.l3), ticket: fmt(ticket), value: fmt(L.value),
     jobs: L.nJobs, asks: L.asks, missed: Math.round(L.asks * 0.25), c1: L.n1.toFixed(1), quiet: Math.round(L.asks * 0.5), c2: L.n2.toFixed(1),
     list: L.nList, c3: L.n3.toFixed(1), break_even: L.break_even, visit_words: VISIT_WORDS[trade] || '',
-    rivals: names, missing, zip, researched: !!(names.length || missing.length),
+    rivals: names, missing, zip, researched: !!(names.length || missing.length), scored: items.length > 0 || !!B.wt,
   };
 }
 
