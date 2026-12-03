@@ -33,8 +33,11 @@ prepare:function(D){
   // Slider: how many customers (or jobs a month) they could have. Past one person's full schedule, it's time to hire.
   var kept=+String(F.kept||'').replace(/[^\d]/g,'')||0,cap=+F.count||0,per=cap?(+F.jobs||cap)/cap:1;
   var unit=String(F.count_label||(W.jobs||'jobs')+' a month');
-  D.q_slider=kept&&cap?'<div class="qsl" data-kept="'+kept+'" data-cap="'+cap+'" data-per="'+per+'" data-unit="'+esc(unit)+'"><label for="qslr">Slide it. How many '+esc(unit.replace(/ a month$/,''))+' could you have?</label>'+
-    '<input type="range" id="qslr" min="1" max="'+(cap*3)+'" step="1" value="'+cap+'"><div class="qslout"><div><b class="qsn">'+cap+'</b><span>'+esc(unit)+'</span></div><div><b class="qsm">'+F.month+'</b><span>a month</span></div><div><b class="qsy">'+F.year+'</b><span>a year</span></div></div>'+
+  D.q_slider=kept&&cap?'<div class="qsl" data-kept="'+kept+'" data-cap="'+cap+'" data-per="'+per+'">'+
+    '<div class="qdtop"><span class="qdeye">Your income dashboard</span><div class="qsm">'+F.month+'</div><div class="qdper">a month</div><div class="qdyr"><b class="qsy">'+F.year+'</b> a year</div></div>'+
+    '<div class="qdtiles"'+(per===1?' style="grid-template-columns:repeat(2,minmax(0,1fr))"':'')+'><div><b class="qsn">'+cap+'</b><span>'+esc(unit)+'</span></div>'+(per===1?'':'<div><b class="qsj">'+(+F.jobs||cap)+'</b><span>'+esc(W.jobs||'jobs')+' a month</span></div>')+'<div><b class="qsc">Just you</b><span>your crew</span></div></div>'+
+    '<label for="qslr">Slide it. How many '+esc(unit.replace(/ a month$/,''))+' could you have?</label>'+
+    '<input type="range" id="qslr" min="1" max="'+(cap*3)+'" step="1" value="'+cap+'">'+
     '<div class="qhire" hidden></div><p class="qslnote">One person can handle about '+cap+' '+esc(unit)+'. Past that, you keep about half of each extra '+esc(W.job||'job')+' after paying your help.</p></div>':'';
   D.q_moneylede='A standard '+town+' '+esc(W.job||'job')+' pays '+F.low+' to '+F.high+'. Here\'s the math at '+F.mid+', the middle of that range. How to fill that schedule is in your plan.';
   var dc=function(n){var k=fx.filter(function(f){return f[3].indexOf('Day '+n)>-1}),c=k.filter(function(f){return f[0]==='c'}).length;return k.length?'Fixes '+k.length+(k.length===1?' item':' items')+(c?', '+c+' critical':''):'Builds on the days before'};
@@ -84,9 +87,12 @@ body:'<style>'+
 '.qtally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}'+
 '.qtally div{background:var(--qsoft);border-radius:14px;padding:10px;font-size:13px;color:var(--muted);line-height:1.3}.qtally b{font:800 24px "Plus Jakarta Sans",sans-serif;display:block}'+
 '.qmoney{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}'+
-'.qsl{margin-top:18px;background:#fff;border:2px solid var(--rose);border-radius:18px;padding:16px;display:grid;gap:12px}.qsl label{font:800 17px "Plus Jakarta Sans",sans-serif;color:var(--ink)}'+
-'.qsl input{width:100%;accent-color:#C83266;height:32px}.qslout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.qslout b{display:block;font:800 clamp(20px,5.4vw,28px) "Plus Jakarta Sans",sans-serif;color:var(--rose)}.qslout span{font-size:13px;color:var(--muted)}'+
-'.qhire{background:var(--grad);color:#fff;border-radius:14px;padding:12px 14px;font-weight:800;text-align:center;animation:qpop .35s ease-out}.qhire small{display:block;font-weight:600;opacity:.9;margin-top:2px}.qslnote{margin:0;font-size:13px;color:var(--muted)}'+
+'.qsl{margin-top:18px;background:var(--grad);color:#fff;border-radius:22px;padding:22px 18px;display:grid;gap:16px;box-shadow:0 18px 40px rgba(40,50,110,.25)}'+
+'.qdtop{text-align:center}.qdeye{font:800 12px "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.85}'+
+'.qsl .qsm{font:800 clamp(52px,15vw,84px) "Plus Jakarta Sans",sans-serif;line-height:1;margin-top:6px;color:#fff;font-variant-numeric:tabular-nums}.qdper{font-size:16px;opacity:.9}.qdyr{margin-top:6px;font-size:16px}.qdyr b{font:800 22px "Plus Jakarta Sans",sans-serif}'+
+'.qdtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.qdtiles div{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 6px}.qdtiles b{display:block;font:800 clamp(18px,5vw,24px) "Plus Jakarta Sans",sans-serif}.qdtiles span{font-size:12px;opacity:.85}'+
+'.qsl label{font:800 17px "Plus Jakarta Sans",sans-serif;color:#fff;text-align:center}.qsl input{width:100%;accent-color:#fff;height:34px}'+
+'.qhire{background:#fff;color:#C83266;border-radius:14px;padding:12px 14px;font-weight:800;text-align:center;animation:qpop .35s ease-out}.qhire small{display:block;font-weight:600;opacity:.9;margin-top:2px}.qslnote{margin:0;font-size:13px;color:#fff;opacity:.8;text-align:center}'+
 '@keyframes qpop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}'+
 '.qlk{background:var(--qsoft);border-radius:16px;padding:16px}.qlk.t{background:var(--roseb)}.qlk .qbig{font-size:28px;color:var(--rose)}.qlk p{margin:6px 0 0;font-size:15px;color:var(--muted)}'+
 '.qcta{background:var(--grad);color:#fff;text-align:center;border-radius:26px;box-shadow:0 18px 40px rgba(40,50,110,.25);padding:clamp(28px,5vw,52px) clamp(20px,4vw,40px)}'+
@@ -145,7 +151,8 @@ init:function(A){
     m=function(n){return '$'+Math.round(n).toLocaleString('en-US')},
     HIRE=['','Time to hire your first helper.','Time to hire your second helper. You\'re running a crew now.'],
     calc=function(){var n=+r.value,solo=Math.min(n,cap),extra=Math.max(0,n-cap),mo=(solo*per*k)+(extra*per*k*0.5);
-      sl.querySelector('.qsn').textContent=n;sl.querySelector('.qsm').textContent=m(mo);sl.querySelector('.qsy').textContent=m(mo*12);
+      sl.querySelector('.qsn').textContent=n;var qj=sl.querySelector('.qsj');if(qj)qj.textContent=Math.round(n*per);sl.querySelector('.qsm').textContent=m(mo);sl.querySelector('.qsy').textContent=m(mo*12);
+      sl.querySelector('.qsc').textContent=n>cap*2?'You + 2':n>cap?'You + 1':'Just you';
       var lvl=n>cap*2?2:n>cap?1:0;
       if(lvl!==last){last=lvl;h.hidden=!lvl;if(lvl){h.innerHTML=HIRE[lvl]+'<small>Your plan shows you how to keep the calendar this full.</small>';h.style.animation='none';void h.offsetWidth;h.style.animation='';}}
     };
