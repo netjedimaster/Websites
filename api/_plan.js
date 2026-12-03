@@ -21,6 +21,16 @@ function buyerFirst(slug) {
     return m ? m[1] : '';
   } catch (e) { return ''; }
 }
+// The buyer's name for texts, emails and the plan: the first name they typed on our form wins over the name on the card
+// (a spouse's or business card would otherwise greet them by the wrong name). The card name is only used when we have nothing else.
+function buyerName(cd, m, slug) {
+  const card = ((cd && cd.name) || '').trim(), cardFirst = card.split(/\s+/)[0] || '';
+  const form = ((m && m.first) || (slug && buyerFirst(slug)) || '').trim().split(/\s+/)[0] || '';
+  const cap = w => w ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+  const first = cap(form) || cardFirst || 'there';
+  const name = !form ? card : (cardFirst.toLowerCase() === form.toLowerCase() ? card : cap(form));
+  return { first, name };
+}
 // One-time code the plan builder uses to say "this plan is live, text the buyer". Same secret, different label, so it can't open the plan.
 function readyToken(slug) {
   const secret = process.env.PLAN_SECRET;
@@ -52,4 +62,4 @@ function unseal(str) {
     return JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString('utf8'));
   } catch (e) { return null; }
 }
-module.exports = { planKey, siteUrl, SLUG_RE, buyerFirst, readyToken, scoreReadyToken, seal, unseal };
+module.exports = { planKey, siteUrl, SLUG_RE, buyerFirst, buyerName, readyToken, scoreReadyToken, seal, unseal };
