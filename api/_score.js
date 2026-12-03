@@ -142,7 +142,7 @@ function build(B) {
     const T = buildWT(B);
     out.wt = T; out.score = T.score; out.risk = T.risk;
     out.risk_level = T.score < 40 ? 'CRITICAL' : T.score < 60 ? 'HIGH' : 'RISING';
-    out.fixes = T.fixes; out.good = [];
+    out.fixes = T.fixes; out.good = T.good || [];
     out.competitors = T.rivals.map(r => ({ name: r.n, where: r.best ? '#' + r.best.k + ' in ' + r.best.s : '', why: (r.rt ? r.rt + ' stars, ' : '') + r.rv + ' reviews' + (r.r90 ? ', ' + r.r90 + ' new in the last 3 months' : '') + '.', fact: r.rv + ' reviews' })).slice(0, 3);
   }
   return out;
