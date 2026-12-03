@@ -19,7 +19,7 @@ window.TRADE={v2:true,title:"{{first}}, one more thing",defaults:{},
 prepare:function(D){
   var X=D.sx||{},W=X.words||{},U=D.up||{},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var pro=esc(W.pro||'pro'),job=esc(W.job||'job'),jobs=esc(W.jobs||'jobs');
-  D.u_pro=pro;D.u_job=job;D.u_busy=esc(W.busy||'on a job');D.u_jobs=jobs;D.u_town=esc(D.town||'your town');D.u_first=esc(D.first||'');
+  D.u_next=X.repeat?'offered their next visit':'asked who else needs a '+pro;D.u_pro=pro;D.u_job=job;D.u_busy=esc(W.busy||'on a job');D.u_jobs=jobs;D.u_town=esc(D.town||'your town');D.u_first=esc(D.first||'');
   var K=D.plan_key||'';
   D.u_yes='/api/checkout?b='+encodeURIComponent(D.slug)+'&o=setup';
   D.u_status=D.pending
@@ -125,28 +125,50 @@ body:'<style>'+
 '.qdtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.qdtiles div{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 6px}.qdtiles b{display:block;font:800 clamp(18px,5vw,24px) "Plus Jakarta Sans",sans-serif}.qdtiles span{font-size:12px;opacity:.85}'+
 '.qsl label{font:800 17px "Plus Jakarta Sans",sans-serif;color:#fff;text-align:center}.qsl input{width:100%;accent-color:#fff;height:34px}'+
 '.qhire{background:#fff;color:#C83266;border-radius:14px;padding:12px 14px;font-weight:800;text-align:center;animation:qpop .35s ease-out}.qhire small{display:block;font-weight:600;opacity:.9;margin-top:2px}.qslnote{margin:0;font-size:13px;color:#fff;opacity:.8;text-align:center}'+
+'.uhint{margin:0;text-align:center;font-size:14px;opacity:.85}'+
+'.uloop{display:grid;gap:8px;margin:0;padding:0;list-style:none}.uloop li{background:#fbf4f7;border-radius:12px;padding:10px 12px;font-size:15px}'+
 '.uhero2{--rose:#C83266;background:var(--grad,linear-gradient(135deg,#173663 0%,#2f4a86 40%,#8a3a7a 72%,#c83266 100%));color:#fff;border-radius:22px;padding:18px;display:grid;gap:12px}.udialtxt{margin:0;text-align:center;font-size:15px;color:#e9e4f2}.qsl{margin-top:0}'+
 '.ume{display:flex;gap:12px;align-items:center;text-align:left;font-size:14px;color:#756b78}.ume img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}.ume b{color:#2b2530}'+
 '</style>'+
 '<header id="top"><img src="/media/pm-mark.png" alt="Phyllena Management"><div class="who"><b>Phyllena Management</b><span>Order confirmed</span></div></header>'+
 '{{u_status}}'+
 '<section class="hero"><span class="seal"><b>ONE-TIME OFFER</b> {{u_seal}}</span>'+
-'<h1>{{u_first}}, your plan gets you customers. Here\'s what it can\'t do while you\'re {{u_busy}}.</h1>'+
-'<p>Your plan is everything one person can do by hand, between {{u_jobs}}. But while you\'re working, nobody is answering your phone, chasing your prices or bringing customers back. That\'s where the money goes.</p></section>'+
+'<h1>{{u_first}}, you\'re in. Now here\'s what we didn\'t show you.</h1>'+
+'<p class="promise">Your plan is the surface.</p>'+
+'<p>It\'s what one person can do by hand, a little at a time, between {{u_jobs}}. Our done-for-you service takes those same moves and turns them into one system that runs while you\'re {{u_busy}}.</p>'+
+'<p><b>That\'s the difference between a {{u_pro}} with a phone and a real business that grows without you working more hours.</b> Customers find you, book you and come back on their own, so you can hire help, add a crew and keep growing.</p>'+
+'<a class="ubtn" href="{{u_yes}}">Yes, build my system. $150 today</a>'+
+'<p class="uhint">Your $97 already comes off setup. Or keep reading to see exactly what you get.</p></section>'+
 '{{u_dial}}'+
 '<section class="card" style="display:grid;gap:14px">'+
+'<h2 style="margin:0">One system, not a pile of tools</h2>'+
+'<p style="margin:0">Every piece hands off to the next, so nobody slips through the cracks:</p>'+
+'<ul class="uloop">'+
+'<li><b>They find you</b> on your own website, a door hanger or a neighbor\'s referral.</li>'+
+'<li><b>They call and you miss it?</b> They get a text back in seconds.</li>'+
+'<li><b>They ask for a price?</b> It goes out by text and follows up on days 2, 7 and 14.</li>'+
+'<li><b>They book</b> on your site, even at 10 PM, straight onto your calendar.</li>'+
+'<li><b>The day before,</b> they get a reminder. You never show up to a locked door.</li>'+
+'<li><b>After the {{u_job}},</b> they\'re asked for a rating and {{u_next}}.</li>'+
+'<li><b>Their rating</b> brings the next neighbor, and the loop starts again.</li></ul>'+
+'<p style="margin:0;font:800 19px \'Plus Jakarta Sans\',sans-serif;color:var(--navy)">You do the work. The system books the next one.</p>'+
+'<p style="font:800 18px \'Plus Jakarta Sans\',sans-serif;color:var(--navy);margin:0">Don\'t believe me? Let me show you.</p>'+
+'<video src="/media/how-it-works.mp4" poster="/media/how-it-works-poster.jpg" controls playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000;display:block"></video>'+
+'<p class="tip" style="text-align:center;margin:0">Watch how it works (1 minute)</p>'+
+'<a class="ubtn" href="{{u_yes}}">Yes, do it for me. $150 today</a></section>'+
+'<section class="card" style="display:grid;gap:14px">'+
+'<h2 style="margin:0">What running without it costs you</h2>'+
 '{{u_slider}}'+
 '<p style="margin:0;font-size:17px">{{u_where}}</p>'+
 '<h2 style="margin:4px 0 0">Where it leaks out</h2><p class="unote">Worked out at {{u_sched}}. Move the slider and these move with it.</p>'+
 '{{u_leaks}}'+
 '{{u_visit}}'+
 '<p style="margin:0"><b>Hiring someone part-time to answer your phone and chase prices: $1,200+ a month.</b> Our system never takes a day off, never forgets a follow-up and costs $297.</p>'+
-'<p class="unote">Estimates on typical numbers, not promises. Your real numbers will be different.</p></section>'+
+'<p class="unote">Estimates on typical numbers, not promises. Your real numbers will be different.</p>'+
+'<a class="ubtn" href="{{u_yes}}">Stop the leaks. $150 today</a></section>'+
 '<section class="card" style="display:grid;gap:12px"><h2>Picture this</h2>'+
 '<p style="margin:0">You finish a {{u_job}}, climb back in your truck, and the next one is already booked. The call you missed an hour ago got a text back and booked for Thursday. The price you sent last week got followed up and said yes. Your evenings are yours again.</p>'+
-'<p style="margin:0;font:800 19px \'Plus Jakarta Sans\',sans-serif;color:var(--navy)">You do the work. The system books the next one.</p>'+
-'<video src="/media/how-it-works.mp4" poster="/media/how-it-works-poster.jpg" controls playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000;display:block"></video>'+
-'<p class="tip" style="text-align:center;margin:0">Watch how it works (1 minute)</p></section>'+
+'</section>'+
 '{{u_found}}'+
 '<section class="card" style="display:grid;gap:12px"><h2>What we build for you to beat the competition</h2><p style="margin:0">Every piece has one job: when a neighbor needs a {{u_pro}}, they find you, trust you and book you before anyone else gets a chance.</p><div class="ugot">{{u_value}}</div></section>'+
 '<section class="card" style="display:grid;gap:14px">'+
