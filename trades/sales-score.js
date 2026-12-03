@@ -30,6 +30,12 @@ prepare:function(D){
   money.push([F.jobs,esc(W.jobs||'jobs')+' a month',(F.long?'':esc(F.how)+' ')+'Each one keeps about '+F.kept+' after supplies and gas.']);
   money.push([F.month,'a month, full time',F.year+' a year. Win your first '+esc(W.job||'job')+' and the $97 plan has paid for itself.']);
   D.q_money=money.map(function(m,i){return '<div class="'+(i===money.length-1?'qlk t':'qlk')+'"><div class="qbig">'+m[0]+'</div><b>'+m[1]+'</b><p>'+m[2]+'</p></div>'}).join('');
+  // Slider: how many customers (or jobs a month) they could have. Past one person's full schedule, it's time to hire.
+  var kept=+String(F.kept||'').replace(/[^\d]/g,'')||0,cap=+F.count||0,per=cap?(+F.jobs||cap)/cap:1;
+  var unit=String(F.count_label||(W.jobs||'jobs')+' a month');
+  D.q_slider=kept&&cap?'<div class="qsl" data-kept="'+kept+'" data-cap="'+cap+'" data-per="'+per+'" data-unit="'+esc(unit)+'"><label for="qslr">Slide it. How many '+esc(unit.replace(/ a month$/,''))+' could you have?</label>'+
+    '<input type="range" id="qslr" min="1" max="'+(cap*3)+'" step="1" value="'+cap+'"><div class="qslout"><div><b class="qsn">'+cap+'</b><span>'+esc(unit)+'</span></div><div><b class="qsm">'+F.month+'</b><span>a month</span></div><div><b class="qsy">'+F.year+'</b><span>a year</span></div></div>'+
+    '<div class="qhire" hidden></div><p class="qslnote">One person can handle about '+cap+' '+esc(unit)+'. Past that, you keep about half of each extra '+esc(W.job||'job')+' after paying your help.</p></div>':'';
   D.q_moneylede='A standard '+town+' '+esc(W.job||'job')+' pays '+F.low+' to '+F.high+'. Here\'s the math at '+F.mid+', the middle of that range. How to fill that schedule is in your plan.';
   var dc=function(n){var k=fx.filter(function(f){return f[3].indexOf('Day '+n)>-1}),c=k.filter(function(f){return f[0]==='c'}).length;return k.length?'Fixes '+k.length+(k.length===1?' item':' items')+(c?', '+c+' critical':''):'Builds on the days before'};
   var done=fx.filter(function(f){return f[3]==='Done'}).length;
@@ -78,6 +84,10 @@ body:'<style>'+
 '.qtally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}'+
 '.qtally div{background:var(--qsoft);border-radius:14px;padding:10px;font-size:13px;color:var(--muted);line-height:1.3}.qtally b{font:800 24px "Plus Jakarta Sans",sans-serif;display:block}'+
 '.qmoney{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}'+
+'.qsl{margin-top:18px;background:#fff;border:2px solid var(--rose);border-radius:18px;padding:16px;display:grid;gap:12px}.qsl label{font:800 17px "Plus Jakarta Sans",sans-serif;color:var(--ink)}'+
+'.qsl input{width:100%;accent-color:#C83266;height:32px}.qslout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.qslout b{display:block;font:800 clamp(20px,5.4vw,28px) "Plus Jakarta Sans",sans-serif;color:var(--rose)}.qslout span{font-size:13px;color:var(--muted)}'+
+'.qhire{background:var(--grad);color:#fff;border-radius:14px;padding:12px 14px;font-weight:800;text-align:center;animation:qpop .35s ease-out}.qhire small{display:block;font-weight:600;opacity:.9;margin-top:2px}.qslnote{margin:0;font-size:13px;color:var(--muted)}'+
+'@keyframes qpop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}'+
 '.qlk{background:var(--qsoft);border-radius:16px;padding:16px}.qlk.t{background:var(--roseb)}.qlk .qbig{font-size:28px;color:var(--rose)}.qlk p{margin:6px 0 0;font-size:15px;color:var(--muted)}'+
 '.qcta{background:var(--grad);color:#fff;text-align:center;border-radius:26px;box-shadow:0 18px 40px rgba(40,50,110,.25);padding:clamp(28px,5vw,52px) clamp(20px,4vw,40px)}'+
 '.qcta h2{font-size:clamp(30px,5.6vw,46px);color:#fff;max-width:16ch;margin:0 auto}.qcta p{font-size:18px;max-width:52ch;margin:16px auto 0;color:#f1edf6}.qcta .small{font-size:14px;color:#e9e4f2;margin-top:12px}'+
@@ -116,7 +126,7 @@ body:'<style>'+
 '<div class="qtally">{{q_tally}}</div>'+
 '<div class="qwhy"><b>Why is some of this blurred?</b> Because these moves only work while the {{q_pro}} down the street doesn\'t know them. We only share them with owners in our Kickstart community. Want to see exactly what you get first? <a href="{{q_sample}}">Open a sample plan</a>. And if you do all 7 days and don\'t get a single new call in 30 days, you get your $97 back.</div>'+
 '<ul class="qfixes">{{q_fixes}}</ul></div>'+
-'<div class="qcard"><h2>What a full schedule pays you</h2><p class="qlede">{{q_moneylede}}</p><div class="qmoney">{{q_money}}</div></div>'+
+'<div class="qcard"><h2>What a full schedule pays you</h2><p class="qlede">{{q_moneylede}}</p><div class="qmoney">{{q_money}}</div>{{q_slider}}</div>'+
 '<div class="qcta"><h2>Give your business a chance. Dominate the competition.</h2><p>Your Kickstart plan fixes this whole list, built for {{q_biz}} in {{q_town}}. Your prices, your streets, and the exact words to copy.</p><a class="qbtn" href="#qbuy">Fix my business. $97</a><div class="small">One time. Less than one job. 30-day money-back guarantee.</div></div>'+
 '<div class="qcard"><h2>Your 7 steps, and what each one fixes</h2><p class="qlede">No ads. Go at your own pace. Do it all in a weekend or one step a day. Every step knocks items off the list above, and everything unlocks the second you pay.</p><div class="qdays">{{q_days}}</div></div>'+
 '<div class="qcard qstack" id="qbuy"><div><h2 style="margin-bottom:14px">Everything you get today</h2><table class="qval"><tbody>{{q_val}}</tbody></table></div>'+
@@ -130,6 +140,16 @@ body:'<style>'+
 '</div>'+
 '<div class="qsticky" id="qsticky" hidden><div><b>Unlock my fixes</b><span>Held until {{q_hold_short}}</span></div><a class="qbtn" href="#qbuy">$97</a></div>',
 init:function(A){
+  var sl=document.querySelector('.qsl');
+  if(sl){var r=sl.querySelector('input'),k=+sl.dataset.kept,cap=+sl.dataset.cap,per=+sl.dataset.per,h=sl.querySelector('.qhire'),last=0,
+    m=function(n){return '$'+Math.round(n).toLocaleString('en-US')},
+    HIRE=['','Time to hire your first helper.','Time to hire your second helper. You\'re running a crew now.'],
+    calc=function(){var n=+r.value,solo=Math.min(n,cap),extra=Math.max(0,n-cap),mo=(solo*per*k)+(extra*per*k*0.5);
+      sl.querySelector('.qsn').textContent=n;sl.querySelector('.qsm').textContent=m(mo);sl.querySelector('.qsy').textContent=m(mo*12);
+      var lvl=n>cap*2?2:n>cap?1:0;
+      if(lvl!==last){last=lvl;h.hidden=!lvl;if(lvl){h.innerHTML=HIRE[lvl]+'<small>Your plan shows you how to keep the calendar this full.</small>';h.style.animation='none';void h.offsetWidth;h.style.animation='';}}
+    };
+    r.addEventListener('input',calc);}
   var st=document.getElementById('qsticky'),hero=document.getElementById('qhero'),buy=document.getElementById('qbuy');
   if(!st||!hero||!buy||!window.IntersectionObserver)return;
   var past=false,at=false,upd=function(){st.hidden=!(past&&!at)};
