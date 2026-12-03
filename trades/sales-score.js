@@ -1,0 +1,138 @@
+// Free score page, sales version (Bo 12/3). One page for every trade.
+// The server (api/_score.js) sends D.sx: failure risk, the locked fix rows (trigger + payoff + unlock day, never the fix itself),
+// the full-time income math and the competitor teaser. This file only lays it out.
+window.TRADE={v2:true,title:"{{first}}'s Neighborhood Score",defaults:{"checkout_url":"/api/checkout?b={{slug}}"},
+prepare:function(D){
+  var X=D.sx||{},W=X.words||{},F=X.full||{},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var town=esc(D.town||'your town'),biz=esc(D.score_biz||D.biz||'your business'),pro=esc(W.pro||'pro'),cust=esc(W.cust||'neighbors');
+  var L='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+  var C=X.competitors||[],fx=X.fixes||[];
+  var SAMPLES={cleaning:1,junk:1,decks:1,lawn:1,'pressure-washing':1,handyman:1,moving:1,flooring:1,painting:1,pest:1,pool:1};
+  D.q_sample='/p/sample-'+(SAMPLES[D.trade]?D.trade:'other');
+  D.q_risk=X.risk==null?80:X.risk;D.q_level=X.risk_level||'HIGH';D.q_needle=(-90+D.q_risk*1.8).toFixed(1);
+  var crit=fx.filter(function(f){return f[0]==='c'}).length;
+  D.q_gsub='We found '+fx.length+' problems, and '+crit+' of them are critical.';
+  D.q_head=(X.score<=30?esc(D.first)+', right now '+town+' can\'t find '+biz+'.':esc(D.first)+', '+town+' is picking other '+pro+'s over '+biz+'.');
+  var names=C.map(function(c){return esc(c.name)});
+  var nm=names.length>2?names.slice(0,-1).join(', ')+' or '+names[names.length-1]:names.join(' or ');
+  D.q_lead=nm?'When '+town+' '+cust+' need a '+pro+' today, they call '+nm+'. Not you. Every week this stays the same, they keep the '+esc(W.jobs||'jobs')+' you should be doing.':'When '+town+' '+cust+' need a '+pro+' today, they call someone else. Every week this stays the same, they keep the '+esc(W.jobs||'jobs')+' you should be doing.';
+  var who=names[0]||'the '+pro+' down the street';
+  D.q_bleed='<div class="qbig">'+F.month+' a month</div><small>is a full schedule: '+(F.long?F.count+' '+esc(F.long)+'. ':esc(F.how)+' ')+'That\'s <b>'+F.year+' a year</b> in your pocket. Right now that money is going to '+who+'.</small>';
+  D.q_rivals=C.map(function(c){return '<div class="qrv"><h3>'+esc(c.name)+'</h3>'+(c.where?'<div class="qwhere">'+esc(c.where)+'</div>':'')+(c.why?'<div class="qtag them">Why they get the call: '+esc(c.why)+'</div>':'')+'<div class="qtag you">'+biz+': nowhere to be found</div><div class="qlock">'+L+'<span>Their weak spot and how you take their customers</span></div></div>'}).join('');
+  var yn=function(v){return '<td class="'+(v?'y':'n')+'">'+(v===true?'Yes':v||'No')+'</td>'};
+  D.q_vs=C.length?'<div class="qvs"><table><thead><tr><th>When a neighbor looks</th><th>Shows up</th><th>Rated and reviewed</th></tr></thead><tbody>'+C.map(function(c){return '<tr><td>'+esc(c.name)+'</td>'+yn(true)+yn(esc(c.fact||'Listed'))+'</tr>'}).join('')+'<tr class="me"><td><b>'+biz+' (you)</b></td>'+yn(!!X.found_up)+yn(X.found_rated?'Yes':'')+'</tr></tbody></table></div>':'';
+  D.q_lk1=L+'<span>Also locked: the '+town+' groups where neighbors ask for a '+pro+' every week, the agents and property managers who need one, and your prices for '+town+'.</span>';
+  var P={c:'CRITICAL',h:'HIGH',m:'MEDIUM'},cnt=function(k){return fx.filter(function(f){return f[0]===k}).length};
+  D.q_tally='<div><b style="color:var(--rose)">'+cnt('c')+'</b>critical</div><div><b style="color:var(--plum)">'+cnt('h')+'</b>high</div><div><b style="color:var(--muted)">'+cnt('m')+'</b>medium</div><div><b style="color:var(--good)">'+(X.good||[]).length+'</b>good</div>';
+  D.q_fixes=fx.map(function(f){return '<li class="qfx"><span class="qpri '+f[0]+'">'+P[f[0]]+'</span><div class="qtl"><b>'+esc(f[1])+'</b><span class="qblur" aria-label="Locked"><i></i><i></i></span></div><span class="qwin">'+esc(f[2])+'</span><div class="qlock">'+L+'<span>'+(f[3]==='Done'?'Done for you in our full service':'Unlocks the second you pay')+'</span></div></li>'}).join('')+(X.good||[]).map(function(g){return '<li class="qfx"><span class="qpri g">GOOD</span><b>'+esc(g)+'</b><span>You already have this one. Keep it.</span></li>'}).join('');
+  var money=[];
+  if(F.long&&F.count!==F.jobs)money.push([F.count,esc(F.count_label),esc(F.long.charAt(0).toUpperCase()+F.long.slice(1))+'. '+esc(F.how)]);
+  money.push([F.jobs,esc(W.jobs||'jobs')+' a month',(F.long?'':esc(F.how)+' ')+'Each one keeps about '+F.kept+' after supplies and gas.']);
+  money.push([F.month,'a month, full time',F.year+' a year. Win your first '+esc(W.job||'job')+' and the $97 plan has paid for itself.']);
+  D.q_money=money.map(function(m,i){return '<div class="'+(i===money.length-1?'qlk t':'qlk')+'"><div class="qbig">'+m[0]+'</div><b>'+m[1]+'</b><p>'+m[2]+'</p></div>'}).join('');
+  D.q_moneylede='A standard '+town+' '+esc(W.job||'job')+' pays '+F.low+' to '+F.high+'. Here\'s the math at '+F.mid+', the middle of that range. How to fill that schedule is in your plan.';
+  var dc=function(n){var k=fx.filter(function(f){return f[3].indexOf('Day '+n)>-1}),c=k.filter(function(f){return f[0]==='c'}).length;return k.length?'Fixes '+k.length+(k.length===1?' item':' items')+(c?', '+c+' critical':''):'Builds on the days before'};
+  var done=fx.filter(function(f){return f[3]==='Done'}).length;
+  var days=[['STEP 1','Never miss another call'],['STEP 2','The money already in your phone'],['STEP 3','Look like a real business by tonight'],['STEP 4','Be the first answer in your town'],['STEP 5','The 10-door trick'],['STEP 6','The jobs your competitors never ask for'],['STEP 7','Turn every '+esc(W.job||'job')+' into the next one']];
+  D.q_days=days.map(function(d,i){return '<div class="qdy"><div class="d">'+d[0]+'</div><h3>'+d[1]+'</h3><div class="fixed">'+dc(i+1)+'</div></div>'}).join('')+(done?'<div class="qdy na"><div class="d">NEXT</div><h3>Want it done for you?</h3><div class="fixed">The '+done+' item'+(done===1?'':'s')+' we build for you in our full service</div></div>':'');
+  var B='<span class="qblur in"><i></i></span>';
+  var val=[['We study '+biz+', '+town+' and your competition','$297'],['Where each competitor is weak, and the move that takes their customers','incl.'],['Your price-your-work calculator','$197'],['The Marketplace Domination play','$197'],['Your '+B+' pages, written word for word','$194'],['The '+B+' Mining play','$197'],['The '+B+' who need a '+pro+', already looked up','$197'],[X.repeat?'The '+B+' trick that turns one '+esc(W.job||'job')+' into '+esc(W.yearly||'a regular'):'The '+B+' trick that turns one job into three','$97'],['Launch Day, plus 3 setup plays: '+B,'$338'],['18 print-ready templates with your name and number','$396'],['My Jobs app + daily reminders','$294'],['BONUS: The Secret Vault, 17 offline plays','$497'],['What it would cost to hire it all out','$2,901']];
+  D.q_val=val.map(function(v,i){return '<tr class="'+(i===val.length-1?'tot':'')+'"><td>'+v[0]+'</td><td>'+v[1]+'</td></tr>'}).join('');
+  D.q_hold=esc(D.score_expires||'');D.q_hold_short=esc(String(D.score_expires||'').replace(/,\s*\d{4}$/,''));
+  D.q_pro=pro;D.q_town=town;D.q_biz=biz;
+},
+body:'<style>'+
+':root{--ink:#2b2530;--muted:#756b78;--line:#efe3e9;--qsoft:#fbf4f7;--rose:#C83266;--roseb:#fbe6ee;--navy:#173663;--plum:#8a3a7a;--plumb:#f3e7f1;--good:#1f8a5b;--goodb:#e7f5ee;--grad:linear-gradient(135deg,#173663 0%,#2f4a86 40%,#8a3a7a 72%,#c83266 100%);--qshadow:0 1px 2px rgba(120,40,70,.05),0 12px 32px rgba(160,50,90,.08)}'+
+'body{background:linear-gradient(180deg,#f7eef2 0%,#eaeff8 100%);background-attachment:fixed;color:var(--ink);overflow-x:clip}'+
+'.q{display:grid;gap:18px;min-width:0}.q *{min-width:0}'+
+'.q h1,.q h2,.q h3,.q .qbig{font-family:"Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}'+
+'.q h2{font-size:clamp(24px,3.6vw,32px);color:var(--navy)}.q h3{color:var(--ink)}'+
+'.qcard{background:#fff;border-radius:26px;box-shadow:var(--qshadow);padding:clamp(20px,3.4vw,34px)}'+
+'.qhero{background:var(--grad);color:#fff;border-radius:26px;box-shadow:0 18px 40px rgba(40,50,110,.25);padding:clamp(22px,3.6vw,36px);display:grid;gap:26px}'+
+'.qgauge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:20px 16px 16px;text-align:center}'+
+'.qgauge svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}'+
+'.qgauge .lbl{font:800 18px "Plus Jakarta Sans",sans-serif}'+
+'.qgauge .lvl{display:inline-block;background:#fff;color:var(--rose);font:800 15px "Plus Jakarta Sans",sans-serif;padding:6px 14px;border-radius:999px;margin-top:6px}'+
+'.qgauge .sub{font-size:14px;color:#e9e4f2;margin-top:10px}'+
+'.qhero h1{font-size:clamp(30px,5.2vw,44px);color:#fff}'+
+'.qhero p{font-size:17px;margin:14px 0 0;color:#f1edf6}'+
+'.qbleed{margin-top:18px;background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px}'+
+'.qbleed .qbig{font-size:clamp(30px,6vw,42px);color:var(--rose);white-space:nowrap}'+
+'.qbleed small{display:block;font-size:15px}'+
+'.qbtn{display:inline-block;background:var(--rose);color:#fff;font:800 17px "Plus Jakarta Sans",sans-serif;text-decoration:none;padding:16px 26px;border-radius:14px;margin-top:18px;box-shadow:0 8px 20px rgba(200,50,102,.28);text-align:center}'+
+'.qbtn.w{background:#fff;color:var(--rose)}.qbtn:hover{filter:brightness(1.06)}.qbtn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}'+
+'.qhold{margin-top:10px;font-size:14px;color:#f1edf6}'+
+'.qlede{font-size:17px;color:var(--muted);margin:8px 0 20px;max-width:62ch}'+
+'.qrivals{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}'+
+'.qrv{border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--qsoft)}'+
+'.qrv h3{font-size:18px}.qwhere{font-size:14px;color:var(--muted)}'+
+'.qtag{font-size:14px;font-weight:700;padding:8px 12px;border-radius:12px}.qtag.them{background:var(--goodb);color:var(--good)}.qtag.you{background:var(--roseb);color:var(--rose)}'+
+'.qvs{margin-top:16px;overflow-x:auto}.q table{border-collapse:collapse;width:100%;font-size:15px}'+
+'.qvs th,.qvs td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}.qvs th:first-child,.qvs td:first-child{text-align:left}'+
+'.qvs th{font-size:13px;color:var(--muted);font-weight:700}.qvs td.y{color:var(--good);font-weight:800}.qvs td.n{color:var(--rose);font-weight:800}.qvs tr.me td{background:var(--roseb)}'+
+'.qfixes{list-style:none;margin:0;padding:0;display:grid;gap:10px}'+
+'.qfx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;align-items:start}'+
+'.qfx .qpri{grid-row:span 3;font:800 12px "Plus Jakarta Sans",sans-serif;padding:5px 9px;border-radius:999px;white-space:nowrap;margin-top:2px}'+
+'.qpri.c{background:var(--rose);color:#fff}.qpri.h{background:var(--plumb);color:var(--plum)}.qpri.m{background:var(--qsoft);color:var(--muted)}.qpri.g{background:var(--goodb);color:var(--good)}'+
+'.qfx b{font-size:17px}.qfx span{font-size:15px;color:var(--muted)}.qfx .qwin{color:var(--ink);font-weight:600}'+
+'.qtally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}'+
+'.qtally div{background:var(--qsoft);border-radius:14px;padding:10px;font-size:13px;color:var(--muted);line-height:1.3}.qtally b{font:800 24px "Plus Jakarta Sans",sans-serif;display:block}'+
+'.qmoney{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}'+
+'.qlk{background:var(--qsoft);border-radius:16px;padding:16px}.qlk.t{background:var(--roseb)}.qlk .qbig{font-size:28px;color:var(--rose)}.qlk p{margin:6px 0 0;font-size:15px;color:var(--muted)}'+
+'.qcta{background:var(--grad);color:#fff;text-align:center;border-radius:26px;box-shadow:0 18px 40px rgba(40,50,110,.25);padding:clamp(28px,5vw,52px) clamp(20px,4vw,40px)}'+
+'.qcta h2{font-size:clamp(30px,5.6vw,46px);color:#fff;max-width:16ch;margin:0 auto}.qcta p{font-size:18px;max-width:52ch;margin:16px auto 0;color:#f1edf6}.qcta .small{font-size:14px;color:#e9e4f2;margin-top:12px}'+
+'.qdays{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}'+
+'.qdy{border:1px solid var(--line);border-radius:16px;padding:16px}.qdy .d{font:800 13px "Plus Jakarta Sans",sans-serif;color:var(--rose)}.qdy h3{font-size:18px;margin:4px 0 8px}.qdy .fixed{font-size:14px;color:var(--good);font-weight:700}'+
+'.qdy.na{background:var(--plumb);border-color:transparent}.qdy.na .d,.qdy.na .fixed{color:var(--plum)}'+
+'.qstack{display:grid;gap:22px;align-items:start}'+
+'.qval{width:100%;font-size:15px}.qval td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}.qval td:last-child{text-align:right;white-space:nowrap;color:var(--muted)}.qval tr.tot td{font-weight:800;color:var(--ink);font-size:17px;border-bottom:0}'+
+'.qprice{background:var(--qsoft);border:2px solid var(--rose);border-radius:22px;padding:22px;text-align:center}.qprice .qbig{font-size:64px;color:var(--rose)}.qprice s{color:var(--muted)}'+
+'.qguar{background:var(--goodb);border-radius:14px;padding:14px;font-size:15px;margin-top:16px;text-align:left}.qguar a{color:var(--rose);font-weight:700}'+
+'.qspot{background:var(--roseb);color:var(--rose);border-radius:14px;padding:14px;font-weight:700;margin-top:12px;text-align:left}'+
+'.qme{display:flex;gap:14px;align-items:center;margin-top:18px;text-align:left;font-size:14px;color:var(--muted)}.qme img{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);flex:none;object-fit:cover;object-position:top}'+
+'.qlock{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:14px;font-weight:700;color:var(--plum)}.qlock svg{flex:none}.qfx .qlock{grid-column:2}.qfx .qlock span{color:var(--plum)}'+
+'.qlockcard{margin-top:16px;background:var(--plumb);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center;font-weight:700;color:var(--plum)}.qlockcard svg{flex:none}'+
+'.qtl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}'+
+'.qblur{display:inline-flex;gap:6px;flex:1 1 120px}.qblur i{display:block;height:14px;border-radius:8px;background:linear-gradient(90deg,#e7d3de,#f3e8ee);filter:blur(2px)}.qblur i:first-child{flex:3}.qblur i:last-child{flex:2}'+
+'.qblur.in{display:inline-flex;vertical-align:middle;width:84px;flex:none}.qblur.in i{flex:1}'+
+'.qwhy{background:var(--qsoft);border:1px dashed #e2c7d4;border-radius:16px;padding:14px 16px;font-size:15px;margin-bottom:16px}.qwhy a{color:var(--rose);font-weight:700}'+
+'.qsticky{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#fff;box-shadow:0 -8px 24px rgba(120,40,70,.14);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px))}'+
+'.qsticky[hidden]{display:none}.qsticky b{display:block;font:800 16px "Plus Jakarta Sans",sans-serif;color:var(--ink)}.qsticky span{font-size:13px;color:var(--rose)}.qsticky .qbtn{margin:0;padding:12px 22px}'+
+'.qfoot{padding:4px 4px 90px;font-size:13px;color:var(--muted);text-align:center}'+
+'@media(min-width:700px){.qstack{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}'+
+'@media(max-width:520px){.qfx{grid-template-columns:minmax(0,1fr)}.qfx .qpri{grid-row:auto;justify-self:start}.qfx .qlock{grid-column:1}}'+
+'</style>'+
+'<header><img src="/media/pm-mark.png" alt="Phyllena Management"><div class="who"><b>Phyllena Management</b><span>Neighborhood Score for {{first}} · {{town}}, {{st}} · {{score_date}}</span></div></header>'+
+'<div class="q">'+
+'<div class="qhero" id="qhero"><div class="qgauge"><svg viewBox="0 0 300 180" role="img" aria-label="Failure risk {{q_risk}} out of 100"><defs><linearGradient id="qg" x1="0" x2="1"><stop offset="0" stop-color="#7fd6a8"/><stop offset=".45" stop-color="#c79ad8"/><stop offset="1" stop-color="#ff5c8f"/></linearGradient></defs>'+
+'<path d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="url(#qg)" stroke-width="26" stroke-linecap="round"/>'+
+'<g transform="rotate({{q_needle}} 150 160)"><line x1="150" y1="160" x2="150" y2="62" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="160" r="12" fill="#fff"/></g>'+
+'<text x="150" y="130" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="46" fill="#fff">{{q_risk}}</text>'+
+'<text x="34" y="178" font-size="12" fill="#e9e4f2">Safe</text><text x="266" y="178" text-anchor="end" font-size="12" fill="#e9e4f2">Failing</text></svg>'+
+'<div class="lbl">Failure Risk</div><span class="lvl">{{q_level}}</span><div class="sub">{{q_gsub}}</div></div>'+
+'<div><h1>{{q_head}}</h1><p>{{q_lead}}</p><div class="qbleed">{{q_bleed}}</div><div class="qhold">Your score and your ZIP spot are held until <b>{{q_hold}}</b>.</div><a class="qbtn w" href="#qfix">Show me how to fix it</a></div></div>'+
+'<div class="qcard"><h2>Who\'s taking your jobs</h2><p class="qlede">These are the names {{q_town}} neighbors find before they ever hear of you.</p><div class="qrivals">{{q_rivals}}</div>{{q_vs}}<div class="qlockcard">{{q_lk1}}</div></div>'+
+'<div class="qcard" id="qfix"><h2>Fix these now, or keep losing jobs</h2><p class="qlede">This is everything missing from {{q_biz}}, worst first. Each one is a job going to someone else right now. The fixes stay blurred until you unlock your plan.</p>'+
+'<div class="qtally">{{q_tally}}</div>'+
+'<div class="qwhy"><b>Why is some of this blurred?</b> Because these moves only work while the {{q_pro}} down the street doesn\'t know them. We only share them with owners in our Kickstart community, and we only take one {{q_pro}} per ZIP code. Want to see exactly what you get first? <a href="{{q_sample}}">Open a sample plan</a>. And if you do all 7 days and don\'t get a single new call in 30 days, you get your $97 back.</div>'+
+'<ul class="qfixes">{{q_fixes}}</ul></div>'+
+'<div class="qcard"><h2>What a full schedule pays you</h2><p class="qlede">{{q_moneylede}}</p><div class="qmoney">{{q_money}}</div></div>'+
+'<div class="qcta"><h2>Give your business a chance. Dominate the competition.</h2><p>Your Kickstart plan fixes this whole list, built for {{q_biz}} in {{q_town}}. Your prices, your streets, and the exact words to copy.</p><a class="qbtn" href="#qbuy">Fix my business. $97</a><div class="small">One time. Less than one job. 30-day money-back guarantee.</div></div>'+
+'<div class="qcard"><h2>Your 7 steps, and what each one fixes</h2><p class="qlede">No ads. Go at your own pace. Do it all in a weekend or one step a day. Every step knocks items off the list above, and everything unlocks the second you pay.</p><div class="qdays">{{q_days}}</div></div>'+
+'<div class="qcard qstack" id="qbuy"><div><h2 style="margin-bottom:14px">Everything you get today</h2><table class="qval"><tbody>{{q_val}}</tbody></table></div>'+
+'<div class="qprice"><div style="font-weight:700">Your price today</div><div class="qbig">$97</div><div><s>$2,901</s> if you hired it all out</div>'+
+'<a class="qbtn" href="{{checkout_url}}" style="display:block">Yes, fix my business. $97</a>'+
+'<div class="qguar"><a href="{{q_sample}}">See a sample plan first</a><br><b>30-day guarantee.</b> Do all 7 days. If you don\'t get a single new call or message in 30 days, I refund your $97.</div>'+
+'<div class="qspot">We only take one {{q_pro}} per ZIP code for our done-for-you service. Your spot is held until {{q_hold}}. After that, it goes to the next {{q_pro}} who asks.</div>'+
+'<div class="qme"><img src="/media/phyllena-face.jpg" alt="Phyllena Parker"><div><b style="color:var(--ink)">Phyllena Parker, MBA</b><br>I co-own a brand with over $1 million in sales. I looked at your business myself.</div></div>'+
+'<p style="font-size:13px;color:var(--muted);margin:14px 0 0">One-time $97. Not a subscription. Card, debit, Apple Pay, Google Pay and more, through a secure checkout. Rather ask first? Reply PLAN and I\'ll answer.</p></div></div>'+
+'<div class="qfoot">Numbers come from our own local research, checked by hand for {{q_town}}. Money math is an estimate on typical numbers, not a promise.</div>'+
+'</div>'+
+'<div class="qsticky" id="qsticky" hidden><div><b>Unlock my fixes</b><span>Held until {{q_hold_short}}</span></div><a class="qbtn" href="#qbuy">$97</a></div>',
+init:function(A){
+  var st=document.getElementById('qsticky'),hero=document.getElementById('qhero'),buy=document.getElementById('qbuy');
+  if(!st||!hero||!buy||!window.IntersectionObserver)return;
+  var past=false,at=false,upd=function(){st.hidden=!(past&&!at)};
+  new IntersectionObserver(function(e){past=!e[0].isIntersecting;upd()}).observe(hero);
+  new IntersectionObserver(function(e){at=e[0].isIntersecting;upd()}).observe(buy);
+}};
