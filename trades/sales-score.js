@@ -50,7 +50,7 @@ prepare:function(D){
   D.q_val=val.map(function(v,i){return '<tr class="'+(i===val.length-1?'tot':'')+'"><td>'+v[0]+'</td><td>'+v[1]+'</td></tr>'}).join('');
   D.q_hold=esc(D.score_expires||'');D.q_hold_short=esc(String(D.score_expires||'').replace(/,\s*\d{4}$/,''));
   D.q_pro=pro;D.q_town=town;D.q_biz=biz;
-  D.q_scorename='Neighborhood Score';D.q_wt='';
+  D.q_scorename='Neighborhood Score';D.q_wt='';D.q_holdline='Your score is held until <b>'+D.q_hold+'</b>.';
   D.q_moneycard='<div class="qcard"><h2>What a full schedule pays you</h2><p class="qlede">{{q_moneylede}}</p>{{q_money}}{{q_slider}}</div>';
   D.q_fixlede='This is everything missing from '+biz+', worst first. Each one is a job going to someone else right now. The fixes stay blurred until you unlock your plan.';
   // Kickstart ($97) by default. Desk tag 'na' or 'wt' = a named business: sell done-for-you instead, never the $97.
@@ -80,8 +80,9 @@ prepare:function(D){
     D.q_price='<div class="qprice"><div style="font-weight:700">'+plan+'</div><div class="qbig">'+mo+'<small style="font-size:.45em">/month</small></div><div>+ '+setup+' one-time setup</div><div><s>'+tot+'</s> value</div>'+
       '<form action="/api/checkout" method="get" class="qzip"><input type="hidden" name="o" value="'+T+'"><input type="hidden" name="b" value="'+esc(D.slug||'')+'"><label for="qz">Your ZIP code</label><input id="qz" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required placeholder="28027"><button class="qbtn" type="submit" style="display:block;width:100%">Lock my ZIP. '+setup+' setup</button></form>'+
       '<div class="qguar"><a href="'+call+'">Rather talk first? Text Phyllena for a 10-minute call</a><br><b>60-day guarantee.</b> No booked '+job+' from what we set up within 60 days of launch, and your next month is free.</div>';
+    D.q_holdline='One '+pro+' per ZIP. <b>First come, first served.</b>';
     D.q_small='<p style="font-size:13px;color:var(--muted);margin:14px 0 0">'+setup+' setup today. Your '+mo+' a month starts on launch day, when your business number is live, about 3 weeks from now. If someone already has your ZIP, you\'re told before you pay.</p>';
-    D.q_sticky='<div class="qsticky" id="qsticky" hidden><div><b>Lock your ZIP</b><span>Held until '+D.q_hold_short+'</span></div><a class="qbtn" href="#qbuy">'+setup+'</a></div>';
+    D.q_sticky='<div class="qsticky" id="qsticky" hidden><div><b>Lock your ZIP</b><span>First come, first served</span></div><a class="qbtn" href="#qbuy">'+setup+'</a></div>';
   }
   // Whole Town Score (Bo 12/3): an owner who is already online gets the full Google scorecard. Map, real searches,
   // the 100-point score and the three money leaks, all worked out on the server (api/_wt.js).
@@ -235,7 +236,7 @@ body:'<style>'+
 '<text x="32" y="196" text-anchor="middle" class="gend">SAFE</text><text x="288" y="196" text-anchor="middle" class="gend">FAILING</text>'+
 '<text x="160" y="240" text-anchor="middle" class="gnum"><tspan class="gn">{{q_risk}}</tspan><tspan class="gof" dx="4">/100</tspan></text></svg>'+
 '<div class="lbl">Failure Risk</div><span class="lvl">{{q_level}}</span><div class="sub">{{q_gsub}}</div></div>'+
-'<div><h1>{{q_head}}</h1><p>{{q_lead}}</p><div class="qbleed">{{q_bleed}}</div><div class="qhold">Your score is held until <b>{{q_hold}}</b>.</div><a class="qbtn w" href="#qfix">Show me how to fix it</a></div></div>'+
+'<div><h1>{{q_head}}</h1><p>{{q_lead}}</p><div class="qbleed">{{q_bleed}}</div><div class="qhold">{{q_holdline}}</div><a class="qbtn w" href="#qfix">Show me how to fix it</a></div></div>'+
 '{{q_wt}}'+
 '<div class="qcard"><h2>Who\'s taking your jobs</h2><p class="qlede">These are the names {{q_town}} neighbors find before they ever hear of you.</p><div class="qrivals">{{q_rivals}}</div>{{q_vs}}<div class="qlockcard">{{q_lk1}}</div></div>'+
 '<div class="qcard" id="qfix"><h2>Fix these now, or keep losing jobs</h2><p class="qlede">{{q_fixlede}}</p>'+
@@ -246,7 +247,7 @@ body:'<style>'+
 '{{q_cta}}'+
 '{{q_steps}}'+
 '<div class="qcard qstack" id="qbuy"><div><h2 style="margin-bottom:14px">{{q_valhead}}</h2><table class="qval"><tbody>{{q_val}}</tbody></table></div>'+
-'{{q_price}}'+'<div class="qspot">We only take one {{q_pro}} per ZIP code for our done-for-you service. Your spot is held until {{q_hold}}. After that, it goes to the next {{q_pro}} who asks.</div>'+
+'{{q_price}}'+'<div class="qspot">We only take one {{q_pro}} per ZIP code for our done-for-you service. First come, first served. Once a {{q_pro}} in your ZIP signs up, it\'s taken, and everyone else goes on the waiting list.</div>'+
 '<div class="qme"><img src="/media/phyllena-face.jpg" alt="Phyllena Parker"><div><b style="color:var(--ink)">Phyllena Parker, MBA</b><br>I co-own a brand with over $1 million in sales. I looked at your business myself.</div></div>'+
 '{{q_small}}</div></div>'+
 '<div class="qfoot">Numbers come from our own local research, checked by hand for {{q_town}}. Money math is an estimate on typical numbers, not a promise.</div>'+
