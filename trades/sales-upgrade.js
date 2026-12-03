@@ -19,14 +19,14 @@ window.TRADE={v2:true,title:"{{first}}, one more thing",defaults:{},
 prepare:function(D){
   var X=D.sx||{},W=X.words||{},U=D.up||{},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var pro=esc(W.pro||'pro'),job=esc(W.job||'job'),jobs=esc(W.jobs||'jobs');
-  D.u_next=X.repeat?'offered their next visit':'asked who else needs a '+pro;D.u_pro=pro;D.u_job=job;D.u_busy=esc(W.busy||'on a job');D.u_jobs=jobs;D.u_town=esc(D.town||'your town');D.u_first=esc(D.first||'');
+  D.u_rebook=X.repeat?'rebook texts':'referral texts';D.u_next=X.repeat?'offered their next visit':'asked who else needs a '+pro;D.u_pro=pro;D.u_job=job;D.u_busy=esc(W.busy||'on a job');D.u_jobs=jobs;D.u_town=esc(D.town||'your town');D.u_first=esc(D.first||'');
   var K=D.plan_key||'';
   D.u_yes='/api/checkout?b='+encodeURIComponent(D.slug)+'&o=setup';
   D.u_status=D.pending
     ?'<div class="ustat"><b>Payment received.</b> We\'re studying your business, your town and your competition now. Your plan lands by text and email within 1 business day.</div>'
     :'<div class="ustat"><b>Payment received. Your plan is ready.</b> <a href="/p/'+encodeURIComponent(D.slug)+(K?'?k='+K:'')+'">Open my plan</a></div>';
-  D.u_seal=D.pending?'While your plan is being built':'Your $97 counts toward setup';
-  D.u_no=D.pending?'No thanks, I\'ll wait for my plan':'No thanks, open my plan';
+  D.u_seal=D.pending?'While your plan is being built':'Your $97 counts toward setup';D.u_seal_lc=D.pending?'just for you while your plan is being built':'just for Kickstart buyers';
+  D.u_no='No thanks. I\'ll answer every call and chase every price myself.';
   // No thanks: open their plan page (it shows "being built" until the plan lands). Without the private code, show a thank-you here instead.
   D.u_no_url=K?'/p/'+encodeURIComponent(D.slug)+'?k='+K:'#done';
 
@@ -104,7 +104,7 @@ body:'<style>'+
 '.ugot .utot{border-top:2px solid #C83266;font-weight:800;font-size:18px}.ugot .utot em{font-size:22px}'+
 '.ucover{margin:0;text-align:center;font-size:17px}'+
 '.uoffer{border:2px solid #C83266;border-radius:20px;padding:18px;display:grid;gap:10px;text-align:center;background:#fff}'+
-'.uoffer .eyebrow{justify-self:center}.uoffer .big{font:800 44px "Plus Jakarta Sans",sans-serif;color:#C83266;line-height:1}'+
+'.uoffer .eyebrow{justify-self:center}.uoffer .big{font:800 60px "Plus Jakarta Sans",sans-serif;color:#C83266;line-height:1}'+
 '.ubtn{display:block;background:#C83266;color:#fff;text-decoration:none;font:800 17px "Plus Jakarta Sans",sans-serif;padding:16px 20px;border-radius:14px;box-shadow:0 8px 20px rgba(200,50,102,.28)}'+
 '.uno{display:block;text-align:center;color:#756b78;font-size:15px;margin-top:6px}'+
 '.qgauge{background:radial-gradient(120% 90% at 50% 100%,rgba(255,255,255,.16),rgba(255,255,255,.05) 60%);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:22px 16px 18px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(10,20,60,.18)}'+
@@ -125,20 +125,32 @@ body:'<style>'+
 '.qdtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.qdtiles div{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 6px}.qdtiles b{display:block;font:800 clamp(18px,5vw,24px) "Plus Jakarta Sans",sans-serif}.qdtiles span{font-size:12px;opacity:.85}'+
 '.qsl label{font:800 17px "Plus Jakarta Sans",sans-serif;color:#fff;text-align:center}.qsl input{width:100%;accent-color:#fff;height:34px}'+
 '.qhire{background:#fff;color:#C83266;border-radius:14px;padding:12px 14px;font-weight:800;text-align:center;animation:qpop .35s ease-out}.qhire small{display:block;font-weight:600;opacity:.9;margin-top:2px}.qslnote{margin:0;font-size:13px;color:#fff;opacity:.8;text-align:center}'+
+'.uott{background:#fff;color:#C83266;border-radius:18px;padding:14px 12px;text-align:center;display:grid;gap:4px;box-shadow:0 10px 26px rgba(10,20,60,.25);animation:qpop .45s ease-out}'+
+'.uottk{font:800 clamp(26px,8vw,38px) "Plus Jakarta Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;line-height:1}'+
+'.uottp{font:800 clamp(34px,11vw,52px) "Plus Jakarta Sans",sans-serif;color:#173663;line-height:1.05}.uottp s{color:#9a8f9d;font-size:.55em;font-weight:700;margin-right:6px}.uottp small{font-size:.4em;color:#756b78}'+
+'.uotts{font-size:14px;color:#2b2530}'+
+'.uoffban{background:#C83266;color:#fff;font:800 clamp(26px,8vw,36px) "Plus Jakarta Sans",sans-serif;letter-spacing:.04em;margin:-18px -18px 4px;padding:14px 10px;border-radius:18px 18px 0 0}'+
+'.ustep{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ustep div{border-radius:12px;padding:8px 10px;font:800 14px "Plus Jakarta Sans",sans-serif;text-align:center}.ustep small{display:block;font-weight:600;font-size:12px}.ustep .on{background:#e7f5ee;color:#1f5a3f}.ustep .now{background:#C83266;color:#fff;animation:qpulse 2.4s ease-in-out infinite}'+
+'.uottz{font-size:13px;font-weight:800;color:#C83266}'+
+'.urr{margin:0;text-align:center;font-size:13px;color:#756b78}'+
+'.urecap{font-size:14px;font-weight:700;color:#173663;background:#fbf4f7;border-radius:12px;padding:10px 12px}'+
+'.ubig2{font-size:19px;padding:18px 20px}'+
+'#app{padding-bottom:84px}.usticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-top:2px solid #C83266;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(40,50,110,.18)}.usticky[hidden]{display:none}.usticky b{display:block;color:#C83266;font:800 15px "Plus Jakarta Sans",sans-serif;text-transform:uppercase}.usticky span{font-weight:800;color:#173663}.usticky s{color:#9a8f9d;margin-right:4px}.usticky a{background:#C83266;color:#fff;text-decoration:none;font:800 16px "Plus Jakarta Sans",sans-serif;padding:12px 16px;border-radius:12px;white-space:nowrap}'+
 '.uhint{margin:0;text-align:center;font-size:14px;opacity:.85}'+
 '.uloop{display:grid;gap:8px;margin:0;padding:0;list-style:none}.uloop li{background:#fbf4f7;border-radius:12px;padding:10px 12px;font-size:15px}'+
 '.uhero2{--rose:#C83266;background:var(--grad,linear-gradient(135deg,#173663 0%,#2f4a86 40%,#8a3a7a 72%,#c83266 100%));color:#fff;border-radius:22px;padding:18px;display:grid;gap:12px}.udialtxt{margin:0;text-align:center;font-size:15px;color:#e9e4f2}.qsl{margin-top:0}'+
 '.ume{display:flex;gap:12px;align-items:center;text-align:left;font-size:14px;color:#756b78}.ume img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}.ume b{color:#2b2530}'+
 '</style>'+
 '<header id="top"><img src="/media/pm-mark.png" alt="Phyllena Management"><div class="who"><b>Phyllena Management</b><span>Order confirmed</span></div></header>'+
+'<div class="ustep"><div class="on">✓ Step 1<small>Kickstart plan</small></div><div class="now">Step 2<small>Done-for-you system</small></div></div>'+
 '{{u_status}}'+
-'<section class="hero"><span class="seal"><b>ONE-TIME OFFER</b> {{u_seal}}</span>'+
+'<section class="hero"><div class="uott"><span class="uottk">One-time offer</span><div class="uottp"><s>$397</s> $150 <small>today</small></div><span class="uotts">$11,851 of done-for-you work, {{u_seal_lc}}. Your $97 already comes off.</span><span class="uottz">Only one {{u_pro}} per ZIP code gets it. First come, first served.</span></div>'+
 '<h1>{{u_first}}, you\'re in. Now here\'s what we didn\'t show you.</h1>'+
 '<p class="promise">Your plan is the surface.</p>'+
 '<p>It\'s what one person can do by hand, a little at a time, between {{u_jobs}}. Our done-for-you service takes those same moves and turns them into one system that runs while you\'re {{u_busy}}.</p>'+
 '<p><b>That\'s the difference between a {{u_pro}} with a phone and a real business that grows without you working more hours.</b> Customers find you, book you and come back on their own, so you can hire help, add a crew and keep growing.</p>'+
 '<a class="ubtn" href="{{u_yes}}">Yes, build my system. $150 today</a>'+
-'<p class="uhint">Your $97 already comes off setup. Or keep reading to see exactly what you get.</p></section>'+
+'<p class="uhint">Nothing else is charged until your texting is live. Or keep reading to see exactly what you get.</p></section>'+
 '{{u_dial}}'+
 '<section class="card" style="display:grid;gap:14px">'+
 '<h2 style="margin:0">One system, not a pile of tools</h2>'+
@@ -155,7 +167,7 @@ body:'<style>'+
 '<p style="font:800 18px \'Plus Jakarta Sans\',sans-serif;color:var(--navy);margin:0">Don\'t believe me? Let me show you.</p>'+
 '<video src="/media/how-it-works.mp4" poster="/media/how-it-works-poster.jpg" controls playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000;display:block"></video>'+
 '<p class="tip" style="text-align:center;margin:0">Watch how it works (1 minute)</p>'+
-'<a class="ubtn" href="{{u_yes}}">Yes, do it for me. $150 today</a></section>'+
+'<a class="ubtn" href="{{u_yes}}">Yes, do it for me. $150 today</a>'+'<p class="urr">Nothing else is charged until your texting is live. Backed by our 60-day promise.</p>'+'</section>'+
 '<section class="card" style="display:grid;gap:14px">'+
 '<h2 style="margin:0">What running without it costs you</h2>'+
 '{{u_slider}}'+
@@ -165,7 +177,7 @@ body:'<style>'+
 '{{u_visit}}'+
 '<p style="margin:0"><b>Hiring someone part-time to answer your phone and chase prices: $1,200+ a month.</b> Our system never takes a day off, never forgets a follow-up and costs $297.</p>'+
 '<p class="unote">Estimates on typical numbers, not promises. Your real numbers will be different.</p>'+
-'<a class="ubtn" href="{{u_yes}}">Stop the leaks. $150 today</a></section>'+
+'<a class="ubtn" href="{{u_yes}}">Stop the leaks. $150 today</a>'+'<p class="urr">Nothing else is charged until your texting is live. Backed by our 60-day promise.</p>'+'</section>'+
 '<section class="card" style="display:grid;gap:12px"><h2>Picture this</h2>'+
 '<p style="margin:0">You finish a {{u_job}}, climb back in your truck, and the next one is already booked. The call you missed an hour ago got a text back and booked for Thursday. The price you sent last week got followed up and said yes. Your evenings are yours again.</p>'+
 '</section>'+
@@ -174,16 +186,18 @@ body:'<style>'+
 '<section class="card" style="display:grid;gap:14px">'+
 '{{u_cover}}'+
 '{{u_zip}}'+
-'<div class="uoffer"><span class="eyebrow">One-time offer</span>'+
+'<div class="uoffer" id="ubuy"><div class="uoffban">ONE-TIME OFFER</div>'+
+'<div class="urecap">Your website + business texting number + missed-call text back + price follow-ups + online booking + reminders + {{u_rebook}} + rating requests + monthly money report</div>'+
 '<div style="font-weight:700">Total value <s style="color:var(--muted)">$11,851</s></div><div>Setup <s style="color:var(--muted)">$397</s></div><div class="big">$150 today</div>'+
 '<div>Your $97 already comes off. The other $150 is due on launch day, with your first $297 month, once your texting number is live. About 3 weeks from now. Not before.</div>'+
 '<div style="color:var(--muted);font-size:14px">To turn on texting, the phone carriers need your legal business name and EIN. No EIN? You can register under your own name as the owner. Have it ready on day 1 and we handle the rest.</div>'+
 '<div style="color:var(--muted);font-size:14px">Month to month. Cancel anytime. Your $97 only counts toward setup for 14 days. After that, setup is the full $397.</div>'+
 '<div class="guar" style="padding:14px 16px;border-radius:14px;border:2px dashed #1f8a5b;text-align:center"><b style="font-size:18px">Our 60-day promise</b><p style="margin:6px 0 0">If your monthly report doesn\'t show at least one booked job from what we set up in your first 60 days of texting being live, your next month is free.</p></div>'+
-'<a class="ubtn" href="{{u_yes}}">Yes, do it for me. Pay $150 today</a></div>'+
+'<a class="ubtn ubig2" href="{{u_yes}}">Yes! Build my system. Pay $150 today</a></div>'+
 '<div class="ume"><img src="/media/phyllena-face.jpg" alt="Phyllena Parker"><div><b>Phyllena Parker, MBA</b><br>I co-own a brand with over $1 million in sales. Questions before you say yes? Text me at (704) 741-3167.</div></div>'+
 '<a class="uno" href="{{u_no_url}}">{{u_no}}</a>'+
-'<p class="tip" style="text-align:center;margin:0">Either way, your Kickstart plan is yours to keep.</p></section>',
+'<p class="tip" style="text-align:center;margin:0">Either way, your Kickstart plan is yours to keep.</p></section>'+
+'<div class="usticky" id="usticky" hidden><div><b>One-time offer</b><span><s>$397</s> $150 today</span></div><a href="{{u_yes}}">Yes, build it</a></div>',
 init:function(o){
   var gz=document.getElementById('qgz');
   if(gz){var risk=+gz.dataset.risk||0,nd=gz.querySelector('.gnd'),ars=gz.querySelectorAll('.gar'),gn=gz.querySelector('.gn'),lv=gz.querySelector('.lvl'),
@@ -207,6 +221,10 @@ init:function(o){
       if(lvl!==last){last=lvl;h.hidden=!lvl;if(lvl){h.innerHTML=(lvl===2?'Time to hire your second helper.':'Time to hire your first helper.')+'<small>More '+sl.dataset.jl+' means more calls you can\'t answer. That\'s exactly when the system pays for itself.</small>';h.style.animation='none';void h.offsetWidth;h.style.animation='';}}
     };
     r.addEventListener('input',ucalc);ucalc();}
+  var us=document.getElementById('usticky'),uh=document.querySelector('section.hero'),ub=document.getElementById('ubuy');
+  if(us&&uh&&ub&&window.IntersectionObserver){var past=false,at=false,up=function(){us.hidden=!(past&&!at)};
+    new IntersectionObserver(function(e){past=!e[0].isIntersecting;up()}).observe(uh);
+    new IntersectionObserver(function(e){at=e[0].isIntersecting;up()}).observe(ub);}
   var PRO=(o&&o.B&&o.B.u_pro)||'pro';
   var a=document.querySelector('.uno');if(!a||a.getAttribute('href')!=='#done')return;
   a.addEventListener('click',function(e){e.preventDefault();
