@@ -24,7 +24,7 @@ prepare:function(D){
     lines.push('<div class="umrow"><b>'+money(52*kept)+'</b><span>What you lose in a year if just one missed call a week was a '+job+' that went to the next '+pro+'.</span></div>');
     lines.push('<div class="umrow"><b>'+(kept>=297?'1 '+job:Math.ceil(297/kept)+' '+esc(W.jobs||'jobs'))+'</b><span>'+(kept>=297?'One '+job+' pays for more than a whole month of the service.':'That\'s all it takes each month to cover the service. Everything after that is yours.')+'</span></div>');
   }
-  D.u_money=lines.length?'<section class="card" style="display:grid;gap:12px"><h2>What it\'s worth to you</h2><p style="margin:0">Using your own price of '+esc(F.mid||'')+' a '+job+', after supplies and gas:</p>'+lines.join('')+'<p style="margin:0"><b>Hiring someone part-time to answer your phone and chase prices: $1,200+ a month.</b> Our system never takes a day off, never forgets a follow-up and costs $297.</p></section>':'';
+  D.u_money=lines.length?'<section class="card" style="display:grid;gap:12px"><h2>What it\'s worth to you</h2><p style="margin:0">Using your own price of '+esc(F.mid||'')+' a '+job+', after supplies and gas:</p>'+lines.join('')+'<p style="margin:0"><b>Hiring someone part-time to answer your phone and chase prices: $1,200+ a month.</b> Our system never takes a day off, never forgets a follow-up and costs $297.</p><p style="margin:0;font-size:13px;color:var(--muted,#756b78)">Estimates on typical numbers, not promises. Your real numbers will be different.</p></section>':'';
   var R=X.repeat;
   var V=[
     ['Your own website, built for your business','Not off the shelf. Your web address, your colors, your photos. Yours looks like the established company in '+D.u_town+', not a side hustle.','$3,000'],
