@@ -126,6 +126,8 @@ function build(B) {
     fixes: rows, good,
     found_up: fullItem(/showing up|where .* look/i), found_rated: fullItem(/rating|review|star/i),
     words: w, repeat,
+    // Desk tag: 'na' = real business not online, 'wt' = already online. Those pages sell done-for-you, never the $97.
+    tier: B.tier === 'na' || B.tier === 'wt' ? B.tier : '',
     full: {
       jobs: f[0], count: f[2], count_label: sub(f[3]), how: sub(f[4]), long: sub(f[1]),
       kept: fmt(kept), month: fmt(month), year: fmt(month * 12), mid: fmt(mid),
