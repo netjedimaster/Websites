@@ -2,6 +2,19 @@
 // Rebuilt 12/3 as a short Neighborhood Authority sales letter: same money math as the NA score page (D.up from api/_score.js upgrade()),
 // rivals' names and what we found missing for buyers who came from a free score, trade averages for buyers straight from /kickstart.
 // D.pending = true while the plan is still being researched. D.sx carries the trade words.
+var UDIAL='<div class="qgauge" id="qgz" data-risk="{{u_risk}}"><svg viewBox="0 0 320 246" role="img" aria-label="Failure risk {{u_risk}} out of 100"><defs>'+
+'<linearGradient id="qg" gradientUnits="userSpaceOnUse" x1="32" y1="0" x2="288" y2="0"><stop offset="0" stop-color="#5fe0a6"/><stop offset=".5" stop-color="#ffc35c"/><stop offset=".78" stop-color="#ff7a7a"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient>'+
+'<radialGradient id="qgp"><stop offset="0" stop-color="#ff7aa6"/><stop offset="1" stop-color="#c83266"/></radialGradient>'+
+'<filter id="qgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>'+
+'<path d="M32 168 A128 128 0 0 1 288 168" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16" stroke-linecap="round"/>'+
+'<path class="gar gglow" d="M32 168 A128 128 0 0 1 288 168" pathLength="100" fill="none" stroke="url(#qg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="{{u_risk}} 100" filter="url(#qgl)" opacity=".55"/>'+
+'<path class="gar" d="M32 168 A128 128 0 0 1 288 168" pathLength="100" fill="none" stroke="url(#qg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="{{u_risk}} 100"/>'+
+'{{u_ticks}}'+
+'<g class="gnd" transform="rotate({{u_needle}} 160 168)"><path d="M160 66 L166.5 168 L160 175 L153.5 168 Z" fill="#fff"/><path d="M160 66 L160 175 L153.5 168 Z" fill="rgba(23,54,99,.18)"/></g>'+
+'<circle cx="160" cy="168" r="14" fill="#fff"/><circle cx="160" cy="168" r="6.5" fill="url(#qgp)"/>'+
+'<text x="32" y="196" text-anchor="middle" class="gend">SAFE</text><text x="288" y="196" text-anchor="middle" class="gend">FAILING</text>'+
+'<text x="160" y="240" text-anchor="middle" class="gnum"><tspan class="gn">{{u_risk}}</tspan><tspan class="gof" dx="4">/100</tspan></text></svg>'+
+'<div class="lbl">Failure Risk</div><span class="lvl">{{u_level}}</span><div class="sub">{{u_dialsub}}</div></div>';
 window.TRADE={v2:true,title:"{{first}}, one more thing",defaults:{},
 prepare:function(D){
   var X=D.sx||{},W=X.words||{},U=D.up||{},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -17,6 +30,12 @@ prepare:function(D){
   // No thanks: open their plan page (it shows "being built" until the plan lands). Without the private code, show a thank-you here instead.
   D.u_no_url=K?'/p/'+encodeURIComponent(D.slug)+'?k='+K:'#done';
 
+  // ---- Dial (Bo 12/3): free score buyers see the same Failure Risk dial as their score page. Buyers straight from /kickstart have no score yet.
+  D.u_risk=X.risk==null?0:X.risk;D.u_level=esc(X.risk_level||'HIGH');D.u_needle=(-90+D.u_risk*1.8).toFixed(1);
+  D.u_ticks='<line x1="60.0" y1="168.0" x2="48.0" y2="168.0" class="gtk M"/><line x1="56.3" y1="151.6" x2="50.4" y2="150.6" class="gtk"/><line x1="60.1" y1="135.6" x2="54.4" y2="133.7" class="gtk"/><line x1="66.4" y1="120.3" x2="61.1" y2="117.6" class="gtk"/><line x1="75.1" y1="106.3" x2="70.2" y2="102.8" class="gtk"/><line x1="89.3" y1="97.3" x2="80.8" y2="88.8" class="gtk M"/><text x="97.8" y="109.8" text-anchor="middle" class="gtl">25</text><line x1="98.3" y1="83.1" x2="94.8" y2="78.2" class="gtk"/><line x1="112.3" y1="74.4" x2="109.6" y2="69.1" class="gtk"/><line x1="127.6" y1="68.1" x2="125.7" y2="62.4" class="gtk"/><line x1="143.6" y1="64.3" x2="142.6" y2="58.4" class="gtk"/><line x1="160.0" y1="68.0" x2="160.0" y2="56.0" class="gtk M"/><text x="160.0" y="84.0" text-anchor="middle" class="gtl">50</text><line x1="176.4" y1="64.3" x2="177.4" y2="58.4" class="gtk"/><line x1="192.4" y1="68.1" x2="194.3" y2="62.4" class="gtk"/><line x1="207.7" y1="74.4" x2="210.4" y2="69.1" class="gtk"/><line x1="221.7" y1="83.1" x2="225.2" y2="78.2" class="gtk"/><line x1="230.7" y1="97.3" x2="239.2" y2="88.8" class="gtk M"/><text x="222.2" y="109.8" text-anchor="middle" class="gtl">75</text><line x1="244.9" y1="106.3" x2="249.8" y2="102.8" class="gtk"/><line x1="253.6" y1="120.3" x2="258.9" y2="117.6" class="gtk"/><line x1="259.9" y1="135.6" x2="265.6" y2="133.7" class="gtk"/><line x1="263.7" y1="151.6" x2="269.6" y2="150.6" class="gtk"/><line x1="260.0" y1="168.0" x2="272.0" y2="168.0" class="gtk M"/>';
+  D.u_dialsub='Your score: <b>'+(X.score||0)+' of 100</b>. Every point you\'re missing is a customer who picked someone else.';
+  D.u_dial=U.scored?'<div class="uhero2">'+UDIAL+'<p class="udialtxt">This is where '+esc(D.biz||'your business')+' stands today. Your plan starts moving the needle. The system below keeps it moving while you work.</p></div>':'';
+
   // ---- The money: what leaks out once their plan fills the schedule. Same formula as the NA score page.
   var R=X.repeat,rv=(U.rivals||[]).map(esc);
   var who=rv.length?(rv.length===1?rv[0]:rv.slice(0,-1).join(', ')+(rv.length>2?',':'')+' and '+rv[rv.length-1]):'';
@@ -26,7 +45,15 @@ prepare:function(D){
     :'And it doesn\'t just disappear. It goes to the next '+pro+' on their list, the one who texts back first.';
   D.u_kept=R?'a month in customers who would have stayed with you all year':'a month in '+jobs+' that went to someone else';
   D.u_sched='about '+esc(U.jobs||'')+' '+jobs+' a month';
-  var leak=function(t,amt,how,fix){return '<div class="uleak"><div class="uleakh"><b>'+t+'</b><em>'+amt+'<small>/mo</small></em></div><p>'+how+'</p><div class="ufix"><b>We fix it:</b> '+fix+'</div></div>'};
+  // Slider (Bo 12/3): they pick the schedule they're going for, and the big number and all 3 leaks move with it.
+  var nm=function(v){return +String(v||'').replace(/[^\d.]/g,'')||0},nj=+U.jobs||0;
+  D.u_slider=nj&&U.month?'<div class="qsl" data-jobs="'+nj+'" data-l1="'+nm(U.l1)+'" data-l2="'+nm(U.l2)+'" data-l3="'+nm(U.l3)+'" data-won="'+((+U.c1||0)+(+U.c2||0)).toFixed(2)+'" data-rep="'+(+U.c3||0)+'" data-jl="'+jobs+'">'+
+    '<div class="qdtop"><span class="qdeye">What slips out the door every month</span><div class="qsm">'+esc(U.month)+'</div><div class="qdper">'+D.u_kept+'</div><div class="qdyr"><b class="qsy"></b> a year</div><div class="qdream"></div></div>'+
+    '<div class="qdtiles"><div><b class="qsn">'+nj+'</b><span>'+jobs+' a month</span></div><div><b class="qsw"></b><span>customers lost a month</span></div><div><b class="qsr"></b><span>repeat '+jobs+' missed</span></div></div>'+
+    '<label for="qslr">Slide it. How many '+jobs+' a month are you going for?</label>'+
+    '<input type="range" id="qslr" min="2" max="'+(nj*3)+'" step="1" value="'+nj+'">'+
+    '<div class="qhire" hidden></div><p class="qslnote">One person can handle about '+(nj*2)+' '+jobs+' a month. Lost customers count at their first-year value. Estimates on typical numbers, not promises.</p></div>':'';
+  var li=0,leak=function(t,amt,how,fix){li++;return '<div class="uleak"><div class="uleakh"><b>'+t+'</b><em><span class="ul'+li+'">'+amt+'</span>'+'<small>/mo</small></em></div><p>'+how+'</p><div class="ufix"><b>We fix it:</b> '+fix+'</div></div>'};
   D.u_leaks=U.month?
     leak('Calls you miss on the job',esc(U.l1),'About <b>'+U.asks+'</b> people reach out a month for '+U.jobs+' '+jobs+'. You miss about 1 in 4 while you work, and most of them call the next name. A text back in seconds wins back half, and half of those book = <b>'+U.c1+' customers a month</b>. Each is worth about <b>'+esc(U.value)+'</b> in their first year.','a text goes out in seconds from your own business number, before they ever call the next name.')+
     leak('Prices that go quiet',esc(U.l2),'About <b>'+U.quiet+'</b> people a month get your price and go quiet. Nobody follows up, so they book whoever does. A follow-up on every price wins back 1 in 10 = <b>'+U.c2+' customers a month</b> at '+esc(U.value)+'.','every price you send gets followed up on days 2, 7 and 14, without you lifting a finger.')+
@@ -65,6 +92,7 @@ prepare:function(D){
     '<div class="vr utot"><span>Total value</span><em>$11,851</em></div>';
 },
 body:'<style>'+
+'.uwrap,body{--grad:linear-gradient(135deg,#173663 0%,#2f4a86 40%,#8a3a7a 72%,#c83266 100%);--rose:#C83266}'+
 '.ustat{background:#e7f5ee;color:#1f5a3f;border-radius:14px;padding:12px 14px;font-size:15px}.ustat a{color:#1f8a5b;font-weight:800}'+
 '.ubig{background:#fff;border:2px solid #C83266;border-radius:18px;padding:16px;text-align:center;display:grid;gap:6px}.ubig .n{font:800 46px "Plus Jakarta Sans",sans-serif;color:#C83266;line-height:1}.ubig small{color:#756b78;font-size:14px}'+
 '.uleak{background:#fbf4f7;border-radius:14px;padding:14px;display:grid;gap:8px}.uleak p{margin:0;font-size:15px}'+
@@ -79,16 +107,37 @@ body:'<style>'+
 '.uoffer .eyebrow{justify-self:center}.uoffer .big{font:800 44px "Plus Jakarta Sans",sans-serif;color:#C83266;line-height:1}'+
 '.ubtn{display:block;background:#C83266;color:#fff;text-decoration:none;font:800 17px "Plus Jakarta Sans",sans-serif;padding:16px 20px;border-radius:14px;box-shadow:0 8px 20px rgba(200,50,102,.28)}'+
 '.uno{display:block;text-align:center;color:#756b78;font-size:15px;margin-top:6px}'+
+'.qgauge{background:radial-gradient(120% 90% at 50% 100%,rgba(255,255,255,.16),rgba(255,255,255,.05) 60%);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:22px 16px 18px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(10,20,60,.18)}'+
+'.qgauge svg{width:100%;max-width:360px;height:auto;display:block;margin:0 auto;overflow:visible}'+
+'.qgauge .gtk{stroke:rgba(255,255,255,.35);stroke-width:1.5;stroke-linecap:round}.qgauge .gtk.M{stroke:rgba(255,255,255,.75);stroke-width:2.5}'+
+'.qgauge .gtl{font:700 11px "Plus Jakarta Sans",sans-serif;fill:rgba(255,255,255,.6)}.qgauge .gend{font:800 10.5px "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;fill:rgba(255,255,255,.7)}'+
+'.qgauge .gnum{font-family:"Plus Jakarta Sans",sans-serif;fill:#fff}.qgauge .gn{font-size:54px;font-weight:800;letter-spacing:-.03em}.qgauge .gof{font-size:18px;font-weight:700;fill:rgba(255,255,255,.6)}'+
+'.qgauge .gnd{filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}.qgauge .lvl.on{animation:qpop .45s ease-out,qpulse 2.4s ease-in-out .5s infinite}'+
+'@keyframes qpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}'+
+'.qgauge .lbl{font:800 18px "Plus Jakarta Sans",sans-serif}'+
+'.qgauge .lvl{display:inline-block;background:#fff;color:var(--rose);font:800 15px "Plus Jakarta Sans",sans-serif;padding:6px 14px;border-radius:999px;margin-top:6px}'+
+'.qgauge .sub{font-size:14px;color:#e9e4f2;margin-top:10px}'+
+'@keyframes qpop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}'+
+'.qsl{margin-top:18px;background:var(--grad);color:#fff;border-radius:22px;padding:22px 18px;display:grid;gap:16px;box-shadow:0 18px 40px rgba(40,50,110,.25)}'+
+'.qdtop{text-align:center}.qdeye{font:800 12px "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.85}'+
+'.qsl .qsm{font:800 clamp(52px,15vw,84px) "Plus Jakarta Sans",sans-serif;line-height:1;margin-top:6px;color:#fff;font-variant-numeric:tabular-nums}.qdper{font-size:16px;opacity:.9}.qdyr{margin-top:6px;font-size:16px}.qdyr b{font:800 22px "Plus Jakarta Sans",sans-serif}'+
+'.qdream{margin-top:12px;font:700 17px/1.35 "Plus Jakarta Sans",sans-serif;background:rgba(255,255,255,.16);border-radius:12px;padding:10px 12px;animation:qpop .35s ease-out}'+
+'.qdtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.qdtiles div{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 6px}.qdtiles b{display:block;font:800 clamp(18px,5vw,24px) "Plus Jakarta Sans",sans-serif}.qdtiles span{font-size:12px;opacity:.85}'+
+'.qsl label{font:800 17px "Plus Jakarta Sans",sans-serif;color:#fff;text-align:center}.qsl input{width:100%;accent-color:#fff;height:34px}'+
+'.qhire{background:#fff;color:#C83266;border-radius:14px;padding:12px 14px;font-weight:800;text-align:center;animation:qpop .35s ease-out}.qhire small{display:block;font-weight:600;opacity:.9;margin-top:2px}.qslnote{margin:0;font-size:13px;color:#fff;opacity:.8;text-align:center}'+
+'.uhero2{--rose:#C83266;background:var(--grad,linear-gradient(135deg,#173663 0%,#2f4a86 40%,#8a3a7a 72%,#c83266 100%));color:#fff;border-radius:22px;padding:18px;display:grid;gap:12px}.udialtxt{margin:0;text-align:center;font-size:15px;color:#e9e4f2}.qsl{margin-top:0}'+
+'.ume{display:flex;gap:12px;align-items:center;text-align:left;font-size:14px;color:#756b78}.ume img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}.ume b{color:#2b2530}'+
 '</style>'+
 '<header id="top"><img src="/media/pm-mark.png" alt="Phyllena Management"><div class="who"><b>Phyllena Management</b><span>Order confirmed</span></div></header>'+
 '{{u_status}}'+
 '<section class="hero"><span class="seal"><b>ONE-TIME OFFER</b> {{u_seal}}</span>'+
 '<h1>{{u_first}}, your plan gets you customers. Here\'s what it can\'t do while you\'re {{u_busy}}.</h1>'+
 '<p>Your plan is everything one person can do by hand, between {{u_jobs}}. But while you\'re working, nobody is answering your phone, chasing your prices or bringing customers back. That\'s where the money goes.</p></section>'+
+'{{u_dial}}'+
 '<section class="card" style="display:grid;gap:14px">'+
-'<div class="ubig"><small>Once your plan gets you to {{u_sched}}, this is what slips out the door every month</small><div class="n">{{u_month}}</div><small>{{u_kept}}</small></div>'+
+'{{u_slider}}'+
 '<p style="margin:0;font-size:17px">{{u_where}}</p>'+
-'<h2 style="margin:4px 0 0">Where it leaks out</h2>'+
+'<h2 style="margin:4px 0 0">Where it leaks out</h2><p class="unote">Worked out at {{u_sched}}. Move the slider and these move with it.</p>'+
 '{{u_leaks}}'+
 '{{u_visit}}'+
 '<p style="margin:0"><b>Hiring someone part-time to answer your phone and chase prices: $1,200+ a month.</b> Our system never takes a day off, never forgets a follow-up and costs $297.</p>'+
@@ -110,9 +159,32 @@ body:'<style>'+
 '<div style="color:var(--muted);font-size:14px">Month to month. Cancel anytime. Your $97 only counts toward setup for 14 days. After that, setup is the full $397.</div>'+
 '<div class="guar" style="padding:14px 16px;border-radius:14px;border:2px dashed #1f8a5b;text-align:center"><b style="font-size:18px">Our 60-day promise</b><p style="margin:6px 0 0">If your monthly report doesn\'t show at least one booked job from what we set up in your first 60 days of texting being live, your next month is free.</p></div>'+
 '<a class="ubtn" href="{{u_yes}}">Yes, do it for me. Pay $150 today</a></div>'+
+'<div class="ume"><img src="/media/phyllena-face.jpg" alt="Phyllena Parker"><div><b>Phyllena Parker, MBA</b><br>I co-own a brand with over $1 million in sales. Questions before you say yes? Text me at (704) 741-3167.</div></div>'+
 '<a class="uno" href="{{u_no_url}}">{{u_no}}</a>'+
 '<p class="tip" style="text-align:center;margin:0">Either way, your Kickstart plan is yours to keep.</p></section>',
 init:function(o){
+  var gz=document.getElementById('qgz');
+  if(gz){var risk=+gz.dataset.risk||0,nd=gz.querySelector('.gnd'),ars=gz.querySelectorAll('.gar'),gn=gz.querySelector('.gn'),lv=gz.querySelector('.lvl'),
+    setG=function(v,n){v=Math.min(v,101);nd.setAttribute('transform','rotate('+(-90+v*1.8).toFixed(2)+' 160 168)');var a=Math.max(0,Math.min(100,n))+' 100';for(var i=0;i<ars.length;i++)ars[i].setAttribute('stroke-dasharray',a);gn.textContent=Math.round(Math.max(0,n))};
+    var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!still&&window.requestAnimationFrame){setG(0,0);if(lv)lv.style.opacity=0;var t0=0,DUR=2000,
+      back=function(t){var c=1.35;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)},out=function(t){return 1-Math.pow(1-t,3)},
+      step=function(ts){if(!t0)t0=ts;var t=Math.min(1,(ts-t0)/DUR);setG(risk*back(t),risk*out(t));if(t<1)requestAnimationFrame(step);else if(lv){lv.style.opacity='';lv.classList.add('on')}};
+      setTimeout(function(){requestAnimationFrame(step)},350);}
+    else if(lv)lv.classList.add('on');}
+  var sl=document.querySelector('.qsl');
+  if(sl){var r=sl.querySelector('input'),J=+sl.dataset.jobs,L1=+sl.dataset.l1,L2=+sl.dataset.l2,L3=+sl.dataset.l3,WON=+sl.dataset.won,REP=+sl.dataset.rep,h=sl.querySelector('.qhire'),last=0,first=true,
+    m=function(n){return '$'+Math.round(n).toLocaleString('en-US')},set=function(c,v){var e=document.querySelector(c);if(e)e.textContent=v};
+    var ucalc=function(){var n=+r.value,k=n/J,mo=(L1+L2+L3)*k;
+      if(!first){set('.qsl .qsm',m(mo));set('.ul1',m(L1*k));set('.ul2',m(L2*k));set('.ul3',m(L3*k));}
+      first=false;set('.qsy',m(mo*12));set('.qsn',n);set('.qsw',(WON*k).toFixed(1));set('.qsr',(REP*k).toFixed(1));
+      var DR=[[1500,'That\'s a truck payment walking out the door, every month.'],[3000,'That\'s the money that lets you quit the side job.'],[5000,'That\'s a full-time income going to someone else.'],[8334,'That\'s a six-figure year handed to your competition.'],[1e12,'That\'s a whole crew\'s worth of work going to the next name.']],dr='';
+      for(var i=0;i<DR.length;i++){if(mo<DR[i][0]){dr=DR[i][1];break;}}
+      var de=sl.querySelector('.qdream');if(de.textContent!==dr){de.textContent=dr;de.style.animation='none';void de.offsetWidth;de.style.animation='';}
+      var lvl=n>J*4?2:n>J*2?1:0;
+      if(lvl!==last){last=lvl;h.hidden=!lvl;if(lvl){h.innerHTML=(lvl===2?'Time to hire your second helper.':'Time to hire your first helper.')+'<small>More '+sl.dataset.jl+' means more calls you can\'t answer. That\'s exactly when the system pays for itself.</small>';h.style.animation='none';void h.offsetWidth;h.style.animation='';}}
+    };
+    r.addEventListener('input',ucalc);ucalc();}
   var PRO=(o&&o.B&&o.B.u_pro)||'pro';
   var a=document.querySelector('.uno');if(!a||a.getAttribute('href')!=='#done')return;
   a.addEventListener('click',function(e){e.preventDefault();
