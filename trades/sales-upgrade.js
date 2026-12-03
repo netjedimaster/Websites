@@ -136,7 +136,7 @@ body:'<style>'+
 '.urecap{font-size:14px;font-weight:700;color:#173663;background:#fbf4f7;border-radius:12px;padding:10px 12px}'+
 '.ubig2{font-size:19px;padding:18px 20px}'+
 '#app{padding-bottom:84px}.usticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-top:2px solid #C83266;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(40,50,110,.18)}.usticky[hidden]{display:none}.usticky b{display:block;color:#C83266;font:800 15px "Plus Jakarta Sans",sans-serif;text-transform:uppercase}.usticky span{font-weight:800;color:#173663}.usticky s{color:#9a8f9d;margin-right:4px}.usticky a{background:#C83266;color:#fff;text-decoration:none;font:800 16px "Plus Jakarta Sans",sans-serif;padding:12px 16px;border-radius:12px;white-space:nowrap}'+
-'.ustack{margin:0;padding:0;list-style:none;display:grid;gap:6px}.ustack li{background:rgba(255,255,255,.14);border-radius:12px;padding:9px 12px;font-size:15px}.ustack li:before{content:"✓ ";font-weight:800;color:#5fe0a6}'+
+'.ustack{margin:0;padding:0;list-style:none;display:grid;gap:6px}.ustack li{background:rgba(255,255,255,.14);border-radius:12px;padding:9px 12px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}.ustack li span:before{content:"✓ ";font-weight:800;color:#5fe0a6}.ustack em{font-style:normal;font-weight:800;white-space:nowrap}.ustack .ustot{background:#fff;color:#173663;font-weight:800;font-size:16px}.ustack .ustot span:before{content:""}.ustack .ustot s{color:#9a8f9d;font-weight:700;margin-right:4px}.ustack .ustot em{color:#C83266}'+
 '.uhint{margin:0;text-align:center;font-size:14px;opacity:.85}'+
 '.uloop{display:grid;gap:8px;margin:0;padding:0;list-style:none}.uloop li{background:#fbf4f7;border-radius:12px;padding:10px 12px;font-size:15px}'+
 '.uhero2{--rose:#C83266;background:var(--grad,linear-gradient(135deg,#173663 0%,#2f4a86 40%,#8a3a7a 72%,#c83266 100%));color:#fff;border-radius:22px;padding:18px;display:grid;gap:12px}.udialtxt{margin:0;text-align:center;font-size:15px;color:#e9e4f2}.qsl{margin-top:0}'+
@@ -149,11 +149,20 @@ body:'<style>'+
 '<h1>{{u_first}}, you\'re in. Now here\'s what we didn\'t show you.</h1>'+
 '<p class="promise">Your plan is the surface.</p>'+
 '<p>It\'s what one person can do by hand, a little at a time, between {{u_jobs}}. The done-for-you system goes way past it. We build you things your plan can\'t:</p>'+
-'<ul class="ustack"><li><b>A custom website</b> ($3,000 value) built to book {{u_jobs}}, with your prices and online booking</li><li><b>Your own business texting number</b></li><li><b>Missed-call text back</b> and <b>price follow-ups</b> that run by themselves</li><li><b>{{u_rebook_cap}}, reminders and rating requests</b> after every {{u_job}}</li><li><b>Your first batch of door hangers and cards</b>, on us</li><li><b>A money report every month</b> showing what it made you</li></ul>'+
+'<ul class="ustack">'+
+'<li><span><b>A custom website</b> built to book {{u_jobs}}, with your prices and online booking</span><em>$4,200</em></li>'+
+'<li><span><b>Your own business texting number</b></span><em>$300</em></li>'+
+'<li><span><b>Missed-call text back</b> and <b>price follow-ups</b> that run by themselves</span><em>$1,800</em></li>'+
+'<li><span><b>{{u_rebook_cap}}, reminders and rating requests</b> after every {{u_job}}</span><em>$1,500</em></li>'+
+'<li><span><b>Your first batch of door hangers and cards</b>, on us</span><em>$400</em></li>'+
+'<li><span><b>A money report every month</b> showing what it made you</span><em>$300</em></li>'+
+'<li><span><b>3 Marketplace listings</b> written for you</span><em>$450</em></li>'+
+'<li><span><b>Everything in your Kickstart plan</b>, still yours</span><em>$2,901</em></li>'+
+'<li class="ustot"><span>Total value</span><em><s>$11,851</s> $150 today</em></li></ul>'+
 '<p>Then we wire it all together into one system that runs while you\'re {{u_busy}}.</p>'+
 '<p><b>That\'s the difference between a {{u_pro}} with a phone and a real business that grows without you working more hours.</b> Customers find you, book you and come back on their own, so you can hire help, add a crew and keep growing.</p>'+
 '<a class="ubtn" href="{{u_yes}}">Yes, build my system. $150 today</a>'+
-'<p class="uhint">Nothing else is charged until your texting is live. Or keep reading to see exactly what you get.</p></section>'+
+'<p class="uhint">Nothing else is charged until your texting is live. Backed by our 60-day promise.</p></section>'+
 '{{u_dial}}'+
 '<section class="card" style="display:grid;gap:14px">'+
 '<h2 style="margin:0">One system, not a pile of tools</h2>'+
