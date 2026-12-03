@@ -164,7 +164,8 @@ footer .conf{color:var(--rose);font-weight:700}
   var base=(document.currentScript&&document.currentScript.src)?'':'';
   var KQ=(new URLSearchParams(location.search).get('k')||'').toLowerCase().replace(/[^a-f0-9]/g,'');
   if(PAGE==='plan'&&!KQ){fail('This link is missing its private code. Use the link from your receipt text or email.');return;}
-  load('/api/data?b='+encodeURIComponent(SLUG)+'&page='+PAGE+(PAGE==='plan'?'&k='+KQ:''),function(){
+  var QS=new URLSearchParams(location.search),FW=PAGE==='upgrade'&&/^ks-/.test(SLUG)?['t','w','n'].map(function(k){return QS.get(k)?'&'+k+'='+encodeURIComponent(QS.get(k)):''}).join(''):'';
+  load('/api/data?b='+encodeURIComponent(SLUG)+'&page='+PAGE+(PAGE==='plan'?'&k='+KQ:'')+FW,function(){
     if(window.PLAN_DENIED){fail('This link\'s private code doesn\'t match. Use the link from your receipt text or email.');return;}
     if(window.PLAN_PENDING){pending();return;}
     if(!window.BUYER){fail('The link may have a typo.');return;}
