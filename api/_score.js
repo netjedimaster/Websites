@@ -27,6 +27,8 @@ const FULL = {
 // Share of each job that goes to supplies, gas or materials, when the research didn't set one.
 const COST = { decks: 0.35, flooring: 0.35, painting: 0.25 };
 
+const { buildWT } = require('./_wt');
+
 function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
 
 // Each row: [match on the score item's label (or null = a plan move that's always offered), priority, trigger, payoff, unlocks]
@@ -120,7 +122,7 @@ function build(B) {
     name: c.name, where: clean(c.where), why: clean(c.why || c.ahead), fact: factOf(c),
   }));
 
-  return {
+  const out = {
     score, risk: 100 - score,
     risk_level: score <= 30 ? 'CRITICAL' : score <= 55 ? 'HIGH' : 'RISING',
     fixes: rows, good,
@@ -135,6 +137,15 @@ function build(B) {
     },
     competitors: comp,
   };
+  // Whole Town Score: an owner who is already online gets the full Google scorecard (map, searches, three money leaks).
+  if (out.tier === 'wt' && B.wt) {
+    const T = buildWT(B);
+    out.wt = T; out.score = T.score; out.risk = T.risk;
+    out.risk_level = T.score < 40 ? 'CRITICAL' : T.score < 60 ? 'HIGH' : 'RISING';
+    out.fixes = T.fixes; out.good = [];
+    out.competitors = T.rivals.map(r => ({ name: r.n, where: r.best ? '#' + r.best.k + ' in ' + r.best.s : '', why: (r.rt ? r.rt + ' stars, ' : '') + r.rv + ' reviews' + (r.r90 ? ', ' + r.r90 + ' new in the last 3 months' : '') + '.', fact: r.rv + ' reviews' })).slice(0, 3);
+  }
+  return out;
 }
 
 module.exports = { build };

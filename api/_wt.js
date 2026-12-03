@@ -1,0 +1,131 @@
+// Whole Town Score (Bo 12/3): the full Google scorecard for an owner who is already online.
+// Reads the "wt" block of a score file (real searches, map ranks, reviews, site checks) and works out
+// the 100-point score, the three money leaks and the map pins. Runs on the server so the math is the same everywhere.
+// Rules: every number comes from the research in the file. Never a competitor's price. Money is an estimate, and says so.
+
+// First-year visits from one new customer, by trade (half stay on a schedule for a repeat trade).
+const VISITS = { cleaning: 7, lawn: 8, pool: 10, pest: 4, 'pressure-washing': 1.5, junk: 1.2, moving: 1, handyman: 1.5, painting: 1.2, flooring: 1.1, decks: 1.2 };
+// Jobs a month for an established crew, when the research has no better number.
+const JOBS = { cleaning: 40, lawn: 120, pool: 80, pest: 80, 'pressure-washing': 25, junk: 30, moving: 20, handyman: 30, painting: 10, flooring: 8, decks: 6 };
+const VISIT_WORDS = { cleaning: 'Half of new cleaning customers stay on a schedule, so one new customer is worth about 7 cleans in the first year.', lawn: 'Most lawn customers stay for the season, about 8 cuts in the first year on average.', pool: 'Most pool customers stay on weekly service, about 10 visits in the first year on average.', pest: 'Most pest customers stay on quarterly service, about 4 visits in the first year.' };
+
+function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+function num(n) { return Math.round(n).toLocaleString('en-US'); }
+function merc(lat) { const r = lat * Math.PI / 180; return Math.log(Math.tan(r) + 1 / Math.cos(r)); }
+const sum = a => a.reduce((s, x) => s + (+x || 0), 0);
+
+function buildWT(B) {
+  const W = B.wt || {}, trade = B.trade || 'other';
+  const spots = Array.isArray(W.spots) ? W.spots : [];
+  const biz = (Array.isArray(W.biz) ? W.biz : []).filter(b => b && b.n);
+  const me = biz.find(b => b.you) || { n: B.biz, r: {}, m: [] };
+  const rivals = biz.filter(b => !b.you);
+  const Y = W.you || {};
+  const r90 = b => sum((b.m || []).slice(-3));
+  const rank = (b, id) => +((b.r || {})[id]) || 0;
+
+  // ---- Score (100). Be Seen 40, Be Trusted 35, Be Chosen 25. Only things we checked.
+  const row = (label, got, max, note) => ({ label, got: Math.max(0, Math.min(max, Math.round(got))), max, note, st: got >= max * 0.8 ? 'y' : got > 0 ? 'p' : 'n' });
+  const spotPts = sum(spots.map(s => { const k = rank(me, s.id); return k >= 1 && k <= 3 ? 5 : k ? 2 : 0; }));
+  const top3 = spots.filter(s => { const k = rank(me, s.id); return k >= 1 && k <= 3; }).length;
+  const shows = spots.filter(s => rank(me, s.id) > 0).length;
+  const seen = [
+    row('Top 3 on the map when ' + (B.town || 'your town') + ' searches', spotPts * 20 / Math.max(20, spots.length * 5), 20, top3 ? 'Top 3 in ' + top3 + ' of ' + spots.length + ' spots we checked.' : shows ? 'You show up in ' + shows + ' of ' + spots.length + ' spots, but never in the top 3, where the calls go.' : 'Not in the top 10 anywhere we checked.'),
+    row('Website linked on your Google listing', Y.site ? 8 : 0, 8, Y.site ? 'Linked.' : 'No website on your listing, so Google has less reason to show you.'),
+    row('The right category', Y.category_ok === false ? 0 : 6, 6, Y.category_ok === false ? 'Your main category doesn\'t match what people search.' : 'Listed as ' + (Y.category || 'the right category') + '.'),
+    row('Hours listed', Y.hours ? 6 : 0, 6, Y.hours ? 'Listed.' : 'No hours, so you drop out of "open now" searches.'),
+  ];
+  const topR = rivals.slice().sort((a, b) => (+b.rv || 0) - (+a.rv || 0)).slice(0, 3);
+  const avgTop = topR.length ? sum(topR.map(b => b.rv)) / topR.length : 0;
+  const bestRecent = rivals.reduce((m, b) => Math.max(m, r90(b)), 0);
+  const rt = +me.rt || 0, rv = +me.rv || 0, mine90 = r90(me);
+  const trusted = [
+    row('Reviews compared to the top 3', avgTop ? Math.min(1, rv / avgTop) * 12 : 12, 12, num(rv) + ' reviews. The top 3 average ' + num(avgTop) + '.'),
+    row('Star rating', rt >= 4.8 ? 10 : rt >= 4.5 ? 7 : rt >= 4 ? 4 : 0, 10, rt ? rt.toFixed(1) + ' stars.' : 'No rating yet.'),
+    row('New reviews in the last 3 months', bestRecent ? Math.min(1, mine90 / bestRecent) * 13 : (mine90 ? 13 : 0), 13, mine90 + ' new in 3 months. ' + (bestRecent ? 'The busiest competitor got ' + bestRecent + '.' : '')),
+  ];
+  const site = !!Y.site;
+  const chosen = [
+    row('Website that works on a phone', site && Y.mobile !== false ? 8 : 0, 8, site ? (Y.mobile === false ? 'Hard to use on a phone.' : 'Works on a phone.') : 'No website, so people who find you can\'t check you out.'),
+    row('Prices or an instant quote', Y.prices ? 5 : 0, 5, Y.prices ? 'Shown.' : 'No prices, so people call the one that shows them.'),
+    row('Book or text online', Y.book ? 6 : 0, 6, Y.book ? 'Yes.' : 'No way to book or text, day or night.'),
+    row('Reviews shown on your site', Y.site_reviews ? 3 : 0, 3, Y.site_reviews ? 'Shown.' : 'Your best proof is hidden.'),
+    row('A page for each town you serve', Y.town_pages ? 3 : 0, 3, Y.town_pages ? 'Yes.' : 'No town pages, so nearby towns never see you.'),
+  ];
+  const pts = a => sum(a.map(x => x.got));
+  const score = Math.round(pts(seen) + pts(trusted) + pts(chosen));
+  const band = score >= 80 ? 'Local Authority' : score >= 60 ? 'Competitive' : score >= 40 ? 'Overlooked' : 'Invisible';
+
+  // ---- Searches (real monthly numbers for their area).
+  const searches = (Array.isArray(W.searches) ? W.searches : []).filter(s => s && s[0] && +s[1] > 0).sort((a, b) => b[1] - a[1]);
+  const total = sum(searches.map(s => s[1]));
+  const cpc = +W.cpc_top || 0;
+
+  // ---- The three money leaks (locked scorecard formulas, Nov 5), with a first-year customer value.
+  const ticket = +W.ticket || +B.price_mid || 0;
+  const visits = +W.visits || VISITS[trade] || 1.5;
+  const value = ticket * visits;
+  const jobs = +W.jobs_month || JOBS[trade] || 30;
+  const missedShare = spots.length ? (spots.length - top3) / spots.length : 1;
+  const showShare = spots.length ? shows / spots.length : 0;
+  const missed = total * missedShare;
+  const c1 = missed * 0.1 * 0.3 * 0.5;
+  const l1 = Math.round(c1 * value);
+  const shown = total * showShare;
+  const c2 = shown * 0.05 * 0.3 * 0.5;
+  const l2 = Math.round(c2 * value);
+  const list = Math.round(jobs * 0.5 * 12 / 2);
+  const c3 = list * 2 * 0.03;
+  const l3 = Math.round(c3 * ticket);
+  const month = l1 + l2 + l3;
+  const perMonthReviews = Math.round(jobs * 0.1);
+  const lead = topR[0];
+  const monthsToPass = lead && perMonthReviews ? Math.max(1, Math.ceil(((+lead.rv || 0) - rv + 1) / Math.max(1, perMonthReviews - r90(lead) / 3))) : 0;
+  const breakEven = ticket ? Math.ceil(497 / ticket) : 0;
+
+  // ---- Map pins as % of the image, so the page can place them without any math.
+  const M = W.map || {};
+  const P = p => (M.W != null && p.lat != null) ? { x: +((p.lng - M.W) / (M.E - M.W) * 100).toFixed(2), y: +((merc(M.N) - merc(p.lat)) / (merc(M.N) - merc(M.S)) * 100).toFixed(2) } : null;
+  const pins = biz.filter(b => b.lat != null).map(b => Object.assign({ n: b.n, you: !!b.you }, P(b)));
+  const spotPins = spots.map(s => Object.assign({ name: s.name }, P(s)));
+  const where = spots.map(s => {
+    const k = rank(me, s.id);
+    const first = biz.filter(b => rank(b, s.id) === 1)[0];
+    return { name: s.name, you: k, first: first && !first.you ? first.n : '' };
+  });
+
+  // ---- What's broken, worst first. The how stays locked: we do it for them.
+  const fix = [];
+  const add = (p, t, pay) => fix.push([p, t, pay, 'Done']);
+  if (top3 < spots.length) add('c', 'Get into the top 3 when ' + (B.town || 'your town') + ' searches:', 'Do this and the ' + num(total) + ' people searching every month start calling you, not ' + (lead ? lead.n : 'the competition') + '.');
+  if (mine90 < bestRecent) add('c', 'The review engine the busy ones run:', 'Do this and you pass ' + (lead ? lead.n : 'the leader') + '\'s review count instead of falling further behind every month.');
+  if (!site) add('c', 'The website your Google listing is missing:', 'Do this so the people who find you can check you out, see your price and book on the spot.');
+  if (!Y.book) add('c', 'Book or text, day or night:', 'Do this and you wake up to jobs that booked themselves overnight.');
+  if (!Y.prices) add('h', 'Show your price before they call:', 'Do this and people pick you before they ever call anyone else.');
+  if (!Y.town_pages) add('h', 'One page for every town you serve:', 'Do this so the next town over finds you, not just your street.');
+  if (!Y.hours) add('h', 'The listing fix that takes 2 minutes:', 'Do this so you show up when people search "open now".');
+  add('c', 'Turn past customers into this month\'s jobs:', 'Do this and the people who already paid you book again, without a single ad.');
+  add('h', 'Get referrals on autopilot:', 'Do this so every happy customer sends you the next one.');
+  add('h', 'The realtors and property managers who need you every week:', 'Do this and they send you move-out and turnover jobs all year.');
+  add('m', 'Your monthly map of who is winning ' + (B.town || 'your town') + ':', 'Do this so you see every month who moved up, who moved down, and what we do next.');
+
+  return {
+    score, risk: 100 - score, band,
+    pillars: [['Be Seen', seen], ['Be Trusted', trusted], ['Be Chosen', chosen]].map(([name, rows]) => ({ name, got: Math.round(pts(rows)), max: sum(rows.map(r => r.max)), rows })),
+    searches: searches.slice(0, 6), total, cpc: cpc ? fmt(cpc) : '', area: W.search_area || B.town || '',
+    keyword: W.keyword || '', checked: W.checked || B.score_date || '',
+    spots: where, pins, spot_pins: spotPins, map: M.img ? { img: M.img, ratio: M.w && M.h ? +(M.h / M.w * 100).toFixed(2) : 75 } : null,
+    rivals: rivals.slice().sort((a, b) => sum(spots.map(s => rank(a, s.id) || 99)) - sum(spots.map(s => rank(b, s.id) || 99))).slice(0, 4).map(b => ({ n: b.n, rt: b.rt, rv: b.rv, r90: r90(b), best: spots.reduce((m, s) => { const k = rank(b, s.id); return k && (!m || k < m.k) ? { k, s: s.name } : m; }, null) })),
+    me: { rt, rv, r90: mine90 },
+    leaks: {
+      l1: fmt(l1), l2: fmt(l2), l3: fmt(l3), month: fmt(month), year: fmt(month * 12),
+      missed: num(missed), c1: c1.toFixed(1), shown: num(shown), c2: c2.toFixed(1), list: num(list), c3: c3.toFixed(1),
+      ticket: fmt(ticket), value: fmt(value), visits, visit_words: VISIT_WORDS[trade] || '', jobs: num(jobs),
+      reviews_now: mine90, reviews_could: perMonthReviews, months_to_pass: monthsToPass, lead: lead ? lead.n : '', lead_rv: lead ? lead.rv : 0,
+      break_even: breakEven, extra: (c2 + c3).toFixed(0),
+    },
+    fixes: fix,
+  };
+}
+
+module.exports = { buildWT };
