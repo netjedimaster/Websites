@@ -9,7 +9,7 @@ prepare:function(D){
   var C=X.competitors||[],fx=X.fixes||[];
   var SAMPLES={cleaning:1,junk:1,decks:1,lawn:1,'pressure-washing':1,handyman:1,moving:1,flooring:1,painting:1,pest:1,pool:1};
   D.q_sample='/p/sample-'+(SAMPLES[D.trade]?D.trade:'other');
-  D.q_risk=X.risk==null?80:X.risk;D.q_level=X.risk_level||'HIGH';D.q_needle=(-90+D.q_risk*1.8).toFixed(1);
+  D.q_risk=X.risk==null?80:X.risk;D.q_level=X.risk_level||'HIGH';D.q_needle=(-90+D.q_risk*1.8).toFixed(1);D.q_ticks='<line x1="60.0" y1="168.0" x2="48.0" y2="168.0" class="gtk M"/><line x1="56.3" y1="151.6" x2="50.4" y2="150.6" class="gtk"/><line x1="60.1" y1="135.6" x2="54.4" y2="133.7" class="gtk"/><line x1="66.4" y1="120.3" x2="61.1" y2="117.6" class="gtk"/><line x1="75.1" y1="106.3" x2="70.2" y2="102.8" class="gtk"/><line x1="89.3" y1="97.3" x2="80.8" y2="88.8" class="gtk M"/><text x="97.8" y="109.8" text-anchor="middle" class="gtl">25</text><line x1="98.3" y1="83.1" x2="94.8" y2="78.2" class="gtk"/><line x1="112.3" y1="74.4" x2="109.6" y2="69.1" class="gtk"/><line x1="127.6" y1="68.1" x2="125.7" y2="62.4" class="gtk"/><line x1="143.6" y1="64.3" x2="142.6" y2="58.4" class="gtk"/><line x1="160.0" y1="68.0" x2="160.0" y2="56.0" class="gtk M"/><text x="160.0" y="84.0" text-anchor="middle" class="gtl">50</text><line x1="176.4" y1="64.3" x2="177.4" y2="58.4" class="gtk"/><line x1="192.4" y1="68.1" x2="194.3" y2="62.4" class="gtk"/><line x1="207.7" y1="74.4" x2="210.4" y2="69.1" class="gtk"/><line x1="221.7" y1="83.1" x2="225.2" y2="78.2" class="gtk"/><line x1="230.7" y1="97.3" x2="239.2" y2="88.8" class="gtk M"/><text x="222.2" y="109.8" text-anchor="middle" class="gtl">75</text><line x1="244.9" y1="106.3" x2="249.8" y2="102.8" class="gtk"/><line x1="253.6" y1="120.3" x2="258.9" y2="117.6" class="gtk"/><line x1="259.9" y1="135.6" x2="265.6" y2="133.7" class="gtk"/><line x1="263.7" y1="151.6" x2="269.6" y2="150.6" class="gtk"/><line x1="260.0" y1="168.0" x2="272.0" y2="168.0" class="gtk M"/>';
   var crit=fx.filter(function(f){return f[0]==='c'}).length;
   D.q_gsub='We found '+fx.length+' problems, and '+crit+' of them are critical.';
   D.q_head=(X.score<=30?esc(D.first)+', right now '+town+' can\'t find '+biz+'.':esc(D.first)+', '+town+' is picking other '+pro+'s over '+biz+'.');
@@ -136,8 +136,13 @@ body:'<style>'+
 '.q h2{font-size:clamp(24px,3.6vw,32px);color:var(--navy)}.q h3{color:var(--ink)}'+
 '.qcard{background:#fff;border-radius:26px;box-shadow:var(--qshadow);padding:clamp(20px,3.4vw,34px)}'+
 '.qhero{background:var(--grad);color:#fff;border-radius:26px;box-shadow:0 18px 40px rgba(40,50,110,.25);padding:clamp(22px,3.6vw,36px);display:grid;gap:26px}'+
-'.qgauge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:20px 16px 16px;text-align:center}'+
-'.qgauge svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}'+
+'.qgauge{background:radial-gradient(120% 90% at 50% 100%,rgba(255,255,255,.16),rgba(255,255,255,.05) 60%);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:22px 16px 18px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(10,20,60,.18)}'+
+'.qgauge svg{width:100%;max-width:360px;height:auto;display:block;margin:0 auto;overflow:visible}'+
+'.qgauge .gtk{stroke:rgba(255,255,255,.35);stroke-width:1.5;stroke-linecap:round}.qgauge .gtk.M{stroke:rgba(255,255,255,.75);stroke-width:2.5}'+
+'.qgauge .gtl{font:700 11px "Plus Jakarta Sans",sans-serif;fill:rgba(255,255,255,.6)}.qgauge .gend{font:800 10.5px "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;fill:rgba(255,255,255,.7)}'+
+'.qgauge .gnum{font-family:"Plus Jakarta Sans",sans-serif;fill:#fff}.qgauge .gn{font-size:54px;font-weight:800;letter-spacing:-.03em}.qgauge .gof{font-size:18px;font-weight:700;fill:rgba(255,255,255,.6)}'+
+'.qgauge .gnd{filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}.qgauge .lvl.on{animation:qpop .45s ease-out,qpulse 2.4s ease-in-out .5s infinite}'+
+'@keyframes qpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}'+
 '.qgauge .lbl{font:800 18px "Plus Jakarta Sans",sans-serif}'+
 '.qgauge .lvl{display:inline-block;background:#fff;color:var(--rose);font:800 15px "Plus Jakarta Sans",sans-serif;padding:6px 14px;border-radius:999px;margin-top:6px}'+
 '.qgauge .sub{font-size:14px;color:#e9e4f2;margin-top:10px}'+
@@ -217,11 +222,18 @@ body:'<style>'+
 '</style>'+
 '<header><img src="/media/pm-mark.png" alt="Phyllena Management"><div class="who"><b>Phyllena Management</b><span>{{q_scorename}} for {{first}} · {{town}}, {{st}} · {{score_date}}</span></div></header>'+
 '<div class="q">'+
-'<div class="qhero" id="qhero"><div class="qgauge"><svg viewBox="0 0 300 180" role="img" aria-label="Failure risk {{q_risk}} out of 100"><defs><linearGradient id="qg" x1="0" x2="1"><stop offset="0" stop-color="#7fd6a8"/><stop offset=".45" stop-color="#c79ad8"/><stop offset="1" stop-color="#ff5c8f"/></linearGradient></defs>'+
-'<path d="M30 160 A120 120 0 0 1 270 160" fill="none" stroke="url(#qg)" stroke-width="26" stroke-linecap="round"/>'+
-'<g transform="rotate({{q_needle}} 150 160)"><line x1="150" y1="160" x2="150" y2="62" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="160" r="12" fill="#fff"/></g>'+
-'<text x="150" y="130" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="46" fill="#fff">{{q_risk}}</text>'+
-'<text x="34" y="178" font-size="12" fill="#e9e4f2">Safe</text><text x="266" y="178" text-anchor="end" font-size="12" fill="#e9e4f2">Failing</text></svg>'+
+'<div class="qhero" id="qhero"><div class="qgauge" id="qgz" data-risk="{{q_risk}}"><svg viewBox="0 0 320 246" role="img" aria-label="Failure risk {{q_risk}} out of 100"><defs>'+
+'<linearGradient id="qg" gradientUnits="userSpaceOnUse" x1="32" y1="0" x2="288" y2="0"><stop offset="0" stop-color="#5fe0a6"/><stop offset=".5" stop-color="#ffc35c"/><stop offset=".78" stop-color="#ff7a7a"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient>'+
+'<radialGradient id="qgp"><stop offset="0" stop-color="#ff7aa6"/><stop offset="1" stop-color="#c83266"/></radialGradient>'+
+'<filter id="qgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>'+
+'<path d="M32 168 A128 128 0 0 1 288 168" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16" stroke-linecap="round"/>'+
+'<path class="gar gglow" d="M32 168 A128 128 0 0 1 288 168" pathLength="100" fill="none" stroke="url(#qg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="{{q_risk}} 100" filter="url(#qgl)" opacity=".55"/>'+
+'<path class="gar" d="M32 168 A128 128 0 0 1 288 168" pathLength="100" fill="none" stroke="url(#qg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="{{q_risk}} 100"/>'+
+'{{q_ticks}}'+
+'<g class="gnd" transform="rotate({{q_needle}} 160 168)"><path d="M160 66 L166.5 168 L160 175 L153.5 168 Z" fill="#fff"/><path d="M160 66 L160 175 L153.5 168 Z" fill="rgba(23,54,99,.18)"/></g>'+
+'<circle cx="160" cy="168" r="14" fill="#fff"/><circle cx="160" cy="168" r="6.5" fill="url(#qgp)"/>'+
+'<text x="32" y="196" text-anchor="middle" class="gend">SAFE</text><text x="288" y="196" text-anchor="middle" class="gend">FAILING</text>'+
+'<text x="160" y="240" text-anchor="middle" class="gnum"><tspan class="gn">{{q_risk}}</tspan><tspan class="gof" dx="4">/100</tspan></text></svg>'+
 '<div class="lbl">Failure Risk</div><span class="lvl">{{q_level}}</span><div class="sub">{{q_gsub}}</div></div>'+
 '<div><h1>{{q_head}}</h1><p>{{q_lead}}</p><div class="qbleed">{{q_bleed}}</div><div class="qhold">Your score is held until <b>{{q_hold}}</b>.</div><a class="qbtn w" href="#qfix">Show me how to fix it</a></div></div>'+
 '{{q_wt}}'+
@@ -241,6 +253,15 @@ body:'<style>'+
 '</div>'+
 '{{q_sticky}}',
 init:function(A){
+  var gz=document.getElementById('qgz');
+  if(gz){var risk=+gz.dataset.risk||0,nd=gz.querySelector('.gnd'),ars=gz.querySelectorAll('.gar'),gn=gz.querySelector('.gn'),lv=gz.querySelector('.lvl'),
+    setG=function(v,n){v=Math.min(v,101);nd.setAttribute('transform','rotate('+(-90+v*1.8).toFixed(2)+' 160 168)');var a=Math.max(0,Math.min(100,n))+' 100';for(var i=0;i<ars.length;i++)ars[i].setAttribute('stroke-dasharray',a);gn.textContent=Math.round(Math.max(0,n))};
+    var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!still&&window.requestAnimationFrame){setG(0,0);if(lv)lv.style.opacity=0;var t0=0,DUR=2000,
+      back=function(t){var c=1.35;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)},out=function(t){return 1-Math.pow(1-t,3)},
+      step=function(ts){if(!t0)t0=ts;var t=Math.min(1,(ts-t0)/DUR);setG(risk*back(t),risk*out(t));if(t<1)requestAnimationFrame(step);else if(lv){lv.style.opacity='';lv.classList.add('on')}};
+      setTimeout(function(){requestAnimationFrame(step)},350);}
+    else if(lv)lv.classList.add('on');}
   var sl=document.querySelector('.qsl');
   if(sl&&sl.classList.contains('wsl')){var r=sl.querySelector('input'),per=+sl.dataset.per,rep=+sl.dataset.rep,tk=+sl.dataset.tk||1,cap=+sl.dataset.cap||40,h=sl.querySelector('.qhire'),last=-1,first=true,
     m=function(n){return '$'+Math.round(n).toLocaleString('en-US')},ORD=['','a','a second','a third','a fourth','a fifth','a sixth','a seventh','an eighth'];
