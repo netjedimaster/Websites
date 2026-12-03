@@ -28,6 +28,8 @@ prepare:function(D){
   D.u_seal=D.pending?'While your plan is being built':'Your $97 counts toward setup';D.u_seal_lc=D.pending?'just for you while your plan is being built':'just for Kickstart buyers';
   D.u_no='No thanks. I\'ll answer every call and chase every price myself.';
   // No thanks: open their plan page (it shows "being built" until the plan lands). Without the private code, show a thank-you here instead.
+  // The end-of-the-day moment in "Picture this", in their trade's own words (Bo 12/3: not everyone drives a truck).
+  D.u_moment=({cleaning:'You lock up the last house',lawn:'You load the mower back on the trailer',junk:'You drop the last load at the dump',moving:'You hand over the keys','pressure-washing':'You coil up the hose',pool:'You close the gate on the last pool',pest:'You finish the last yard',painting:'You wash out the brushes',flooring:'You pack up your tools',decks:'You pack up your tools',handyman:'You pack up your tools'})[D.trade]||'You wrap up the last job';
   D.u_no_url=K?'/p/'+encodeURIComponent(D.slug)+'?k='+K:'#done';
 
   // ---- The real price (api/_deal.js, Bo 12/3: the one-time offer is really one-time).
@@ -74,7 +76,7 @@ prepare:function(D){
   D.u_leaks=U.month?
     leak('Calls you miss on the job',esc(U.l1),'About <b>'+U.asks+'</b> people reach out a month for '+U.jobs+' '+jobs+'. You miss about 1 in 4 while you work, and most of them call the next name. A text back in seconds wins back half, and half of those book = <b>'+U.c1+' customers a month</b>. Each is worth about <b>'+esc(U.value)+'</b> in their first year.','a text goes out in seconds from your own business number, before they ever call the next name.')+
     leak('Prices that go quiet',esc(U.l2),'About <b>'+U.quiet+'</b> people a month get your price and go quiet. Nobody follows up, so they book whoever does. A follow-up on every price wins back 1 in 10 = <b>'+U.c2+' customers a month</b> at '+esc(U.value)+'.','every price you send gets followed up on days 2, 7 and 14, without you lifting a finger.')+
-    leak('No repeat customer system',esc(U.l3),'About '+U.jobs+' '+jobs+' a month and half say yes to texts = a list of about <b>'+U.list+'</b> in year one. 2 texts a month, 3% book = <b>'+U.c3+' extra '+jobs+' a month</b> at '+esc(U.ticket)+'.',R?'every '+job+' gets a rebook text before you\'re back in your truck, so one '+job+' turns into a regular.':'every happy customer gets asked who else needs a '+pro+', and gets a check-back text when it\'s time again.')
+    leak('No repeat customer system',esc(U.l3),'About '+U.jobs+' '+jobs+' a month and half say yes to texts = a list of about <b>'+U.list+'</b> in year one. 2 texts a month, 3% book = <b>'+U.c3+' extra '+jobs+' a month</b> at '+esc(U.ticket)+'.',R?'every '+job+' gets a rebook text before you\'ve left the driveway, so one '+job+' turns into a regular.':'every happy customer gets asked who else needs a '+pro+', and gets a check-back text when it\'s time again.')
     :'';
   D.u_visit=U.visit_words?'<p class="unote">'+esc(U.visit_words)+'</p>':'';
 
@@ -99,7 +101,7 @@ prepare:function(D){
     ['Your business texting number','A local number just for your business. Your personal phone stays personal.','$300'],
     ['Missed-call text back in seconds','You\'re '+esc(W.busy||'on a job')+'. They get a text back before they ever call the next name on the list.','$600'],
     ['Every price followed up on days 2, 7 and 14','Most people take a few days to decide. You stay in front of them until they say yes.','$1,200'],
-    [R?'Rebook text after every '+job:'Referral text after every '+job,R?'The next '+job+' gets booked before you\'re back in your truck.':'Every happy customer gets asked who else needs a '+pro+'.','$600'],
+    [R?'Rebook text after every '+job:'Referral text after every '+job,R?'The next '+job+' gets booked before you\'ve left the driveway.':'Every happy customer gets asked who else needs a '+pro+'.','$600'],
     ['A money report every month','Which calls, prices and bookings came from what we set up. You see exactly what it\'s making you.','$300'],
     ['Also included','Day-before reminders, rating requests after every '+job+', 3 Marketplace listings written for you, and your first batch of door hangers and cards on us.','$1,750'],
     ['Everything in your Kickstart plan','It stays yours. We take the busy work off your plate.','$2,901'],
@@ -211,7 +213,7 @@ body:'<style>'+
 '<p class="unote">Estimates on typical numbers, not promises. Your real numbers will be different.</p>'+
 '<a class="ubtn" href="{{u_yes}}">Stop the leaks. {{u_p}} today</a>'+'<p class="urr">Nothing else is charged until your texting is live. Backed by our 60-day promise.</p>'+'</section>'+
 '<section class="card" style="display:grid;gap:12px"><h2>Picture this</h2>'+
-'<p style="margin:0">You finish a {{u_job}}, climb back in your truck, and the next one is already booked. The call you missed an hour ago got a text back and booked for Thursday. The price you sent last week got followed up and said yes. Your evenings are yours again.</p>'+
+'<p style="margin:0">{{u_moment}}, and the next one is already booked. The call you missed an hour ago got a text back and booked for Thursday. The price you sent last week got followed up and said yes. Your evenings are yours again.</p>'+
 '</section>'+
 '{{u_found}}'+
 '<section class="card" style="display:grid;gap:12px"><h2>What we build for you to beat the competition</h2><p style="margin:0">Every piece has one job: when a neighbor needs a {{u_pro}}, they find you, trust you and book you before anyone else gets a chance.</p><div class="ugot">{{u_value}}</div></section>'+
