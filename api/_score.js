@@ -138,7 +138,7 @@ function build(B) {
     competitors: comp,
   };
   // Whole Town Score: an owner who is already online gets the full Google scorecard (map, searches, three money leaks).
-  if (out.tier === 'wt' && B.wt) {
+  if ((out.tier === 'wt' || out.tier === 'na') && B.wt) {
     const T = buildWT(B);
     out.wt = T; out.score = T.score; out.risk = T.risk;
     out.risk_level = T.score < 40 ? 'CRITICAL' : T.score < 60 ? 'HIGH' : 'RISING';

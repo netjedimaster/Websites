@@ -87,25 +87,29 @@ prepare:function(D){
   }
   // Whole Town Score (Bo 12/3): an owner who is already online gets the full Google scorecard. Map, real searches,
   // the 100-point score and the three money leaks, all worked out on the server (api/_wt.js).
-  if(T==='wt'&&X.wt){
-    var jobs=esc(W.jobs||'jobs'),Z=X.wt,K=Z.leaks,st=function(v){return v==='y'?'&#10003;':v==='p'?'!':'&#10005;'},lead=K.lead?esc(K.lead):'the leader';
+  if((T==='wt'||T==='na')&&X.wt){
+    var jobs=esc(W.jobs||'jobs'),Z=X.wt,K=Z.leaks,NA=T==='na',N=Z.na||{},onG=!NA||N.on_google!==false,st=function(v){return v==='y'?'&#10003;':v==='p'?'!':'&#10005;'},lead=K.lead?esc(K.lead):'the leader';
     var stars=function(v){return v?(+v).toFixed(1)+' stars, ':''};
-    D.q_scorename='Whole Town Score';
-    D.q_gsub='Your Whole Town Score is <b>'+Z.score+' of 100</b> ('+esc(Z.band)+'). We checked '+Z.spots.length+' spots around '+town+' and compared you with the '+(Z.rivals.length)+' '+pro+'s closest to you.';
+    D.q_scorename=NA?'Neighborhood Score':'Whole Town Score';
+    D.q_gsub='Your '+D.q_scorename+' is <b>'+Z.score+' of 100</b> ('+esc(Z.band)+'). We checked '+Z.spots.length+' spots around '+town+' and compared you with the '+(Z.rivals.length)+' '+pro+'s closest to you.';
+    // Neighborhood Authority money (Bo 12/3): their own calls and prices leaking. Google searches are the Whole Town step.
+    if(NA){K=JSON.parse(JSON.stringify(K));K.l1=N.l1;K.l2=N.l2;K.l3=N.l3;K.c1=N.c1;K.c2=N.c2;K.c3=N.c3;K.list=N.list;K.break_even=N.break_even;K.extra=N.extra;
+      var nm_=function(v){return +String(v).replace(/[^\d.]/g,'')||0},tot_=nm_(N.l1)+nm_(N.l2)+nm_(N.l3);K.month='$'+tot_.toLocaleString('en-US');K.year='$'+(tot_*12).toLocaleString('en-US');}
     var rv=Z.rivals,top=rv[0]?esc(rv[0].n):'the competition';
     D.q_head=esc(D.first)+', '+town+' is calling '+top+' before '+biz+'.';
-    D.q_bleed='<div class="qbig">'+K.month+' a month</div><small>in first-year customer value walks to your competitors. That\'s <b>'+K.year+' a year</b>. Searches you\'re missing '+K.l1+' + no review system '+K.l2+' + no repeat system '+K.l3+'. <a href="#qleaks" style="color:var(--rose);font-weight:700">See the math</a></small>';
+    D.q_bleed='<div class="qbig">'+K.month+' a month</div><small>in first-year customer value walks to your competitors. That\'s <b>'+K.year+' a year</b>. '+(NA?'Calls you miss on the job '+K.l1+' + prices that go quiet '+K.l2+' + no repeat system '+K.l3:'Searches you\'re missing '+K.l1+' + no review system '+K.l2+' + no repeat system '+K.l3)+'. <a href="#qleaks" style="color:var(--rose);font-weight:700">See the math</a></small>';
+    if(NA&&!onG)D.q_head=esc(D.first)+', '+town+' is calling '+top+'. They can\'t find '+biz+'.';
     // Map: where you show up, spot by spot.
     var pins=(Z.pins||[]).filter(function(p){return p.x!=null&&p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100}).map(function(p){return '<span class="wpin'+(p.you?' me':'')+'" style="left:'+p.x+'%;top:'+p.y+'%"><i></i><b>'+(p.you?'You':esc(p.n))+'</b></span>'}).join('');
     var sp=(Z.spot_pins||[]).filter(function(p){return p.x!=null}).map(function(p){return '<span class="wspot" style="left:'+p.x+'%;top:'+p.y+'%">'+esc(p.name)+'</span>'}).join('');
-    var zp=Z.zip?'<svg class="wzip" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="'+esc(Z.zip.pts)+'" vector-effect="non-scaling-stroke"/></svg><span class="wziplbl" style="left:'+Z.zip.cx+'%;top:'+Z.zip.cy+'%">Your ZIP '+esc(Z.zip.code)+'<small>One '+pro+' gets it</small></span>':'';
-    var map=Z.map?'<div class="wmap" style="padding-top:'+Z.map.ratio+'%"><img src="'+esc(Z.map.img)+'" alt="Map of '+town+'" loading="lazy">'+zp+sp+pins+'</div>':'';
-    var rows=Z.spots.map(function(s){var k=s.you;return '<li><b>'+esc(s.name)+'</b><span class="'+(k>=1&&k<=3?'y':k?'p':'n')+'">'+(k?'You\'re #'+k:'Not in the top 10')+'</span>'+(s.first?'<small>#1 is '+esc(s.first)+'</small>':'')+'</li>'}).join('');
-    var card1='<div class="qcard"><h2>Where '+town+' finds you</h2><p class="qlede">We searched "'+esc(Z.keyword)+'" from '+Z.spots.length+' spots around '+town+' on '+esc(Z.checked)+'. Most calls go to the top 3 on the map. Here\'s where you landed.'+(Z.zip?' The shaded area is your ZIP, '+esc(Z.zip.code)+'. We only take one '+pro+' there, first come, first served.':'')+'</p>'+map+'<ul class="wspots">'+rows+'</ul></div>';
+    var zp=Z.zip?'<svg class="wzip" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="'+esc(Z.zip.pts)+'" vector-effect="non-scaling-stroke"/></svg>':'';
+    var map=Z.map?'<div class="wmap" style="padding-top:'+Z.map.ratio+'%"><img src="'+esc(Z.map.img)+'" alt="Map of '+town+'" loading="lazy">'+zp+sp+pins+'</div>'+(Z.zip?'<div class="wziplbl"><i></i><span><b>Your ZIP '+esc(Z.zip.code)+'.</b> Only one '+pro+' gets it.</span></div>':''):'';
+    var rows=Z.spots.map(function(s){var k=s.you;return '<li><b>'+esc(s.name)+'</b><span class="'+(k>=1&&k<=3?'y':k?'p':'n')+'">'+(k?'You\'re #'+k:onG?'Not in the top 10':'Not on the map')+'</span>'+(s.first?'<small>#1 is '+esc(s.first)+'</small>':'')+'</li>'}).join('');
+    var card1='<div class="qcard"><h2>'+(onG?'Where '+town+' finds you':'Who '+town+' finds instead of you')+'</h2><p class="qlede">We searched "'+esc(Z.keyword)+'" from '+Z.spots.length+' spots around '+town+' on '+esc(Z.checked)+'. Most calls go to the top 3 on the map. '+(onG?'Here\'s where you landed.':'You\'re not on it yet. These are the names that get the calls.')+(Z.zip?' The shaded area is your ZIP, '+esc(Z.zip.code)+'. We only take one '+pro+' there, first come, first served.':'')+'</p>'+map+'<ul class="wspots">'+rows+'</ul></div>';
     var terms=Z.searches.map(function(t){return '<li><span>"'+esc(t[0])+'"</span><b>'+(+t[1]).toLocaleString('en-US')+'</b></li>'}).join('');
-    var card2='<div class="qcard"><h2>'+Z.total.toLocaleString('en-US')+' people a month search for a '+pro+' in '+esc(Z.area)+'</h2><p class="qlede">Real monthly searches from the last 12 months. These are '+cust+' ready to book this week.</p><ul class="wterms">'+terms+'</ul>'+(Z.cpc?'<div class="qlockcard" style="color:var(--navy);background:#eaf0fb">'+pro.charAt(0).toUpperCase()+pro.slice(1)+'s pay Google up to '+Z.cpc+' for one click on these searches. The top 3 on the map get those calls for free.</div>':'')+'</div>';
+    var card2='<div class="qcard"><h2>'+Z.total.toLocaleString('en-US')+' people a month search for a '+pro+' in '+esc(Z.area)+'</h2><p class="qlede">Real monthly searches from the last 12 months. These are '+cust+' ready to book this week.'+(NA&&!onG?' Right now none of them can find you. Your website and texting come first. Getting you on the map for these is the Whole Town step.':'')+'</p><ul class="wterms">'+terms+'</ul>'+(Z.cpc?'<div class="qlockcard" style="color:var(--navy);background:#eaf0fb">'+pro.charAt(0).toUpperCase()+pro.slice(1)+'s pay Google up to '+Z.cpc+' for one click on these searches. The top 3 on the map get those calls for free.</div>':'')+'</div>';
     var pil=Z.pillars.map(function(p){return '<div class="wpil"><div class="wph"><b>'+p.name+'</b><span>'+p.got+' / '+p.max+'</span></div><div class="wbar"><i style="width:'+Math.round(p.got/p.max*100)+'%"></i></div><ul>'+p.rows.map(function(r){return '<li class="'+r.st+'"><em>'+st(r.st)+'</em><div><b>'+esc(r.label)+'</b><span>'+esc(r.note)+'</span></div><small>'+r.got+'/'+r.max+'</small></li>'}).join('')+'</ul></div>'}).join('');
-    var card3='<div class="qcard"><h2>Your Whole Town Score: '+Z.score+' of 100</h2><p class="qlede">Be Seen + Be Trusted + Be Chosen = booked jobs. 80 and up is the name a town calls first. You\'re at '+Z.score+': <b>'+esc(Z.band)+'</b>.</p><div class="wpils">'+pil+'</div></div>';
+    var card3='<div class="qcard"><h2>Your '+D.q_scorename+': '+Z.score+' of 100</h2><p class="qlede">Be Seen + Be Trusted + Be Chosen = booked jobs. 80 and up is the name a town calls first. You\'re at '+Z.score+': <b>'+esc(Z.band)+'</b>.</p><div class="wpils">'+pil+'</div></div>';
     // Website check (Bo 12/3): 17 things a customer does on their site from a phone. Hard lines, only what we saw.
     var S=Z.site_check,svc=esc(D.service||'local'),cardS='';
     if(S){
@@ -117,9 +121,9 @@ prepare:function(D){
         (stat.length?'<div class="wstats">'+stat.join('')+'</div>':'')+
         '<ul>'+S.rows.map(srow).join('')+'</ul><p class="wclose">We don\'t build pretty websites. We build the thing that books your '+jobs+'.</p></div>';
     }
-    var free='<div class="wfree">Before you paid us a dollar, we mapped '+town+', counted your searches and '+esc(Z.free_part||'checked your listing like a customer would')+'. <b>That\'s the free part.</b></div>';
+    var free='<div class="wfree">Before you paid us a dollar, we mapped '+town+', counted your searches and '+(onG?esc(Z.free_part||'checked your listing like a customer would'):'found the '+pro+'s taking your calls')+'. <b>That\'s the free part.</b></div>';
     D.q_wt='{{q_wsl}}'+card1+card2+card3+cardS+free;
-    D.q_zipline='<b>We don\'t sell websites. We sell your ZIP code, and only one '+pro+' gets it.</b> ';
+    if(!NA)D.q_zipline='<b>We don\'t sell websites. We sell your ZIP code, and only one '+pro+' gets it.</b> ';
     D.q_cta=D.q_cta.replace('Become the name your whole town calls first.','You don\'t hire us to do marketing. You hire us to take '+town+'.');
     D.q_rivals=rv.slice(0,3).map(function(c){return '<div class="qrv"><h3>'+esc(c.n)+'</h3>'+(c.best?'<div class="qwhere">#'+c.best.k+' in '+esc(c.best.s)+'</div>':'')+'<div class="qtag them">'+stars(c.rt)+c.rv+' reviews, '+c.r90+' new in 3 months</div><div class="qtag you">'+biz+': '+stars(Z.me.rt)+Z.me.rv+' reviews, '+Z.me.r90+' new</div><div class="qlock">'+L+'<span>Their weak spot and how we take their customers</span></div></div>'}).join('');
     D.q_vs='';
@@ -136,7 +140,13 @@ prepare:function(D){
       :'<div class="wsum">'+K.l1+' + '+K.l2+' + '+K.l3+' = <b>'+K.month+' a month</b>, or <b>'+K.year+' a year</b></div>';
     D.q_wsl=wsl;
     var lk=function(n,t,amt,lines){return '<div class="wleak"><div class="wlh"><span>LEAK #'+n+'</span><b>'+t+'</b><em>'+amt+'<small>/mo</small></em></div><p>'+lines+'</p></div>'};
-    D.q_moneycard='<div class="qcard" id="qleaks"><h2>The three money leaks</h2><p class="qlede">Where '+biz+' loses money every month, worked out from your own searches and reviews. New customers count at their first-year value. Estimates on typical numbers, not promises.</p>'+
+    if(NA)D.q_moneycard='<div class="qcard" id="qleaks"><h2>The three money leaks</h2><p class="qlede">Where '+biz+' loses money every month, worked out for a '+pro+' doing about '+N.jobs+' '+jobs+' a month in '+town+'. New customers count at their first-year value. Estimates on typical numbers, not promises.</p>'+
+      lk(1,'Calls you miss on the job',K.l1,'About <b>'+N.asks+'</b> people reach out a month for '+N.jobs+' '+jobs+'. You miss about 1 in 4 while you work, and most of them call the next name. A text back in seconds wins back half, and half of those book = <b>'+K.c1+' customers a month</b>. Each is worth about <b>'+K.value+'</b> in the first year.')+
+      lk(2,'Prices that go quiet',K.l2,'About <b>'+N.quiet+'</b> people a month get your price and go quiet. Nobody follows up, so they book whoever does. A follow-up on every price wins back 1 in 10 = <b>'+K.c2+' customers a month</b> at '+K.value+'.')+
+      lk(3,'No repeat customer system',K.l3,'About '+N.jobs+' '+jobs+' a month and half say yes to texts = a list of about <b>'+K.list+'</b> in year one. 2 texts a month, 3% book = <b>'+K.c3+' extra '+jobs+' a month</b> at '+K.ticket+'.')+
+      '<div class="wsum">'+K.l1+' + '+K.l2+' + '+K.l3+' = <b>'+K.month+' a month</b>, or <b>'+K.year+' a year</b></div>'+
+      '<p class="wnote">'+esc(K.visit_words)+' Average '+job+' '+K.ticket+'. Your real numbers will change this, and we use them on your kickoff call. Google searches aren\'t in this number. That\'s the Whole Town step.</p></div>';
+    else D.q_moneycard='<div class="qcard" id="qleaks"><h2>The three money leaks</h2><p class="qlede">Where '+biz+' loses money every month, worked out from your own searches and reviews. New customers count at their first-year value. Estimates on typical numbers, not promises.</p>'+
       lk(1,'Searches you\'re missing',K.l1,'You\'re not in the top 3 for about <b>'+K.missed+'</b> searches a month. Top 3 gets about 10% of those, 30% call, 50% book = <b>'+K.c1+' customers a month</b>. Each is worth about <b>'+K.value+'</b> in the first year.')+
       lk(2,'No automated review system',K.l2,'You got <b>'+K.reviews_now+'</b> new reviews in 3 months. '+lead+' has <b>'+K.lead_rv+'</b>. A text after every '+job+' gets you about <b>'+K.reviews_could+' a month</b>. In the <b>'+K.shown+'</b> searches where you already show, 5% more picking you = <b>'+K.c2+' customers a month</b> at '+K.value+'.')+
       lk(3,'No repeat customer system',K.l3,'About '+K.jobs+' '+jobs+' a month and half say yes to texts = a list of about <b>'+K.list+'</b> in year one. 2 texts a month, 3% book = <b>'+K.c3+' extra '+jobs+' a month</b> at '+K.ticket+'.')+
@@ -231,7 +241,7 @@ body:'<style>'+
 '.wleak p{margin:8px 0 0;font-size:15px;color:var(--muted)}.wleak p b{color:var(--ink)}'+
 '.wpin.me{background:none;box-shadow:none;padding:0;border-radius:0;display:flex}'+
 '.wzip{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}.wzip polygon{fill:rgba(200,50,102,.2);stroke:#C83266;stroke-width:2.5;stroke-dasharray:6 4}'+
-'.wziplbl{position:absolute;transform:translate(-50%,-50%);background:#C83266;color:#fff;font:800 12px "Plus Jakarta Sans",sans-serif;padding:5px 9px;border-radius:10px;text-align:center;white-space:nowrap;box-shadow:0 4px 12px rgba(120,30,60,.3);pointer-events:none}.wziplbl small{display:block;font-weight:600;font-size:10px;opacity:.9}'+
+'.wziplbl{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:15px;color:var(--ink)}.wziplbl i{flex:none;width:22px;height:16px;border-radius:4px;background:rgba(200,50,102,.2);border:2px dashed #C83266}.wziplbl b{color:var(--rose)}'+
 '.wsite ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.wsite li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:15px;line-height:1.45}'+
 '.wsite li.ok{background:var(--goodb);border-color:transparent;padding:9px 14px;font-size:14px;color:var(--ink)}.wsite li.ok em{font-style:normal;font-weight:800;color:var(--good)}'+
 '.wstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}.wstats div{background:var(--roseb);border-radius:14px;padding:12px 14px}.wstats b{display:block;font:800 30px "Plus Jakarta Sans",sans-serif;color:var(--rose);line-height:1.1}.wstats span{font-size:14px;color:var(--ink)}'+
