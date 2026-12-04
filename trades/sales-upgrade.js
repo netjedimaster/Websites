@@ -103,7 +103,7 @@ prepare:function(D){
     ['Every price followed up on days 2, 7 and 14','Most people take a few days to decide. You stay in front of them until they say yes.','$1,200'],
     [R?'Rebook text after every '+job:'Referral text after every '+job,R?'The next '+job+' gets booked before you\'ve left the driveway.':'Every happy customer gets asked who else needs a '+pro+'.','$600'],
     ['A money report every month','Which calls, prices and bookings came from what we set up. You see exactly what it\'s making you.','$300'],
-    ['Also included','Day-before reminders, rating requests after every '+job+', 3 Marketplace listings written for you, and your first batch of door hangers and cards on us.','$1,750'],
+    ['Also included','Day-before reminders, rating requests after every '+job+', 3 Marketplace listings written for you, your first batch of door hangers and cards, and a tap-to-review card for every truck, all on us.','$1,750'],
     ['Everything in your Kickstart plan','It stays yours. We take the busy work off your plate.','$2,901'],
     ['Your website, number and customer list stay yours','Once setup is paid, if you ever leave, they go with you. No hostage games.','yours']
   ];
@@ -175,7 +175,7 @@ body:'<style>'+
 '<li><span><b>Your own business texting number</b></span><em>$300</em></li>'+
 '<li><span><b>Missed-call text back</b> and <b>price follow-ups</b> that run by themselves</span><em>$1,800</em></li>'+
 '<li><span><b>{{u_rebook_cap}}, reminders and rating requests</b> after every {{u_job}}</span><em>$1,500</em></li>'+
-'<li><span><b>Your first batch of door hangers and cards</b>, on us</span><em>$400</em></li>'+
+'<li><span><b>Door hangers, cards and a tap-to-review card for every truck</b>, first batch on us</span><em>$400</em></li>'+
 '<li><span><b>A money report every month</b> showing what it made you</span><em>$300</em></li>'+
 '<li><span><b>3 Marketplace listings</b> written for you</span><em>$450</em></li>'+
 '<li><span><b>Everything in your Kickstart plan</b>, still yours</span><em>$2,901</em></li>'+
