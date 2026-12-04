@@ -216,22 +216,33 @@ footer a:hover{color:#7FE3D9}
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:none;gap:10px}
 .mbar .btn{flex:1;min-height:48px;font-size:14px;padding:0 12px}
 @media (max-width:760px){.mbar{display:flex}}
-/* slide-in */
-.slide{position:fixed;right:22px;bottom:22px;z-index:55;width:330px;background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(20,17,47,.3);padding:22px;display:none;gap:10px}
-.slide.on{display:grid}
-.slide .x{position:absolute;right:6px;top:6px}
-@media (max-width:760px){.slide{display:none!important}}
+/* pop-up */
+.dpop{position:fixed;inset:0;z-index:80;background:rgba(20,17,47,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.dpop.on{display:flex}
+.dbox{background:#fff;border-radius:26px;max-width:760px;width:100%;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.35);max-height:92vh;overflow-y:auto}
+.dbox>img{width:100%;height:100%;object-fit:cover;min-height:260px}
+.dbox .in{padding:28px;display:grid;gap:12px;align-content:center}
+.dbox ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;font-weight:600}
+.dbox input[type=tel]{min-height:50px;border-radius:14px;border:2px solid var(--line);padding:0 14px;font:600 16px var(--sans)}
+.dbox label{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.dbox label input{accent-color:var(--teal);width:18px;height:18px;flex:none;margin-top:1px}
+.dbox .x{position:absolute;right:8px;top:8px;background:#fff;border-radius:50%;z-index:2}
+.dbox .ok2{display:none;background:var(--teal-s);color:var(--teal-d);border-radius:12px;padding:12px;font-weight:800}
+@media (max-width:700px){.dbox{grid-template-columns:1fr}.dbox>img{min-height:0;aspect-ratio:16/8}}
+.giftbar{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 16px 8px 8px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 1px 2px rgba(35,30,83,.06);cursor:pointer;justify-self:start;color:var(--ink)}
+.giftbar img{width:44px;height:30px;object-fit:cover;border-radius:99px}
+.giftbar b{color:var(--teal-d)}
 .toast{position:fixed;left:50%;top:90px;transform:translateX(-50%);background:var(--indigo);color:#fff;padding:12px 20px;border-radius:99px;font-weight:800;font-size:14px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
 </head>
 <body>
 <div class="mock">Sample mock-up by Phyllena Management for The Apothecary Co. Products and photos are Danielle's own; offers, bundle prices and FAQ answers are suggestions to approve. <a href="/apothecary-co/scorecard.html">See the scorecard</a></div>
-<div class="ann">Subscribe &amp; save 10% on every jar · <b>Free shipping on 2+ jars</b> · Skip or cancel anytime</div>
+<div class="ann">Subscribe &amp; save 10% · Free shipping on 2+ jars · <a href="#" data-pop style="color:#7FE3D9">Free: Danielle's 30-Day Reset →</a></div>
 
 <header class="nav"><div class="wrap">
  <a href="#top" aria-label="The Apothecary Co home"><img src="img/logo.png" alt="The Apothecary Company" width="316" height="118"></a>
- <nav aria-label="Main"><a href="#shop">Shop</a><a href="#goals">Shop by goal</a><a href="#bundles">Bundles</a><a href="#learn">Sea Moss 101</a><a href="#story">Our story</a><a href="#faq">FAQ</a></nav>
+ <nav aria-label="Main"><a href="#shop">Shop</a><a href="#goals">Shop by goal</a><a href="#bundles">Bundles</a><a href="#learn">Sea Moss 101</a><a href="#story">Our story</a><a href="#faq">FAQ</a><a href="reset.html" style="color:var(--teal-d)">Free 30-Day Reset</a></nav>
  <button class="cartBtn" id="cartBtn" aria-label="Open cart">Cart <span id="count">0</span></button>
 </div></header>
 
@@ -242,6 +253,7 @@ footer a:hover{color:#7FE3D9}
   <h1>Sea moss gel, made by hand. <em>Delivered before you run out.</em></h1>
   <p class="lede">Small-batch sea moss gel blended with the herbs Danielle has trusted since she was a teenager. One spoon a day in your smoothie, tea or lemon water. Subscribe once and your next jar shows up every month.</p>
   <div class="ctaRow"><a class="btn p" href="#shop">Start my monthly jar</a><a class="btn o" href="#quiz">Which gel is right for me?</a></div>
+  <a class="giftbar" href="#" data-pop><img src="img/guide.webp" alt=""><span><b>Free:</b> Danielle's 30-Day Sea Moss Reset →</span></a>
   <ul class="proof"><li>Small batch</li><li>Simple ingredients</li><li>Save 10% on auto-ship</li><li>Skip or cancel anytime</li></ul>
  </div>
  <div class="heroArt">
@@ -317,7 +329,7 @@ footer a:hover{color:#7FE3D9}
    <div class="use"><span>🍲</span>A thickener for soups and sauces</div>
    <div class="use"><span>🌿</span>Paired with herbs, every day</div>
   </div>
-  <a class="btn p" href="#sform" style="justify-self:start">Get Danielle's free 30-day reset</a>
+  <a class="btn p" href="reset.html" style="justify-self:start">Try Danielle's free 30-day reset</a>
   <p style="font-size:15px;color:var(--muted)">New to sea moss? Start small and build consistency. If you're pregnant, nursing, taking medication or managing a condition, check with your healthcare provider first.</p>
  </div>
 </div></section>
@@ -407,9 +419,24 @@ footer a:hover{color:#7FE3D9}
  <p class="fda">These statements have not been evaluated by the Food and Drug Administration. Our products are not intended to diagnose, treat, cure or prevent any disease. Consult a healthcare provider before use, especially if pregnant, nursing, taking medications or managing a condition. © 2026 The Apothecary Company.</p>
 </div></footer>
 
-<div class="mbar"><a class="btn o" href="#quiz">Take the quiz</a><a class="btn p" href="#shop">Shop &amp; save 10%</a></div>
+<div class="mbar"><a class="btn o" href="#" data-pop>Free 30-day reset</a><a class="btn p" href="#shop">Shop &amp; save 10%</a></div>
 
-<div class="slide" id="slide" role="dialog" aria-label="Sign up offer"><button class="x" id="sx" aria-label="Close">×</button><span class="eye">Welcome</span><img src="img/guide.webp" alt="" style="border-radius:12px;aspect-ratio:16/9;object-fit:cover"><h3>Danielle's 30-Day Sea Moss Reset</h3><p style="font-size:14px;color:var(--muted)">Her seminar routine, her family recipes and a day-7 check-in from her. Free, plus 10% off.</p><a class="btn t" href="#sform" id="sgo">Send me the reset</a></div>
+<div class="dpop" id="dpop" role="dialog" aria-modal="true" aria-label="Free 30-Day Sea Moss Reset"><div class="dbox">
+ <button class="x" id="dx" aria-label="Close">×</button>
+ <img src="img/guide.webp" alt="Danielle's 30-Day Sea Moss Reset">
+ <div class="in">
+  <span class="eye">Free · from Danielle</span>
+  <h3 style="font-size:26px">Get my 30-Day Sea Moss Reset</h3>
+  <ul><li>✓ The routine I teach at my seminars, day by day</li><li>✓ My family recipes from my own kitchen</li><li>✓ A fridge chart and a day-7 check-in text from me</li><li>✓ 10% off your first jar</li></ul>
+  <form id="dform" style="display:grid;gap:10px">
+   <input type="tel" required placeholder="Mobile number" aria-label="Mobile number">
+   <label><input type="checkbox" required> Text me the reset, restock reminders and VIP offers. Msg &amp; data rates may apply. Reply STOP to end.</label>
+   <button class="btn t" type="submit">Text me the free reset</button>
+  </form>
+  <div class="ok2" id="ok2">Check your phone! <a href="reset.html">Or open Day 1 now →</a></div>
+  <button id="dno" style="background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline">No thanks</button>
+ </div>
+</div></div>
 
 <div class="toast" id="toast">Added to cart</div>
 <div id="cartWrap"><div class="scrim" id="scrim"></div>
@@ -448,8 +475,11 @@ $("#cartBtn").onclick=openCart;$("#cx").onclick=closeCart;$("#scrim").onclick=cl
 const QR={trifecta:"Start with <b>The Trifecta</b>, our all-rounder for daily minerals and energy.",maca:"Start with <b>Maca Sea Moss Gel</b>, blended for women's balance.",joint:"Start with <b>Joint Flexibility</b>, made for staying active.",athlete:"Start with <b>Pro Performance Athlete's Gel</b>, made for training days."};
 $("#qa").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const p=P.find(x=>x.id==b.dataset.q);const r=$("#qres");r.innerHTML=`<img src="img/${p.img}" alt=""><div><p>${QR[p.id]}</p><a class="btn t" style="margin-top:10px;min-height:42px" href="#p-${p.id}">See it · save 10%</a></div>`;r.classList.add("on")});
 $("#sform").addEventListener("submit",e=>{e.preventDefault();$("#ok").style.display="block"});
-setTimeout(()=>{if(!sessionStorage.getItem("sl"))$("#slide").classList.add("on")},8000);
-$("#sx").onclick=$("#sgo").onclick=()=>{$("#slide").classList.remove("on");sessionStorage.setItem("sl",1)};
+const dp=$("#dpop");function pop(){dp.classList.add("on")}function unpop(){dp.classList.remove("on");sessionStorage.setItem("sl",1)}
+if(innerWidth>760){setTimeout(()=>{if(!sessionStorage.getItem("sl"))pop()},5000);document.addEventListener("mouseout",e=>{if(!e.relatedTarget&&e.clientY<10&&!sessionStorage.getItem("sl"))pop()})}
+document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();pop()}));
+$("#dx").onclick=unpop;$("#dno").onclick=unpop;dp.addEventListener("click",e=>{if(e.target==dp)unpop()});document.addEventListener("keydown",e=>{if(e.key=="Escape")unpop()});
+$("#dform").addEventListener("submit",e=>{e.preventDefault();$("#dform").style.display="none";$("#ok2").style.display="block";sessionStorage.setItem("sl",1)});
 render();
 </script>
 </body></html>
