@@ -56,6 +56,9 @@
     },
     "api/ready.js": {
       "includeFiles": "api/_data/b/**"
+    },
+    "api/health.js": {
+      "includeFiles": "api/_data/b/**"
     }
   }
 }
