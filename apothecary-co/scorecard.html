@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>The Apothecary Co Local Authority Scorecard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: matches phyllenamanagement.com. Light only, white top bar with logo, soft gradient hero with a floating score card, alternating light bands, rounded white cards with soft shadows, one navy gradient panel for the slogan equation. */
+:root{
+ color-scheme:light;
+ --night:#0E1B38; --navy:#1F3A8A; --bg:#F7F7FA; --surface:#FFFFFF; --ink:#111A2E; --muted:#5B6479; --line:#E4E6EE;
+ --rose:#C63F68; --rose-deep:#A92E55; --rose-soft:#FCEAF0; --tint:#EEF2FA; --star:#F5B42A; --gold-ink:#9A6A06; --gold-soft:#FDF3DC;
+ --good:#1F8A55; --good-soft:#E3F4EA; --purple:#5A3F86;
+ --display:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif; --body:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
+ --r-lg:24px; --r-md:16px;
+ --shadow:0 1px 2px rgba(14,27,56,.06),0 12px 32px rgba(14,27,56,.08);
+}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
+.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1080px;margin:0 auto;padding-block:72px;display:grid;gap:28px}
+.white{background:var(--surface)} .tint{background:var(--tint)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.02;font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(28px,4.2vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+p{margin:0;max-width:62ch}
+.muted{color:var(--muted)}
+.grad{background:linear-gradient(90deg,var(--rose),var(--purple) 55%,var(--navy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:flex;align-items:center;gap:10px;font:700 13px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+.eyebrow::before{content:"";width:18px;height:2px;background:currentColor}
+.lede{font-size:19px;color:var(--muted)}
+/* top bar */
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .inner{padding-block:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.logo{width:180px;height:auto;display:block}
+.chip{font:600 14px var(--body);padding:8px 16px;border-radius:99px;background:var(--rose);color:#fff;white-space:nowrap}
+.sample{background:var(--gold-soft);color:var(--gold-ink);border-bottom:1px solid #F3E1B5}
+.sample .inner{padding-block:10px;font-size:14px}
+/* hero */
+.hero{background:radial-gradient(60% 80% at 85% 20%,rgba(198,63,104,.10),transparent 70%),radial-gradient(50% 70% at 70% 90%,rgba(31,58,138,.10),transparent 70%),linear-gradient(180deg,#FBFBFD,var(--bg))}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+@media (max-width:820px){.heroGrid{grid-template-columns:1fr}}
+.badge{justify-self:start;display:inline-flex;align-items:center;gap:10px;font-size:14px;padding:7px 16px 7px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(14,27,56,.05)}
+.badge i{width:14px;height:14px;border-radius:50%;background:var(--rose-soft);display:grid;place-content:center}
+.badge i::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose)}
+.heroText{display:grid;gap:22px}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
+.ticks li::before{content:"✓";color:var(--rose);font-weight:700;margin-right:8px}
+/* score card */
+.scoreCard{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);border:1px solid var(--line);padding:28px;display:grid;gap:20px;min-width:0}
+.scHead{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.scHead span:last-child{letter-spacing:0;text-transform:none;font-weight:600;color:var(--rose);background:var(--rose-soft);padding:4px 12px;border-radius:99px}
+.dialRow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center}
+@media (max-width:420px){.dialRow{grid-template-columns:1fr}}
+.dial{position:relative;width:150px;aspect-ratio:1;max-width:100%}
+.dial svg{width:100%;height:100%;display:block}
+.dial .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dial .num b{font:800 48px/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.dial .num small{font-size:13px;color:var(--muted)}
+.subs{display:grid;gap:12px}
+.sub{display:grid;gap:5px}
+.sub .l{display:flex;justify-content:space-between;font:700 15px var(--display)}
+.sub .l span{font:600 14px var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--tint);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:99px;background:var(--c)}
+.lost{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--rose-soft);border-radius:var(--r-md);padding:14px 18px}
+.lost b{font:800 28px var(--display);color:var(--rose-deep);letter-spacing:-.02em}
+.lost span{font-size:14px;color:var(--rose-deep)}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:12px;color:var(--muted)}
+.scale div{padding:7px 8px;border-radius:10px;background:var(--bg);text-align:center;line-height:1.3}
+.scale div.on{background:var(--rose);color:#fff}
+.scale b{display:block;font:700 12px var(--display)}
+/* equation panel */
+.eq{border-radius:var(--r-lg);background:linear-gradient(120deg,#1F3A8A 0%,#2C3F95 45%,#5A3F86 100%);padding:32px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;color:#fff;box-shadow:var(--shadow)}
+.eqb{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);border-radius:14px;padding:12px 20px;text-align:center;min-width:140px}
+.eqb b{display:block;font:800 22px var(--display);letter-spacing:-.02em}
+.eqb span{font-size:13px;color:#D3DBEE}
+.eqb.hot{background:var(--rose);border-color:var(--rose)}
+.eqb.hot span{color:#FFE3EC}
+.op{font:800 22px var(--display);color:#FF9DB8}
+/* section head */
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px}
+.shead > div{display:grid;gap:12px}
+.pts{display:grid;justify-items:end;gap:6px}
+.pts b{font:800 48px/1 var(--display);letter-spacing:-.04em;color:var(--c);font-variant-numeric:tabular-nums}
+.pts b small{font-size:20px;color:var(--muted);letter-spacing:0}
+.pts .bar{width:180px;background:var(--line)}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:24px;display:grid;gap:10px;align-content:start;min-width:0}
+.q{font:700 16px var(--display)}
+.q::before{content:"🔍︎";margin-right:6px;filter:grayscale(1);opacity:.5}
+.top3{display:grid;gap:4px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.top3 li{display:flex;justify-content:space-between;gap:8px}
+.top3 li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.top3 li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flag{justify-self:start;font:700 12px var(--body);padding:4px 12px;border-radius:99px;background:var(--rose-soft);color:var(--rose-deep)}
+/* checklist */
+.checks{display:grid;margin:0;padding:6px 24px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.checks li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.checks li:last-child{border-bottom:0}
+.ic{width:28px;height:28px;border-radius:50%;display:grid;place-content:center;font:800 13px var(--body)}
+.fail .ic{background:var(--rose-soft);color:var(--rose)} .part .ic{background:var(--gold-soft);color:var(--gold-ink)} .pass .ic{background:var(--good-soft);color:var(--good)}
+.checks h3{font-size:16px}
+.checks p{font-size:15px;color:var(--muted)}
+.checks .p{font:700 14px var(--display);font-variant-numeric:tabular-nums;white-space:nowrap;padding:3px 12px;border-radius:99px;background:var(--bg);color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+/* review bars */
+.rbars{display:grid;gap:10px;font-size:14px}
+.rb{display:grid;grid-template-columns:minmax(100px,170px) minmax(0,1fr) 40px;gap:10px;align-items:center}
+.rb .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb .t{height:10px;border-radius:99px;background:var(--tint);overflow:hidden}
+.rb .t span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3B57B0,var(--navy))}
+.rb.me .n{font-weight:700;color:var(--rose)} .rb.me .t span{background:var(--rose)}
+.rb .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+/* table */
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{padding:14px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.sc{font:700 15px var(--display);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* money */
+.money{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.money .card b{font:800 40px/1.1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.money .card.hot{background:linear-gradient(135deg,var(--rose),var(--rose-deep));border-color:transparent;color:#fff}
+.money .card.hot span{color:#FFE3EC}
+.money .card span{font-size:15px;color:var(--muted)}
+.chain{font-size:15px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:var(--r-md);padding:14px 18px;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--muted)}
+/* fixes */
+.fixes{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:f}
+.fixes li{counter-increment:f;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow);padding:18px 22px}
+.fixes li::before{content:counter(f);width:44px;height:44px;border-radius:12px;display:grid;place-content:center;font:800 18px var(--display);color:var(--navy);background:var(--tint)}
+.fixes p{font-size:15px;color:var(--muted)}
+.tag{font:700 12px var(--body);padding:5px 12px;border-radius:99px;white-space:nowrap;color:var(--c);background:var(--cs)}
+@media (max-width:560px){.fixes li{grid-template-columns:44px minmax(0,1fr)}.fixes .tag{grid-column:2;justify-self:start}}
+/* location map */
+.mapCard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+@media (max-width:760px){.mapCard{grid-template-columns:1fr}}
+.mapCard svg{display:block;width:100%;height:auto}
+.mapSide{padding:26px;display:grid;gap:16px;align-content:center}
+.mapSide p{font-size:15px;color:var(--muted)}
+.legend{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:15px}
+.legend li{display:flex;align-items:center;gap:10px}
+.legend i{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-content:center;font:800 13px var(--body);font-style:normal}
+.osm{font-size:12px;color:var(--muted)}
+/* cta */
+.cta{background:linear-gradient(120deg,#1F3A8A 0%,#2C3F95 45%,#5A3F86 100%);border-radius:var(--r-lg);padding:40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;color:#fff;box-shadow:var(--shadow)}
+@media (max-width:720px){.cta{grid-template-columns:1fr;padding:28px}}
+.cta h2{color:#fff} .cta p{color:#D3DBEE}
+.cta .eyebrow{color:#FF9DB8}
+.person{background:#fff;color:var(--ink);border-radius:var(--r-md);padding:20px 24px;display:grid;gap:4px;font-size:15px;min-width:0}
+.person b{font:800 19px var(--display)}
+.person span{color:var(--muted)}
+.btn{justify-self:start;margin-top:8px;font:700 15px var(--body);background:var(--rose);color:#fff;padding:12px 22px;border-radius:99px;text-decoration:none;box-shadow:0 8px 20px rgba(198,63,104,.3)}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.method{font-size:14px;color:var(--muted)}
+footer .inner{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.flag.win{background:var(--good-soft);color:var(--good)}
+.top3 li.me{color:var(--rose);font-weight:700}
+.leaks{display:grid;gap:8px}
+.lk{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px;border-radius:var(--r-md);background:var(--bg);font-size:14px;color:var(--muted)}
+.lk b{font:800 20px var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+</style><style>.alarm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.alarm div{background:var(--surface);border:1px solid #F3C9D6;border-left:4px solid var(--rose);border-radius:var(--r-md);padding:12px 14px;display:grid;gap:4px;align-content:start}.alarm b{font:800 22px/1.1 var(--display);color:var(--rose-deep)}.alarm span{font-size:14px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}.urgent{background:var(--rose-soft);border-radius:var(--r-md);padding:12px 16px;font-size:15px;color:var(--ink)}.urgent strong{color:var(--rose-deep)}@media (max-width:640px){.alarm{grid-template-columns:1fr}}
+.tabs{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(14,27,56,.05)}.tabs .inner{display:flex;gap:6px;padding-block:10px;overflow-x:auto}.tabs a{flex:0 0 auto;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;color:var(--night);background:#EEF2FA}.tabs a.on{background:var(--rose);color:#fff}.tabs a.pr{margin-left:auto}@media print{.tabs{display:none}}
+</style>
+<style>.showup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media (max-width:760px){.showup{grid-template-columns:1fr}}
+.su{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:22px;display:grid;gap:6px;align-content:start}
+.su b{font:800 40px/1 var(--display);letter-spacing:-.03em}.su b.bad{color:var(--rose-deep)}.su b.mid{color:var(--gold-ink)}
+.su p{font-size:15px;color:var(--muted)}
+.grid11{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;font-size:15px}
+.gh,.gr{display:grid;grid-template-columns:minmax(0,1.6fr) 90px minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px 20px;align-items:center;border-bottom:1px solid var(--line)}
+.gr:last-child{border-bottom:0}
+.gh{font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+.gr .v{font-variant-numeric:tabular-nums;font-weight:700}
+.gr i{font-style:normal;display:inline-grid;place-content:center;width:22px;height:22px;border-radius:50%;margin-right:8px;font:800 12px var(--body)}
+.gr i.x{background:var(--rose-soft);color:var(--rose)}.gr i.y{background:var(--good-soft);color:var(--good)}
+@media (max-width:640px){.gh{display:none}.gr{grid-template-columns:1fr auto;row-gap:4px}.gr span:first-child{font-weight:700}.gr span:nth-child(3),.gr span:nth-child(4){font-size:14px;color:var(--muted)}}
+.rb.ghost .n{font-style:italic;color:var(--muted)}.rb.ghost .t span{background:repeating-linear-gradient(45deg,#C9CFDF 0 6px,#E4E6EE 6px 12px)}
+</style>
+</head><body>
+<div class="band top"><div class="inner"><img class="logo" src="img/pm-logo.png" alt="Phyllena Management LLC" width="520" height="132"><span class="chip">Local Authority Scorecard · Online Store Edition</span></div></div>
+<nav class="tabs" aria-label="The Apothecary Co reports"><div class="inner"><a href="/apothecary-co/scorecard.html" class="on" aria-current="page">Scorecard</a><a href="/apothecary-co/">Website mock-up</a></div></nav>
+
+<div class="band sample"><div class="inner"><p><strong>Prepared for Danielle, The Apothecary Co.</strong> Built with the Local Authority Method, our proprietary 100-point audit of how Google sees your business, in its online store edition, from our December 4, 2026 check. Every finding was observed that day; dollar figures are estimates.</p></div></div>
+
+<header class="band hero"><div class="inner heroGrid">
+ <div class="heroText">
+  <span class="badge"><i></i>Prepared for The Apothecary Co · theapothecaryco.com</span>
+  <h1>You built a 25,000-person community. <span class="grad">The website isn't keeping any of them.</span></h1>
+  <p class="lede">People search for sea moss gel about 56,900 times a month in the U.S. theapothecaryco.com isn't in Google's top 30 on any buyer search we checked. And when someone finds you on Instagram, buys one jar and runs out three weeks later, nothing on the site brings them back.</p>
+  <div class="alarm">
+   <div><b>0 reviews</b><span>on all 23 products. Every product page says "There are no reviews yet."</span></div>
+   <div><b>0 sign-ups</b><span>No email or text sign-up anywhere on the site, and no way to auto-ship a jar every month.</span></div>
+   <div><b>Not on page 1</b><span>Search "the apothecary co sea moss" and Etsy and McCoy Apothecary come up. Your store doesn't.</span></div>
+  </div>
+  <p class="urgent"><strong>Why now:</strong> January is the biggest wellness month of the year. Everyone who starts a "new year, new routine" plan in four weeks is a customer who needs a jar every month. Set up auto-ship and the sign-up now, and every January buyer keeps paying in February, March and April.</p>
+ </div>
+ <div class="scoreCard">
+  <div class="scHead"><span>Local Authority Score</span><span>Dec 4, 2026</span></div>
+  <div class="dialRow">
+   <div class="dial" role="img" aria-label="Score 15 out of 100"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C63F68"/><stop offset="1" stop-color="#5A3F86"/></linearGradient></defs><circle cx="100" cy="100" r="84" fill="none" stroke="#EEF2FA" stroke-width="18"/><circle cx="100" cy="100" r="84" fill="none" stroke="url(#g)" stroke-width="18" stroke-linecap="round" stroke-dasharray="79.2 527.8" transform="rotate(-90 100 100)"/></svg><div class="num"><b>15</b><small>out of 100</small></div></div>
+   <div class="subs">
+    <div class="sub" style="--c:var(--rose)"><div class="l">Be Seen<span>4 / 40</span></div><div class="bar"><span style="width:10%"></span></div></div>
+    <div class="sub" style="--c:var(--navy)"><div class="l">Be Trusted<span>4 / 35</span></div><div class="bar"><span style="width:11%"></span></div></div>
+    <div class="sub" style="--c:var(--star)"><div class="l">Be Chosen<span>7 / 25</span></div><div class="bar"><span style="width:28%"></span></div></div>
+   </div>
+  </div>
+  <div class="scale"><div class="on"><b>Invisible</b>0–39</div><div><b>Overlooked</b>40–59</div><div><b>Competitive</b>60–79</div><div><b>Local Authority</b>80–100</div></div>
+  <div class="leaks">
+   <div class="lk"><span>Leak #1 · Searches you're missing</span><b>$12,802.50</b></div>
+   <div class="lk"><span>Leak #2 · No automated review system</span><b>$300.00</b></div>
+   <div class="lk"><span>Leak #3 · No repeat sales system</span><b>$2,475.00</b></div>
+   <div class="lost"><span>Left on the table each month</span><b>$15,577.50</b></div>
+  </div>
+ </div>
+</div></header>
+
+<section class="band white"><div class="inner">
+ <div class="eq" aria-label="Be Seen plus Be Trusted plus Be Chosen equals jars sold">
+  <div class="eqb"><b>Be Seen</b><span>You scored 4 of 40</span></div><span class="op">+</span>
+  <div class="eqb"><b>Be Trusted</b><span>You scored 4 of 35</span></div><span class="op">+</span>
+  <div class="eqb"><b>Be Chosen</b><span>You scored 7 of 25</span></div><span class="op">=</span>
+  <div class="eqb hot"><b>Jars sold</b><span>Every month, on repeat</span></div>
+ </div>
+</div></section>
+
+<section class="band" style="--c:var(--rose)"><div class="inner">
+ <div class="shead"><div><span class="eyebrow">Be Seen</span><h2>Do you show up when people shop for sea moss?</h2><p class="muted">We checked Google across the whole U.S., top 30 results, the way a buyer types it. Here is who they find instead.</p></div><div class="pts"><b>4<small> / 40</small></b><div class="bar"><span style="width:10%"></span></div></div></div>
+ <div class="showup">
+  <div class="su"><b class="bad">0 of 6</b><h3>Buyer searches you show up on</h3><p>Not in the top 30 on "sea moss gel," "wildcrafted sea moss gel," "sea moss bladderwrack burdock root," "buy sea moss gel," "maca sea moss gel" or "sea moss gel near me."</p></div>
+  <div class="su"><b class="bad">0</b><h3>Your own name</h3><p>"the apothecary co sea moss" shows Etsy, McCoy Apothecary and two of your Instagram videos. Not theapothecaryco.com.</p></div>
+  <div class="su"><b class="mid">Winnable</b><h3>Small brands do rank</h3><p>Oh Sweet Vegan is #3 on "sea moss gel." Isle of Spice is #8 and Queen City Tea Shop is #11. You don't have to beat Amazon to get on page one.</p></div>
+ </div>
+ <div class="grid11" role="table" aria-label="Where you show up on buyer searches">
+  <div class="gh" role="row"><span role="columnheader">Search</span><span role="columnheader">A month</span><span role="columnheader">theapothecaryco.com</span><span role="columnheader">#1 result</span></div>
+  <div class="gr" role="row"><span role="cell">sea moss gel</span><span role="cell" class="v">49,500</span><span role="cell"><i class="x">✕</i>Not in top 30</span><span role="cell">Amazon</span></div>
+  <div class="gr" role="row"><span role="cell">wildcrafted sea moss gel</span><span role="cell" class="v">3,600</span><span role="cell"><i class="x">✕</i>Not in top 30</span><span role="cell">Simply Her Organics</span></div>
+  <div class="gr" role="row"><span role="cell">sea moss gel near me (Florida)</span><span role="cell" class="v">4,400</span><span role="cell"><i class="x">✕</i>Not in top 20 or the map</span><span role="cell">Sea Moss Organics (map)</span></div>
+  <div class="gr" role="row"><span role="cell">sea moss bladderwrack burdock root</span><span role="cell" class="v">140</span><span role="cell"><i class="x">✕</i>Not in top 30</span><span role="cell">Infinity Seamoss on Amazon</span></div>
+  <div class="gr" role="row"><span role="cell">buy sea moss gel</span><span role="cell" class="v">30</span><span role="cell"><i class="x">✕</i>Not in top 30</span><span role="cell">Amazon</span></div>
+  <div class="gr" role="row"><span role="cell">maca sea moss gel</span><span role="cell" class="v">10</span><span role="cell"><i class="x">✕</i>Not in top 30</span><span role="cell">Illy's Wholesome Living</span></div>
+  <div class="gr" role="row"><span role="cell">the apothecary co sea moss</span><span role="cell" class="v">your name</span><span role="cell"><i class="x">✕</i>Not on page 1</span><span role="cell">Etsy</span></div>
+ </div>
+ <ul class="checks">
+  <li class="fail"><span class="ic">✕</span><div><h3>Show up on buyer searches</h3><p>0 of 6 in the top 30, and not on page one for your own name.</p></div><span class="p">0 / 16</span></li>
+  <li class="fail"><span class="ic">✕</span><div><h3>Google can read your store</h3><p>Every product page has the same title, "The Apothecary Company | SHOP," so Google can't tell the Trifecta from the soursop leaves. No page descriptions. The store runs WooCommerce 3.8.3, a version from 2019. The products do send basic product data, which helps a little.</p></div><span class="p">2 / 8</span></li>
+  <li class="fail"><span class="ic">✕</span><div><h3>Free Google Shopping listings from your own store</h3><p>Google lists store products in its Shopping tab for free once it has a product feed. We found no feed and no listings.</p></div><span class="p">0 / 6</span></li>
+  <li class="part"><span class="ic">!</span><div><h3>A page for each kind of buyer</h3><p>Your products are already named by goal: Joint Flexibility, Maca for hormones, Pro Performance Athlete's. That's smart. But there's no page that welcomes each buyer, and the "What is Sea Moss?" page is blank.</p></div><span class="p">2 / 6</span></li>
+  <li class="fail"><span class="ic">✕</span><div><h3>Marketplaces</h3><p>No listings found on Amazon, Etsy, Walmart or TikTok Shop. Fine for now. Fix your own store first.</p></div><span class="p">0 / 4</span></li>
+ </ul>
+</div></section>
+
+<section class="band tint" style="--c:var(--navy)"><div class="inner">
+ <div class="shead"><div><span class="eyebrow">Be Trusted</span><h2>Do you look like the safe choice?</h2><p class="muted">Your story is the best thing on the site: a first-generation college grad who started making sea moss for family, held free seminars, and says "education first, hype never." A shopper just can't see any proof that it works for people like her.</p></div><div class="pts"><b>4<small> / 35</small></b><div class="bar"><span style="width:11%"></span></div></div></div>
+ <ul class="checks">
+  <li class="fail"><span class="ic">✕</span><div><h3>Reviews readable on your site</h3><p>0 reviews on all 23 products. Only logged-in buyers can leave one, so almost nobody does.</p></div><span class="p">0 / 10</span></li>
+  <li class="part"><span class="ic">!</span><div><h3>Proof and credentials</h3><p>A warm founder story and seminar history on the About page, and 25.1K followers on Instagram. None of it is on the home page or next to the buy button. The footer lists the wrong handle (@theapothecarycoIG instead of @theapothecarycofl), and it isn't a link.</p></div><span class="p">3 / 8</span></li>
+  <li class="fail"><span class="ic">✕</span><div><h3>Stars next to your name on Google</h3><p>None. With 0 reviews there's nothing to send.</p></div><span class="p">0 / 6</span></li>
+  <li class="fail"><span class="ic">✕</span><div><h3>New reviews, last 90 days</h3><p>None.</p></div><span class="p">0 / 6</span></li>
+  <li class="fail"><span class="ic">✕</span><div><h3>Trust pages and matching claims</h3><p>The FAQ and Shipping pages are blank. The refund policy page doesn't exist. The home page "Learn more" button opens the blank "What is Sea Moss?" page. About, privacy and terms are good.</p></div><span class="p">1 / 5</span></li>
+ </ul>
+ <div class="card" style="border-left:4px solid var(--rose)"><h3>Protect your checkout first</h3><p class="muted">Some product tags say "diabetes," "lower blood pressure" and "lower blood sugar." One tea is named "High BP Tea," and the Stay Hard bundle promises results. Your About page already says "no miracle language," and that's the right instinct. Claims like these are what get card processors to freeze accounts, and Stripe is the only way your checkout takes money. Rename the products after the herbs, not the condition, and remove those tags. It takes an afternoon and protects every sale.</p></div>
+</div></section>
+
+<section class="band white" style="--c:var(--star)"><div class="inner">
+ <div class="shead"><div><span class="eyebrow">Be Chosen</span><h2>When they find you, is it easy to buy, and to buy again?</h2><p class="muted">Sea moss gel runs out. A 16 oz jar lasts about three to four weeks. That makes it one of the best products there is for repeat sales, if the store asks.</p></div><div class="pts"><b>7<small> / 25</small></b><div class="bar"><span style="width:28%"></span></div></div></div>
+ <ul class="checks">
+  <li class="part"><span class="ic">!</span><div><h3>Checkout on a phone</h3><p>Card checkout through Stripe works. But it's a long form with a "create account" box, and the $68 jar becomes $74.97 in the cart once tax is added, with no warning.</p></div><span class="p">4 / 8</span></li>
+  <li class="part"><span class="ic">!</span><div><h3>A clear offer</h3><p>Prices are clear and a few items are on sale. No reason to buy today: no free shipping line, no bundle savings, no first-order offer.</p></div><span class="p">2 / 5</span></li>
+  <li class="fail"><span class="ic">✕</span><div><h3>A way to stay in touch before they buy</h3><p>No text or email sign-up anywhere. Your Instagram posts say "DM us to order," so those buyers never reach the store or a list.</p></div><span class="p">0 / 4</span></li>
+  <li class="fail"><span class="ic">✕</span><div><h3>A reason to buy again</h3><p>No auto-ship, no "running low?" reminder, no reorder text. The customer has to remember on her own.</p></div><span class="p">0 / 4</span></li>
+  <li class="part"><span class="ic">!</span><div><h3>Bundles and bigger orders</h3><p>One bundle (Stay Hard). No "gel + tea" bundle, no 3-jar saver, no smoothie add-on at checkout even though you sell $5 smoothie packs.</p></div><span class="p">1 / 4</span></li>
+ </ul>
+</div></section>
+
+<section class="band tint"><div class="inner">
+ <div style="display:grid;gap:12px"><span class="eyebrow">Leak #1 · Searches you're missing</span><h2>About $12,802.50 a month goes to the jars that show up instead</h2><p class="muted">These are searches for the exact product you make. We left out "sea moss" by itself (165,000 a month) and "soursop leaves" (33,100) to keep this honest.</p></div>
+ <div class="money">
+  <div class="card"><b>56,900</b><span>U.S. searches a month for sea moss gel and its buyer variations</span></div>
+  <div class="card"><b>170.7</b><span>jars a month if you earn 1 in 10 clicks and 3% of those buy</span></div>
+  <div class="card hot"><b>$12,802.50</b><span>a month, estimated</span></div>
+ </div>
+ <p class="chain">56,900 searches × 10% click on you = 5,690 visits × 3% buy = 170.7 jars × $75 = <b>$12,802.50 a month</b></p>
+</div></section>
+
+<section class="band white"><div class="inner">
+ <div style="display:grid;gap:12px"><span class="eyebrow">Leak #2 · No automated review system</span><h2>Zero reviews makes a great product look untested</h2><p class="muted">Every order should end with a text and email 10 days after delivery: "How's your first jar?" with a one-tap review link. No login. Then those stars go to Google.</p></div>
+ <div class="money">
+  <div class="card"><b>40</b><span>orders a month on the site, our guess. Swap in your real number.</span></div>
+  <div class="card"><b>4</b><span>more jars a month when shoppers see stars and real reviews</span></div>
+  <div class="card hot"><b>$300.00</b><span>a month, estimated</span></div>
+ </div>
+ <p class="chain">40 orders a month × 10% more buy when reviews are visible = 4 jars × $75 = <b>$300.00 a month</b></p>
+</div></section>
+
+<section class="band tint"><div class="inner">
+ <div style="display:grid;gap:12px"><span class="eyebrow">Leak #3 · No repeat sales system</span><h2>About $2,475.00 a month in refills and followers never gets asked for</h2><p class="muted">Two pieces. Auto-ship, so the jar shows up before she runs out. And a way to turn Instagram followers into contacts you own.</p></div>
+ <div class="cards">
+  <div class="card"><h3>Auto-ship every month, 10% off</h3><p class="muted">"Skip or cancel anytime." 20 subscribers × $67.50 = <b>$1,350.00 a month</b>, without a single post.</p></div>
+  <div class="card"><h3>Comment "SHOW ME" on any post</h3><p class="muted">An automatic DM sends the product link and asks for a phone number to text a 10% first-order code. If 3% of your 25,100 followers join, that's 750 contacts. 750 × 2 messages a month × 1% buy × $75 = <b>$1,125.00 a month</b>.</p></div>
+ </div>
+ <div class="money">
+  <div class="card"><b>20</b><span>monthly subscribers</span></div>
+  <div class="card"><b>750</b><span>contacts from Instagram</span></div>
+  <div class="card hot"><b>$2,475.00</b><span>a month, estimated</span></div>
+ </div>
+ <p class="chain">$1,350.00 auto-ship + $1,125.00 from the Instagram list = <b>$2,475.00 a month</b></p>
+ <div class="card" style="border-left:4px solid var(--teal)"><h3>Proof that a list pays</h3><p class="muted">Our own product brand recently sent one email to its list and made over $3,000 in sales. The email cost about $20 to send. That was email alone. Texts get read within minutes, so a text list does even more.</p></div>
+ <p class="note">Texts go only to people who check a separate box or reply JOIN.</p>
+</div></section>
+
+<section class="band"><div class="inner">
+ <h2>$12,802.50 + $300.00 + $2,475.00 = $15,577.50 a month, or $186,930.00 a year</h2>
+ <p class="muted">Estimates, not promises. Every number we assumed is listed below so you can swap in your real ones.</p>
+</div></section>
+
+<section class="band tint"><div class="inner">
+ <h2>The five fixes that move your score the most</h2>
+ <ol class="fixes">
+  <li><div><h3>Turn Instagram comments into orders</h3><p>Comment "SHOW ME" on any post and an automatic DM sends the link and asks for a phone number, then texts a 10% first-order code. Every comment becomes a contact you own. No more answering every DM by hand.</p></div><span class="tag" style="--c:var(--gold-ink);--cs:var(--gold-soft)">Be Chosen</span></li>
+  <li><div><h3>Add monthly auto-ship to every gel</h3><p>"Subscribe and save 10%. Skip or cancel anytime." A text 3 days before each jar ships (reply SKIP or SWAP), and a "running low?" text at day 21 for one-time buyers.</p></div><span class="tag" style="--c:var(--gold-ink);--cs:var(--gold-soft)">Be Chosen</span></li>
+  <li><div><h3>Rebuild the store so Google can read it</h3><p>A real title on every product, the blank FAQ, Shipping and "What is Sea Moss?" pages filled in, a refund policy, and a free Google Shopping feed. The mock-up shows how it looks.</p></div><span class="tag" style="--c:var(--rose);--cs:var(--rose-soft)">Be Seen</span></li>
+  <li><div><h3>Ask every buyer for a review, automatically</h3><p>A text 10 days after delivery, one tap, no login. Show the stars on every product and send them to Google.</p></div><span class="tag" style="--c:var(--navy);--cs:var(--tint)">Be Trusted</span></li>
+  <li><div><h3>Clean up the claims and add bundles</h3><p>Name products after the herbs, not the condition. Then add a gel + tea bundle, a 3-jar saver and a $5 smoothie add-on at checkout.</p></div><span class="tag" style="--c:var(--navy);--cs:var(--tint)">Be Trusted</span></li>
+ </ol>
+ <p class="muted">Together these lift the score from 15 to about 65, solidly Competitive, with rankings checked and reported every month.</p>
+</div></section>
+
+<section class="band white"><div class="inner">
+ <div style="display:grid;gap:12px"><span class="eyebrow">Assumptions</span><h2>Estimates, not promises.</h2></div>
+ <div class="tw"><table>
+  <thead><tr><th>Number</th><th>What we used</th><th>Where it came from</th></tr></thead>
+  <tbody>
+   <tr><td>Searches</td><td class="sc">56,900 a month</td><td>Google Ads U.S. monthly averages for sea moss gel (49,500), wildcrafted sea moss gel (3,600), best sea moss gel (1,600), organic sea moss gel (1,000), irish sea moss gel (1,000), sea moss bladderwrack burdock root (140), buy sea moss gel (30) and sea moss gel with bladderwrack and burdock root (30)</td></tr>
+   <tr><td>Average order</td><td class="sc">$75</td><td>Your price for most 16 oz gels on theapothecaryco.com (Trifecta, Bladderwrack, Maca, Joint Flexibility)</td></tr>
+   <tr><td>Click share</td><td class="sc">10%</td><td>Our standard estimate for a brand on page one</td></tr>
+   <tr><td>Buy rate</td><td class="sc">3%</td><td>Our standard online store estimate</td></tr>
+   <tr><td>Orders today</td><td class="sc">40 a month</td><td>Our guess. With no reviews to count, we can't estimate it from the site. Swap in your real number.</td></tr>
+   <tr><td>Review lift</td><td class="sc">10%</td><td>Our standard estimate for visible stars and fresh reviews</td></tr>
+   <tr><td>Auto-ship</td><td class="sc">20 subscribers at $67.50</td><td>$75 less 10%. Our conservative estimate for a product that runs out every month.</td></tr>
+   <tr><td>Instagram list</td><td class="sc">3% join, 2 messages, 1% buy</td><td>25,100 followers on @theapothecarycofl on December 4, 2026. Lower than our usual 3% buy rate because followers are colder than buyers.</td></tr>
+  </tbody></table></div>
+ <p class="note">Rankings were checked on Google for the U.S. as a whole, top 30 results ("near me" checked for Florida, top 20 plus the map), on December 4, 2026. Store facts come from theapothecaryco.com that day.</p>
+</div></section>
+
+<section class="band tint"><div class="inner">
+ <div class="cta">
+  <div style="display:grid;gap:12px"><span class="eyebrow">Next step</span><h2>See what your store could look like</h2><p>We built a mock-up with your own products and photos: auto-ship on every jar, a "SHOW ME" Instagram offer, bundles, a quiz that picks the right gel, and room for your reviews.</p></div>
+  <div class="person"><b>Phyllena Parker, MBA</b><span>Founder, Phyllena Management LLC</span><span>704-741-3167</span><a class="btn" href="/apothecary-co/">See the mock-up</a></div>
+ </div>
+ <div class="method" style="display:grid;gap:12px">
+  <h3>The Local Authority Method</h3>
+  <p>Our proprietary scoring system. It measures the three things that decide who gets the sale on Google, whether you're seen, trusted and chosen, and turns what we find into dollars you can check. This is the online store edition, built for brands that ship a product.</p>
+  <div class="tw"><table>
+   <thead><tr><th>Pillar</th><th>Points</th><th>What we check</th></tr></thead>
+   <tbody>
+    <tr><td>Be Seen</td><td class="sc">40</td><td>Show up on buyer searches (16), Google can read your store (8), free Shopping listings (6), a page for each kind of buyer (6), marketplaces (4)</td></tr>
+    <tr><td>Be Trusted</td><td class="sc">35</td><td>Reviews readable on your site (10), proof (8), stars on Google (6), new reviews in the last 90 days (6), trust pages (5)</td></tr>
+    <tr><td>Be Chosen</td><td class="sc">25</td><td>Checkout on a phone (8), a clear offer (5), stay-in-touch sign-up (4), reason to buy again (4), bundles and bigger orders (4)</td></tr>
+   </tbody></table></div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="inner"><span>© 2026 Phyllena Management LLC · Concord, North Carolina</span><span>Be Seen + Be Trusted + Be Chosen = Booked Jobs</span></div></footer>
+</body></html>
