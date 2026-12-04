@@ -162,7 +162,7 @@ body:'<style>'+
 '.ume{display:flex;gap:12px;align-items:center;text-align:left;font-size:14px;color:#756b78}.ume img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}.ume b{color:#2b2530}'+
 '.uproof{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;font-size:14px;color:#fff;line-height:1.4}.uproof img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;flex:none;border:2px solid rgba(255,255,255,.6)}'+
 '.uzip{position:fixed;inset:0;z-index:60;background:rgba(23,54,99,.55);display:grid;place-items:end center;padding:16px}.uzip[hidden]{display:none}.uzip form{background:#fff;border-radius:20px;padding:20px;display:grid;gap:10px;width:100%;max-width:440px;color:#2b2530}.uzip b{font:800 19px "Plus Jakarta Sans",sans-serif;color:#173663}.uzip span{font-size:14px;color:#756b78}.uzip input{font:700 22px Manrope,sans-serif;letter-spacing:.12em;text-align:center;border:2px solid #efe3e9;border-radius:12px;padding:12px}.uzip button{cursor:pointer;font:800 17px "Plus Jakarta Sans",sans-serif;background:#C83266;color:#fff;border:0;border-radius:14px;padding:15px}.uzip a{cursor:pointer;text-align:center;color:#756b78;font-size:14px}'+
-'</style>'+
+'.usec{margin:8px 0 0;text-align:center;font-size:13px;line-height:1.4;opacity:.75}'+'</style>'+
 '<header id="top"><img src="/media/pm-mark.png" alt="Phyllena Management"><div class="who"><b>Phyllena Management</b><span>Order confirmed</span></div></header>'+
 '<div class="ustep"><div class="on">✓ Step 1<small>Kickstart plan</small></div><div class="now">Step 2<small>Done-for-you system</small></div></div>'+
 '{{u_status}}'+
@@ -183,7 +183,7 @@ body:'<style>'+
 '<p>Then we wire it all together into one system that runs while you\'re {{u_busy}}.</p>'+
 '<p><b>That\'s the difference between a {{u_pro}} with a phone and a real business that grows without you working more hours.</b> Customers find you, book you and come back on their own, so you can hire help, add a crew and keep growing.</p>'+
 '<div class="uproof"><img src="/media/phyllena-face.jpg" alt="Phyllena Parker"><span><b>Phyllena Parker, MBA.</b> Over a million dollars in sales online. Now I build this system for local pros like you.</span></div>'+
-'<a class="ubtn" href="{{u_yes}}">Yes, build my system. {{u_p}} today</a>'+
+'<a class="ubtn" href="{{u_yes}}">Yes, build my system. {{u_p}} today</a>'+'<p class="usec"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-1px;margin-right:5px"><path d="M12 1a5 5 0 0 0-5 5v4H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V11a1 1 0 0 0-1-1h-2V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 0 1 6 0v4H9z"/></svg>Secure checkout by Stripe. Apple Pay, Google Pay, Cash App or card.</p>'+
 '<p class="uhint">Nothing else is charged until your texting is live. Backed by our 60-day promise.</p></section>'+
 '{{u_dial}}'+
 '<section class="card" style="display:grid;gap:14px">'+
@@ -201,7 +201,7 @@ body:'<style>'+
 '<p style="font:800 18px \'Plus Jakarta Sans\',sans-serif;color:var(--navy);margin:0">Don\'t believe me? Let me show you.</p>'+
 '<video src="/media/how-it-works.mp4" poster="/media/how-it-works-poster.jpg" controls playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000;display:block"></video>'+
 '<p class="tip" style="text-align:center;margin:0">Watch how it works (1 minute)</p>'+
-'<a class="ubtn" href="{{u_yes}}">Yes, do it for me. {{u_p}} today</a>'+'<p class="urr">Nothing else is charged until your texting is live. Backed by our 60-day promise.</p>'+'</section>'+
+'<a class="ubtn" href="{{u_yes}}">Yes, do it for me. {{u_p}} today</a>'+'<p class="usec"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-1px;margin-right:5px"><path d="M12 1a5 5 0 0 0-5 5v4H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V11a1 1 0 0 0-1-1h-2V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 0 1 6 0v4H9z"/></svg>Secure checkout by Stripe. Apple Pay, Google Pay, Cash App or card.</p>'+'<p class="urr">Nothing else is charged until your texting is live. Backed by our 60-day promise.</p>'+'</section>'+
 '<section class="card" style="display:grid;gap:14px">'+
 '<h2 style="margin:0">What running without it costs you</h2>'+
 '{{u_slider}}'+
@@ -211,7 +211,7 @@ body:'<style>'+
 '{{u_visit}}'+
 '<p style="margin:0"><b>Hiring someone part-time to answer your phone and chase prices: $1,200+ a month.</b> Our system never takes a day off, never forgets a follow-up and costs $297.</p>'+
 '<p class="unote">Estimates on typical numbers, not promises. Your real numbers will be different.</p>'+
-'<a class="ubtn" href="{{u_yes}}">Stop the leaks. {{u_p}} today</a>'+'<p class="urr">Nothing else is charged until your texting is live. Backed by our 60-day promise.</p>'+'</section>'+
+'<a class="ubtn" href="{{u_yes}}">Stop the leaks. {{u_p}} today</a>'+'<p class="usec"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-1px;margin-right:5px"><path d="M12 1a5 5 0 0 0-5 5v4H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V11a1 1 0 0 0-1-1h-2V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 0 1 6 0v4H9z"/></svg>Secure checkout by Stripe. Apple Pay, Google Pay, Cash App or card.</p>'+'<p class="urr">Nothing else is charged until your texting is live. Backed by our 60-day promise.</p>'+'</section>'+
 '<section class="card" style="display:grid;gap:12px"><h2>Picture this</h2>'+
 '<p style="margin:0">{{u_moment}}, and the next one is already booked. The call you missed an hour ago got a text back and booked for Thursday. The price you sent last week got followed up and said yes. Your evenings are yours again.</p>'+
 '</section>'+
@@ -227,7 +227,7 @@ body:'<style>'+
 '<div style="color:var(--muted);font-size:14px">To turn on texting, the phone carriers need your legal business name and EIN. No EIN? You can register under your own name as the owner. Have it ready on day 1 and we handle the rest.</div>'+
 '<div style="color:var(--muted);font-size:14px">{{u_terms2}}</div>'+
 '<div class="guar" style="padding:14px 16px;border-radius:14px;border:2px dashed #1f8a5b;text-align:center"><b style="font-size:18px">Our 60-day promise</b><p style="margin:6px 0 0">If your monthly report doesn\'t show at least one booked job from what we set up in your first 60 days of texting being live, your next month is free.</p></div>'+
-'<a class="ubtn ubig2" href="{{u_yes}}">Yes! Build my system. Pay {{u_p}} today</a></div>'+
+'<a class="ubtn ubig2" href="{{u_yes}}">Yes! Build my system. Pay {{u_p}} today</a><p class="usec"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-1px;margin-right:5px"><path d="M12 1a5 5 0 0 0-5 5v4H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V11a1 1 0 0 0-1-1h-2V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 0 1 6 0v4H9z"/></svg>Secure checkout by Stripe. Apple Pay, Google Pay, Cash App or card.</p></div>'+
 '<div class="ume"><img src="/media/phyllena-face.jpg" alt="Phyllena Parker"><div><b>Phyllena Parker, MBA</b><br>I\'ve done over a million dollars in sales online. Questions before you say yes? Text me at (704) 741-3167.</div></div>'+
 '<a class="uno" href="{{u_no_url}}">{{u_no}}</a>'+
 '<p class="tip" style="text-align:center;margin:0">Either way, your Kickstart plan is yours to keep.</p></section>'+
