@@ -100,10 +100,13 @@ function buildWT(B) {
   const missedShare = spots.length ? (spots.length - top3) / spots.length : 1;
   const showShare = spots.length ? shows / spots.length : 0;
   const missed = total * missedShare;
-  const c1 = missed * 0.1 * 0.3 * 0.5;
-  const l1 = Math.round(c1 * value);
+  let c1 = missed * 0.1 * 0.3 * 0.5;
   const shown = total * showShare;
-  const c2 = shown * 0.05 * 0.3 * 0.5;
+  let c2 = shown * 0.05 * 0.3 * 0.5;
+  // Big-ticket trades (Bo 12/4): never count more new jobs than their crew can take in a month.
+  const capped = ticket >= 2000 && c1 + c2 > jobs;
+  if (capped) { const k = jobs / (c1 + c2); c1 *= k; c2 *= k; }
+  const l1 = Math.round(c1 * value);
   const l2 = Math.round(c2 * value);
   const list = Math.round(jobs * 0.5 * 12 / 2);
   const c3 = list * 2 * 0.03;
@@ -248,7 +251,7 @@ function buildWT(B) {
       missed: num(missed), c1: c1.toFixed(1), shown: num(shown), c2: c2.toFixed(1), list: num(list), c3: c3.toFixed(1),
       ticket: fmt(ticket), value: fmt(value), visits, visit_words: VISIT_WORDS[trade] || '', jobs: num(jobs),
       reviews_now: mine90, reviews_could: perMonthReviews, months_to_pass: monthsToPass, lead: lead ? lead.n : '', lead_rv: lead ? lead.rv : 0,
-      break_even: breakEven, extra: (c2 + c3).toFixed(0),
+      break_even: breakEven, extra: (c2 + c3).toFixed(0), capped,
     },
     na: NA ? { l1: fmt(N.l1), l2: fmt(N.l2), l3: fmt(N.l3), jobs: num(nJobs), asks: num(asks), missed: (asks * 0.25).toFixed(0), c1: n1.toFixed(1),
       quiet: (asks * 0.5).toFixed(0), c2: n2.toFixed(1), list: num(nList), c3: n3.toFixed(1), extra: (n2 + n3).toFixed(0),
