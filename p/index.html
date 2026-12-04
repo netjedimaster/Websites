@@ -778,7 +778,12 @@ footer .conf{color:var(--rose);font-weight:700}
     fin.addEventListener('change',function(){var f=fin.files&&fin.files[0];if(!f)return;var im=new Image();im.onload=function(){ownImg=im;setBg('own')};im.src=URL.createObjectURL(f)});
     bgB.querySelector('[data-bg=own]').addEventListener('click',function(){if(ownImg)setBg('own')});
     bgOn();
-    var ti=new Image();ti.onload=function(){tradeImg=ti;draw(cur)};ti.src='/p/bg/'+(BGS[D.trade]?D.trade:'other')+'.jpg';
+    // "Something else" buyers: pick a photo from the trade they typed, or the neighborhood street.
+    var MORE=[['garage-doors',/garage door/],['plumbing',/plumb|drain|water heater|sewer/],['hvac',/hvac|heating|air cond|\bac\b|furnace|heat pump|duct/],['electrical',/electric/],['roofing',/roof/],['gutters',/gutter/],
+      ['carpet',/carpet|upholster|\brugs?\b/],['windows',/window/],['tree',/\btrees?\b|stump|arbor/],['landscaping',/landscap|mulch|hardscap|garden|irrigation|\bsod\b/],['concrete',/concrete|paver|masonry|brick|asphalt/],
+      ['appliance',/appliance|washer|dryer|refrigerat|fridge/],['auto',/detail|car wash|\bauto|mechanic|vehicle/],['fencing',/fenc/],['remodeling',/remodel|renovat|kitchen|bathroom|drywall|\btile|carpent|contractor/],['pet',/\bpets?\b|\bdogs?\b|groom|cat sit/]];
+    var bgKey=BGS[D.trade]?D.trade:'other';if(bgKey==='other'){var said=[D.service,D.pro,D.biz].join(' ').toLowerCase();for(var mi=0;mi<MORE.length;mi++)if(MORE[mi][1].test(said)){bgKey=MORE[mi][0];break}}
+    var ti=new Image();ti.onload=function(){tradeImg=ti;draw(cur)};ti.src='/p/bg/'+bgKey+'.jpg';
     // Profile picture: their face in a ring with their color, trade and town, or an initials badge.
     var pfMode='initials',pfI=box.querySelector('.pfImg'),pfD=box.querySelector('.pfDl'),pfB=box.querySelector('.pfB');
     var pfOn=function(){[].forEach.call(pfB.querySelectorAll('button'),function(b){var on=b.getAttribute('data-pf')===pfMode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})};
@@ -798,7 +803,7 @@ footer .conf{color:var(--rose);font-weight:700}
       else{var g2=x.createLinearGradient(0,cx-R,0,cx+R);g2.addColorStop(0,th[2]);g2.addColorStop(1,th[1]);x.fillStyle=g2;x.fillRect(0,0,W,W);var ini=initials(name)||'★';
         x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';fit(x,ini,'800 S '+F,R*1.4,ini.length>1?220:260);x.fillText(ini,cx,cx+8);}
       x.restore();x.lineWidth=10;x.strokeStyle='#fff';x.beginPath();x.arc(cx,cx,R+5,0,7);x.stroke();
-      var top=TRADE[D.trade]||String(line.split(/[·,]/)[0]||name).trim().toUpperCase(),bot=String(D.town||String(area).split(/,| and /)[0]||'').trim().toUpperCase();
+      var top=TRADE[D.trade]||String(D.service||line.split(/[·,]/)[0]||name).trim().toUpperCase(),bot=String(D.town||String(area).split(/,| and /)[0]||'').trim().toUpperCase();
       x.textAlign='center';x.textBaseline='middle';var fs=54;x.font='800 '+fs+'px '+F;while(fs>30&&(x.measureText(top).width+top.length*10.5>R*2.4||x.measureText(bot).width+bot.length*10.5>R*2.4)){fs-=2;x.font='800 '+fs+'px '+F}
       x.fillStyle='#fff';arcText(x,top,cx,cx,R+54,true);x.fillStyle=th[3];arcText(x,bot,cx,cx,R+54,false);
       x.fillStyle=th[3];[0,Math.PI].forEach(function(a){x.beginPath();x.arc(cx+(R+54)*Math.cos(a),cx+(R+54)*Math.sin(a),9,0,7);x.fill()});
