@@ -808,7 +808,7 @@ footer .conf{color:var(--rose);font-weight:700}
     var num=(step.querySelector('h3').textContent.match(/^\s*(\d+)\./)||[,'2'])[1];
     step.innerHTML='<h3>'+num+'. Get your door hangers and cards printed</h3>'+
       '<p>Your door hanger is already made, with your business name and what you do on it. So are your business cards. Type in your number once and it goes on all of them. They\'re in the Secret Vault below.</p>'+
-      '<ol><li>Tap <b>Open my door hanger</b>. Pick a color, type your business number, tap <b>Make my door hanger</b>, then tap <b>Save it</b>.</li>'+
+      '<ol><li>Tap <b>Open my door hanger</b>. Pick a color, check your business name and type your number, tap <b>Make my door hanger</b>, then tap <b>Save it</b>.</li>'+
       '<li>Take the saved file to <b>Staples</b>, <b>FedEx Office</b> or <b>Office Depot</b>, or upload it to <b>Vistaprint</b>. Order 100 to start.</li>'+
       '<li>Tap <b>Open my business card</b> and do the same. Order 250. You need them on Day 6. Staples and FedEx Office can usually print them the same day. Online orders take about a week.</li>'+
       '<li>Tight on cash? The <b>Rubber Band Play</b> makes 50 flyers for under $4 on any printer.</li></ol>'+
@@ -1050,7 +1050,7 @@ footer .conf{color:var(--rose);font-weight:700}
         '<p>Every parking lot, stoplight and driveway becomes an ad. A pair of magnets costs less than one small job.</p><ol><li>Order 2 magnets from the template below, one for each front door.</li><li>Wash and dry the door first, then press the magnet flat.</li><li>Take them off before a car wash, and once a week wipe under them so the paint stays clean.</li></ol>'+tplBox('magnet')+PRINT]
     ];
     var sec=document.createElement('section');sec.className='card bonus';
-    sec.innerHTML='<div class="eyebrow">Bonus: The Secret Vault Plays</div><h2>'+plays.length+' plays we only show our Kickstart community</h2><p>Keep these between us. Do them any time, as often as you like. Each one has the exact steps and the words to say, and every one comes with a print-ready template with your business name and what you do already on it. Pick a color and type your number once, and it goes on every template. Tight on budget? Pick Black and white and print it on any home or library printer.</p>'+
+    sec.innerHTML='<div class="eyebrow">Bonus: The Secret Vault Plays</div><h2>'+plays.length+' plays we only show our Kickstart community</h2><p>Keep these between us. Do them any time, as often as you like. Each one has the exact steps and the words to say, and every one comes with a print-ready template with your business name and what you do already on it. Pick a color, check your business name and type your number once, and they go on every template. Tight on budget? Pick Black and white and print it on any home or library printer.</p>'+
       '<div class="cbSw bpSw" role="group" aria-label="Template color" style="display:flex;gap:8px;flex-wrap:wrap"></div>'+
       plays.map(function(p,i){return '<details class="step acc"'+(i===0?' open':'')+'><summary><h3>'+p[0]+'<small class="hook">'+p[1]+'</small></h3><span class="chev">›</span></summary><div class="accbody">'+p[2]+'</div></details>'}).join('');
     anchor.parentNode.insertBefore(sec,anchor.nextSibling);
@@ -1066,6 +1066,13 @@ footer .conf{color:var(--rose);font-weight:700}
     var fmt=function(v){var d=String(v||'').replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):''};
     var ph1=fmt(D.phone)||fmt(ph0);T.phone=ph1||'(your number)';
     sec.querySelector('.bpMsg').insertAdjacentHTML('beforebegin','<label class="bpPh" style="display:grid;gap:6px;font-weight:700;margin-top:6px">Your business number (goes on every template)<input type="tel" inputmode="tel" autocomplete="tel" placeholder="(704) 555-0123" value="'+esc(ph1)+'" style="font:700 18px var(--body,sans-serif);padding:12px;border:2px solid var(--line,#e6e8ef);border-radius:12px"></label>');
+    // Business name too (Bo 12/4): prefilled from the plan, editable, kept only on this phone.
+    var NK='pm_name_'+(D.slug||''),nm0=T.name,nmS='';try{nmS=localStorage.getItem(NK)||''}catch(e){}
+    if(nmS)T.name=nmS;
+    sec.querySelector('.bpPh').insertAdjacentHTML('beforebegin','<label class="bpNm" style="display:grid;gap:6px;font-weight:700;margin-top:6px">Your business name, as it goes on your templates<input type="text" autocomplete="organization" maxlength="40" value="'+esc(T.name)+'" style="font:700 18px var(--body,sans-serif);padding:12px;border:2px solid var(--line,#e6e8ef);border-radius:12px"></label>');
+    var nmIn=sec.querySelector('.bpNm input');
+    nmIn.addEventListener('input',function(){var v=nmIn.value.replace(/\s+/g,' ').trim();T.name=v||nm0;try{v?localStorage.setItem(NK,v):localStorage.removeItem(NK)}catch(e){}
+      sec.querySelectorAll('.tpl img:not([hidden])').forEach(function(x){make(x.closest('.tpl'))});});
     var phIn=sec.querySelector('.bpPh input');
     phIn.addEventListener('input',function(){var f=fmt(phIn.value);if(!f)return;T.phone=f;try{localStorage.setItem(PK,f)}catch(e){}var m1=sec.querySelector('.bpMsg');if(m1)m1.textContent='Got it. Your number goes on every template now.';
       sec.querySelectorAll('.tpl img:not([hidden])').forEach(function(x){make(x.closest('.tpl'))});});
