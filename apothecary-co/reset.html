@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Danielle's 30-Day Sea Moss Reset | The Apothecary Co</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+:root{--ink:#1B1840;--indigo:#231E53;--teal:#00A69A;--teal-d:#00857B;--teal-s:#DDF3F0;--cream:#F7F2E8;--paper:#FFFDF8;--muted:#5E5A72;--line:#E6DFD0;--serif:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--sh:0 1px 2px rgba(35,30,83,.06),0 12px 30px rgba(35,30,83,.10)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 var(--sans);padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.mock{background:#FFF4D6;color:#7A5A06;font-size:12px;text-align:center;padding:7px 14px}
+.mock a{font-weight:700;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+.top{background:var(--indigo);color:#fff;padding:22px 0 72px;border-radius:0 0 32px 32px}
+.top .wrap{display:grid;gap:14px}
+.brand{display:flex;justify-content:space-between;align-items:center}
+.brand img{height:30px;filter:brightness(0) invert(1)}
+.brand span{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7FE3D9}
+.top h1{font-size:30px;line-height:1.1}
+.top p{color:#CFCBE8;font-size:15px}
+.card{background:#fff;border-radius:24px;box-shadow:var(--sh);padding:22px;display:grid;gap:14px}
+.lift{margin-top:-54px}
+.prog{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center}
+.ring{position:relative;width:96px;height:96px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 26px/1 var(--serif)}
+.ring b small{font:700 11px var(--sans);color:var(--muted);margin-top:4px}
+.stat{display:flex;gap:18px;font-size:13px;color:var(--muted)}
+.stat b{display:block;font:700 22px var(--serif);color:var(--ink)}
+.eye{font:800 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--teal-d)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:18px 0 12px;padding-bottom:2px}
+.tabs button{flex:none;border:0;border-radius:99px;padding:10px 16px;font:800 14px var(--sans);background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.tabs button.on{background:var(--teal);color:#fff}
+.pane{display:none;gap:14px}.pane.on{display:grid}
+.blend{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.blend button{border:2px solid var(--line);background:#fff;border-radius:18px;padding:10px;display:grid;gap:6px;text-align:left;font:700 14px var(--sans);cursor:pointer;color:var(--ink)}
+.blend button img{border-radius:12px;aspect-ratio:1;object-fit:cover;width:100%}
+.blend button.on{border-color:var(--teal);background:var(--teal-s)}
+.today h2{font-size:26px}
+.do{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.do li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:var(--cream);border-radius:14px;padding:12px}
+.do li i{font-style:normal;font-size:20px;line-height:1.3;text-align:center}
+.do b{display:block;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:99px;font:800 16px var(--sans);cursor:pointer;text-decoration:none}
+.btn.p{background:var(--indigo);color:#fff}.btn.t{background:var(--teal);color:#fff}.btn.o{background:#fff;color:var(--indigo);border:2px solid var(--indigo)}
+.btn.done{background:var(--teal-s);color:var(--teal-d)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.grid button{aspect-ratio:1;border-radius:12px;border:2px solid var(--line);background:#fff;font:800 14px var(--sans);cursor:pointer;color:var(--ink);position:relative}
+.grid button.d{background:var(--teal);border-color:var(--teal);color:#fff}
+.grid button.c{border-color:var(--indigo)}
+.grid button.lock{opacity:.4}
+.wk{font:700 13px var(--sans);color:var(--muted);margin-top:6px}
+.low{background:linear-gradient(135deg,var(--teal),#0B7F86);color:#fff}
+.low p{color:#E0FBF7}
+.rec{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start}
+.rec img{border-radius:14px;aspect-ratio:1;object-fit:cover;width:72px}
+.rec p{font-size:14px;color:var(--muted)}
+.rec .tag{font:800 11px var(--sans);color:var(--teal-d);text-transform:uppercase;letter-spacing:.08em}
+.lockd{border:2px dashed var(--line);background:transparent;box-shadow:none;color:var(--muted)}
+.chart{width:100%;border-collapse:collapse;font-size:14px}
+.chart td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.chart td:first-child{font-weight:800;width:42%}
+.chart tr:last-child td{border-bottom:0}
+.note{font-size:12px;color:var(--muted)}
+.ask{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center}
+.ask .av{width:56px;height:56px;border-radius:50%;background:var(--teal-s);display:grid;place-content:center;font:700 22px var(--serif);color:var(--teal-d)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom));z-index:20}
+.bar .wrap{display:flex;gap:10px;padding:0}
+.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--indigo);color:#fff;padding:12px 20px;border-radius:99px;font-weight:800;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;white-space:nowrap}
+.toast.on{opacity:1}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:25}
+</style></head>
+<body>
+<div class="mock">Sample of Danielle's interactive 30-day reset, by Phyllena Management. Recipes and routine are placeholders for Danielle's own. <a href="/apothecary-co/">Back to the store mock-up</a></div>
+<header class="top"><div class="wrap">
+ <div class="brand"><img src="img/logo.png" alt="The Apothecary Co"><span>30-Day Reset</span></div>
+ <h1 id="hello">Welcome to your reset.</h1>
+ <p>The routine Danielle teaches at her seminars, one small step a day. Tap each day when you're done. Your progress saves on this phone.</p>
+</div></header>
+
+<main class="wrap">
+ <section class="card lift">
+  <div class="prog">
+   <div class="ring" role="img" id="ringL"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#EDE3D0" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="#00A69A" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 264"/></svg><b><span id="pct">0</span><small>of 30 days</small></b></div>
+   <div style="display:grid;gap:10px"><span class="eye" id="weekLbl">Week 1 · Start small</span><div class="stat"><div><b id="streak">0</b>day streak</div><div><b id="left">30</b>days to go</div><div><b id="jar">16 oz</b>jar left</div></div></div>
+  </div>
+ </section>
+
+ <nav class="tabs" aria-label="Reset sections">
+  <button class="on" data-t="today">Today</button><button data-t="days">My 30 days</button><button data-t="recipes">Recipes</button><button data-t="chart">Fridge chart</button><button data-t="ask">Ask Danielle</button>
+ </nav>
+
+ <section class="pane on" id="today">
+  <div class="card" id="pickCard">
+   <span class="eye">Step 1</span><h3>Which jar are you starting with?</h3>
+   <div class="blend" id="blend"></div>
+  </div>
+  <div class="card today" id="todayCard"></div>
+  <div class="card low" id="lowCard" hidden>
+   <span class="eye" style="color:#fff">Day 21 · Running low?</span><h3>Your jar has about a week left.</h3>
+   <p>Don't break your streak. Auto-ship your next jar and save 10%. Skip or cancel anytime.</p>
+   <a class="btn p" href="/apothecary-co/#shop">Keep my streak · save 10%</a>
+  </div>
+ </section>
+
+ <section class="pane" id="days">
+  <div class="card"><span class="eye">Your 30 days</span><p class="note">Tap a day to mark it done. Teal = done, outlined = today.</p><div id="grid"></div></div>
+ </section>
+
+ <section class="pane" id="recipes"></section>
+
+ <section class="pane" id="chart">
+  <div class="card"><span class="eye">Print it, stick it on the fridge</span><h3>Which jar for which kind of day</h3>
+   <table class="chart"><tbody>
+    <tr><td>Busy morning, need a steady start</td><td>The Trifecta in your smoothie or lemon water</td></tr>
+    <tr><td>Workout or long shift</td><td>Pro Performance Athlete's Gel in your post-workout shake</td></tr>
+    <tr><td>Active day, lots of moving</td><td>Joint Flexibility in juice or a smoothie</td></tr>
+    <tr><td>Your "me" days</td><td>Maca Sea Moss Gel in a warm latte</td></tr>
+    <tr><td>After a heavy dinner</td><td>A cup of Gut Health Tea</td></tr>
+    <tr><td>Making soup or sauce</td><td>A spoon of any gel as a natural thickener</td></tr>
+   </tbody></table>
+   <button class="btn o" onclick="window.print()">Print my fridge chart</button>
+   <p class="note">These statements have not been evaluated by the FDA. Our products are not intended to diagnose, treat, cure or prevent any disease. Check with your healthcare provider if you're pregnant, nursing, taking medication or managing a condition.</p>
+  </div>
+ </section>
+
+ <section class="pane" id="ask">
+  <div class="card"><div class="ask"><div class="av">D</div><div><h3>Ask Danielle</h3><p class="note">Real person, real answers. She checks in with you on day 7 too.</p></div></div>
+   <a class="btn t" href="sms:+10000000000?&body=Hi%20Danielle!%20I'm%20on%20my%2030-day%20reset%20and%20have%20a%20question:%20">Text Danielle a question</a>
+   <p class="note">Sample: in the real version this goes to The Apothecary Co's business number.</p>
+  </div>
+ </section>
+</main>
+
+<div class="bar"><div class="wrap"><button class="btn p" id="doneBtn">Mark today done</button></div></div>
+<div class="toast" id="toast"></div>
+<canvas class="confetti" id="cf"></canvas>
+
+<script>
+const B=[{id:"trifecta",n:"The Trifecta",img:"trifecta.webp",mix:"your morning smoothie"},{id:"maca",n:"Maca Gel",img:"maca.webp",mix:"a warm oat-milk latte"},{id:"joint",n:"Joint Flexibility",img:"joint.webp",mix:"orange or mango juice"},{id:"athlete",n:"Athlete's Gel",img:"athlete.webp",mix:"your post-workout shake"}];
+const W=[{n:"Week 1 · Start small",amt:"1 teaspoon",tip:["Keep the jar at eye level in the fridge so you see it every morning.","Same time every day. Pair it with something you already do, like coffee.","Notice the texture. Smooth and creamy means it's fresh.","Drink a full glass of water with it today.","Try it in warm tea instead of cold. Which do you like better?","Take a 10-minute walk after your spoon.","Day 7: Danielle checks in by text today. Reply with how it's going."]},
+{n:"Week 2 · Build the habit",amt:"1 tablespoon",tip:["Step up to a full tablespoon today.","Try the Mango Sunrise smoothie in the Recipes tab.","Use a clean, dry spoon every time so your jar stays fresh longer.","Add a spoon to soup tonight. It thickens it naturally.","Write down one thing you've noticed this week.","Make Danielle's hibiscus ginger tea (Recipes tab).","Rest day for the routine, not the spoon. Keep your streak."]},
+{n:"Week 3 · Make it yours",amt:"1 to 2 tablespoons",tip:["Your new recipe unlocked: Green Glow smoothie.","Try your gel in overnight oats.","Share your favorite recipe with a friend.","Day 21: check your jar. Running low? See below.","Elderberry syrup day (Recipes tab).","Try a different blend from the fridge chart.","Take a photo of your setup and tag @theapothecarycofl."]},
+{n:"Week 4 · Keep going",amt:"1 to 2 tablespoons",tip:["You're past the hard part. This is a habit now.","Make a double batch of your favorite smoothie.","Try the Berry Calm bowl (Recipes tab).","Look back at what you wrote on day 12.","Plan next month: same blend or switch it up?","Tell Danielle how your month went. She reads every text.","Two days left. Finish strong.","Last spoon of the reset. Tap done and celebrate!","Bonus day: you made it. Your next month starts now."]}];
+const R=[{d:1,n:"Mango Sunrise smoothie",img:"trifecta.webp",t:"Smoothie",x:"1 cup mango, 1 banana, 1 cup coconut water, 1 tbsp sea moss gel. Blend 30 seconds."},
+{d:6,n:"Danielle's hibiscus ginger tea",img:"hibiscus.webp",t:"Her family recipe",x:"Danielle's own recipe from her kitchen goes here."},
+{d:15,n:"Green Glow smoothie",img:"joint.webp",t:"Smoothie",x:"Spinach, pineapple, cucumber, lime, 1 tbsp sea moss gel, water. Blend until smooth."},
+{d:19,n:"Danielle's elderberry syrup",img:"powders.webp",t:"Her family recipe",x:"Danielle's own recipe from her kitchen goes here."},
+{d:24,n:"Berry Calm bowl",img:"athlete.webp",t:"Bowl",x:"Frozen berries, oat milk, 1 tbsp sea moss gel. Blend thick, top with granola."}];
+const K="apoth-reset",$=s=>document.querySelector(s);
+let S=JSON.parse(localStorage.getItem(K)||'{"done":[],"blend":null,"start":null}');
+if(!S.start){S.start=new Date().toDateString();save()}
+function save(){localStorage.setItem(K,JSON.stringify(S))}
+function curDay(){let d=1;while(S.done.includes(d)&&d<30)d++;return d}
+function weekOf(d){return d<=7?0:d<=14?1:d<=21?2:3}
+function tipOf(d){const w=weekOf(d);const off=[0,7,14,21][w];return W[w].tip[d-1-off]}
+function streak(){let s=0,d=curDay()-(S.done.includes(curDay())?0:1);while(d>0&&S.done.includes(d)){s++;d--}return s}
+function blend(){return B.find(b=>b.id==S.blend)||B[0]}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1600)}
+function render(){
+ const n=S.done.length,d=curDay(),w=weekOf(d),b=blend();
+ $("#pct").textContent=n;$("#arc").setAttribute("stroke-dasharray",(264*n/30).toFixed(1)+" 264");$("#ringL").setAttribute("aria-label",n+" of 30 days done");
+ $("#streak").textContent=streak();$("#left").textContent=30-n;$("#weekLbl").textContent=W[w].n;
+ $("#jar").textContent=Math.max(0,Math.round(16-n*0.55))+" oz";
+ $("#hello").textContent=n?`Day ${d}. You're ${n>=15?"more than halfway":"building something"}.`:"Welcome to your reset.";
+ $("#blend").innerHTML=B.map(x=>`<button class="${S.blend==x.id?"on":""}" data-b="${x.id}"><img src="img/${x.img}" alt="">${x.n}</button>`).join("");
+ $("#pickCard").style.display=S.blend&&n>0?"none":"grid";
+ const isDone=S.done.includes(d)&&n==30;
+ $("#todayCard").innerHTML=`<span class="eye">Day ${d} of 30 · ${W[w].n.split("· ")[1]}</span><h2>${n==30?"You did it! 30 days.":"Today's step"}</h2>
+ <ul class="do"><li><i>🥄</i><div><b>How much</b>${W[w].amt} of ${b.n}</div></li><li><i>🥤</i><div><b>Mix it into</b>${b.mix}</div></li><li><i>🌿</i><div><b>Danielle's tip</b>${tipOf(d)}</div></li></ul>`;
+ $("#lowCard").hidden=n<20;
+ const g=[0,1,2,3].map(wi=>{const s=[1,8,15,22][wi],e=[7,14,21,30][wi];let h=`<p class="wk">${W[wi].n}</p><div class="grid">`;for(let i=s;i<=e;i++)h+=`<button data-d="${i}" class="${S.done.includes(i)?"d":""} ${i==d&&!S.done.includes(i)?"c":""}" aria-label="Day ${i}${S.done.includes(i)?", done":""}">${i}</button>`;return h+"</div>"}).join("");
+ $("#grid").innerHTML=g;
+ $("#recipes").innerHTML=R.map(r=>d>=r.d||S.done.includes(r.d)?`<div class="card rec"><img src="img/${r.img}" alt=""><div><span class="tag">${r.t} · unlocked day ${r.d}</span><h3>${r.n}</h3><p>${r.x}</p></div></div>`:`<div class="card lockd"><b>🔒 ${r.n}</b><span class="note">Unlocks on day ${r.d}</span></div>`).join("");
+ const db=$("#doneBtn");if(n==30){db.textContent="Start next month · save 10%";db.className="btn t";db.onclick=()=>location.href="/apothecary-co/#shop"}else{db.textContent=`Mark day ${d} done`;db.className="btn p";db.onclick=()=>mark(d)}
+}
+function mark(d){if(!S.done.includes(d))S.done.push(d);S.done.sort((a,b)=>a-b);save();render();toast(d==30?"30 days! You did it 🎉":[7,14,21].includes(d)?`Week ${d/7} complete 🎉`:`Day ${d} done ✓`);if([7,14,21,30].includes(d))burst()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-t]");if(t){document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x==t));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==t.dataset.t))}
+ const bb=e.target.closest("[data-b]");if(bb){S.blend=bb.dataset.b;save();render();toast("Your plan is set for "+blend().n)}
+ const dd=e.target.closest("[data-d]");if(dd){const i=+dd.dataset.d;S.done.includes(i)?S.done=S.done.filter(x=>x!=i):S.done.push(i);save();render()}});
+function burst(){const c=$("#cf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const ps=Array.from({length:90},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:Math.random()*-10-2,c:["#00A69A","#231E53","#C9962B","#7FE3D9"][Math.floor(Math.random()*4)]}));let f=0;(function a(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.c;x.fillRect(p.x,p.y,7,7)});if(++f<80)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height)})()}
+render();
+</script>
+</body></html>
