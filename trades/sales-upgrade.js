@@ -2,19 +2,19 @@
 // Rebuilt 12/3 as a short Neighborhood Authority sales letter: same money math as the NA score page (D.up from api/_score.js upgrade()),
 // rivals' names and what we found missing for buyers who came from a free score, trade averages for buyers straight from /kickstart.
 // D.pending = true while the plan is still being researched. D.sx carries the trade words.
-var UDIAL='<div class="qgauge" id="qgz" data-risk="{{u_risk}}"><svg viewBox="0 0 320 246" role="img" aria-label="Failure risk {{u_risk}} out of 100"><defs>'+
-'<linearGradient id="qg" gradientUnits="userSpaceOnUse" x1="32" y1="0" x2="288" y2="0"><stop offset="0" stop-color="#5fe0a6"/><stop offset=".5" stop-color="#ffc35c"/><stop offset=".78" stop-color="#ff7a7a"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient>'+
+var UDIAL='<div class="qgauge" id="qgz" data-risk="{{u_risk}}"><svg viewBox="0 0 320 246" role="img" aria-label="Your score {{u_risk}} out of 100"><defs>'+
+'<linearGradient id="qg" gradientUnits="userSpaceOnUse" x1="32" y1="0" x2="288" y2="0"><stop offset="0" stop-color="#ff3d7f"/><stop offset=".22" stop-color="#ff7a7a"/><stop offset=".5" stop-color="#ffc35c"/><stop offset="1" stop-color="#5fe0a6"/></linearGradient>'+
 '<radialGradient id="qgp"><stop offset="0" stop-color="#ff7aa6"/><stop offset="1" stop-color="#c83266"/></radialGradient>'+
 '<filter id="qgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>'+
-'<path d="M32 168 A128 128 0 0 1 288 168" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16" stroke-linecap="round"/>'+
+'<path d="M32 168 A128 128 0 0 1 288 168" fill="none" stroke="url(#qg)" stroke-width="16" stroke-linecap="round" opacity=".22"/>'+
 '<path class="gar gglow" d="M32 168 A128 128 0 0 1 288 168" pathLength="100" fill="none" stroke="url(#qg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="{{u_risk}} 100" filter="url(#qgl)" opacity=".55"/>'+
 '<path class="gar" d="M32 168 A128 128 0 0 1 288 168" pathLength="100" fill="none" stroke="url(#qg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="{{u_risk}} 100"/>'+
 '{{u_ticks}}'+
 '<g class="gnd" transform="rotate({{u_needle}} 160 168)"><path d="M160 66 L166.5 168 L160 175 L153.5 168 Z" fill="#fff"/><path d="M160 66 L160 175 L153.5 168 Z" fill="rgba(23,54,99,.18)"/></g>'+
 '<circle cx="160" cy="168" r="14" fill="#fff"/><circle cx="160" cy="168" r="6.5" fill="url(#qgp)"/>'+
-'<text x="32" y="196" text-anchor="middle" class="gend">SAFE</text><text x="288" y="196" text-anchor="middle" class="gend">FAILING</text>'+
+'<text x="32" y="196" text-anchor="middle" class="gend">FAILING</text><text x="288" y="196" text-anchor="middle" class="gend">SAFE</text>'+
 '<text x="160" y="240" text-anchor="middle" class="gnum"><tspan class="gn">{{u_risk}}</tspan><tspan class="gof" dx="4">/100</tspan></text></svg>'+
-'<div class="lbl">Failure Risk</div><span class="lvl">{{u_level}}</span><div class="sub">{{u_dialsub}}</div></div>';
+'<div class="lbl">Your Score</div><span class="lvl">{{u_level}}</span><div class="sub">{{u_dialsub}}</div></div>';
 window.TRADE={v2:true,title:"{{first}}, one more thing",defaults:{},
 prepare:function(D){
   var X=D.sx||{},W=X.words||{},U=D.up||{},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -50,7 +50,8 @@ prepare:function(D){
   D.u_zipsheet=U.zip?'':'<div class="uzip" id="uzip" hidden><form><b>What ZIP code do you work in most?</b><span>We only take one '+pro+' per ZIP code. We check yours is open before you pay.</span><input id="uzipi" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="ZIP code" required><button type="submit">Continue to checkout</button><a href="#" id="uzipx">Not now</a></form></div>';
 
   // ---- Dial (Bo 12/3): free score buyers see the same Failure Risk dial as their score page. Buyers straight from /kickstart have no score yet.
-  D.u_risk=X.risk==null?0:X.risk;D.u_level=esc(X.risk_level||'HIGH');D.u_needle=(-90+D.u_risk*1.8).toFixed(1);
+  // Bo 12/4: dial shows the score (higher is better), FAILING left to SAFE right. u_risk now holds the score.
+  D.u_risk=X.risk==null?0:100-X.risk;D.u_level=esc(({HIGH:'HIGH RISK',RISING:'AT RISK'})[X.risk_level||'HIGH']||X.risk_level);D.u_needle=(-90+D.u_risk*1.8).toFixed(1);
   D.u_ticks='<line x1="60.0" y1="168.0" x2="48.0" y2="168.0" class="gtk M"/><line x1="56.3" y1="151.6" x2="50.4" y2="150.6" class="gtk"/><line x1="60.1" y1="135.6" x2="54.4" y2="133.7" class="gtk"/><line x1="66.4" y1="120.3" x2="61.1" y2="117.6" class="gtk"/><line x1="75.1" y1="106.3" x2="70.2" y2="102.8" class="gtk"/><line x1="89.3" y1="97.3" x2="80.8" y2="88.8" class="gtk M"/><text x="97.8" y="109.8" text-anchor="middle" class="gtl">25</text><line x1="98.3" y1="83.1" x2="94.8" y2="78.2" class="gtk"/><line x1="112.3" y1="74.4" x2="109.6" y2="69.1" class="gtk"/><line x1="127.6" y1="68.1" x2="125.7" y2="62.4" class="gtk"/><line x1="143.6" y1="64.3" x2="142.6" y2="58.4" class="gtk"/><line x1="160.0" y1="68.0" x2="160.0" y2="56.0" class="gtk M"/><text x="160.0" y="84.0" text-anchor="middle" class="gtl">50</text><line x1="176.4" y1="64.3" x2="177.4" y2="58.4" class="gtk"/><line x1="192.4" y1="68.1" x2="194.3" y2="62.4" class="gtk"/><line x1="207.7" y1="74.4" x2="210.4" y2="69.1" class="gtk"/><line x1="221.7" y1="83.1" x2="225.2" y2="78.2" class="gtk"/><line x1="230.7" y1="97.3" x2="239.2" y2="88.8" class="gtk M"/><text x="222.2" y="109.8" text-anchor="middle" class="gtl">75</text><line x1="244.9" y1="106.3" x2="249.8" y2="102.8" class="gtk"/><line x1="253.6" y1="120.3" x2="258.9" y2="117.6" class="gtk"/><line x1="259.9" y1="135.6" x2="265.6" y2="133.7" class="gtk"/><line x1="263.7" y1="151.6" x2="269.6" y2="150.6" class="gtk"/><line x1="260.0" y1="168.0" x2="272.0" y2="168.0" class="gtk M"/>';
   D.u_dialsub='Your score: <b>'+(X.score||0)+' of 100</b>. Every point you\'re missing is a customer who picked someone else.';
   D.u_dial=U.scored?'<div class="uhero2">'+UDIAL+'<p class="udialtxt">This is where '+esc(D.biz||'your business')+' stands today. Your plan starts moving the needle. The system below keeps it moving while you work.</p></div>':'';
