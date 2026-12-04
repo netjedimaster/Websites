@@ -743,6 +743,7 @@ footer .conf{color:var(--rose);font-weight:700}
     try{fbPlan(D)}catch(e){if(window.console)console.warn(e)}
     try{day5Print(D)}catch(e){if(window.console)console.warn(e)}
     try{getReady(D)}catch(e){if(window.console)console.warn(e)}
+    try{lowball(D)}catch(e){if(window.console)console.warn(e)}
     // No past town (or the same town): drop the "include people from [past town]" line so it never reads blank.
     if(!D.past_town||String(D.past_town).toLowerCase()===String(D.town||'').toLowerCase()){[].forEach.call(document.querySelectorAll('.step li'),function(li){li.innerHTML=li.innerHTML.replace(/\s*Include people from [^.]*\.?/,'')})}
     // The page step used to say to use a photo for the cover. Point it at the banner instead.
@@ -931,6 +932,13 @@ footer .conf{color:var(--rose);font-weight:700}
     if(!d)return;var vb=document.querySelector('.vaultBox');if(vb)vb.open=true;d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});
   }
   // ---- Things that take a few days (P.O. box, insurance, printed cards) get flagged early, so Day 6 never stalls.
+  // ---- Day 4: someone nearby posts a $10 price. Bo 12/4: owners will worry about this, so tell them what to do.
+  function lowball(D){
+    var a=document.querySelector('article.day[data-day="4"]');if(!a)return;
+    var st=[].slice.call(a.querySelectorAll(':scope > .step')).filter(function(x){var h=x.querySelector('h3');return h&&/marketplace listings/i.test(h.textContent)})[0];if(!st)return;
+    st.insertAdjacentHTML('beforeend','<p class="tip"><b>See someone posting a $10 price?</b> Don\'t match it. That\'s not their real price. Marketplace makes everyone put a price, so some people type a tiny one to show up cheap. The customer messages them, gets quoted 3 times that, and feels tricked. That\'s who books you next. Keep your real price on every listing, answer within 5 minutes, and show your before and after photos. The $10 listing has none of that. You win on trust, not on being the cheapest.</p>'+
+      '<div class="say"><span class="lbl">If someone asks why you cost more than the $10 listing</span><p>Fair question! That $10 is just to get you to message. Ask them for the real total and I bet it\'s close to mine. My price is the whole price, no surprises, and I show up when I say I will. Want me to hold a spot for you this week?</p><button class="copy" type="button">Copy</button></div>');
+  }
   function getReady(D){
     function stepIn(day,re){var a=document.querySelector('article.day[data-day="'+day+'"]');if(!a)return null;return [].slice.call(a.querySelectorAll(':scope > .step')).filter(function(x){var h=x.querySelector('h3');return h&&re.test(h.textContent)})[0]||null}
     var em=stepIn(3,/business email/i);
