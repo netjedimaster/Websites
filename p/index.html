@@ -55,6 +55,12 @@ h3{font-size:16px}
 .vaultOpen{justify-self:start;font:800 15px var(--display);color:#fff;background:var(--rose);border-radius:999px;padding:10px 18px}
 .vaultBox[open] .vaultOpen{display:none}
 .vaultBody{display:grid;gap:14px;margin-top:14px}
+.fbBox{display:grid;gap:8px}.fbBox h3{margin:0}.fbBox p{margin:0}.fbBox textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;resize:vertical;box-sizing:border-box}
+.fbChk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted);line-height:1.4}.fbChk input{margin-top:3px}
+.fbRow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.fbNo{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.fbMsg{font-size:14px;color:var(--muted)}.fbDone{margin:0}.jFb .fbBox{background:var(--rose-soft);border-radius:14px;padding:14px 16px}
+.jobsLine{margin:-6px 4px 0;text-align:center;font-size:15px}.jobsLine a{color:var(--rose);font-weight:700}
+.fbCard[hidden]{display:none}
 .upNow{border:2px solid var(--rose);display:grid;gap:10px}.upNow .btn{text-decoration:none;text-align:center}.upNow p{margin:0}.upNow h2{margin:0}
 .dayNote{margin:-6px 4px 0;font-size:14px;color:var(--muted);text-align:center;line-height:1.45}
 .accHint{margin:0;font-size:13.5px;color:var(--muted)}
@@ -656,7 +662,14 @@ footer .conf{color:var(--rose);font-weight:700}
       sec.querySelector('.jSum').innerHTML='<div><b>'+L+'</b><span>new leads</span></div><div><b>'+B+'</b><span>booked</span></div><div><b>'+money(P)+'</b><span>booked in '+name+'</span></div>'+
         (top&&by[top]>0?'<p class="jTop">Your best play this month: <b>'+esc(top)+'</b>, '+money(by[top])+'</p>':'');
       var won=jobs.filter(function(j){return j.st==='Booked'||j.st==='Paid'}).length,up=sec.querySelector('.jUp');
-      if(won>=10&&D.plan_key){up.hidden=false;up.innerHTML='<b>'+won+' booked jobs. Nice work.</b><p>Tired of typing these in? Neighborhood Authority catches every call and text for you, follows up on the ones that don\'t book, and sends you this report every month. Your $97 counts toward it.</p><a href="/u/'+encodeURIComponent(D.slug)+'?k='+encodeURIComponent(D.plan_key)+'">See Neighborhood Authority</a>'}else up.hidden=true}
+      jobsFb(won);if(won>=10&&D.plan_key){up.hidden=false;up.innerHTML='<b>'+won+' booked jobs. Nice work.</b><p>Tired of typing these in? Neighborhood Authority catches every call and text for you, follows up on the ones that don\'t book, and sends you this report every month. Your $97 counts toward it.</p><a href="/u/'+encodeURIComponent(D.slug)+'?k='+encodeURIComponent(D.plan_key)+'">See Neighborhood Authority</a>'}else up.hidden=true}
+    // First booked job and 10th booked job: ask how they got it (testimonial), once each.
+    var fbw=document.createElement('div');fbw.className='jFb';sec.querySelector('.jUp').parentNode.insertBefore(fbw,sec.querySelector('.jUp'));var fbCur='';
+    function jobsFb(won){if(!D.plan_key)return;var want=won>=10&&!fbSent(D,'job10')?'job10':(won>=1&&won<10&&!fbSent(D,'job1')?'job1':'');
+      if(want===fbCur)return;fbCur=want;fbw.innerHTML='';if(!want)return;var done=function(){fbw.innerHTML='';fbCur='x'};
+      fbw.appendChild(want==='job1'
+        ?fbBox(D,'job1','Your first booked job','First job from your plan. Nice work.','How\'d you get it? Which play was it, and what happened?','Example: A neighbor saw my door hanger and texted me the same day',done)
+        :fbBox(D,'job10','10 booked jobs','Ten jobs. That\'s a real business.','What\'s changed for you since you started the plan?','Type it like you\'d text a friend',done));}
     function draw(){sum();var last=0;try{last=+localStorage.getItem(KEY+'-bk')||0}catch(e){}if(!last&&jobs.length){try{localStorage.setItem(KEY+'-bk',String(Date.now()))}catch(e){}last=Date.now()}sec.querySelector('.jBk').hidden=!(jobs.length&&Date.now()-last>7*864e5);[].forEach.call(fw.children,function(b){b.className=b.textContent===filter?'on':''});
       var rows=jobs.map(function(j,i){return [j,i]}).filter(function(x){var s=x[0].st;return filter==='All'||(filter==='Open'?(s==='Lead'||s==='Quoted'||s==='Booked'):s===filter)});
       if(!jobs.length){list.innerHTML='<p class="jEmpty">No leads yet. The first one goes here.</p>';return}
@@ -707,6 +720,7 @@ footer .conf{color:var(--rose);font-weight:700}
     try{rebook(D)}catch(e){if(window.console)console.warn(e)}
     try{bonusPlays(D)}catch(e){if(window.console)console.warn(e)}
     try{upNow(D)}catch(e){if(window.console)console.warn(e)}
+    try{fbPlan(D)}catch(e){if(window.console)console.warn(e)}
     try{day5Print(D)}catch(e){if(window.console)console.warn(e)}
     try{getReady(D)}catch(e){if(window.console)console.warn(e)}
     // No past town (or the same town): drop the "include people from [past town]" line so it never reads blank.
@@ -887,6 +901,49 @@ footer .conf{color:var(--rose);font-weight:700}
   }
 
   // ---- Bonus plays: offline moves with print-ready templates made from their name, trade, town and phone.
+  // ---- Testimonials: "Tell us what you think" after Day 1 and Day 7, and in My Jobs at the first and 10th booked job.
+  // Words go to Phyllena in HighLevel through /api/feedback. Nothing is kept on our server. Real buyers only.
+  function fbBox(D,kind,eyebrow,head,ask,ph,onGone){
+    var FK='pm_fb_'+D.slug+'_'+kind,box=document.createElement('div');box.className='fbBox';
+    box.innerHTML='<div class="eyebrow">'+eyebrow+'</div><h3>'+head+'</h3><p>'+ask+'</p>'+
+      '<textarea rows="3" maxlength="1500" placeholder="'+ph+'"></textarea>'+
+      '<label class="fbChk"><input type="checkbox" class="fbShare"> OK to share my words with my first name, trade and town.</label>'+
+      (kind!=='day1'?'<label class="fbChk"><input type="checkbox" class="fbVid"> Phyllena can text me about a quick 30 second video.</label>':'')+
+      '<div class="fbRow"><button type="button" class="btn fbSend">Send it to Phyllena</button><button type="button" class="fbNo">No thanks</button></div><p class="fbMsg" aria-live="polite"></p>';
+    function gone(){try{localStorage.setItem(FK,'1')}catch(e){}if(onGone)onGone()}
+    box.querySelector('.fbNo').addEventListener('click',function(){gone();box.remove()});
+    box.querySelector('.fbSend').addEventListener('click',function(){
+      var t=box.querySelector('textarea').value.trim(),msg=box.querySelector('.fbMsg'),b=this;
+      if(t.length<2){msg.textContent='Type a few words first.';return}
+      var jobs=[];try{jobs=JSON.parse(localStorage.getItem('jobs-'+D.slug)||'[]')}catch(e){}
+      var won=jobs.filter(function(j){return j.st==='Booked'||j.st==='Paid'}),amt=won.reduce(function(a,j){return a+(+j.amt||0)},0);
+      b.disabled=true;msg.textContent='Sending...';
+      fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({b:D.slug,k:D.plan_key,kind:kind,text:t,share:box.querySelector('.fbShare').checked,video:!!(box.querySelector('.fbVid')||{}).checked,booked:won.length,amount:amt})})
+        .then(function(r){if(!r.ok)throw 0;try{localStorage.setItem(FK,'1')}catch(e){}box.innerHTML='<p class="fbDone"><b>Thank you.</b> Phyllena reads every one of these herself.</p>';if(onGone)setTimeout(onGone,4000)})
+        .catch(function(){b.disabled=false;msg.textContent='That didn\'t go through. Try again in a minute.'});
+    });
+    return box;
+  }
+  function fbSent(D,kind){try{return localStorage.getItem('pm_fb_'+D.slug+'_'+kind)==='1'}catch(e){return false}}
+  function fbPlan(D){
+    var nx=document.querySelector('.next');if(!nx||!D.plan_key)return;
+    var jl=document.createElement('p');jl.className='jobsLine';
+    jl.innerHTML='Booked someone? <a href="/p/'+encodeURIComponent(D.slug)+'?k='+encodeURIComponent(D.plan_key)+'&view=jobs">Log it in My Jobs</a>';
+    nx.parentNode.insertBefore(jl,nx.nextSibling);
+    var wrap=document.createElement('section');wrap.className='card fbCard';wrap.hidden=true;jl.parentNode.insertBefore(wrap,jl.nextSibling);
+    var cur='';
+    function sync(){
+      var st={};try{st=(JSON.parse(localStorage.getItem('plan:'+D.slug)||'{}').done)||{}}catch(e){}
+      var want=st[7]&&!fbSent(D,'day7')?'day7':(st[1]&&!st[7]&&!fbSent(D,'day1')?'day1':'');
+      if(want===cur)return;cur=want;wrap.innerHTML='';wrap.hidden=!want;if(!want)return;
+      var done=function(){wrap.hidden=true;wrap.innerHTML='';cur='x'};
+      wrap.appendChild(want==='day1'
+        ?fbBox(D,'day1','Tell us what you think','You finished Day 1. How\'s it going?','What\'s one thing in your plan you didn\'t expect?','Type it like you\'d text a friend',done)
+        :fbBox(D,'day7','Tell us what you think','You finished all 7 days. What happened?','Booked any jobs from the plan yet? Got a call, a text or a new regular? Tell us what happened.','Example: Two calls from my door hangers, booked one for $180',done));
+    }
+    sync();
+    ['doneBtn','prevBtn','days'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('click',function(){setTimeout(sync,0)})});
+  }
   // Short sale card right under Done, above the vault. Real buyers only (samples have no plan key).
   function upNow(D){
     var nx=document.querySelector('.next');if(!nx||!D.plan_key||document.querySelector('.upNow'))return;
