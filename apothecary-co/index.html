@@ -52,11 +52,12 @@ header.nav{position:sticky;top:0;z-index:40;background:rgba(255,253,248,.94);bac
 .proof{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:700;color:var(--muted);list-style:none;margin:0;padding:0}
 .proof li::before{content:"✓";color:var(--teal);margin-right:8px;font-weight:800}
 .heroArt{position:relative}
-.heroArt .jar{border-radius:32px;box-shadow:var(--sh);background:#fff;aspect-ratio:1;object-fit:cover;width:100%}
+.heroArt .jar{border-radius:32px;box-shadow:var(--sh);background:#fff;aspect-ratio:1;object-fit:contain;width:100%;padding:10px}
 .float{position:absolute;background:#fff;border-radius:18px;box-shadow:var(--sh);padding:14px 18px;font-size:14px;display:grid;gap:2px;max-width:230px}
 .float b{font:700 17px var(--serif)}
-.f1{left:-28px;bottom:42px}.f2{right:-18px;top:28px}
-@media (max-width:900px){.f1{left:10px}.f2{right:10px}}
+.heroArt{padding-bottom:40px}
+.f1{left:-24px;bottom:0}.f2{display:none}
+@media (max-width:900px){.f1{left:12px}}
 /* strip */
 .strip{background:var(--indigo);color:#E7E5F5}
 .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:26px 20px}
@@ -70,7 +71,7 @@ header.nav{position:sticky;top:0;z-index:40;background:rgba(255,253,248,.94);bac
 @media (max-width:560px){.goals{grid-template-columns:repeat(2,1fr)}}
 .goal{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;text-decoration:none;display:grid;gap:10px;transition:transform .15s,box-shadow .15s}
 .goal:hover{transform:translateY(-3px);box-shadow:var(--sh)}
-.goal img{border-radius:14px;aspect-ratio:1;object-fit:cover;width:100%;background:var(--cream)}
+.goal img{border-radius:14px;aspect-ratio:1;object-fit:contain;width:100%;background:#fff}
 .goal b{font:600 17px var(--serif)}
 .goal span{font-size:13px;color:var(--muted);margin-top:-8px}
 /* products */
@@ -78,10 +79,9 @@ header.nav{position:sticky;top:0;z-index:40;background:rgba(255,253,248,.94);bac
 @media (max-width:960px){.prods{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.prods{grid-template-columns:1fr}}
 .prod{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-rows:auto 1fr;box-shadow:0 1px 2px rgba(35,30,83,.04)}
-.prod .ph{position:relative;background:var(--cream);aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
-.prod .ph img{width:100%;height:100%;object-fit:cover}
-.prod .ph img.tall{object-fit:contain;padding:12px}
-.badge{position:absolute;left:14px;top:14px;background:var(--indigo);color:#fff;font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:99px}
+.prod .ph{position:relative;background:#fff;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.prod .ph img{width:100%;height:100%;object-fit:contain;padding:8px}
+.badge{position:absolute;left:14px;top:14px;z-index:1;background:var(--indigo);color:#fff;font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:99px}
 .badge.t{background:var(--teal)}
 .pb{padding:20px;display:grid;gap:12px;align-content:start}
 .stars{font-size:13px;color:var(--muted)}
@@ -110,7 +110,7 @@ header.nav{position:sticky;top:0;z-index:40;background:rgba(255,253,248,.94);bac
 .bcard.d p{color:#CFCBE8}
 @media (max-width:480px){.bcard{grid-template-columns:1fr}}
 .bimgs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.bimgs img{border-radius:12px;aspect-ratio:1;object-fit:cover}
+.bimgs img{border-radius:12px;aspect-ratio:1;object-fit:contain;background:#fff}
 .bcard div{display:grid;gap:10px}
 .bcard p{font-size:15px;color:var(--muted)}
 .price{font:700 26px var(--serif)}
@@ -125,7 +125,7 @@ header.nav{position:sticky;top:0;z-index:40;background:rgba(255,253,248,.94);bac
 .qa button:hover{background:rgba(255,255,255,.16)}
 .qres{display:none;background:#fff;color:var(--ink);border-radius:20px;padding:18px;grid-template-columns:90px 1fr;gap:16px;align-items:center}
 .qres.on{display:grid}
-.qres img{border-radius:14px;aspect-ratio:1;object-fit:cover}
+.qres img{border-radius:14px;aspect-ratio:1;object-fit:contain;background:#fff}
 .qres p{font-size:14px;color:var(--muted)}
 /* learn + story */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -161,7 +161,7 @@ header.nav{position:sticky;top:0;z-index:40;background:rgba(255,253,248,.94);bac
 .igscreen{background:#fff;border-radius:26px;overflow:hidden;font-size:13px}
 .igtop{display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:800}
 .igtop img{width:30px;height:30px;border-radius:50%;object-fit:contain;background:var(--cream);padding:3px}
-.igscreen .pic{aspect-ratio:1;object-fit:cover;width:100%}
+.igscreen .pic{aspect-ratio:1;object-fit:contain;width:100%;background:#fff}
 .igc{padding:10px 12px;display:grid;gap:6px}
 .igc .c{background:var(--cream);border-radius:12px;padding:8px 10px}
 .igc .dm{background:var(--indigo);color:#fff;border-radius:12px;padding:8px 10px}
@@ -202,7 +202,7 @@ footer a:hover{color:#7FE3D9}
 .ship .tr span{display:block;height:100%;background:var(--teal);transition:width .3s}
 .items{overflow:auto;padding:10px 22px;display:grid;gap:12px;align-content:start}
 .it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
-.it img{border-radius:12px;aspect-ratio:1;object-fit:cover;background:var(--cream)}
+.it img{border-radius:12px;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line)}
 .it b{font-size:15px;display:block}.it small{color:var(--teal-d);font-weight:700}
 .it button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;min-height:32px}
 .empty{color:var(--muted);padding:30px 0;text-align:center}
@@ -288,7 +288,7 @@ footer a:hover{color:#7FE3D9}
  <div class="head"><span class="eye">Bundles</span><h2>Better together, and it costs less.</h2></div>
  <div class="bund">
   <div class="bcard"><div class="bimgs"><img src="img/trifecta.webp" alt=""><img src="img/gut-tea.webp" alt=""></div><div><span class="eye">The Morning Ritual</span><h3>Trifecta Gel + Gut Health Tea</h3><p>A spoon of gel in your smoothie, a cup of tea after dinner. Our most-loved pairing.</p><span class="price"><s>$144.95</s>$129.00</span><button class="btn p" data-add="ritual">Add the ritual</button></div></div>
-  <div class="bcard d"><div class="bimgs"><img src="img/bladderwrack.webp" alt="" style="object-fit:contain;background:#fff"><img src="img/maca.webp" alt=""><img src="img/joint.webp" alt=""><img src="img/athlete.webp" alt=""></div><div><span class="eye" style="color:#7FE3D9">Try Three</span><h3>Any 3 gels, mix and match</h3><p>Not sure which one is yours? Try three and find your favorite. Ships free.</p><span class="price"><s>$225.00</s>$199.00</span><button class="btn t" data-add="three">Build my 3-pack</button></div></div>
+  <div class="bcard d"><div class="bimgs"><img src="img/bladderwrack.webp" alt=""><img src="img/maca.webp" alt=""><img src="img/joint.webp" alt=""><img src="img/athlete.webp" alt=""></div><div><span class="eye" style="color:#7FE3D9">Try Three</span><h3>Any 3 gels, mix and match</h3><p>Not sure which one is yours? Try three and find your favorite. Ships free.</p><span class="price"><s>$225.00</s>$199.00</span><button class="btn t" data-add="three">Build my 3-pack</button></div></div>
  </div>
 </div></section>
 
