@@ -171,7 +171,7 @@ header.nav{position:sticky;top:0;z-index:40;background:rgba(255,253,248,.94);bac
 @media (max-width:860px){.sign{grid-template-columns:1fr;padding:30px}}
 .sign .lede{color:#CFCBE8}
 .sign form{display:grid;gap:10px}
-.sign input[type=email],.sign input[type=tel]{min-height:52px;border-radius:14px;border:0;padding:0 16px;font:600 16px var(--sans)}
+.sign input[type=email],.sign input[type=tel],.sign input[type=text]{min-height:52px;border-radius:14px;border:0;padding:0 16px;font:600 16px var(--sans)}
 .sign label{font-size:13px;color:#CFCBE8;display:flex;gap:10px;align-items:flex-start}
 .sign label input{margin-top:3px;accent-color:var(--teal);width:18px;height:18px;flex:none}
 .ok{display:none;background:var(--teal);border-radius:14px;padding:14px;font-weight:800}
@@ -223,7 +223,7 @@ footer a:hover{color:#7FE3D9}
 .dbox>img{width:100%;height:100%;object-fit:cover;min-height:260px}
 .dbox .in{padding:28px;display:grid;gap:12px;align-content:center}
 .dbox ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;font-weight:600}
-.dbox input[type=tel]{min-height:50px;border-radius:14px;border:2px solid var(--line);padding:0 14px;font:600 16px var(--sans)}
+.dbox input[type=tel],.dbox input[type=email],.dbox input[type=text]{min-height:50px;border-radius:14px;border:2px solid var(--line);padding:0 14px;font:600 16px var(--sans)}
 .dbox label{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
 .dbox label input{accent-color:var(--teal);width:18px;height:18px;flex:none;margin-top:1px}
 .dbox .x{position:absolute;right:8px;top:8px;background:#fff;border-radius:50%;z-index:2}
@@ -284,7 +284,7 @@ footer{background:#050E14}
 .ship{background:#123544}.ship .tr{background:#0B1C26}
 .bump{background:#10283A}
 .dbox{background:#0B1C26;color:var(--ink)}
-.dbox input[type=tel]{background:#10283A;color:var(--ink);border-color:var(--line)}
+.dbox input[type=tel],.dbox input[type=email],.dbox input[type=text]{background:#10283A;color:var(--ink);border-color:var(--line)}
 .dbox .x{background:#0B1C26;color:var(--ink)}
 .giftbar{background:#10283A;color:var(--ink);border-color:var(--gold)}
 .mbar{background:#0B1C26;border-color:var(--line)}
@@ -446,9 +446,11 @@ footer{background:#050E14}
   <a href="reset.html" style="color:#7FE3D9;font-weight:800">Try the interactive reset →</a>
   <p class="lede" style="font-size:14px">VIP texts also get restock reminders and first dibs on new blends. Two texts a month, max.</p></div>
   <form id="sform">
-   <input type="tel" required placeholder="Mobile number" aria-label="Mobile number">
+   <input type="text" required placeholder="First name" aria-label="First name" autocomplete="given-name">
+   <input type="email" required placeholder="Email" aria-label="Email" autocomplete="email">
+   <input type="tel" required placeholder="Mobile number" aria-label="Mobile number" autocomplete="tel">
    <label><input type="checkbox" required> Text me my code, restock reminders and VIP offers. Msg &amp; data rates may apply, reply STOP to end.</label>
-   <input type="email" placeholder="Email (optional, for recipes)" aria-label="Email">
+   
    <button class="btn t" type="submit">Send me the 30-day reset</button>
    <div class="ok" id="ok">Check your phone! Day 1 of your reset and your 10% code are on the way.</div>
   </form>
@@ -487,11 +489,13 @@ footer{background:#050E14}
   <h3 style="font-size:26px">Get my 30-Day Sea Moss Reset</h3>
   <ul><li>✓ The routine I teach at my seminars, day by day</li><li>✓ My family recipes from my own kitchen</li><li>✓ A fridge chart and a day-7 check-in text from me</li><li>✓ 10% off your first jar</li></ul>
   <form id="dform" style="display:grid;gap:10px">
-   <input type="tel" required placeholder="Mobile number" aria-label="Mobile number">
+   <input type="text" required placeholder="First name" aria-label="First name" autocomplete="given-name">
+   <input type="email" required placeholder="Email" aria-label="Email" autocomplete="email">
+   <input type="tel" required placeholder="Mobile number" aria-label="Mobile number" autocomplete="tel">
    <label><input type="checkbox" required> Text me the reset, restock reminders and VIP offers. Msg &amp; data rates may apply. Reply STOP to end.</label>
    <button class="btn t" type="submit">Text me the free reset</button>
   </form>
-  <div class="ok2" id="ok2">Check your phone! <a href="reset.html">Or open Day 1 now →</a></div>
+  <div class="ok2" id="ok2">Check your phone and inbox! <a href="reset.html">Or open Day 1 now →</a></div>
   <button id="dno" style="background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline">No thanks</button>
  </div>
 </div></div>
