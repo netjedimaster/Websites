@@ -725,7 +725,7 @@ footer .conf{color:var(--rose);font-weight:700}
       '<div class="cbEd"><label>Business name<input data-k="name" maxlength="40" autocomplete="organization"></label><label>Business number<input data-k="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(704) 555-0123"></label><label>What you do<input data-k="line" maxlength="60"></label><label>Where you work<input data-k="area" maxlength="50"></label>'+
       '<label>Badge above your name (optional)<select class="cbOf"><option value="">No badge</option><optgroup label="First-time customer offer"><option>$20 off your first job</option><option>$25 off your first job</option><option>$50 off your first job</option><option>10% off your first job</option><option>Free estimates</option></optgroup><optgroup label="About you (only pick what\'s true)"><option>Locally owned</option><option>Family owned</option><option>Veteran owned</option><option>Licensed and insured</option><option>Same-week service</option><option>Satisfaction guaranteed</option></optgroup><option value="*">Type my own</option></select><small style="font-weight:600;color:var(--muted)">Only pick what\'s true. Neighbors will ask.</small></label>'+
       '<label class="cbOfC" hidden>Your badge<input maxlength="32" placeholder="$30 off your first clean"></label>'+
-      '<div class="cbBg">Photo behind it<div class="cbBgB" role="group" aria-label="Photo behind it"><button type="button" data-bg="trade">Our photo</button><button type="button" data-bg="next">Try another photo</button><button type="button" data-bg="own">Your own photo<input type="file" accept="image/*" aria-label="Pick your own photo"></button><button type="button" data-bg="none">Just color</button></div></div></div>'+
+      '<div class="cbBg">Photo behind it<div class="cbBgB" role="group" aria-label="Photo behind it"><button type="button" data-bg="trade">Our photo</button><button type="button" data-bg="next">Try another photo</button><button type="button" data-bg="biz" hidden>Commercial photo</button><button type="button" data-bg="own">Your own photo<input type="file" accept="image/*" aria-label="Pick your own photo"></button><button type="button" data-bg="none">Just color</button></div></div></div>'+
       '<div class="cbSw" role="group" aria-label="Banner color"></div><img class="cbImg" alt="Your Facebook cover banner" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block">'+
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="cbDl copy" download="facebook-cover.png" href="#" style="text-align:center;text-decoration:none">Save Facebook cover</a><a class="cbNd copy" download="nextdoor-cover.png" href="#" style="text-align:center;text-decoration:none">Save Nextdoor cover</a></div>'+
       '<ol><li>Save both. On an iPhone, you can also press and hold the picture and tap <b>Save to Photos</b>. Keep the Nextdoor one for Day 5.</li><li>Open your Facebook page and tap <b>Edit</b> on the cover photo.</li><li>Tap <b>Upload photo</b>, pick your cover, and tap <b>Save</b>.</li></ol>'+
@@ -769,9 +769,9 @@ footer .conf{color:var(--rose);font-weight:700}
     ofI.addEventListener('input',function(){setOffer(ofI.value)});
     // Bo 12/4: a finished-work photo for their trade sits behind the words by default. They can use their own or just the color.
     var BGS={junk:1,cleaning:1,decks:1,lawn:1,'pressure-washing':1,handyman:1,moving:1,painting:1,flooring:1,pest:1,pool:1};
-    var bgB=ed.querySelector('.cbBg .cbBgB'),bgOn=function(){[].forEach.call(bgB.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-bg')===bgMode);b.setAttribute('aria-pressed',b.getAttribute('data-bg')===bgMode?'true':'false')})};
+    var bgB=ed.querySelector('.cbBg .cbBgB'),bgOn=function(){[].forEach.call(bgB.querySelectorAll('button'),function(b){var m=bgMode==='trade'&&bgN===4?'biz':bgMode;b.classList.toggle('on',b.getAttribute('data-bg')===m);b.setAttribute('aria-pressed',b.getAttribute('data-bg')===m?'true':'false')})};
     var setBg=function(m){bgMode=m;if(m!=='own')put('bg',m==='none'?'none':'');bgOn();draw(cur)};
-    bgB.querySelector('[data-bg=trade]').addEventListener('click',function(){setBg('trade')});
+    bgB.querySelector('[data-bg=trade]').addEventListener('click',function(){if(bgN===4){bgN=1;put('bgn','');loadBg(1)}setBg('trade')});
     bgB.querySelector('[data-bg=none]').addEventListener('click',function(){setBg('none')});
     var fin=bgB.querySelector('[data-bg=own] input');
     fin.addEventListener('click',function(e){e.stopPropagation()});
@@ -784,10 +784,13 @@ footer .conf{color:var(--rose);font-weight:700}
       ['appliance',/appliance|washer|dryer|refrigerat|fridge/],['auto',/detail|car wash|\bauto|mechanic|vehicle/],['fencing',/fenc/],['remodeling',/remodel|renovat|kitchen|bathroom|drywall|\btile|carpent|contractor/],['pet',/\bpets?\b|\bdogs?\b|groom|cat sit/]];
     var bgKey=BGS[D.trade]?D.trade:'other';if(bgKey==='other'){var said=[D.service,D.pro,D.biz].join(' ').toLowerCase();for(var mi=0;mi<MORE.length;mi++)if(MORE[mi][1].test(said)){bgKey=MORE[mi][0];break}}
     // Bo 12/4: three photos per trade. "Try another photo" flips through them; the pick is kept on this phone.
-    var bgN=Math.min(3,Math.max(1,parseInt(get('bgn'),10)||1)),bgC={};
-    var loadBg=function(n){if(bgC[n]){tradeImg=bgC[n];draw(cur);return}var ti=new Image();ti.onload=function(){bgC[n]=ti;if(bgN===n){tradeImg=ti;draw(cur)}};ti.onerror=function(){if(n>1&&bgN===n){bgN=1;loadBg(1)}};ti.src='/p/bg/'+bgKey+(n>1?'-'+n:'')+'.jpg'};
-    bgB.querySelector('[data-bg=next]').addEventListener('click',function(){bgN=bgN%3+1;put('bgn',bgN>1?String(bgN):'');setBg('trade');loadBg(bgN)});
-    loadBg(bgN);
+    // Photo 4 is a commercial shot (office, storefront, rooftop), only for trades where commercial work is common.
+    var COM={cleaning:1,'pressure-washing':1,pest:1,painting:1,flooring:1,lawn:1,hvac:1,plumbing:1,electrical:1,roofing:1},bz=bgB.querySelector('[data-bg=biz]');
+    var bgN=Math.min(COM[bgKey]?4:3,Math.max(1,parseInt(get('bgn'),10)||1)),bgC={};if(COM[bgKey])bz.hidden=false;
+    var loadBg=function(n){if(bgC[n]){tradeImg=bgC[n];draw(cur);return}var ti=new Image();ti.onload=function(){bgC[n]=ti;if(bgN===n){tradeImg=ti;draw(cur)}};ti.onerror=function(){if(n>1&&bgN===n){bgN=1;loadBg(1)}};ti.src='/p/bg/'+bgKey+(n===4?'-c':n>1?'-'+n:'')+'.jpg'};
+    bgB.querySelector('[data-bg=next]').addEventListener('click',function(){bgN=bgN>=3?1:bgN+1;put('bgn',bgN>1?String(bgN):'');setBg('trade');loadBg(bgN)});
+    bz.addEventListener('click',function(){bgN=4;put('bgn','4');setBg('trade');loadBg(4)});
+    loadBg(bgN);bgOn();
     // Profile picture: their face in a ring with their color, trade and town, or an initials badge.
     var pfMode='initials',pfI=box.querySelector('.pfImg'),pfD=box.querySelector('.pfDl'),pfB=box.querySelector('.pfB');
     var pfOn=function(){[].forEach.call(pfB.querySelectorAll('button'),function(b){var on=b.getAttribute('data-pf')===pfMode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})};
