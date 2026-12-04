@@ -39,6 +39,7 @@ h3{font-size:16px}
 .reach .bar{height:8px;background:var(--rose-soft);border-radius:99px;overflow:hidden}
 .reach .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--rose2));width:0;transition:width .5s}
 .reach small{color:var(--muted);font-size:13px}
+.rRows{display:grid;gap:4px;font-size:14px}.rRow{display:flex;justify-content:space-between;gap:12px;color:var(--muted)}.rRow b{font-weight:700;white-space:nowrap}.rRow.on{color:var(--ink,inherit)}.rRow.on b{color:var(--rose)}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .days button{font:700 15px var(--display);border:0;background:var(--card);color:var(--muted);border-radius:14px;padding:10px 0;cursor:pointer;display:grid;gap:1px;justify-items:center;box-shadow:0 1px 2px rgba(120,40,70,.06)}
 .days button small{font:600 10.5px var(--body)}
@@ -47,6 +48,16 @@ h3{font-size:16px}
 .days button.done[aria-current="true"]{background:var(--rose);color:#fff}
 .days button:focus-visible,.btn:focus-visible,.copy:focus-visible,input:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 .day{display:grid;gap:20px}
+.day[hidden]{display:none}
+.phase[hidden]{display:none}
+.vaultBox>summary{list-style:none;cursor:pointer;display:grid;gap:6px}.vaultBox>summary::-webkit-details-marker{display:none}
+.vaultBox>summary h2{margin:0}
+.vaultOpen{justify-self:start;font:800 15px var(--display);color:#fff;background:var(--rose);border-radius:999px;padding:10px 18px}
+.vaultBox[open] .vaultOpen{display:none}
+.vaultBody{display:grid;gap:14px;margin-top:14px}
+.upNow{border:2px solid var(--rose);display:grid;gap:10px}.upNow .btn{text-decoration:none;text-align:center}.upNow p{margin:0}.upNow h2{margin:0}
+.dayNote{margin:-6px 4px 0;font-size:14px;color:var(--muted);text-align:center;line-height:1.45}
+.accHint{margin:0;font-size:13.5px;color:var(--muted)}
 .dayhead{display:grid;gap:6px}
 .meta{display:flex;flex-wrap:wrap;gap:8px}
 .pill{font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:99px;background:var(--blush);color:var(--muted)}
@@ -353,6 +364,23 @@ footer .conf{color:var(--rose);font-weight:700}
       if($('grpN'))reachByDay[4]=v('grpN');
       total=0;for(var k in reachByDay)total+=reachByDay[k];
     }
+    // Reach breakdown: one line per source, so nobody has to ask where the number comes from.
+    var RL={2:'Past customers on your list',4:'Members in the groups you joined',5:'Homes that get your door hanger',6:'Agents and managers on your list'};
+    var rbox=null;
+    function reachRows(){
+      var note=$('reachNote');if(!note)return;
+      if(!rbox){rbox=document.createElement('div');rbox.className='rRows';note.parentNode.insertBefore(rbox,note);
+        var eb=note.parentNode.querySelector('.eyebrow');if(eb)eb.textContent='Neighbors you\'ve reached this week';
+        note.textContent='Every number here comes from you: the lists you make and the people you reach. Nothing is guessed.';}
+      var h='';[2,4,5,6].forEach(function(n){
+        var typed=(n===2&&$('custN'))||(n===4&&$('grpN'));var c=reachByDay[n]||0;
+        if(!typed&&!c)return;
+        var done=!!state.done[n];
+        var val=done?fmt(c):(typed&&!c?'type it on Day '+n:'+'+fmt(c)+' on Day '+n);
+        h+='<div class="rRow'+(done?' on':'')+'"><span>'+(done?'&#10003; ':'')+RL[n]+'</span><b>'+val+'</b></div>';
+      });
+      rbox.innerHTML=h;
+    }
     days.forEach(function(d,i){
       var b=document.createElement('button');b.type='button';
       b.innerHTML=(i+1)+'<small>'+labels[i]+'</small>';
@@ -368,14 +396,17 @@ footer .conf{color:var(--rose);font-weight:700}
         btns[i].classList.toggle('done',!!state.done[n]);
       });
       setReach();var r=0;for(var n in state.done)if(state.done[n])r+=reachByDay[n]||0;
-      $('reachNum').textContent=fmt(r)+' of '+fmt(total);
+      $('reachNum').textContent=fmt(r);
       $('reachBar').style.width=(total?r/total*100:0)+'%';
+      reachRows();
       var allDone=[1,2,3,4,5,6,7].every(function(n){return state.done[n]});
       $('phase').hidden=!allDone;
-      $('doneBtn').textContent=state.day===7?'Done, finish my week':'Done, show me tomorrow';
+      $('doneBtn').textContent=state.day===7?'Done, finish my week':'Done, on to Day '+(state.day+1);
       $('prevBtn').hidden=state.day===1;
     }
-    function show(n){state.day=n;save();render();}
+    function show(n){state.day=n;save();render();window.scrollTo({top:nav.getBoundingClientRect().top+window.scrollY-12,behavior:'smooth'});}
+    // Bo 12/4: say it plainly. Each day is about 30 minutes, and they can do as many as they like in one sitting.
+    nav.insertAdjacentHTML('afterend','<p class="dayNote">Each day takes about 30 minutes of focused time. Want to go faster? Do as many days as you like in one sitting. Tap any day to jump to it.</p>');
     $('doneBtn').addEventListener('click',function(){
       state.done[state.day]=true;
       if(state.day<7)state.day++;
@@ -446,6 +477,7 @@ footer .conf{color:var(--rose);font-weight:700}
           if(nx){nx.open=true;nx.scrollIntoView({behavior:'smooth',block:'start'});}
         });
       });
+      var a0=day.querySelector('.acc');if(a0)a0.insertAdjacentHTML('beforebegin','<p class="accHint">Tap a step to open it. Tap its circle to check it off.</p>');
       var accs=day.querySelectorAll('.acc');
       for(var k=0;k<accs.length;k++){if(!accs[k].classList.contains('done')){accs[k].open=true;break;}}
     });
@@ -456,6 +488,7 @@ footer .conf{color:var(--rose);font-weight:700}
     var ref='';try{var r=new URL(document.referrer);if(r.host===location.host&&/^\/s\//.test(r.pathname))ref=r.pathname+'#buy';}catch(e){}
     var buy=ref||'/kickstart';
     var LK='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg>';
+    document.querySelectorAll('.accHint').forEach(function(x){x.remove()});
     document.querySelectorAll('.acc').forEach(function(d){
       d.classList.add('locked');d.open=false;
       var sm=d.querySelector(':scope > summary'),cv=sm&&sm.querySelector('.chev');
@@ -673,6 +706,7 @@ footer .conf{color:var(--rose);font-weight:700}
     try{groupMine(D)}catch(e){if(window.console)console.warn(e)}
     try{rebook(D)}catch(e){if(window.console)console.warn(e)}
     try{bonusPlays(D)}catch(e){if(window.console)console.warn(e)}
+    try{upNow(D)}catch(e){if(window.console)console.warn(e)}
     try{day5Print(D)}catch(e){if(window.console)console.warn(e)}
     try{getReady(D)}catch(e){if(window.console)console.warn(e)}
     // No past town (or the same town): drop the "include people from [past town]" line so it never reads blank.
@@ -786,8 +820,8 @@ footer .conf{color:var(--rose);font-weight:700}
 
   // ---- Day 5: the door hanger and cards are already made in the vault, so point there instead of sending them to a print shop with words.
   function openPlay(name){
-    var d=[].slice.call(document.querySelectorAll('.card.bonus details')).filter(function(x){var h=x.querySelector('h3');return h&&h.textContent.indexOf(name)===0})[0];
-    if(!d)return;d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});
+    var d=[].slice.call(document.querySelectorAll('.card.bonus details.acc')).filter(function(x){var h=x.querySelector('h3');return h&&h.textContent.indexOf(name)===0})[0];
+    if(!d)return;var vb=document.querySelector('.vaultBox');if(vb)vb.open=true;d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});
   }
   // ---- Things that take a few days (P.O. box, insurance, printed cards) get flagged early, so Day 6 never stalls.
   function getReady(D){
@@ -853,6 +887,16 @@ footer .conf{color:var(--rose);font-weight:700}
   }
 
   // ---- Bonus plays: offline moves with print-ready templates made from their name, trade, town and phone.
+  // Short sale card right under Done, above the vault. Real buyers only (samples have no plan key).
+  function upNow(D){
+    var nx=document.querySelector('.next');if(!nx||!D.plan_key||document.querySelector('.upNow'))return;
+    var s=document.createElement('section');s.className='card upNow';
+    s.innerHTML='<div class="eyebrow">When you\'re ready for more</div><h2>Rather we run all this for you?</h2>'+
+      '<p>Neighborhood Authority builds your website with booking built in, texts back every missed call in seconds, and follows up on every price you send until they book. You keep doing the work you\'re good at.</p>'+
+      '<p><b>Start within 14 days and your $97 counts toward setup.</b></p>'+
+      '<a class="btn" href="/u/'+encodeURIComponent(D.slug)+'?k='+encodeURIComponent(D.plan_key)+'">See what we\'d do for you</a>';
+    nx.parentNode.insertBefore(s,nx.nextSibling);
+  }
   function bonusPlays(D){
     var anchor=document.querySelector('.next')||document.getElementById('phase');if(!anchor)return;
     var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -1050,14 +1094,14 @@ footer .conf{color:var(--rose);font-weight:700}
         '<p>Every parking lot, stoplight and driveway becomes an ad. A pair of magnets costs less than one small job.</p><ol><li>Order 2 magnets from the template below, one for each front door.</li><li>Wash and dry the door first, then press the magnet flat.</li><li>Take them off before a car wash, and once a week wipe under them so the paint stays clean.</li></ol>'+tplBox('magnet')+PRINT]
     ];
     var sec=document.createElement('section');sec.className='card bonus';
-    sec.innerHTML='<div class="eyebrow">Bonus: The Secret Vault Plays</div><h2>'+plays.length+' plays we only show our Kickstart community</h2><p>Keep these between us. Do them any time, as often as you like. Each one has the exact steps and the words to say, and every one comes with a print-ready template with your business name and what you do already on it. Pick a color, check your business name and type your number once, and they go on every template. Tight on budget? Pick Black and white and print it on any home or library printer.</p>'+
+    sec.innerHTML='<details class="vaultBox"><summary><div class="eyebrow">Bonus: The Secret Vault Plays</div><h2>'+plays.length+' plays we only show our Kickstart community</h2><span class="vaultOpen">Open the vault</span></summary><div class="vaultBody"><p>Keep these between us. Do them any time, as often as you like. Each one has the exact steps and the words to say, and every one comes with a print-ready template with your business name and what you do already on it. Pick a color, check your business name and type your number once, and they go on every template. Tight on budget? Pick Black and white and print it on any home or library printer.</p>'+
       '<div class="cbSw bpSw" role="group" aria-label="Template color" style="display:flex;gap:8px;flex-wrap:wrap"></div>'+
-      plays.map(function(p,i){return '<details class="step acc"'+(i===0?' open':'')+'><summary><h3>'+p[0]+'<small class="hook">'+p[1]+'</small></h3><span class="chev">›</span></summary><div class="accbody">'+p[2]+'</div></details>'}).join('');
+      plays.map(function(p,i){return '<details class="step acc"'+(i===0?' open':'')+'><summary><h3>'+p[0]+'<small class="hook">'+p[1]+'</small></h3><span class="chev">›</span></summary><div class="accbody">'+p[2]+'</div></details>'}).join('')+'</div></details>';
     anchor.parentNode.insertBefore(sec,anchor.nextSibling);
     var sw=sec.querySelector('.bpSw');
     THEMES.forEach(function(th,i){var b=document.createElement('button');b.type='button';b.textContent=th[0];
       b.style.cssText='border:2px solid '+th[1]+';background:'+th[1]+';color:#fff;border-radius:999px;padding:6px 14px;font:700 14px var(--body,sans-serif);cursor:pointer';
-      b.addEventListener('click',function(){theme=i;pickOn(sw,i);var n=0;if(!fmt(T.phone)){var m0=sec.querySelector('.bpMsg');if(m0)m0.textContent=th[0]+' it is. Now type your business number.';return;}sec.querySelectorAll('details[open] .tpl, .tpl img:not([hidden])').forEach(function(x){var el=x.classList.contains('tpl')?x:x.closest('.tpl');if(el){make(el);n++}});
+      b.addEventListener('click',function(){theme=i;pickOn(sw,i);var n=0;if(!fmt(T.phone)){var m0=sec.querySelector('.bpMsg');if(m0)m0.textContent=th[0]+' it is. Now type your business number.';return;}sec.querySelectorAll('details.acc[open] .tpl, .tpl img:not([hidden])').forEach(function(x){var el=x.classList.contains('tpl')?x:x.closest('.tpl');if(el){make(el);n++}});
         var msg=sec.querySelector('.bpMsg');if(msg)msg.textContent=n?th[0]+' it is. Your open templates are updated. Scroll down to see them.':th[0]+' it is. Now open any play below and tap its Make button.';});sw.appendChild(b);});
     sw.insertAdjacentHTML('afterend','<p class="bpMsg tip" aria-live="polite" style="margin:0"></p>');
     pickOn(sw,theme);
