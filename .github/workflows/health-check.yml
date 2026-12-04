@@ -1,0 +1,46 @@
+# Hourly system check for the funnel. Results go to the health-status branch (status.json), which the
+# Operations Desk reads for its green/yellow/red dials. Red problems email Bo once each (see api/health.js).
+name: System health check
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: health-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/health
+      - name: Previous status
+        run: |
+          git fetch --depth=1 origin health-status && git show origin/health-status:status.json > prev.json || echo '{}' > prev.json
+      - name: Check
+        id: check
+        run: |
+          mkdir -p out
+          set +e
+          node .github/health/check.mjs prev.json out/status.json
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Publish status.json
+        run: |
+          cd out
+          [ -f status.json ] || { echo "no status written"; exit 1; }
+          echo '{"git":{"deploymentEnabled":false}}' > vercel.json
+          git init -q -b health-status
+          git config user.name "health-check"
+          git config user.email "health-check@users.noreply.github.com"
+          git add status.json vercel.json
+          git commit -qm "System check $(date -u +%FT%TZ) [skip ci]"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" health-status
+      - name: Vercel down
+        if: steps.check.outputs.code == '2'
+        run: |
+          echo "go.phyllenamanagement.com did not answer two checks in a row. See status.json on the health-status branch."
+          exit 1
