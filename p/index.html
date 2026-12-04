@@ -62,6 +62,10 @@ h3{font-size:16px}
 .jobsLine{margin:-6px 4px 0;text-align:center;font-size:15px}.jobsLine a{color:var(--rose);font-weight:700}
 .fbCard[hidden]{display:none}
 .cbEd{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cbEd label{display:grid;gap:4px;font-weight:700;font-size:14px}.cbEd input[data-k]{font:600 16px var(--body,sans-serif);padding:10px 12px;border:2px solid var(--line,#e6e8ef);border-radius:12px;min-width:0}
+.cbEd select{font:600 16px var(--body,sans-serif);padding:10px 12px;border:2px solid var(--line,#e6e8ef);border-radius:12px;min-width:0;background:#fff;color:inherit}.cbEd .cbOfC input{font:600 16px var(--body,sans-serif);padding:10px 12px;border:2px solid var(--line,#e6e8ef);border-radius:12px;min-width:0}.cbEd .cbOfC[hidden]{display:none}
+.cbBg{grid-column:1/-1;display:grid;gap:6px;font-weight:700;font-size:14px}.cbBgB{display:flex;gap:8px;flex-wrap:wrap}.cbBgB button{position:relative;overflow:hidden;border:2px solid var(--line,#e6e8ef);background:#fff;color:inherit;border-radius:999px;padding:6px 14px;font:700 14px var(--body,sans-serif);cursor:pointer}.cbBgB button.on{border-color:#173663;background:#173663;color:#fff}.cbBgB input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pfBox{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center;margin-top:6px}.pfBox img{width:200px;height:200px;border-radius:50%;display:block;box-shadow:0 2px 10px rgba(0,0,0,.15)}.pfBox .cbBgB{margin-bottom:8px}
+@media (max-width:480px){.pfBox{grid-template-columns:1fr;justify-items:center;text-align:center}.pfBox .cbBgB{justify-content:center}}
 .cbEd .cbPh{grid-column:1/-1;font-weight:600;color:var(--muted)}.cbEd .cbPh input{font-size:14px}.cbNoPh{justify-self:start;background:none;border:0;color:var(--rose);font:700 14px var(--body,sans-serif);text-decoration:underline;cursor:pointer;padding:0}
 @media (max-width:480px){.cbEd{grid-template-columns:1fr}}
 .upNow{border:2px solid var(--rose);display:grid;gap:10px}.upNow .btn{text-decoration:none;text-align:center}.upNow p{margin:0}.upNow h2{margin:0}
@@ -710,19 +714,25 @@ footer .conf{color:var(--rose);font-weight:700}
     var LINES={junk:'Junk removal · Cleanouts · Hauling',cleaning:'Home cleaning · Deep cleans · Move-outs',decks:'Decks · Fences · Repairs',lawn:'Mowing · Edging · Yard cleanups','pressure-washing':'Driveways · Siding · Decks',handyman:'Repairs · Installs · Odd jobs',moving:'Local moves · Loading · Hauling',painting:'Interior · Exterior · Touch-ups',flooring:'Install · Repair · Refinish'};
     var line=D.banner_line||LINES[D.trade]||'';
     // Bo 12/4: let them put their number on it and change the words. Same phone-only keys as the vault templates, so they type it once.
-    var slug=D.slug||'',K={name:'pm_name_'+slug,phone:'pm_phone_'+slug,line:'pm_line_'+slug,area:'pm_area_'+slug};
+    var slug=D.slug||'',K={name:'pm_name_'+slug,phone:'pm_phone_'+slug,line:'pm_line_'+slug,area:'pm_area_'+slug,offer:'pm_offer_'+slug,bg:'pm_bg_'+slug};
     var get=function(k){try{return localStorage.getItem(K[k])||''}catch(e){return ''}},put=function(k,v){try{v?localStorage.setItem(K[k],v):localStorage.removeItem(K[k])}catch(e){}};
     var pfmt=function(v){var d=String(v||'').replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):''};
     var DEF={name:D.biz_short||D.biz||'',line:line,area:D.area_and||D.town||''};
-    var name=get('name')||DEF.name,area=get('area')||DEF.area,phone=pfmt(D.phone)||pfmt(get('phone'));line=get('line')||line;var photo=null;
-    var THEMES=[['Navy','#173663','#2f4a86','#ffd3e2'],['Black','#121212','#2b2b2b','#f5c542'],['Green','#0f4d3a','#1f7a5a','#d9f99d'],['Rose','#8a1f47','#c83266','#ffe4ee']];
+    var name=get('name')||DEF.name,area=get('area')||DEF.area,phone=pfmt(D.phone)||pfmt(get('phone'));line=get('line')||line;var offer=get('offer'),bgMode=get('bg')==='none'?'none':'trade',tradeImg=null,ownImg=null,face=null;
+    var THEMES=pmThemes().concat([pmCustom()]);
     var box=document.createElement('div');box.className='step';box.setAttribute('data-x','cb');
-    box.innerHTML='<h3>2b. Your Facebook and Nextdoor covers, made for you</h3><p>Sized exactly right for each one, so nothing gets cut off on a phone or a computer. Use them as your cover photos. It tells every visitor who you are, what you do and where, in one look. Check the words, type your number, pick a color (or add your own photo), then save it.</p>'+
+    box.innerHTML='<h3>2b. Your covers and profile picture, made for you</h3><p>Sized exactly right for each one, so nothing gets cut off on a phone or a computer. Use them as your cover photos. It tells every visitor who you are, what you do and where, in one look. Check the words, type your number, pick a color and a photo, then save it.</p>'+
       '<div class="cbEd"><label>Business name<input data-k="name" maxlength="40" autocomplete="organization"></label><label>Business number<input data-k="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(704) 555-0123"></label><label>What you do<input data-k="line" maxlength="60"></label><label>Where you work<input data-k="area" maxlength="50"></label>'+
-      '<label class="cbPh">Use your own photo behind it (optional)<input type="file" accept="image/*"></label><button type="button" class="cbNoPh" hidden>Remove my photo</button></div>'+
+      '<label>First-time customer offer (optional)<select class="cbOf"><option value="">No offer</option><option>$20 off your first job</option><option>$25 off your first job</option><option>$50 off your first job</option><option>10% off your first job</option><option>Free estimates</option><option value="*">Type my own</option></select></label>'+
+      '<label class="cbOfC" hidden>Your offer<input maxlength="32" placeholder="$30 off your first clean"></label>'+
+      '<div class="cbBg">Photo behind it<div class="cbBgB" role="group" aria-label="Photo behind it"><button type="button" data-bg="trade">Our photo</button><button type="button" data-bg="own">Your own photo<input type="file" accept="image/*" aria-label="Pick your own photo"></button><button type="button" data-bg="none">Just color</button></div></div></div>'+
       '<div class="cbSw" role="group" aria-label="Banner color"></div><img class="cbImg" alt="Your Facebook cover banner" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block">'+
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="cbDl copy" download="facebook-cover.png" href="#" style="text-align:center;text-decoration:none">Save Facebook cover</a><a class="cbNd copy" download="nextdoor-cover.png" href="#" style="text-align:center;text-decoration:none">Save Nextdoor cover</a></div>'+
-      '<ol><li>Save both. On an iPhone, you can also press and hold the picture and tap <b>Save to Photos</b>. Keep the Nextdoor one for Day 5.</li><li>Open your Facebook page and tap <b>Edit</b> on the cover photo.</li><li>Tap <b>Upload photo</b>, pick your cover, and tap <b>Save</b>.</li></ol>';
+      '<ol><li>Save both. On an iPhone, you can also press and hold the picture and tap <b>Save to Photos</b>. Keep the Nextdoor one for Day 5.</li><li>Open your Facebook page and tap <b>Edit</b> on the cover photo.</li><li>Tap <b>Upload photo</b>, pick your cover, and tap <b>Save</b>.</li></ol>'+
+      '<h4 style="margin:18px 0 4px">Your profile picture</h4><p>The little circle shows next to every post and comment you make. A real face gets more messages than a logo, because people hire people. Add a clear, friendly photo of you (a selfie in good light is fine) and we put it in a ring with your color, what you do and your town. No photo yet? Use your initials badge for now.</p>'+
+      '<div class="pfBox"><img class="pfImg" alt="Your profile picture"><div><div class="cbBgB pfB" role="group" aria-label="Profile picture"><button type="button" data-pf="face">Add my photo<input type="file" accept="image/*" aria-label="Pick a photo of you"></button><button type="button" data-pf="initials">Initials badge</button></div>'+
+      '<a class="pfDl copy" download="profile-picture.png" href="#" style="display:inline-block;text-align:center;text-decoration:none">Save profile picture</a></div></div>'+
+      '<ol><li>On your Facebook page, tap your profile picture, then <b>Upload photo</b> (on a computer, <b>Update profile picture</b>). Pick this one and tap <b>Save</b>. Facebook trims it to the circle, and it fits exactly.</li><li>Use the same picture on your Nextdoor business page, so neighbors know it\'s you everywhere.</li></ol>';
     h.parentNode.parentNode.insertBefore(box,h.parentNode.nextSibling);
     try{launchKit(D,box)}catch(e){if(window.console)console.warn(e)}
     try{groupIntro(D)}catch(e){if(window.console)console.warn(e)}
@@ -736,7 +746,9 @@ footer .conf{color:var(--rose);font-weight:700}
     // No past town (or the same town): drop the "include people from [past town]" line so it never reads blank.
     if(!D.past_town||String(D.past_town).toLowerCase()===String(D.town||'').toLowerCase()){[].forEach.call(document.querySelectorAll('.step li'),function(li){li.innerHTML=li.innerHTML.replace(/\s*Include people from [^.]*\.?/,'')})}
     // The page step used to say to use a photo for the cover. Point it at the banner instead.
-    [].slice.call(h.parentNode.querySelectorAll('li')).forEach(function(li){li.innerHTML=li.innerHTML.replace(/For the cover,[^.<]*\.?/,'For the cover, use the banner in the next step.')});
+    [].slice.call(h.parentNode.querySelectorAll('li')).forEach(function(li){li.innerHTML=li.innerHTML.replace(/For the cover,[^.<]*\.?/,'For the cover, use the banner in the next step.');
+      // Bo 12/4: point the profile picture at the profile maker in the next step, keeping the trade's photo idea.
+      li.innerHTML=li.innerHTML.replace(/For the profile picture, use your ([^.<]*)\./,function(m,w){var k=/(a clear[^.<]*)$/.exec(w);return 'For the profile picture, use the one we make for you in the next step.'+(k?' Snap '+k[1].replace(/^a clear photo/,'a clear, friendly photo')+' to put in it.':'')})});
     // Nextdoor page step: use the Nextdoor cover saved on Day 3.
     [].slice.call(document.querySelectorAll('.step li')).forEach(function(li){if(/same name, bio, service area and photos as your Facebook page/.test(li.textContent))li.innerHTML+=' For the cover, use the Nextdoor cover you saved on Day 3.'});
     var cur=0,ed=box.querySelector('.cbEd'),VAL={name:name,phone:phone,line:line,area:area};
@@ -749,25 +761,70 @@ footer .conf{color:var(--rose);font-weight:700}
       if(k==='phone')inp.addEventListener('blur',function(){if(phone)inp.value=phone});});
     // Typed in the vault? Keep the banner in step.
     window.addEventListener('pmbiz',function(e){var d=e.detail||{};if(d.from==='cb')return;var inp=ed.querySelector('input[data-k="'+d.k+'"]');if(d.k==='name'){name=d.v||DEF.name}else if(d.k==='phone'){phone=pfmt(d.v)}else return;if(inp)inp.value=d.k==='phone'?phone:(d.v||DEF.name);draw(cur)});
-    var fin=ed.querySelector('.cbPh input'),noPh=ed.querySelector('.cbNoPh');
-    fin.addEventListener('change',function(){var f=fin.files&&fin.files[0];if(!f)return;var im=new Image();im.onload=function(){photo=im;noPh.hidden=false;draw(cur)};im.src=URL.createObjectURL(f)});
-    noPh.addEventListener('click',function(){photo=null;fin.value='';noPh.hidden=true;draw(cur)});
+    // Bo 12/4: optional first-time customer offer, shown as a badge above their name. Kept only on this phone.
+    var ofS=ed.querySelector('.cbOf'),ofC=ed.querySelector('.cbOfC'),ofI=ofC.querySelector('input');
+    if(offer){var hit=[].some.call(ofS.options,function(o){return o.value&&o.value!=='*'&&o.value===offer});ofS.value=hit?offer:'*';if(!hit){ofC.hidden=false;ofI.value=offer}}
+    var setOffer=function(v){offer=String(v||'').replace(/\s+/g,' ').trim();put('offer',offer);draw(cur)};
+    ofS.addEventListener('change',function(){if(ofS.value==='*'){ofC.hidden=false;ofI.focus();setOffer(ofI.value)}else{ofC.hidden=true;setOffer(ofS.value)}});
+    ofI.addEventListener('input',function(){setOffer(ofI.value)});
+    // Bo 12/4: a finished-work photo for their trade sits behind the words by default. They can use their own or just the color.
+    var BGS={junk:1,cleaning:1,decks:1,lawn:1,'pressure-washing':1,handyman:1,moving:1,painting:1,flooring:1,pest:1,pool:1};
+    var bgB=ed.querySelector('.cbBg .cbBgB'),bgOn=function(){[].forEach.call(bgB.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-bg')===bgMode);b.setAttribute('aria-pressed',b.getAttribute('data-bg')===bgMode?'true':'false')})};
+    var setBg=function(m){bgMode=m;if(m!=='own')put('bg',m==='none'?'none':'');bgOn();draw(cur)};
+    bgB.querySelector('[data-bg=trade]').addEventListener('click',function(){setBg('trade')});
+    bgB.querySelector('[data-bg=none]').addEventListener('click',function(){setBg('none')});
+    var fin=bgB.querySelector('[data-bg=own] input');
+    fin.addEventListener('click',function(e){e.stopPropagation()});
+    fin.addEventListener('change',function(){var f=fin.files&&fin.files[0];if(!f)return;var im=new Image();im.onload=function(){ownImg=im;setBg('own')};im.src=URL.createObjectURL(f)});
+    bgB.querySelector('[data-bg=own]').addEventListener('click',function(){if(ownImg)setBg('own')});
+    bgOn();
+    var ti=new Image();ti.onload=function(){tradeImg=ti;draw(cur)};ti.src='/p/bg/'+(BGS[D.trade]?D.trade:'other')+'.jpg';
+    // Profile picture: their face in a ring with their color, trade and town, or an initials badge.
+    var pfMode='initials',pfI=box.querySelector('.pfImg'),pfD=box.querySelector('.pfDl'),pfB=box.querySelector('.pfB');
+    var pfOn=function(){[].forEach.call(pfB.querySelectorAll('button'),function(b){var on=b.getAttribute('data-pf')===pfMode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})};
+    var pfIn=pfB.querySelector('[data-pf=face] input');pfIn.addEventListener('click',function(e){e.stopPropagation()});
+    pfIn.addEventListener('change',function(){var f=pfIn.files&&pfIn.files[0];if(!f)return;var im=new Image();im.onload=function(){face=im;pfMode='face';pfOn();drawPf(cur)};im.src=URL.createObjectURL(f)});
+    pfB.querySelector('[data-pf=face]').addEventListener('click',function(){if(face){pfMode='face';pfOn();drawPf(cur)}});
+    pfB.querySelector('[data-pf=initials]').addEventListener('click',function(){pfMode='initials';pfOn();drawPf(cur)});
+    pfOn();
+    var TRADE={junk:'JUNK REMOVAL',cleaning:'HOUSE CLEANING',decks:'DECKS & FENCES',lawn:'LAWN CARE','pressure-washing':'PRESSURE WASHING',handyman:'HANDYMAN',moving:'LOCAL MOVING',painting:'HOUSE PAINTING',flooring:'FLOORING',pest:'PEST CONTROL',pool:'POOL SERVICE'};
+    function initials(n){var w=String(n||'').replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(function(t){return t&&!/^(llc|inc|co|the|and|of)$/i.test(t)});return ((w[0]||'')[0]||'').toUpperCase()+((w[1]||'')[0]||'').toUpperCase()}
+    function arcText(x,t,cx,cy,r,top){var ls=r*0.035,ws=[].map.call(t,function(ch){return x.measureText(ch).width+ls}),tot=ws.reduce(function(a,b){return a+b},0)-ls,a=top?-Math.PI/2-tot/2/r:Math.PI/2+tot/2/r;
+      [].forEach.call(t,function(ch,i){var w=ws[i],m=top?a+(w-ls)/2/r:a-(w-ls)/2/r;x.save();x.translate(cx+r*Math.cos(m),cy+r*Math.sin(m));x.rotate(top?m+Math.PI/2:m-Math.PI/2);x.fillText(ch,0,0);x.restore();a=top?a+w/r:a-w/r})}
+    function drawPf(i){var th=THEMES[i],W=720,c=document.createElement('canvas');c.width=W;c.height=W;var x=c.getContext('2d'),cx=W/2,F='"Plus Jakarta Sans",Manrope,system-ui,sans-serif';
+      var g=x.createLinearGradient(0,0,W,W);g.addColorStop(0,th[1]);g.addColorStop(1,th[2]);x.fillStyle=g;x.fillRect(0,0,W,W);
+      var R=250;x.save();x.beginPath();x.arc(cx,cx,R,0,7);x.clip();
+      if(pfMode==='face'&&face){var sc=Math.max(2*R/face.width,2*R/face.height),iw=face.width*sc,ih=face.height*sc,oy=ih>iw?(ih-2*R)*0.3:(ih-2*R)/2;x.drawImage(face,cx-iw/2,cx-R-oy,iw,ih);}
+      else{var g2=x.createLinearGradient(0,cx-R,0,cx+R);g2.addColorStop(0,th[2]);g2.addColorStop(1,th[1]);x.fillStyle=g2;x.fillRect(0,0,W,W);var ini=initials(name)||'★';
+        x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';fit(x,ini,'800 S '+F,R*1.4,ini.length>1?220:260);x.fillText(ini,cx,cx+8);}
+      x.restore();x.lineWidth=10;x.strokeStyle='#fff';x.beginPath();x.arc(cx,cx,R+5,0,7);x.stroke();
+      var top=TRADE[D.trade]||String(line.split(/[·,]/)[0]||name).trim().toUpperCase(),bot=String(D.town||String(area).split(/,| and /)[0]||'').trim().toUpperCase();
+      x.textAlign='center';x.textBaseline='middle';var fs=54;x.font='800 '+fs+'px '+F;while(fs>30&&(x.measureText(top).width+top.length*10.5>R*2.4||x.measureText(bot).width+bot.length*10.5>R*2.4)){fs-=2;x.font='800 '+fs+'px '+F}
+      x.fillStyle='#fff';arcText(x,top,cx,cx,R+54,true);x.fillStyle=th[3];arcText(x,bot,cx,cx,R+54,false);
+      x.fillStyle=th[3];[0,Math.PI].forEach(function(a){x.beginPath();x.arc(cx+(R+54)*Math.cos(a),cx+(R+54)*Math.sin(a),9,0,7);x.fill()});
+      var u=c.toDataURL('image/png');pfI.src=u;pfD.href=u;}
     var sw=box.querySelector('.cbSw');sw.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
     var img=box.querySelector('.cbImg'),dl=box.querySelector('.cbDl'),nd=box.querySelector('.cbNd');
-    THEMES.forEach(function(th,i){var b=document.createElement('button');b.type='button';b.textContent=th[0];
+    var CX=THEMES.length-1;
+    THEMES.slice(0,CX).forEach(function(th,i){var b=document.createElement('button');b.type='button';b.textContent=th[0];
       b.style.cssText='border:2px solid '+th[1]+';background:'+th[1]+';color:#fff;border-radius:999px;padding:6px 14px;font:700 14px var(--body,sans-serif);cursor:pointer';
       b.addEventListener('click',function(){cur=i;draw(i);pickOn(sw,i)});sw.appendChild(b);});
+    pmPickAny(sw,CX,function(th){THEMES[CX]=th;cur=CX;draw(CX);pickOn(sw,CX)});
     pickOn(sw,0);
     function fit(ctx,txt,font,max,size){do{ctx.font=font.replace('S',size+'px')}while(ctx.measureText(txt).width>max&&--size>20);return size}
     // Facebook: 1640x924 (16:9, what computers show), with everything inside the middle 1280x624, which phones and the
     // older 2.63:1 crop both keep. Nextdoor business page cover: 1156x650 (16:9), content in the middle 70%.
-    function draw(i){var u=paint(i,1640,924,1);img.src=u;dl.href=u;nd.href=paint(i,1156,650,0.68);}
+    function draw(i){var u=paint(i,1640,924,1);img.src=u;dl.href=u;nd.href=paint(i,1156,650,0.68);try{drawPf(i)}catch(e){if(window.console)console.warn(e)}}
     function paint(i,W,H,S){
       var th=THEMES[i],c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
       var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,th[1]);g.addColorStop(1,th[2]);x.fillStyle=g;x.fillRect(0,0,W,H);
-      if(photo){var sc=Math.max(W/photo.width,H/photo.height),iw=photo.width*sc,ih=photo.height*sc;x.drawImage(photo,(W-iw)/2,(H-ih)/2,iw,ih);x.globalAlpha=.72;x.fillStyle=g;x.fillRect(0,0,W,H);x.globalAlpha=1;}
-      x.globalAlpha=.08;x.fillStyle='#fff';x.beginPath();x.arc(W-160*S,120*S,300*S,0,7);x.fill();x.beginPath();x.arc(140*S,H-60*S,220*S,0,7);x.fill();x.globalAlpha=1;
+      var photo=bgMode==='own'?ownImg:bgMode==='trade'?tradeImg:null;
+      if(photo){var sc=Math.max(W/photo.width,H/photo.height),iw=photo.width*sc,ih=photo.height*sc;x.drawImage(photo,(W-iw)/2,(H-ih)/2,iw,ih);x.globalAlpha=bgMode==='own'?.72:.66;x.fillStyle=g;x.fillRect(0,0,W,H);x.globalAlpha=1;}
+      if(!photo){x.globalAlpha=.08;x.fillStyle='#fff';x.beginPath();x.arc(W-160*S,120*S,300*S,0,7);x.fill();x.beginPath();x.arc(140*S,H-60*S,220*S,0,7);x.fill();x.globalAlpha=1;}
       x.textAlign='center';x.textBaseline='middle';var cx=W/2,F='"Plus Jakarta Sans",Manrope,system-ui,sans-serif';
+      if(offer){var ot=offer.toUpperCase(),os=fit(x,ot,'800 S '+F,W*0.6,Math.round(42*S)),ow=x.measureText(ot).width+os*1.6,oh=os*1.9,ox=cx-ow/2,oy=H/2-220*S-oh/2,orr=oh/2;
+        x.fillStyle='#fff';x.beginPath();x.moveTo(ox+orr,oy);x.arcTo(ox+ow,oy,ox+ow,oy+oh,orr);x.arcTo(ox+ow,oy+oh,ox,oy+oh,orr);x.arcTo(ox,oy+oh,ox,oy,orr);x.arcTo(ox,oy,ox+ow,oy,orr);x.fill();
+        x.fillStyle=th[1];x.fillText(ot,cx,oy+oh/2+2*S);}
       x.fillStyle='#fff';fit(x,name,'800 S '+F,W*0.7,Math.round(120*S));x.fillText(name,cx,H/2-90*S);
       x.fillStyle=th[3];fit(x,line,'700 S '+F,W*0.7,Math.round(52*S));x.fillText(line,cx,H/2+10*S);
       x.fillStyle='rgba(255,255,255,.9)';fit(x,'Serving '+area,'600 S '+F,W*0.7,Math.round(40*S));x.fillText('Serving '+area,cx,H/2+80*S);
@@ -871,7 +928,20 @@ footer .conf{color:var(--rose);font-weight:700}
   }
 
   // Color pickers: show which color is picked, so a tap always visibly does something.
-  function pickOn(sw,i){[].forEach.call(sw.querySelectorAll('button'),function(btn,j){var on=j===i;btn.setAttribute('aria-pressed',on?'true':'false');btn.style.boxShadow=on?'0 0 0 3px #fff,0 0 0 5px '+btn.style.borderColor:'none';btn.textContent=btn.textContent.replace(/^\u2713 /,'');if(on)btn.textContent='\u2713 '+btn.textContent;})}
+  // Bo 12/4: more colors, plus "Pick any color" for their own brand color. Every color keeps white words readable.
+  function pmThemes(){return [['Navy','#173663','#2f4a86','#ffd3e2'],['Black','#121212','#2b2b2b','#f5c542'],['Green','#0f4d3a','#1f7a5a','#d9f99d'],['Rose','#8a1f47','#c83266','#ffe4ee'],
+    ['Red','#7f1d1d','#c0392b','#ffe1a8'],['Orange','#8a3209','#e0661c','#fff1c9'],['Blue','#0a3f73','#1e78c8','#fff3a3'],['Teal','#0c4a4f','#138a85','#c9f7ef'],
+    ['Purple','#341a63','#6b3fb0','#ffe08a'],['Gold','#6b4b00','#b07d0f','#fff4cc'],['Brown','#3f2614','#7a4a28','#ffd9a8'],['Gray','#262b33','#56606e','#bfeaff']]}
+  function pmMix(a,b,t){var A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),o='#';[16,8,0].forEach(function(sh){var x=(A>>sh)&255,y=(B>>sh)&255,v=Math.round(x+(y-x)*t);o+=(v<16?'0':'')+v.toString(16)});return o}
+  function pmCustom(hex){hex=/^#[0-9a-f]{6}$/i.test(hex||'')?hex.toLowerCase():'#7a3fb0';var n=parseInt(hex.slice(1),16),lum=(0.2126*(n>>16&255)+0.7152*(n>>8&255)+0.0722*(n&255))/255;
+    var c2=lum>0.45?pmMix(hex,'#000000',lum>0.7?0.5:0.3):hex,c1=pmMix(c2,'#000000',0.4);return ['Your color',c1,c2,pmMix(hex,'#ffffff',0.8),hex]}
+  // The last swatch: a rainbow "Pick any color" button with the color wheel on top of it, so one tap opens it on any phone.
+  function pmPickAny(sw,slot,onPick){var b=document.createElement('button');b.type='button';b.className='pmAny';b.appendChild(document.createTextNode('Pick any color'));
+    b.style.cssText='position:relative;overflow:hidden;border:2px solid #6b3fb0;background:linear-gradient(90deg,#c0392b,#e0661c,#b07d0f,#1f7a5a,#1e78c8,#6b3fb0);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);border-radius:999px;padding:6px 14px;font:700 14px var(--body,sans-serif);cursor:pointer';
+    var inp=document.createElement('input');inp.type='color';inp.value='#7a3fb0';inp.setAttribute('aria-label','Pick any color');inp.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0';
+    b.appendChild(inp);var go=function(){var th=pmCustom(inp.value);b.style.background=th[2];b.style.borderColor=th[1];onPick(th)};inp.addEventListener('input',go);inp.addEventListener('change',go);sw.appendChild(b);return b}
+  function pickOn(sw,i){[].forEach.call(sw.querySelectorAll('button'),function(btn,j){var on=j===i;btn.setAttribute('aria-pressed',on?'true':'false');btn.style.boxShadow=on?'0 0 0 3px #fff,0 0 0 5px '+btn.style.borderColor:'none';
+    var t=btn.firstChild;if(!t||t.nodeType!==3){t=document.createTextNode('');btn.insertBefore(t,btn.firstChild)}t.nodeValue=t.nodeValue.replace(/^\u2713 /,'');if(on)t.nodeValue='\u2713 '+t.nodeValue;})}
 
   function day5Print(D){
     var day=document.querySelector('article.day[data-day="5"]');if(!day)return;
@@ -993,7 +1063,7 @@ footer .conf{color:var(--rose);font-weight:700}
     var first=esc(D.first),biz=esc(D.biz),town=esc(D.town),need=NEED[D.trade]||'help';
     var PARTNERS={electrical:'plumbers, HVAC techs and handymen',plumbing:'electricians, HVAC techs and handymen',hvac:'electricians, plumbers and handymen',roofing:'gutter cleaners, painters and pressure washers',junk:'cleaners, movers and realtors',cleaning:'junk removal crews, carpet cleaners and movers',decks:'pressure washers, painters and landscapers',lawn:'pressure washers, gutter cleaners and pool techs','pressure-washing':'lawn crews, painters and window cleaners',handyman:'cleaners, painters and junk removal crews',moving:'cleaners, junk removal crews and realtors',painting:'pressure washers, handymen and flooring installers',flooring:'painters, cleaners and handymen',pest:'lawn crews, pool techs and cleaners',pool:'lawn crews, pest control and pressure washers'};
     var partners=PARTNERS[D.trade]||'other local trades your customers also hire';
-    var THEMES=[['Navy','#173663','#2f4a86','#ffd3e2'],['Black','#121212','#2b2b2b','#f5c542'],['Green','#0f4d3a','#1f7a5a','#d9f99d'],['Rose','#8a1f47','#c83266','#ffe4ee'],['Black and white','#000000','#000000','#ffffff']];
+    var THEMES=pmThemes().concat([['Black and white','#000000','#000000','#ffffff'],pmCustom()]);
     var theme=0;
     var F='"Plus Jakarta Sans",Manrope,system-ui,sans-serif';
     function say(lbl,txt){return '<div class="say"><span class="lbl">'+lbl+'</span><p>'+txt+'</p><button class="copy" type="button">Copy</button></div>'}
@@ -1180,10 +1250,13 @@ footer .conf{color:var(--rose);font-weight:700}
       plays.map(function(p,i){return '<details class="step acc"'+(i===0?' open':'')+'><summary><h3>'+p[0]+'<small class="hook">'+p[1]+'</small></h3><span class="chev">›</span></summary><div class="accbody">'+p[2]+'</div></details>'}).join('')+'</div></details>';
     anchor.parentNode.insertBefore(sec,anchor.nextSibling);
     var sw=sec.querySelector('.bpSw');
-    THEMES.forEach(function(th,i){var b=document.createElement('button');b.type='button';b.textContent=th[0];
+    var CX=THEMES.length-1;
+    function choose(i){var th=THEMES[i];theme=i;pickOn(sw,i);var n=0;if(!fmt(T.phone)){var m0=sec.querySelector('.bpMsg');if(m0)m0.textContent=th[0]+' it is. Now type your business number.';return;}sec.querySelectorAll('details.acc[open] .tpl, .tpl img:not([hidden])').forEach(function(x){var el=x.classList.contains('tpl')?x:x.closest('.tpl');if(el){make(el);n++}});
+        var msg=sec.querySelector('.bpMsg');if(msg)msg.textContent=n?th[0]+' it is. Your open templates are updated. Scroll down to see them.':th[0]+' it is. Now open any play below and tap its Make button.';}
+    THEMES.slice(0,CX).forEach(function(th,i){var b=document.createElement('button');b.type='button';b.textContent=th[0];
       b.style.cssText='border:2px solid '+th[1]+';background:'+th[1]+';color:#fff;border-radius:999px;padding:6px 14px;font:700 14px var(--body,sans-serif);cursor:pointer';
-      b.addEventListener('click',function(){theme=i;pickOn(sw,i);var n=0;if(!fmt(T.phone)){var m0=sec.querySelector('.bpMsg');if(m0)m0.textContent=th[0]+' it is. Now type your business number.';return;}sec.querySelectorAll('details.acc[open] .tpl, .tpl img:not([hidden])').forEach(function(x){var el=x.classList.contains('tpl')?x:x.closest('.tpl');if(el){make(el);n++}});
-        var msg=sec.querySelector('.bpMsg');if(msg)msg.textContent=n?th[0]+' it is. Your open templates are updated. Scroll down to see them.':th[0]+' it is. Now open any play below and tap its Make button.';});sw.appendChild(b);});
+      b.addEventListener('click',function(){choose(i)});sw.appendChild(b);});
+    pmPickAny(sw,CX,function(th){THEMES[CX]=th;choose(CX)});
     sw.insertAdjacentHTML('afterend','<p class="bpMsg tip" aria-live="polite" style="margin:0"></p>');
     pickOn(sw,theme);
     // Their number goes on every template. We never have it on file (buyer data stays off our server), so they type it once here; it's kept only on this phone.
