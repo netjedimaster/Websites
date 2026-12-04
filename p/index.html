@@ -61,6 +61,9 @@ h3{font-size:16px}
 .fbMsg{font-size:14px;color:var(--muted)}.fbDone{margin:0}.jFb .fbBox{background:var(--rose-soft);border-radius:14px;padding:14px 16px}
 .jobsLine{margin:-6px 4px 0;text-align:center;font-size:15px}.jobsLine a{color:var(--rose);font-weight:700}
 .fbCard[hidden]{display:none}
+.cbEd{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cbEd label{display:grid;gap:4px;font-weight:700;font-size:14px}.cbEd input[data-k]{font:600 16px var(--body,sans-serif);padding:10px 12px;border:2px solid var(--line,#e6e8ef);border-radius:12px;min-width:0}
+.cbEd .cbPh{grid-column:1/-1;font-weight:600;color:var(--muted)}.cbEd .cbPh input{font-size:14px}.cbNoPh{justify-self:start;background:none;border:0;color:var(--rose);font:700 14px var(--body,sans-serif);text-decoration:underline;cursor:pointer;padding:0}
+@media (max-width:480px){.cbEd{grid-template-columns:1fr}}
 .upNow{border:2px solid var(--rose);display:grid;gap:10px}.upNow .btn{text-decoration:none;text-align:center}.upNow p{margin:0}.upNow h2{margin:0}
 .dayNote{margin:-6px 4px 0;font-size:14px;color:var(--muted);text-align:center;line-height:1.45}
 .accHint{margin:0;font-size:13.5px;color:var(--muted)}
@@ -706,10 +709,17 @@ footer .conf{color:var(--rose);font-weight:700}
     if(!h)return;
     var LINES={junk:'Junk removal · Cleanouts · Hauling',cleaning:'Home cleaning · Deep cleans · Move-outs',decks:'Decks · Fences · Repairs',lawn:'Mowing · Edging · Yard cleanups','pressure-washing':'Driveways · Siding · Decks',handyman:'Repairs · Installs · Odd jobs',moving:'Local moves · Loading · Hauling',painting:'Interior · Exterior · Touch-ups',flooring:'Install · Repair · Refinish'};
     var line=D.banner_line||LINES[D.trade]||'';
-    var name=D.biz_short||D.biz||'',area=D.area_and||D.town||'',phone=D.phone||'';
+    // Bo 12/4: let them put their number on it and change the words. Same phone-only keys as the vault templates, so they type it once.
+    var slug=D.slug||'',K={name:'pm_name_'+slug,phone:'pm_phone_'+slug,line:'pm_line_'+slug,area:'pm_area_'+slug};
+    var get=function(k){try{return localStorage.getItem(K[k])||''}catch(e){return ''}},put=function(k,v){try{v?localStorage.setItem(K[k],v):localStorage.removeItem(K[k])}catch(e){}};
+    var pfmt=function(v){var d=String(v||'').replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):''};
+    var DEF={name:D.biz_short||D.biz||'',line:line,area:D.area_and||D.town||''};
+    var name=get('name')||DEF.name,area=get('area')||DEF.area,phone=pfmt(D.phone)||pfmt(get('phone'));line=get('line')||line;var photo=null;
     var THEMES=[['Navy','#173663','#2f4a86','#ffd3e2'],['Black','#121212','#2b2b2b','#f5c542'],['Green','#0f4d3a','#1f7a5a','#d9f99d'],['Rose','#8a1f47','#c83266','#ffe4ee']];
     var box=document.createElement('div');box.className='step';box.setAttribute('data-x','cb');
-    box.innerHTML='<h3>2b. Your Facebook and Nextdoor covers, made for you</h3><p>Sized exactly right for each one, so nothing gets cut off on a phone or a computer. Use them as your cover photos. It tells every visitor who you are, what you do and where, in one look. Pick a color, then save it.</p>'+
+    box.innerHTML='<h3>2b. Your Facebook and Nextdoor covers, made for you</h3><p>Sized exactly right for each one, so nothing gets cut off on a phone or a computer. Use them as your cover photos. It tells every visitor who you are, what you do and where, in one look. Check the words, type your number, pick a color (or add your own photo), then save it.</p>'+
+      '<div class="cbEd"><label>Business name<input data-k="name" maxlength="40" autocomplete="organization"></label><label>Business number<input data-k="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(704) 555-0123"></label><label>What you do<input data-k="line" maxlength="60"></label><label>Where you work<input data-k="area" maxlength="50"></label>'+
+      '<label class="cbPh">Use your own photo behind it (optional)<input type="file" accept="image/*"></label><button type="button" class="cbNoPh" hidden>Remove my photo</button></div>'+
       '<div class="cbSw" role="group" aria-label="Banner color"></div><img class="cbImg" alt="Your Facebook cover banner" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block">'+
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="cbDl copy" download="facebook-cover.png" href="#" style="text-align:center;text-decoration:none">Save Facebook cover</a><a class="cbNd copy" download="nextdoor-cover.png" href="#" style="text-align:center;text-decoration:none">Save Nextdoor cover</a></div>'+
       '<ol><li>Save both. On an iPhone, you can also press and hold the picture and tap <b>Save to Photos</b>. Keep the Nextdoor one for Day 5.</li><li>Open your Facebook page and tap <b>Edit</b> on the cover photo.</li><li>Tap <b>Upload photo</b>, pick your cover, and tap <b>Save</b>.</li></ol>';
@@ -729,11 +739,24 @@ footer .conf{color:var(--rose);font-weight:700}
     [].slice.call(h.parentNode.querySelectorAll('li')).forEach(function(li){li.innerHTML=li.innerHTML.replace(/For the cover,[^.<]*\.?/,'For the cover, use the banner in the next step.')});
     // Nextdoor page step: use the Nextdoor cover saved on Day 3.
     [].slice.call(document.querySelectorAll('.step li')).forEach(function(li){if(/same name, bio, service area and photos as your Facebook page/.test(li.textContent))li.innerHTML+=' For the cover, use the Nextdoor cover you saved on Day 3.'});
+    var cur=0,ed=box.querySelector('.cbEd'),VAL={name:name,phone:phone,line:line,area:area};
+    [].forEach.call(ed.querySelectorAll('input[data-k]'),function(inp){var k=inp.getAttribute('data-k');inp.value=VAL[k]||'';
+      inp.addEventListener('input',function(){var v=inp.value.replace(/\s+/g,' ').trim();
+        if(k==='phone'){var f=pfmt(v);if(!f&&v)return;phone=f;put('phone',f);}
+        else{if(k==='name')name=v||DEF.name;if(k==='line')line=v||DEF.line;if(k==='area')area=v||DEF.area;put(k,v&&v!==DEF[k]?v:'');}
+        try{window.dispatchEvent(new CustomEvent('pmbiz',{detail:{k:k,v:k==='phone'?phone:v,from:'cb'}}))}catch(e){}
+        draw(cur);});
+      if(k==='phone')inp.addEventListener('blur',function(){if(phone)inp.value=phone});});
+    // Typed in the vault? Keep the banner in step.
+    window.addEventListener('pmbiz',function(e){var d=e.detail||{};if(d.from==='cb')return;var inp=ed.querySelector('input[data-k="'+d.k+'"]');if(d.k==='name'){name=d.v||DEF.name}else if(d.k==='phone'){phone=pfmt(d.v)}else return;if(inp)inp.value=d.k==='phone'?phone:(d.v||DEF.name);draw(cur)});
+    var fin=ed.querySelector('.cbPh input'),noPh=ed.querySelector('.cbNoPh');
+    fin.addEventListener('change',function(){var f=fin.files&&fin.files[0];if(!f)return;var im=new Image();im.onload=function(){photo=im;noPh.hidden=false;draw(cur)};im.src=URL.createObjectURL(f)});
+    noPh.addEventListener('click',function(){photo=null;fin.value='';noPh.hidden=true;draw(cur)});
     var sw=box.querySelector('.cbSw');sw.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
     var img=box.querySelector('.cbImg'),dl=box.querySelector('.cbDl'),nd=box.querySelector('.cbNd');
     THEMES.forEach(function(th,i){var b=document.createElement('button');b.type='button';b.textContent=th[0];
       b.style.cssText='border:2px solid '+th[1]+';background:'+th[1]+';color:#fff;border-radius:999px;padding:6px 14px;font:700 14px var(--body,sans-serif);cursor:pointer';
-      b.addEventListener('click',function(){draw(i);pickOn(sw,i)});sw.appendChild(b);});
+      b.addEventListener('click',function(){cur=i;draw(i);pickOn(sw,i)});sw.appendChild(b);});
     pickOn(sw,0);
     function fit(ctx,txt,font,max,size){do{ctx.font=font.replace('S',size+'px')}while(ctx.measureText(txt).width>max&&--size>20);return size}
     // Facebook: 1640x924 (16:9, what computers show), with everything inside the middle 1280x624, which phones and the
@@ -742,6 +765,7 @@ footer .conf{color:var(--rose);font-weight:700}
     function paint(i,W,H,S){
       var th=THEMES[i],c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
       var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,th[1]);g.addColorStop(1,th[2]);x.fillStyle=g;x.fillRect(0,0,W,H);
+      if(photo){var sc=Math.max(W/photo.width,H/photo.height),iw=photo.width*sc,ih=photo.height*sc;x.drawImage(photo,(W-iw)/2,(H-ih)/2,iw,ih);x.globalAlpha=.72;x.fillStyle=g;x.fillRect(0,0,W,H);x.globalAlpha=1;}
       x.globalAlpha=.08;x.fillStyle='#fff';x.beginPath();x.arc(W-160*S,120*S,300*S,0,7);x.fill();x.beginPath();x.arc(140*S,H-60*S,220*S,0,7);x.fill();x.globalAlpha=1;
       x.textAlign='center';x.textBaseline='middle';var cx=W/2,F='"Plus Jakarta Sans",Manrope,system-ui,sans-serif';
       x.fillStyle='#fff';fit(x,name,'800 S '+F,W*0.7,Math.round(120*S));x.fillText(name,cx,H/2-90*S);
@@ -1172,11 +1196,12 @@ footer .conf{color:var(--rose);font-weight:700}
     if(nmS)T.name=nmS;
     sec.querySelector('.bpPh').insertAdjacentHTML('beforebegin','<label class="bpNm" style="display:grid;gap:6px;font-weight:700;margin-top:6px">Your business name, as it goes on your templates<input type="text" autocomplete="organization" maxlength="40" value="'+esc(T.name)+'" style="font:700 18px var(--body,sans-serif);padding:12px;border:2px solid var(--line,#e6e8ef);border-radius:12px"></label>');
     var nmIn=sec.querySelector('.bpNm input');
-    nmIn.addEventListener('input',function(){var v=nmIn.value.replace(/\s+/g,' ').trim();T.name=v||nm0;try{v?localStorage.setItem(NK,v):localStorage.removeItem(NK)}catch(e){}
+    nmIn.addEventListener('input',function(){var v=nmIn.value.replace(/\s+/g,' ').trim();T.name=v||nm0;try{v?localStorage.setItem(NK,v):localStorage.removeItem(NK)}catch(e){}try{window.dispatchEvent(new CustomEvent('pmbiz',{detail:{k:'name',v:v,from:'bp'}}))}catch(e){}
       sec.querySelectorAll('.tpl img:not([hidden])').forEach(function(x){make(x.closest('.tpl'))});});
     var phIn=sec.querySelector('.bpPh input');
-    phIn.addEventListener('input',function(){var f=fmt(phIn.value);if(!f)return;T.phone=f;try{localStorage.setItem(PK,f)}catch(e){}var m1=sec.querySelector('.bpMsg');if(m1)m1.textContent='Got it. Your number goes on every template now.';
+    phIn.addEventListener('input',function(){var f=fmt(phIn.value);if(!f)return;T.phone=f;try{localStorage.setItem(PK,f)}catch(e){}try{window.dispatchEvent(new CustomEvent('pmbiz',{detail:{k:'phone',v:f,from:'bp'}}))}catch(e){}var m1=sec.querySelector('.bpMsg');if(m1)m1.textContent='Got it. Your number goes on every template now.';
       sec.querySelectorAll('.tpl img:not([hidden])').forEach(function(x){make(x.closest('.tpl'))});});
+    window.addEventListener('pmbiz',function(e){var d=e.detail||{};if(d.from==='bp')return;if(d.k==='name'){T.name=d.v||nm0;nmIn.value=T.name}else if(d.k==='phone'&&d.v){T.phone=d.v;phIn.value=d.v}else return;sec.querySelectorAll('.tpl img:not([hidden])').forEach(function(x){make(x.closest('.tpl'))})});
     var needPh=function(){if(fmt(T.phone))return false;phIn.scrollIntoView({block:'center'});phIn.focus();var m=sec.querySelector('.bpMsg');if(m)m.textContent='Type your business number first so it goes on your template.';return true};
     // Black and white: draw on a black theme, then flip it so the page is white and the text is black. Saves ink on any printer.
     function ink(c){var x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height),p=d.data;for(var n=0;n<p.length;n+=4){p[n]=255-p[n];p[n+1]=255-p[n+1];p[n+2]=255-p[n+2]}x.putImageData(d,0,0)}
