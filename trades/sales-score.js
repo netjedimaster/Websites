@@ -300,9 +300,12 @@ init:function(A){
   if(gz){var risk=+gz.dataset.risk||0,nd=gz.querySelector('.gnd'),ars=gz.querySelectorAll('.gar'),gn=gz.querySelector('.gn'),lv=gz.querySelector('.lvl'),
     setG=function(v,n){v=Math.min(v,101);nd.setAttribute('transform','rotate('+(-90+v*1.8).toFixed(2)+' 160 168)');var a=Math.max(0,Math.min(100,n))+' 100';for(var i=0;i<ars.length;i++)ars[i].setAttribute('stroke-dasharray',a);gn.textContent=Math.round(Math.max(0,n))};
     var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!still&&window.requestAnimationFrame){setG(0,0);if(lv)lv.style.opacity=0;var t0=0,DUR=2000,
-      back=function(t){var c=1.35;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)},out=function(t){return 1-Math.pow(1-t,3)},
-      step=function(ts){if(!t0)t0=ts;var t=Math.min(1,(ts-t0)/DUR);setG(risk*back(t),risk*out(t));if(t<1)requestAnimationFrame(step);else if(lv){lv.style.opacity='';lv.classList.add('on')}};
+    if(!still&&window.requestAnimationFrame){setG(0,0);if(lv)lv.style.opacity=0;var t0=0,UP=1100,HOLD=300,DN=1500,
+      // Bo 12/4: needle sweeps all the way to 100 first, holds, then drops back to their real score.
+      out=function(t){return 1-Math.pow(1-t,3)},io=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},
+      step=function(ts){if(!t0)t0=ts;var e=ts-t0,v;
+        if(e<UP)v=100*out(e/UP);else if(e<UP+HOLD)v=100;else{var t=Math.min(1,(e-UP-HOLD)/DN);v=100-(100-risk)*io(t)}
+        setG(v,v);if(e<UP+HOLD+DN)requestAnimationFrame(step);else{setG(risk,risk);if(lv){lv.style.opacity='';lv.classList.add('on')}}};
       setTimeout(function(){requestAnimationFrame(step)},350);}
     else if(lv)lv.classList.add('on');}
   var sl=document.querySelector('.qsl');
