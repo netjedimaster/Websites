@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#16101a;--plum:#2a1630;--plum2:#3b1f44;--gold:#d9a84e;--gold2:#f3d58f;--cream:#fbf6ee;--muted:#b9a9bd;--line:rgba(255,255,255,.12)}
+:root{--ink:#fffaf4;--plum:#ffffff;--plum2:#f7eee6;--gold:#c8913a;--gold2:#e2b867;--cream:#f8efe5;--muted:#6e5d72;--line:rgba(60,30,70,.12);--deep:#2a1630;--text:#2a1630;--sand:#f4e9dc}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:#fff;line-height:1.6}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:var(--text);line-height:1.6}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15}
@@ -20,10 +20,10 @@ h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
 .eyebrow{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:10px}
 .lead{color:var(--muted);font-size:18px;max-width:640px}
 .btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1b1206;font-weight:700;padding:15px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
-.btn.ghost{background:transparent;color:#fff;border:1.5px solid var(--line)}
+.btn.ghost{background:#fff;color:var(--deep);border:1.5px solid var(--line)}
 section{padding:84px 0}
 /* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(22,16,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,250,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
 .logo{font-family:"Playfair Display",serif;font-size:24px;font-weight:700;text-decoration:none}
 .logo span{color:var(--gold)}
@@ -32,14 +32,14 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .navlinks .btn{color:#1b1206;padding:10px 18px;font-size:14px}
 @media(max-width:780px){.navlinks a:not(.btn){display:none}}
 /* hero */
-.hero{padding:70px 0 80px;background:radial-gradient(900px 500px at 80% 10%,rgba(217,168,78,.18),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(120,50,140,.35),transparent 60%)}
+.hero{padding:70px 0 80px;background:radial-gradient(900px 500px at 80% 10%,rgba(217,168,78,.18),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(200,145,58,.10),transparent 60%)}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
 .hero h1{font-size:clamp(38px,5.6vw,62px);margin-bottom:20px}
 .hero h1 em{color:var(--gold);font-style:italic}
 .hero .lead{margin-bottom:30px}
 .ctas{display:flex;gap:14px;flex-wrap:wrap}
 .price-note{margin-top:22px;color:var(--muted);font-size:14px}
-.price-note b{color:#fff}
+.price-note b{color:var(--text)}
 .photo{position:relative;aspect-ratio:4/5;border-radius:26px;background:linear-gradient(160deg,var(--plum2),var(--plum));border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;overflow:hidden}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .photo .ph{color:var(--muted);font-size:14px}
@@ -48,7 +48,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .badge b{display:block;font-size:15px}
 @media(max-width:860px){.hero{padding:40px 0 60px}.hero .wrap{grid-template-columns:1fr;gap:30px}.photo{width:100%;max-width:420px;margin:0 auto}.photo.hp{order:-1;aspect-ratio:1/1}}
 /* trust */
-.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;background:#120c15}
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;background:var(--sand)}
 .trust .wrap{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:center;font-size:14px;color:var(--muted)}
 .trust span:before{content:"✓ ";color:var(--gold);font-weight:700}
 /* difference */
@@ -67,28 +67,28 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .pkg.pop:before{content:"Most booked";position:absolute;top:-13px;left:24px;background:var(--gold);color:#1b1206;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
 .pkg h3{font-size:24px}
 .pkg .for{color:var(--muted);font-size:14px;margin:4px 0 16px}
-.pkg .price{font-family:"Playfair Display",serif;font-size:44px;color:var(--gold2)}
+.pkg .price{font-family:"Playfair Display",serif;font-size:44px;color:var(--gold)}
 .pkg .price small{font-family:Inter;font-size:15px;color:var(--muted)}
 .pkg ul{list-style:none;margin:18px 0 24px;flex:1}
 .pkg li{padding:7px 0 7px 26px;position:relative;font-size:15px;border-bottom:1px solid var(--line)}
 .pkg li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
 .pkg .btn{text-align:center}
-.addons{margin-top:30px;background:#120c15;border:1px solid var(--line);border-radius:18px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:10px 30px;font-size:15px;color:var(--muted)}
-.addons b{color:#fff}
+.addons{margin-top:30px;background:var(--sand);border:1px solid var(--line);border-radius:18px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:10px 30px;font-size:15px;color:var(--muted)}
+.addons b{color:var(--text)}
 @media(max-width:860px){.pk{grid-template-columns:1fr}}
 /* calculator */
-.calc{background:radial-gradient(800px 400px at 100% 0%,rgba(217,168,78,.14),transparent 60%),#120c15}
+.calc{background:radial-gradient(800px 400px at 100% 0%,rgba(217,168,78,.14),transparent 60%),var(--sand)}
 .calc .box{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:34px;background:var(--plum);border:1px solid var(--line);border-radius:24px;padding:34px}
 .field{margin-bottom:22px}
 .field label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
-.field label output{color:var(--gold2)}
+.field label output{color:var(--gold)}
 input[type=range]{width:100%;accent-color:var(--gold)}
 .mix{display:flex;gap:8px;flex-wrap:wrap}
-.mix button{background:transparent;border:1.5px solid var(--line);color:#fff;padding:9px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+.mix button{background:#fff;border:1.5px solid var(--line);color:var(--text);padding:9px 14px;border-radius:999px;cursor:pointer;font-size:14px}
 .mix button.on{background:var(--gold);color:#1b1206;border-color:var(--gold);font-weight:700}
 .out{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.stat{background:#120c15;border-radius:16px;padding:18px;text-align:center}
-.stat b{display:block;font-family:"Playfair Display",serif;font-size:36px;color:var(--gold2)}
+.stat{background:var(--sand);border-radius:16px;padding:18px;text-align:center}
+.stat b{display:block;font-family:"Playfair Display",serif;font-size:36px;color:var(--gold)}
 .stat span{font-size:13px;color:var(--muted)}
 .calc .fine{font-size:13px;color:var(--muted);margin-top:14px}
 @media(max-width:860px){.calc .box{grid-template-columns:1fr}}
@@ -106,7 +106,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
 .about .photo{aspect-ratio:1}
 .about p{color:var(--muted);margin-bottom:14px;font-size:17px}
-.about p b{color:#fff}
+.about p b{color:var(--text)}
 .sig{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold);font-size:26px}
 @media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
 /* reviews */
@@ -126,11 +126,11 @@ summary:after{content:"+";color:var(--gold);font-size:22px}
 details[open] summary:after{content:"–"}
 details p{color:var(--muted);margin-top:10px}
 /* quote */
-.quote{background:radial-gradient(700px 400px at 0% 0%,rgba(120,50,140,.4),transparent 60%),#120c15}
+.quote{background:radial-gradient(700px 400px at 0% 0%,rgba(200,145,58,.10),transparent 60%),var(--sand)}
 form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;background:var(--plum);border:1px solid var(--line);border-radius:24px;padding:32px}
 form .full{grid-column:1/-1}
 form label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
-form input,form select,form textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#120c15;color:#fff;font:inherit}
+form input,form select,form textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#fffaf4;color:var(--text);font:inherit}
 form .btn{width:100%;font-size:17px}
 .thanks{display:none;text-align:center;padding:40px;background:var(--plum);border-radius:24px;margin-top:30px;border:1px solid var(--gold)}
 @media(max-width:700px){form{grid-template-columns:1fr}}
@@ -142,12 +142,12 @@ footer{padding:40px 0 100px;text-align:center;color:var(--muted);font-size:14px;
 .mbar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
 .mtabs{display:flex;gap:6px;overflow-x:auto;align-items:center}
 .mtabs a{flex:0 0 auto;padding:7px 14px;border-radius:99px;font-weight:700;text-decoration:none;background:#EEF2FA;color:#0E1B38}
-.mtabs a.on{background:#C63F68;color:#fff}
+.mtabs a.on{background:#C63F68;color:var(--text)}
 
 /* polish */
 body{-webkit-font-smoothing:antialiased}
 .hero{position:relative;overflow:hidden;padding:90px 0 100px}
-.hero:before{content:"";position:absolute;inset:0;background:url(img/bar.jpg) center/cover;opacity:.16;filter:blur(2px)}
+.hero:before{content:"";position:absolute;inset:0;background:url(img/bar.jpg) center/cover;opacity:.07;filter:blur(2px)}
 .hero .wrap{position:relative}
 .hero h1{letter-spacing:-.5px}
 .photo{padding:0;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(217,168,78,.35)}
@@ -156,7 +156,7 @@ body{-webkit-font-smoothing:antialiased}
 .badge{z-index:2}
 .wide{position:relative;margin-top:46px;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(40,20,50,.18)}
 .wide img{display:block;width:100%;height:380px;object-fit:cover}
-.wide .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 28px 22px;background:linear-gradient(transparent,rgba(22,16,26,.85));color:#fff;font-family:"Playfair Display",serif;font-size:22px;font-style:italic}
+.wide .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 28px 22px;background:linear-gradient(transparent,rgba(22,16,26,.85));color:var(--text);font-family:"Playfair Display",serif;font-size:22px;font-style:italic}
 .pkg{padding:0;overflow:hidden}
 .pkg>*:not(.pimg){margin-left:28px;margin-right:28px}
 .pkg .btn{margin-bottom:28px}
@@ -168,30 +168,75 @@ body{-webkit-font-smoothing:antialiased}
 .pkg{transition:transform .3s,box-shadow .3s}
 .pkg:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.45)}
 .calc{position:relative}
-.calc:before{content:"";position:absolute;inset:0;background:url(img/tools.jpg) center/cover;opacity:.22}
+.calc:before{content:"";position:absolute;inset:0;background:url(img/tools.jpg) center/cover;opacity:.10}
 .calc .wrap{position:relative}
-.calc .box{background:rgba(42,22,48,.92);backdrop-filter:blur(6px)}
+.calc .box{background:rgba(255,255,255,.94);backdrop-filter:blur(6px)}
 .band{background:var(--plum)}
 .band-in{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
 .band-img{border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
 .band-img img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
 @media(max-width:860px){.band-in{grid-template-columns:1fr}.wide img{height:240px}.wide .cap{font-size:18px}}
 .quote{position:relative}
-.quote:before{content:"";position:absolute;inset:0;background:url(img/drinks.jpg) center/cover;opacity:.14}
+.quote:before{content:"";position:absolute;inset:0;background:url(img/drinks.jpg) center/cover;opacity:.07}
 .quote .wrap{position:relative}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 .card{transition:transform .3s}
 .card:hover{transform:translateY(-4px)}
 .mbar{position:relative;z-index:25}
-.big-p{font-family:"Playfair Display",serif;font-style:italic;color:#fff !important;font-size:24px !important;line-height:1.35;margin-bottom:18px !important}
+.big-p{font-family:"Playfair Display",serif;font-style:italic;color:var(--text) !important;font-size:24px !important;line-height:1.35;margin-bottom:18px !important}
 .traits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
 .traits div{background:var(--plum);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:14px 16px}
-.traits b{display:block;color:#fff;font-size:15px}
+.traits b{display:block;color:var(--text);font-size:15px}
 .traits span{color:var(--muted);font-size:14px;line-height:1.45;display:block;margin-top:2px}
 .about .wrap{align-items:start}
 .about .photo{position:sticky;top:90px}
 @media(max-width:860px){.traits{grid-template-columns:1fr}.about .photo{position:relative;top:0}}
+
+/* light theme fixes */
+.pkg,.card,form,.calc .box,.thanks,.wk{box-shadow:0 12px 34px rgba(60,30,70,.08)}
+.pkg{background:#fff}
+.pkg li,.addons{color:var(--text)}
+.addons{background:#fff}
+.traits div{background:#fff}
+.occ span{background:#fff}
+.band{background:var(--cream)}
+.diff{background:#fff}
+.reviews{background:var(--sand)}
+.wide .cap{color:#fff}
+.partners .box{background:linear-gradient(135deg,#3b1f44,#2a1630);color:#fff}
+.partners .box h2,.partners .box b{color:#fff}
+.partners .box .lead,.partners li{color:#d8c9da}
+footer{background:var(--deep);color:#d8c9da;border:0}
+footer .logo{color:#fff}
+nav .logo{color:var(--deep)}
+.btn.ghost{border-color:rgba(60,30,70,.25)}
+.photo{background:var(--sand)}
+.sticky .btn{box-shadow:0 12px 30px rgba(60,30,70,.3)}
+h1,h2,h3{color:var(--deep)}
+.partners .box h2{color:#fff}
+.diff .lead{color:var(--muted)}
+.card p{color:var(--muted)}
+.ico{background:var(--deep)}
+
+.badge{color:var(--deep);background:#fff}
+.proof{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.proof span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--deep)}
+.cmp{margin-top:46px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 12px 34px rgba(60,30,70,.08)}
+.cmp h3{font-size:26px}
+.cmp table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px;min-width:560px}
+.cmp th,.cmp td{padding:12px;text-align:left;border-bottom:1px solid var(--line);color:var(--muted)}
+.cmp th{font-size:13px;color:var(--deep)}
+.cmp td:first-child{color:var(--deep);font-weight:600}
+.cmp .me{background:#fbf3e6;color:var(--deep);font-weight:700}
+.cmp th.me{background:var(--gold);color:#1b1206;border-radius:10px 10px 0 0}
+.tw{overflow-x:auto}
+.promise{margin-top:26px;display:flex;gap:24px;align-items:center;background:linear-gradient(135deg,#3b1f44,#2a1630);border-radius:22px;padding:28px}
+.promise h3{color:#fff;font-size:24px}
+.promise p{color:#d8c9da;margin-top:6px}
+.seal{flex:0 0 110px;height:110px;border-radius:50%;border:2px dashed var(--gold2);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--gold2);font-size:11px;letter-spacing:.12em;line-height:1.3}
+.seal b{font-family:"Playfair Display",serif;font-size:20px;letter-spacing:0;color:#fff}
+@media(max-width:640px){.promise{flex-direction:column;text-align:center}}
 </style>
 </head>
 <body>
@@ -218,10 +263,11 @@ body{-webkit-font-smoothing:antialiased}
       <a class="btn ghost" href="#packages">See packages</a>
     </div>
     <p class="price-note">Packages from <b>$375</b>. Price on the page, no "call for a quote" games.</p>
+    <div class="proof"><span>🎤 Bartender + MC in one</span><span>⚡ Text back same day</span><span>✨ Set up before guests arrive, or your extra hour is free</span></div>
   </div>
   <div class="photo hp">
     <img src="img/angel-toast.jpg" alt="Angel York serving a cocktail at a private party in Charlotte" style="object-position:42% 30%">
-    <div class="badge"><b>Booking 2027 dates now</b>Holiday and spring weekends go first</div>
+    <div class="badge"><b>Holiday Saturdays are filling up</b>Check your date in 30 seconds</div>
   </div>
 </div></header>
 
@@ -239,6 +285,18 @@ body{-webkit-font-smoothing:antialiased}
     <div class="card reveal"><div class="ico">♥</div><h3>You get your party back</h3><p>No more playing bartender at your own event. I mix, pour, restock, and keep an eye on who's had enough.</p></div>
   </div>
   <div class="wide reveal"><img src="img/bar.jpg" alt="A private bar set up in a Charlotte living room"><div class="cap">Your living room, turned into the best bar in town for one night.</div></div>
+  <div class="cmp reveal">
+    <h3>Why hosts pick Angel</h3>
+    <div class="tw"><table>
+      <tr><th></th><th class="me">Divine Pour</th><th>Big bar companies</th><th>Asking a friend to bartend</th></tr>
+      <tr><td>Price shown up front</td><td class="me">✓</td><td>Call for a quote</td><td>"Free" (and they miss the party)</td></tr>
+      <tr><td>MC for toasts and games</td><td class="me">✓ Included option</td><td>Hire a separate host</td><td>✗</td></tr>
+      <tr><td>Built for 20 to 75 guests</td><td class="me">✓</td><td>Built for big weddings</td><td>Overwhelmed past 15</td></tr>
+      <tr><td>Exact shopping list</td><td class="me">✓ Free</td><td>Sometimes</td><td>✗ Guessing</td></tr>
+      <tr><td>Insured and certified</td><td class="me">✓</td><td>✓</td><td>✗</td></tr>
+      <tr><td>Same person you talked to shows up</td><td class="me">✓ Always Angel</td><td>Whoever is on shift</td><td>✓</td></tr>
+    </table></div>
+  </div>
 </div></section>
 
 <section id="packages"><div class="wrap">
@@ -293,6 +351,11 @@ body{-webkit-font-smoothing:antialiased}
     <div><b>Mocktail menu</b> $40</div>
     <div><b>Real glassware</b> ask me</div>
     <div><b>At-home cocktail class</b> $45 a person, 8 minimum</div>
+  </div>
+  <div class="promise reveal">
+    <div class="seal">THE<br><b>DIVINE</b><br>PROMISE</div>
+    <div><h3>Set up before your first guest walks in. Or your extra hour is on me.</h3>
+    <p>I arrive early, the bar is ready, and you never wait on your bartender. If I'm not set up and pouring when your first guest arrives, I'll stay an extra hour for free. Simple as that.</p></div>
   </div>
 </div></section>
 
@@ -420,7 +483,7 @@ body{-webkit-font-smoothing:antialiased}
     <div><label>Number of guests</label><input name="guests" type="number" min="1" placeholder="40"></div>
     <div><label>Zip code</label><input name="zip" inputmode="numeric" placeholder="28202"></div>
     <div class="full"><label>Anything else?</label><textarea name="notes" rows="3" placeholder="Theme, favorite drinks, start time..."></textarea></div>
-    <div class="full"><button class="btn" type="submit">Check my date</button></div>
+    <div class="full"><button class="btn" type="submit">Check my date</button><p class="fine" style="text-align:center;margin-top:10px;font-size:13px;color:var(--muted)">No payment to check. Nothing is booked until you say yes.</p></div>
   </form>
   <div class="thanks" id="thanks"><h3 style="font-size:28px">Got it! 🥂</h3><p style="color:var(--muted);margin-top:8px">I'll text you back today to confirm your date.</p></div>
 </div></section>
