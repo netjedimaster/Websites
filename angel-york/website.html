@@ -44,9 +44,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .photo .ph{color:var(--muted);font-size:14px}
 .photo svg{width:110px;margin-bottom:18px;opacity:.9}
-.badge{position:absolute;left:-18px;bottom:28px;background:var(--cream);color:var(--ink);border-radius:16px;padding:12px 16px;font-size:13px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.badge{position:absolute;left:16px;bottom:28px;background:var(--cream);color:var(--ink);border-radius:16px;padding:12px 16px;font-size:13px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .badge b{display:block;font-size:15px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.photo{max-width:420px;margin:0 auto}.badge{left:10px}}
+@media(max-width:860px){.hero{padding:40px 0 60px}.hero .wrap{grid-template-columns:1fr;gap:30px}.photo{width:100%;max-width:420px;margin:0 auto}.photo.hp{order:-1;aspect-ratio:1/1}}
 /* trust */
 .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;background:#120c15}
 .trust .wrap{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:center;font-size:14px;color:var(--muted)}
@@ -143,6 +143,47 @@ footer{padding:40px 0 100px;text-align:center;color:var(--muted);font-size:14px;
 .mtabs{display:flex;gap:6px;overflow-x:auto;align-items:center}
 .mtabs a{flex:0 0 auto;padding:7px 14px;border-radius:99px;font-weight:700;text-decoration:none;background:#EEF2FA;color:#0E1B38}
 .mtabs a.on{background:#C63F68;color:#fff}
+
+/* polish */
+body{-webkit-font-smoothing:antialiased}
+.hero{position:relative;overflow:hidden;padding:90px 0 100px}
+.hero:before{content:"";position:absolute;inset:0;background:url(img/bar.jpg) center/cover;opacity:.16;filter:blur(2px)}
+.hero .wrap{position:relative}
+.hero h1{letter-spacing:-.5px}
+.photo{padding:0;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(217,168,78,.35)}
+.photo.hp{aspect-ratio:4/5}
+.photo.hp:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(22,16,26,.55))}
+.badge{z-index:2}
+.wide{position:relative;margin-top:46px;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(40,20,50,.18)}
+.wide img{display:block;width:100%;height:380px;object-fit:cover}
+.wide .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 28px 22px;background:linear-gradient(transparent,rgba(22,16,26,.85));color:#fff;font-family:"Playfair Display",serif;font-size:22px;font-style:italic}
+.pkg{padding:0;overflow:hidden}
+.pkg>*:not(.pimg){margin-left:28px;margin-right:28px}
+.pkg .btn{margin-bottom:28px}
+.pkg.pop{overflow:visible}
+.pkg.pop .pimg{border-radius:20px 20px 0 0}
+.pimg{height:190px;overflow:hidden;margin-bottom:22px}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pkg:hover .pimg img{transform:scale(1.06)}
+.pkg{transition:transform .3s,box-shadow .3s}
+.pkg:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.calc{position:relative}
+.calc:before{content:"";position:absolute;inset:0;background:url(img/tools.jpg) center/cover;opacity:.22}
+.calc .wrap{position:relative}
+.calc .box{background:rgba(42,22,48,.92);backdrop-filter:blur(6px)}
+.band{background:var(--plum)}
+.band-in{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.band-img{border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.band-img img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+@media(max-width:860px){.band-in{grid-template-columns:1fr}.wide img{height:240px}.wide .cap{font-size:18px}}
+.quote{position:relative}
+.quote:before{content:"";position:absolute;inset:0;background:url(img/drinks.jpg) center/cover;opacity:.14}
+.quote .wrap{position:relative}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.card{transition:transform .3s}
+.card:hover{transform:translateY(-4px)}
+.mbar{position:relative;z-index:25}
 </style>
 </head>
 <body>
@@ -170,10 +211,8 @@ footer{padding:40px 0 100px;text-align:center;color:var(--muted);font-size:14px;
     </div>
     <p class="price-note">Packages from <b>$375</b>. Price on the page, no "call for a quote" games.</p>
   </div>
-  <div class="photo">
-    <!-- Swap in Angel's photo: <img src="angel.jpg" alt="Angel York, Charlotte private party bartender"> -->
-    <svg viewBox="0 0 120 120" fill="none" stroke="#d9a84e" stroke-width="3"><path d="M25 20h70L60 62z"/><path d="M60 62v38M40 100h40"/><circle cx="82" cy="28" r="9"/></svg>
-    <div class="ph">Angel's photo goes here</div>
+  <div class="photo hp">
+    <img src="img/angel-toast.jpg" alt="Angel York serving a cocktail at a private party in Charlotte" style="object-position:42% 30%">
     <div class="badge"><b>Booking 2027 dates now</b>Holiday and spring weekends go first</div>
   </div>
 </div></header>
@@ -187,10 +226,11 @@ footer{padding:40px 0 100px;text-align:center;color:var(--muted);font-size:14px;
   <h2>Most bar companies are built for 200 person weddings. I'm built for your living room.</h2>
   <p class="lead">You don't need a tap trailer and three staff for 40 friends. You need one great bartender who shows up early, knows the drinks, and treats your guests like family.</p>
   <div class="grid3">
-    <div class="card"><div class="ico">$</div><h3>Clear prices</h3><p>Every package is on this page. You know what you're paying before you ever pick up the phone.</p></div>
-    <div class="card"><div class="ico">✎</div><h3>Free shopping list</h3><p>Tell me your guest count and I'll tell you exactly how much to buy. No running out, no 12 leftover bottles.</p></div>
-    <div class="card"><div class="ico">♥</div><h3>You get your party back</h3><p>No more playing bartender at your own event. I mix, pour, restock, and keep an eye on who's had enough.</p></div>
+    <div class="card reveal"><div class="ico">$</div><h3>Clear prices</h3><p>Every package is on this page. You know what you're paying before you ever pick up the phone.</p></div>
+    <div class="card reveal"><div class="ico">✎</div><h3>Free shopping list</h3><p>Tell me your guest count and I'll tell you exactly how much to buy. No running out, no 12 leftover bottles.</p></div>
+    <div class="card reveal"><div class="ico">♥</div><h3>You get your party back</h3><p>No more playing bartender at your own event. I mix, pour, restock, and keep an eye on who's had enough.</p></div>
   </div>
+  <div class="wide reveal"><img src="img/bar.jpg" alt="A private bar set up in a Charlotte living room"><div class="cap">Your living room, turned into the best bar in town for one night.</div></div>
 </div></section>
 
 <section id="packages"><div class="wrap">
@@ -198,7 +238,7 @@ footer{padding:40px 0 100px;text-align:center;color:var(--muted);font-size:14px;
   <h2>Pick your party. Done.</h2>
   <p class="lead">You buy the alcohol (it's cheaper, and it's how North Carolina likes it). I bring the bar tools, the skills and the good energy.</p>
   <div class="pk">
-    <div class="pkg">
+    <div class="pkg"><div class="pimg"><img src="img/party.jpg" alt="Friends toasting at a house party"></div>
       <h3>The House Party</h3>
       <div class="for">Birthdays, game nights, cookouts</div>
       <div class="price">$375 <small>/ 3 hours</small></div>
@@ -210,7 +250,7 @@ footer{padding:40px 0 100px;text-align:center;color:var(--muted);font-size:14px;
       </ul>
       <a class="btn ghost" href="#quote" data-pkg="House Party">Check my date</a>
     </div>
-    <div class="pkg pop">
+    <div class="pkg pop"><div class="pimg"><img src="img/drinks.jpg" alt="Three signature cocktails" style="object-position:50% 60%"></div>
       <h3>The Celebration</h3>
       <div class="for">Milestone birthdays, showers, holiday parties</div>
       <div class="price">$525 <small>/ 4 hours</small></div>
@@ -223,7 +263,7 @@ footer{padding:40px 0 100px;text-align:center;color:var(--muted);font-size:14px;
       </ul>
       <a class="btn" href="#quote" data-pkg="Celebration">Check my date</a>
     </div>
-    <div class="pkg">
+    <div class="pkg"><div class="pimg"><img src="img/office.jpg" alt="Office holiday happy hour"></div>
       <h3>The Office Happy Hour</h3>
       <div class="for">Team nights, client events, holiday parties at work</div>
       <div class="price">$450 <small>/ 3 hours</small></div>
@@ -274,13 +314,24 @@ footer{padding:40px 0 100px;text-align:center;color:var(--muted);font-size:14px;
   </div>
 </div></section>
 
+<section class="band" id="classes"><div class="wrap band-in">
+  <div class="band-img reveal"><img src="img/class.jpg" alt="Friends learning to make cocktails at home"></div>
+  <div class="reveal">
+    <div class="eyebrow">Girls night, team night, bachelorette</div>
+    <h2>The cocktail class that comes to you</h2>
+    <p class="lead">I bring the tools and the recipes. Your crew learns 3 drinks in 90 minutes, and everybody drinks what they make. You'll be the friend who throws the fun one.</p>
+    <p class="price-note" style="margin:18px 0 24px"><b>$45 a person</b>, 8 person minimum. You buy the spirits, I send the list.</p>
+    <a class="btn" href="#quote" data-pkg="Not sure yet">Book a class</a>
+  </div>
+</div></section>
+
 <section><div class="wrap">
   <div class="eyebrow">How it works</div>
   <h2>Booked in three easy steps</h2>
   <div class="steps">
-    <div class="step"><h3>Check your date</h3><p>Send the form below. I'll text you back the same day to confirm I'm free.</p></div>
-    <div class="step"><h3>Lock it in</h3><p>A small deposit holds your date. You get your shopping list and we pick your signature drinks.</p></div>
-    <div class="step"><h3>Enjoy your party</h3><p>I arrive early, set up, serve, and leave the place cleaner than I found it.</p></div>
+    <div class="step reveal"><h3>Check your date</h3><p>Send the form below. I'll text you back the same day to confirm I'm free.</p></div>
+    <div class="step reveal"><h3>Lock it in</h3><p>A small deposit holds your date. You get your shopping list and we pick your signature drinks.</p></div>
+    <div class="step reveal"><h3>Enjoy your party</h3><p>I arrive early, set up, serve, and leave the place cleaner than I found it.</p></div>
   </div>
   <div class="occ">
     <span>🎂 Birthdays</span><span>🎄 Holiday parties</span><span>💼 Office happy hours</span><span>🍼 Baby and bridal showers</span><span>🎓 Graduations</span><span>🏈 Game day parties</span><span>💍 Engagement parties</span><span>🥂 Anniversaries</span><span>🏡 Housewarmings</span><span>🍸 Girls night cocktail classes</span><span>🎉 Retirement parties</span>
@@ -288,10 +339,7 @@ footer{padding:40px 0 100px;text-align:center;color:var(--muted);font-size:14px;
 </div></section>
 
 <section class="about" id="about"><div class="wrap">
-  <div class="photo">
-    <svg viewBox="0 0 120 120" fill="none" stroke="#d9a84e" stroke-width="3"><circle cx="60" cy="44" r="20"/><path d="M22 104c6-22 22-32 38-32s32 10 38 32"/></svg>
-    <div class="ph">Second photo of Angel (behind a bar works best)</div>
-  </div>
+  <div class="photo"><img src="img/angel-pour.jpg" alt="Angel York pouring a cocktail"></div>
   <div>
     <div class="eyebrow">Meet your bartender</div>
     <h2>Hi, I'm Angel.</h2>
@@ -378,6 +426,9 @@ document.querySelectorAll('[data-mix]').forEach(x=>x.onclick=()=>{document.query
 calc();
 document.querySelectorAll('a[data-pkg]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('pkgSel').value=a.dataset.pkg;}));
 document.getElementById('qf').onsubmit=e=>{e.preventDefault();e.target.style.display='none';document.getElementById('thanks').style.display='block';};
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
