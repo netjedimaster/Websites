@@ -66,6 +66,11 @@ ol.path li:before{content:counter(s);position:absolute;left:0;top:14px;width:40p
 @media(max-width:760px){.two{grid-template-columns:1fr}}
 .note{font-size:13px;color:var(--muted);margin-top:12px}
 .btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1b1206;font-weight:700;padding:15px 26px;border-radius:999px;text-decoration:none}
+.tips{margin-top:22px;display:flex;gap:20px;align-items:center;background:linear-gradient(135deg,rgba(226,184,103,.18),rgba(226,184,103,.06));border:1.5px solid var(--gold);border-radius:18px;padding:20px 24px}
+.tips .ti{font-size:34px}
+.tips h3{font-size:20px;margin-bottom:4px}
+.tips p{margin:0}
+@media(max-width:640px){.tips{flex-direction:column;text-align:center}}
 </style>
 </head>
 <body>
@@ -79,7 +84,7 @@ ol.path li:before{content:counter(s);position:absolute;left:0;top:14px;width:40p
   <div class="vs">
     <div class="box"><div class="eyebrow">A full-time bar job</div><div class="big">~$4,000/mo</div><p>About $19 an hour plus tips in Charlotte, working someone else's schedule, nights and holidays.</p></div>
     <div class="arrow">→</div>
-    <div class="box win"><div class="eyebrow">Her business, month 3 / month 12</div><div class="big">$4,850 / $12,470</div><p>Weekday contracts that repeat every month, plus her weekend parties. About 30 hours a week by month 12.</p></div>
+    <div class="box win"><div class="eyebrow">Her business, month 3 / month 12</div><div class="big">$4,850 / $12,470</div><p style="color:var(--gold2);font-weight:700;margin-bottom:6px">before tips</p><p>Weekday contracts that repeat every month, plus her weekend parties. About 30 hours a week by month 12.</p></div>
   </div>
 </div></header>
 
@@ -120,7 +125,8 @@ ol.path li:before{content:counter(s);position:absolute;left:0;top:14px;width:40p
     <tr><td><b>Weekend parties + classes</b> (from the Weekend Plan)</td><td></td><td class="r">$1,650</td><td class="r">$3,485</td><td class="r">$7,270</td></tr>
     <tr class="tot"><td>Total a month</td><td></td><td class="r">$4,850</td><td class="r">$7,585</td><td class="r">$12,470</td></tr>
   </table></div>
-  <p class="note">Math: count × price. Month 3 lands in March, the slow season for parties, which is exactly why weekday contracts matter. Tips not counted. Costs stay small (insurance about $46 a month, card fees about 3%). At month 12 that's about 30 events a month and about 30 hours a week. Past that, she adds a second bartender and stops being the only one pouring.</p>
+  <div class="tips"><div class="ti">💵</div><div><h3>Bonus: every number above is <em>before tips</em>.</h3><p>Hosts and guests tip private bartenders. Counting a careful <b>$50 a party</b> (many nights bring more): month 3 adds about <b>$550</b> (11 events), month 6 about <b>$900</b> (18), month 12 about <b>$1,450</b> (29). Caterer shifts and cocktail classes not counted.</p></div></div>
+  <p class="note">Math: count × price. Month 3 lands in March, the slow season for parties, which is exactly why weekday contracts matter. Costs stay small (insurance about $46 a month, card fees about 3%). At month 12 that's about 30 events a month and about 30 hours a week. Past that, she adds a second bartender and stops being the only one pouring.</p>
 </section>
 
 <section>

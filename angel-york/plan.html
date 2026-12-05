@@ -66,6 +66,11 @@ ol.path li:before{content:counter(s);position:absolute;left:0;top:14px;width:40p
 @media(max-width:760px){.two{grid-template-columns:1fr}}
 .note{font-size:13px;color:var(--muted);margin-top:12px}
 .btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1b1206;font-weight:700;padding:15px 26px;border-radius:999px;text-decoration:none}
+.tips{margin-top:22px;display:flex;gap:20px;align-items:center;background:linear-gradient(135deg,rgba(226,184,103,.18),rgba(226,184,103,.06));border:1.5px solid var(--gold);border-radius:18px;padding:20px 24px}
+.tips .ti{font-size:34px}
+.tips h3{font-size:20px;margin-bottom:4px}
+.tips p{margin:0}
+@media(max-width:640px){.tips{flex-direction:column;text-align:center}}
 </style>
 </head>
 <body>
@@ -79,7 +84,7 @@ ol.path li:before{content:counter(s);position:absolute;left:0;top:14px;width:40p
   <div class="vs">
     <div class="box"><div class="eyebrow">Today</div><div class="big">Their bar</div><p>Working shifts at someone else's bar. They set your hours, they keep the profit.</p></div>
     <div class="arrow">→</div>
-    <div class="box win"><div class="eyebrow">Month 12</div><div class="big">$7,270/mo</div><p>About 12 parties and 2 cocktail classes a month. You keep about <b>$6,950</b> after costs, in about 17 hours a week.</p></div>
+    <div class="box win"><div class="eyebrow">Month 12</div><div class="big">$7,270/mo</div><p style="color:var(--gold2);font-weight:700;margin-bottom:6px">before tips</p><p>About 12 parties and 2 cocktail classes a month. You keep about <b>$6,950</b> after costs, in about 17 hours a week.</p></div>
   </div>
 </div></header>
 
@@ -121,7 +126,8 @@ ol.path li:before{content:counter(s);position:absolute;left:0;top:14px;width:40p
     <tr><td><b>Second bartender</b> (your profit)</td><td>$100</td><td class="r">0 = $0</td><td class="r">3 = $300</td></tr>
     <tr class="tot"><td>Total a month</td><td></td><td class="r">$3,485</td><td class="r">$7,270</td></tr>
   </table></div>
-  <p class="note">Math: count × price for each lane. December runs higher (holiday and office parties), January runs lower. Tips not included. All of this is word of mouth and partners, with $0 spent on ads.</p>
+  <div class="tips"><div class="ti">💵</div><div><h3>Bonus: every number above is <em>before tips</em>.</h3><p>Hosts and guests tip private bartenders. Counting a careful <b>$50 a party</b> (many nights bring more): month 6 adds about <b>$300</b> (6 parties), month 12 adds about <b>$600</b> (12 parties). Caterer shifts and cocktail classes not counted.</p></div></div>
+  <p class="note">Math: count × price for each lane. December runs higher (holiday and office parties), January runs lower. All of this is word of mouth and partners, with $0 spent on ads.</p>
 </section>
 
 <section>
