@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Divine Pour | Private Party Bartender in Charlotte, NC</title>
+<meta name="description" content="Private bartending for house parties, birthdays, holiday parties and office happy hours across Charlotte. Clear package pricing and a free shopping list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16101a;--plum:#2a1630;--plum2:#3b1f44;--gold:#d9a84e;--gold2:#f3d58f;--cream:#fbf6ee;--muted:#b9a9bd;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:#fff;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
+.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:10px}
+.lead{color:var(--muted);font-size:18px;max-width:640px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1b1206;font-weight:700;padding:15px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid var(--line)}
+section{padding:84px 0}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(22,16,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:"Playfair Display",serif;font-size:24px;font-weight:700;text-decoration:none}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:26px;align-items:center;font-size:15px}
+.navlinks a{text-decoration:none;color:var(--muted)}
+.navlinks .btn{color:#1b1206;padding:10px 18px;font-size:14px}
+@media(max-width:780px){.navlinks a:not(.btn){display:none}}
+/* hero */
+.hero{padding:70px 0 80px;background:radial-gradient(900px 500px at 80% 10%,rgba(217,168,78,.18),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(120,50,140,.35),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,62px);margin-bottom:20px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero .lead{margin-bottom:30px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.price-note{margin-top:22px;color:var(--muted);font-size:14px}
+.price-note b{color:#fff}
+.photo{position:relative;aspect-ratio:4/5;border-radius:26px;background:linear-gradient(160deg,var(--plum2),var(--plum));border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .ph{color:var(--muted);font-size:14px}
+.photo svg{width:110px;margin-bottom:18px;opacity:.9}
+.badge{position:absolute;left:-18px;bottom:28px;background:var(--cream);color:var(--ink);border-radius:16px;padding:12px 16px;font-size:13px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.badge b{display:block;font-size:15px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.photo{max-width:420px;margin:0 auto}.badge{left:10px}}
+/* trust */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;background:#120c15}
+.trust .wrap{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:center;font-size:14px;color:var(--muted)}
+.trust span:before{content:"✓ ";color:var(--gold);font-weight:700}
+/* difference */
+.diff{background:var(--cream);color:var(--ink)}
+.diff .lead{color:#5d5262}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.card{background:#fff;border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(40,20,50,.08)}
+.card h3{font-size:21px;margin:10px 0 8px}
+.card p{color:#5d5262;font-size:15px}
+.ico{width:46px;height:46px;border-radius:12px;background:var(--plum);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:22px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.pkg{background:linear-gradient(180deg,var(--plum2),var(--plum));border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column}
+.pkg.pop{border:2px solid var(--gold);position:relative}
+.pkg.pop:before{content:"Most booked";position:absolute;top:-13px;left:24px;background:var(--gold);color:#1b1206;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.pkg h3{font-size:24px}
+.pkg .for{color:var(--muted);font-size:14px;margin:4px 0 16px}
+.pkg .price{font-family:"Playfair Display",serif;font-size:44px;color:var(--gold2)}
+.pkg .price small{font-family:Inter;font-size:15px;color:var(--muted)}
+.pkg ul{list-style:none;margin:18px 0 24px;flex:1}
+.pkg li{padding:7px 0 7px 26px;position:relative;font-size:15px;border-bottom:1px solid var(--line)}
+.pkg li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.pkg .btn{text-align:center}
+.addons{margin-top:30px;background:#120c15;border:1px solid var(--line);border-radius:18px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:10px 30px;font-size:15px;color:var(--muted)}
+.addons b{color:#fff}
+@media(max-width:860px){.pk{grid-template-columns:1fr}}
+/* calculator */
+.calc{background:radial-gradient(800px 400px at 100% 0%,rgba(217,168,78,.14),transparent 60%),#120c15}
+.calc .box{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:34px;background:var(--plum);border:1px solid var(--line);border-radius:24px;padding:34px}
+.field{margin-bottom:22px}
+.field label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.field label output{color:var(--gold2)}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.mix{display:flex;gap:8px;flex-wrap:wrap}
+.mix button{background:transparent;border:1.5px solid var(--line);color:#fff;padding:9px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+.mix button.on{background:var(--gold);color:#1b1206;border-color:var(--gold);font-weight:700}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{background:#120c15;border-radius:16px;padding:18px;text-align:center}
+.stat b{display:block;font-family:"Playfair Display",serif;font-size:36px;color:var(--gold2)}
+.stat span{font-size:13px;color:var(--muted)}
+.calc .fine{font-size:13px;color:var(--muted);margin-top:14px}
+@media(max-width:860px){.calc .box{grid-template-columns:1fr}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;counter-reset:s}
+.step{border-top:2px solid var(--gold);padding-top:20px}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:"Playfair Display",serif;color:var(--gold);font-size:30px}
+.step h3{font-size:21px;margin:6px 0}
+.step p{color:var(--muted);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+/* occasions */
+.occ{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.occ span{background:var(--plum2);border:1px solid var(--line);padding:12px 18px;border-radius:999px;font-size:15px}
+/* about */
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+.about .photo{aspect-ratio:1}
+.about p{color:var(--muted);margin-bottom:14px;font-size:17px}
+.about p b{color:#fff}
+.sig{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold);font-size:26px}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+/* reviews */
+.reviews{background:var(--cream);color:var(--ink);text-align:center}
+.slot{max-width:720px;margin:30px auto 0;border:2px dashed #cdbfcf;border-radius:20px;padding:34px;color:#6b5f70}
+.stars{color:var(--gold);font-size:26px;letter-spacing:4px}
+/* partners */
+.partners .box{background:linear-gradient(135deg,var(--plum2),var(--plum));border:1px solid var(--gold);border-radius:24px;padding:40px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.partners ul{list-style:none;margin-top:14px}
+.partners li{padding:5px 0;color:var(--muted)}
+.partners li:before{content:"★ ";color:var(--gold)}
+@media(max-width:860px){.partners .box{grid-template-columns:1fr}}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--gold);font-size:22px}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin-top:10px}
+/* quote */
+.quote{background:radial-gradient(700px 400px at 0% 0%,rgba(120,50,140,.4),transparent 60%),#120c15}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;background:var(--plum);border:1px solid var(--line);border-radius:24px;padding:32px}
+form .full{grid-column:1/-1}
+form label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+form input,form select,form textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#120c15;color:#fff;font:inherit}
+form .btn{width:100%;font-size:17px}
+.thanks{display:none;text-align:center;padding:40px;background:var(--plum);border-radius:24px;margin-top:30px;border:1px solid var(--gold)}
+@media(max-width:700px){form{grid-template-columns:1fr}}
+footer{padding:40px 0 100px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
+.sticky .btn{display:block;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+@media(max-width:780px){.sticky{display:block}}
+.mbar{background:#fff;color:#111A2E;border-bottom:1px solid #E4E6EE;font-size:14px}
+.mbar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.mtabs{display:flex;gap:6px;overflow-x:auto;align-items:center}
+.mtabs a{flex:0 0 auto;padding:7px 14px;border-radius:99px;font-weight:700;text-decoration:none;background:#EEF2FA;color:#0E1B38}
+.mtabs a.on{background:#C63F68;color:#fff}
+</style>
+</head>
+<body>
+<div class="mbar"><div class="wrap"><span><b>Website mock-up for Angel York</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/angel-york/plan.html">The Plan</a><a href="/angel-york/website.html" class="on">Website mock-up</a></div></div></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">Divine <span>Pour</span></a>
+  <div class="navlinks">
+    <a href="#packages">Packages</a>
+    <a href="#shopping">Shopping list</a>
+    <a href="#about">Meet Angel</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn" href="#quote">Check my date</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="eyebrow">Private party bartender · Charlotte, NC</div>
+    <h1>You host. <em>I pour.</em> Your guests talk about it for weeks.</h1>
+    <p class="lead">A pro bartender for house parties, birthdays, holiday parties and office happy hours across Charlotte. You buy the drinks, I handle everything behind the bar, and you finally get to enjoy your own party.</p>
+    <div class="ctas">
+      <a class="btn" href="#quote">Check my date</a>
+      <a class="btn ghost" href="#packages">See packages</a>
+    </div>
+    <p class="price-note">Packages from <b>$375</b>. Price on the page, no "call for a quote" games.</p>
+  </div>
+  <div class="photo">
+    <!-- Swap in Angel's photo: <img src="angel.jpg" alt="Angel York, Charlotte private party bartender"> -->
+    <svg viewBox="0 0 120 120" fill="none" stroke="#d9a84e" stroke-width="3"><path d="M25 20h70L60 62z"/><path d="M60 62v38M40 100h40"/><circle cx="82" cy="28" r="9"/></svg>
+    <div class="ph">Angel's photo goes here</div>
+    <div class="badge"><b>Booking 2027 dates now</b>Holiday and spring weekends go first</div>
+  </div>
+</div></header>
+
+<div class="trust"><div class="wrap">
+  <span>Liability insured</span><span>Responsible service certified</span><span>On time, set up before guests arrive</span><span>Clean bar, every glass picked up</span><span>Serving Charlotte and nearby towns</span>
+</div></div>
+
+<section class="diff"><div class="wrap">
+  <div class="eyebrow">Why hosts book Divine Pour</div>
+  <h2>Most bar companies are built for 200 person weddings. I'm built for your living room.</h2>
+  <p class="lead">You don't need a tap trailer and three staff for 40 friends. You need one great bartender who shows up early, knows the drinks, and treats your guests like family.</p>
+  <div class="grid3">
+    <div class="card"><div class="ico">$</div><h3>Clear prices</h3><p>Every package is on this page. You know what you're paying before you ever pick up the phone.</p></div>
+    <div class="card"><div class="ico">✎</div><h3>Free shopping list</h3><p>Tell me your guest count and I'll tell you exactly how much to buy. No running out, no 12 leftover bottles.</p></div>
+    <div class="card"><div class="ico">♥</div><h3>You get your party back</h3><p>No more playing bartender at your own event. I mix, pour, restock, and keep an eye on who's had enough.</p></div>
+  </div>
+</div></section>
+
+<section id="packages"><div class="wrap">
+  <div class="eyebrow">Packages</div>
+  <h2>Pick your party. Done.</h2>
+  <p class="lead">You buy the alcohol (it's cheaper, and it's how North Carolina likes it). I bring the bar tools, the skills and the good energy.</p>
+  <div class="pk">
+    <div class="pkg">
+      <h3>The House Party</h3>
+      <div class="for">Birthdays, game nights, cookouts</div>
+      <div class="price">$375 <small>/ 3 hours</small></div>
+      <ul>
+        <li>One bartender, up to 40 guests</li>
+        <li>Bar tools, shakers and setup</li>
+        <li>Your custom shopping list</li>
+        <li>Full cleanup before I leave</li>
+      </ul>
+      <a class="btn ghost" href="#quote" data-pkg="House Party">Check my date</a>
+    </div>
+    <div class="pkg pop">
+      <h3>The Celebration</h3>
+      <div class="for">Milestone birthdays, showers, holiday parties</div>
+      <div class="price">$525 <small>/ 4 hours</small></div>
+      <ul>
+        <li>One bartender, up to 75 guests</li>
+        <li>2 signature cocktails named for you</li>
+        <li>Printed drink menu for the bar</li>
+        <li>Ice, mixers and garnish shopping done for you (at cost)</li>
+        <li>Setup and full cleanup</li>
+      </ul>
+      <a class="btn" href="#quote" data-pkg="Celebration">Check my date</a>
+    </div>
+    <div class="pkg">
+      <h3>The Office Happy Hour</h3>
+      <div class="for">Team nights, client events, holiday parties at work</div>
+      <div class="price">$450 <small>/ 3 hours</small></div>
+      <ul>
+        <li>One bartender, up to 60 guests</li>
+        <li>Beer, wine and one signature drink</li>
+        <li>Invoice your company can pay</li>
+        <li>Certificate of insurance on request</li>
+      </ul>
+      <a class="btn ghost" href="#quote" data-pkg="Office Happy Hour">Check my date</a>
+    </div>
+  </div>
+  <div class="addons">
+    <div><b>Extra hour</b> $75</div>
+    <div><b>Second bartender</b> $200</div>
+    <div><b>Extra signature cocktail</b> $40</div>
+    <div><b>Mocktail menu</b> $40</div>
+    <div><b>Real glassware</b> ask me</div>
+    <div><b>At-home cocktail class</b> $45 a person, 8 minimum</div>
+  </div>
+</div></section>
+
+<section class="calc" id="shopping"><div class="wrap">
+  <div class="eyebrow">Free tool</div>
+  <h2>How much should I buy?</h2>
+  <p class="lead">Slide in your party. This is a starting point; when you book, I'll send your exact list.</p>
+  <div class="box">
+    <div>
+      <div class="field"><label>Guests <output id="gOut">40</output></label><input type="range" id="guests" min="10" max="150" step="5" value="40"></div>
+      <div class="field"><label>Hours <output id="hOut">3</output></label><input type="range" id="hours" min="2" max="6" step="1" value="3"></div>
+      <div class="field"><label>What's your crowd drinking?</label>
+        <div class="mix">
+          <button type="button" data-mix="mixed" class="on">A little of everything</button>
+          <button type="button" data-mix="cocktails">Mostly cocktails</button>
+          <button type="button" data-mix="wine">Mostly wine and beer</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="out">
+        <div class="stat"><b id="liq">0</b><span>bottles of liquor (750ml)</span></div>
+        <div class="stat"><b id="wine">0</b><span>bottles of wine</span></div>
+        <div class="stat"><b id="beer">0</b><span>beers</span></div>
+        <div class="stat"><b id="ice">0</b><span>lbs of ice</span></div>
+      </div>
+      <p class="fine">Based on about one drink per guest per hour, plus the first hour runs heavy. Rounded up so you don't run dry.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <h2>Booked in three easy steps</h2>
+  <div class="steps">
+    <div class="step"><h3>Check your date</h3><p>Send the form below. I'll text you back the same day to confirm I'm free.</p></div>
+    <div class="step"><h3>Lock it in</h3><p>A small deposit holds your date. You get your shopping list and we pick your signature drinks.</p></div>
+    <div class="step"><h3>Enjoy your party</h3><p>I arrive early, set up, serve, and leave the place cleaner than I found it.</p></div>
+  </div>
+  <div class="occ">
+    <span>🎂 Birthdays</span><span>🎄 Holiday parties</span><span>💼 Office happy hours</span><span>🍼 Baby and bridal showers</span><span>🎓 Graduations</span><span>🏈 Game day parties</span><span>💍 Engagement parties</span><span>🥂 Anniversaries</span><span>🏡 Housewarmings</span><span>🍸 Girls night cocktail classes</span><span>🎉 Retirement parties</span>
+  </div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap">
+  <div class="photo">
+    <svg viewBox="0 0 120 120" fill="none" stroke="#d9a84e" stroke-width="3"><circle cx="60" cy="44" r="20"/><path d="M22 104c6-22 22-32 38-32s32 10 38 32"/></svg>
+    <div class="ph">Second photo of Angel (behind a bar works best)</div>
+  </div>
+  <div>
+    <div class="eyebrow">Meet your bartender</div>
+    <h2>Hi, I'm Angel.</h2>
+    <p>I've spent <b>[X] years behind the bar</b>, and I'm a mom of five, so I know a thing or two about keeping a crowd happy and a room under control.</p>
+    <p>I love to cook and I love to host, and I started Divine Pour because the best parties I've ever worked were the ones in someone's home, where the host finally got to sit down and have fun.</p>
+    <p>When you book me, you get <b>me</b>. Not a random staffer. I'll learn your guests' favorite drinks, show up early, and make sure everybody gets home safe.</p>
+    <div class="sig">Angel York</div>
+  </div>
+</div></section>
+
+<section class="reviews"><div class="wrap">
+  <div class="eyebrow">What hosts say</div>
+  <h2>Reviews</h2>
+  <div class="slot">
+    <div class="stars">★★★★★</div>
+    <p style="margin-top:10px">Real reviews from Angel's first parties go here. After every event, guests and hosts get a quick text asking how it went, so this fills up on its own.</p>
+  </div>
+</div></section>
+
+<section class="partners" id="partners"><div class="wrap">
+  <div class="box">
+    <div>
+      <div class="eyebrow">Venues, caterers and planners</div>
+      <h2>Need a bartender you can count on?</h2>
+      <p class="lead">Put Divine Pour on your vendor list. Your clients get a pro who shows up early and makes you look good.</p>
+      <ul>
+        <li>Insurance certificate naming your venue</li>
+        <li>Same day replies, so your client isn't waiting</li>
+        <li>A thank you for every booking you send</li>
+      </ul>
+    </div>
+    <div style="text-align:center"><a class="btn" href="#quote" data-pkg="Venue or planner partner">Partner with me</a></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:820px">
+  <div class="eyebrow">Questions</div>
+  <h2>Good to know</h2>
+  <details><summary>Do you bring the alcohol?</summary><p>No, you buy it. It's cheaper for you and it keeps everything simple under North Carolina rules. You'll get an exact shopping list after you book, so you buy the right amount.</p></details>
+  <details><summary>Are you insured?</summary><p>Yes. I carry liquor liability insurance and can send a certificate to your venue.</p></details>
+  <details><summary>How far do you travel?</summary><p>All of Charlotte and nearby towns like Concord, Huntersville, Matthews, Mint Hill and Fort Mill. Farther out? Ask me.</p></details>
+  <details><summary>How do I hold my date?</summary><p>A deposit holds your date and comes off your total. The rest is due on the day of your party.</p></details>
+  <details><summary>Will you serve someone who's had too much?</summary><p>No. I'm certified in responsible service and I'll handle it quietly so nobody's embarrassed and everybody gets home safe.</p></details>
+  <details><summary>What do I need to have ready?</summary><p>A table or counter for the bar, a trash can nearby, and the drinks from your list. I take care of the rest.</p></details>
+</div></section>
+
+<section class="quote" id="quote"><div class="wrap" style="max-width:820px">
+  <div class="eyebrow">Check my date</div>
+  <h2>Is your date open?</h2>
+  <p class="lead">Takes 30 seconds. I'll text you back the same day.</p>
+  <form id="qf">
+    <div><label>Your name</label><input required name="name"></div>
+    <div><label>Mobile number</label><input required name="phone" type="tel"></div>
+    <div><label>Party date</label><input required name="date" type="date"></div>
+    <div><label>Type of party</label>
+      <select name="pkg" id="pkgSel"><option>House Party</option><option>Celebration</option><option>Office Happy Hour</option><option>Venue or planner partner</option><option>Not sure yet</option></select></div>
+    <div><label>Number of guests</label><input name="guests" type="number" min="1" placeholder="40"></div>
+    <div><label>Zip code</label><input name="zip" inputmode="numeric" placeholder="28202"></div>
+    <div class="full"><label>Anything else?</label><textarea name="notes" rows="3" placeholder="Theme, favorite drinks, start time..."></textarea></div>
+    <div class="full"><button class="btn" type="submit">Check my date</button></div>
+  </form>
+  <div class="thanks" id="thanks"><h3 style="font-size:28px">Got it! 🥂</h3><p style="color:var(--muted);margin-top:8px">I'll text you back today to confirm your date.</p></div>
+</div></section>
+
+<footer>
+  <div class="logo" style="margin-bottom:8px">Divine <span>Pour</span></div>
+  Private party bartending · Charlotte, NC · (704) 000-0000<br>
+  Must be 21+ to be served. Host provides all alcohol.
+</footer>
+
+<div class="sticky"><a class="btn" href="#quote">Check my date</a></div>
+
+<script>
+const g=document.getElementById('guests'),h=document.getElementById('hours');let mix='mixed';
+const split={mixed:[.4,.35,.25],cocktails:[.6,.2,.2],wine:[.15,.45,.4]};
+function calc(){const G=+g.value,H=+h.value;document.getElementById('gOut').textContent=G;document.getElementById('hOut').textContent=H;
+ const drinks=G*(H+1);const [l,w,b]=split[mix];
+ document.getElementById('liq').textContent=Math.ceil(drinks*l/16);
+ document.getElementById('wine').textContent=Math.ceil(drinks*w/5);
+ document.getElementById('beer').textContent=Math.ceil(drinks*b/12)*12;
+ document.getElementById('ice').textContent=Math.ceil(G*1.5/10)*10;}
+g.oninput=h.oninput=calc;
+document.querySelectorAll('[data-mix]').forEach(x=>x.onclick=()=>{document.querySelectorAll('[data-mix]').forEach(y=>y.classList.remove('on'));x.classList.add('on');mix=x.dataset.mix;calc();});
+calc();
+document.querySelectorAll('a[data-pkg]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('pkgSel').value=a.dataset.pkg;}));
+document.getElementById('qf').onsubmit=e=>{e.preventDefault();e.target.style.display='none';document.getElementById('thanks').style.display='block';};
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Plan | Angel York, Divine Pour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16101a;--plum:#2a1630;--plum2:#3b1f44;--gold:#d9a84e;--gold2:#f3d58f;--cream:#fbf6ee;--muted:#b9a9bd;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:#fff;line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15}
+h1{font-size:clamp(34px,5vw,54px);margin-bottom:16px}
+h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:12px}
+h3{font-size:20px;margin-bottom:6px}
+.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:8px}
+p{color:var(--muted)}
+p b,li b,td b{color:#fff}
+section{padding:60px 0;border-bottom:1px solid var(--line)}
+.mbar{background:#fff;color:#111A2E;border-bottom:1px solid #E4E6EE;font-size:14px}
+.mbar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.mtabs{display:flex;gap:6px;overflow-x:auto;align-items:center}
+.mtabs a{flex:0 0 auto;padding:7px 14px;border-radius:99px;font-weight:700;text-decoration:none;background:#EEF2FA;color:#0E1B38}
+.mtabs a.on{background:#C63F68;color:#fff}
+.hero{padding:64px 0;background:radial-gradient(800px 420px at 85% 0%,rgba(217,168,78,.18),transparent 60%),radial-gradient(600px 420px at 0% 100%,rgba(120,50,140,.35),transparent 60%)}
+.hero p.lead{font-size:19px;max-width:700px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin-top:34px}
+.vs .box{background:var(--plum);border:1px solid var(--line);border-radius:20px;padding:24px}
+.vs .box.win{border:2px solid var(--gold)}
+.vs .big{font-family:"Playfair Display",serif;font-size:42px;color:var(--gold2)}
+.vs .arrow{font-size:30px;color:var(--gold)}
+@media(max-width:760px){.vs{grid-template-columns:1fr}.vs .arrow{text-align:center;transform:rotate(90deg)}}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.card{background:var(--plum);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card .n{font-family:"Playfair Display",serif;color:var(--gold);font-size:28px}
+.card .tag{display:inline-block;margin-top:10px;background:#120c15;color:var(--gold2);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--gold);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+td{color:var(--muted)}
+td.r,th.r{text-align:right}
+tr.tot td{color:#fff;font-weight:700;font-size:17px;border-top:2px solid var(--gold)}
+.tw{overflow-x:auto}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.fact{background:#120c15;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.fact b{display:block;font-family:"Playfair Display",serif;font-size:34px;color:var(--gold2)}
+.fact span{font-size:14px;color:var(--muted)}
+@media(max-width:760px){.facts{grid-template-columns:1fr}}
+ol.path{list-style:none;counter-reset:s;margin-top:22px}
+ol.path li{counter-increment:s;position:relative;padding:16px 0 16px 58px;border-bottom:1px solid var(--line);color:var(--muted)}
+ol.path li:before{content:counter(s);position:absolute;left:0;top:14px;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#1b1206;font-weight:700;display:flex;align-items:center;justify-content:center}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.wk{background:var(--plum);border-top:3px solid var(--gold);border-radius:14px;padding:18px;font-size:15px;color:var(--muted)}
+.wk b{display:block;color:#fff;margin-bottom:6px}
+@media(max-width:860px){.weeks{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.weeks{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.two ul{list-style:none}
+.two li{padding:7px 0 7px 24px;position:relative;color:var(--muted)}
+.two li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1b1206;font-weight:700;padding:15px 26px;border-radius:999px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="mbar"><div class="wrap"><span><b>The Plan for Angel York</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/angel-york/plan.html" class="on">The Plan</a><a href="/angel-york/website.html">Website mock-up</a></div></div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Where the money is</div>
+  <h1>Your own bar business can make about <em>$7,000 a month</em> working weekends.</h1>
+  <p class="lead">Charlotte has room for a bartender who owns house parties, holiday parties and office happy hours. The big bar companies chase weddings. Nobody owns the living room yet.</p>
+  <div class="vs">
+    <div class="box"><div class="eyebrow">Today</div><div class="big">Their bar</div><p>Working shifts at someone else's bar. They set your hours, they keep the profit.</p></div>
+    <div class="arrow">→</div>
+    <div class="box win"><div class="eyebrow">Month 12</div><div class="big">$7,270/mo</div><p>About 12 parties and 2 cocktail classes a month. You keep about <b>$6,950</b> after costs, in about 17 hours a week.</p></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<section>
+  <div class="eyebrow">The market</div>
+  <h2>What we found in Charlotte</h2>
+  <div class="facts">
+    <div class="fact"><b>15-20</b><span>real mobile bar companies, most chasing big weddings with trailers and 2-person crews</span></div>
+    <div class="fact"><b>$400-800</b><span>what they charge to start. One charges a $500 minimum, which works out to $170 an hour</span></div>
+    <div class="fact"><b>~200</b><span>Google searches a month for every bartending term combined</span></div>
+  </div>
+  <p style="margin-top:20px">That last number is the big lesson. <b>People don't search for a bartender. They ask someone they trust.</b> So your money comes from people: your own circle, every guest at every party, and the venues and planners who get asked "do you know a bartender?" every week. The website is where those people land to see your prices and check your date.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Your 5 money lanes</div>
+  <h2>Where every dollar comes from</h2>
+  <div class="cards">
+    <div class="card"><div class="n">1</div><h3>House parties and celebrations</h3><p>Birthdays, showers, game days, holiday parties at home. $375 for 3 hours or $525 for 4 with signature drinks. Average ticket with add-ons is about <b>$525</b>.</p><span class="tag">Your bread and butter</span></div>
+    <div class="card"><div class="n">2</div><h3>Venue, caterer and planner partners</h3><p>Event spaces without a bar, caterers and planners get asked for a bartender constantly. One good partner can send you 1 or 2 parties a month. You send a thank you for every booking.</p><span class="tag">Biggest lane to grow</span></div>
+    <div class="card"><div class="n">3</div><h3>Office happy hours and holiday parties</h3><p>Companies pay invoices, don't haggle, and book again every year. $450 for 3 hours, usually with an extra hour. Book them in October and November for December.</p><span class="tag">Best paying, every year</span></div>
+    <div class="card"><div class="n">4</div><h3>At-home cocktail classes</h3><p>Girls nights, bachelorettes, team nights. You teach 3 drinks in 90 minutes at $45 a person, 8 person minimum ($360). A studio in town charges $55 a ticket. This fills the slow months, January to March.</p><span class="tag">Fills the slow season</span></div>
+    <div class="card"><div class="n">5</div><h3>Second bartender and add-ons</h3><p>For bigger parties you bring a helper. You pay them about $25 an hour and charge $200, so you keep about $100 for one phone call. Extra hours ($75), mocktail menus and extra signature drinks ($40) add up too.</p><span class="tag">Pure profit</span></div>
+    <div class="card"><div class="n">+</div><h3>Tips and rebooking</h3><p>Not counted below. A happy host books you again next year, and a text a year later ("want the same date?") brings them back without any selling.</p><span class="tag">Bonus</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">The money</div>
+  <h2>Month 6 and month 12</h2>
+  <div class="tw"><table>
+    <tr><th>Lane</th><th>Price</th><th class="r">Month 6</th><th class="r">Month 12</th></tr>
+    <tr><td><b>House parties</b> (your circle + guests)</td><td>$525 avg</td><td class="r">3 = $1,575</td><td class="r">6 = $3,150</td></tr>
+    <tr><td><b>Partner-sent parties</b></td><td>$500 avg</td><td class="r">2 = $1,000</td><td class="r">4 = $2,000</td></tr>
+    <tr><td><b>Office events</b></td><td>$550 avg</td><td class="r">1 = $550</td><td class="r">2 = $1,100</td></tr>
+    <tr><td><b>Cocktail classes</b></td><td>$360</td><td class="r">1 = $360</td><td class="r">2 = $720</td></tr>
+    <tr><td><b>Second bartender</b> (your profit)</td><td>$100</td><td class="r">0 = $0</td><td class="r">3 = $300</td></tr>
+    <tr class="tot"><td>Total a month</td><td></td><td class="r">$3,485</td><td class="r">$7,270</td></tr>
+  </table></div>
+  <p class="note">Math: count × price for each lane. December runs higher (holiday and office parties), January runs lower. Tips not included. All of this is word of mouth and partners, with $0 spent on ads.</p>
+</section>
+
+<section>
+  <div class="eyebrow">What it costs</div>
+  <h2>Cheap to start, cheap to run</h2>
+  <div class="tw"><table>
+    <tr><th>Item</th><th>Cost</th><th>Why</th></tr>
+    <tr><td><b>Liquor liability + general liability insurance</b></td><td>about $550 a year (~$46/mo)</td><td>Venues and offices will ask for it. A one-event policy runs about $100-275 if she wants to test first.</td></tr>
+    <tr><td><b>Responsible service certification</b></td><td>about $40 once</td><td>Can cut the insurance price, and hosts trust it.</td></tr>
+    <tr><td><b>Bar kit</b> (shakers, jiggers, mats, tubs, apron)</td><td>about $150 once</td><td>Looks pro on day one.</td></tr>
+    <tr><td><b>Card fees</b></td><td>about 3%</td><td>Deposits and payments online.</td></tr>
+    <tr><td><b>Domain</b></td><td>about $20 a year</td><td>Her own web address.</td></tr>
+  </table></div>
+  <p class="note">At month 12: about $46 insurance + $218 card fees + $50 supplies = about $315 a month. She keeps about <b>$6,950</b>. She serves alcohol the host buys, so she doesn't need a state alcohol permit. She'd only need the mobile bar permit if she ever supplies the alcohol herself.</p>
+</section>
+
+<section>
+  <div class="eyebrow">The path</div>
+  <h2>How one party turns into ten</h2>
+  <ol class="path">
+    <li><b>Start with her circle.</b> Five kids means five sets of school parents, coaches, church friends and neighbors. One text to everyone in her phone fills the first month.</li>
+    <li><b>Every party is 40 new leads.</b> A small sign on the bar ("Loved your drinks? Book Angel for your party") with a scan code to her site. Guests are next month's hosts.</li>
+    <li><b>Sign up 15 partners.</b> Event spaces without a bar, caterers and planners. Drop by with a one-page sheet and her insurance certificate. A thank you for every booking they send.</li>
+    <li><b>Go after offices in October and November.</b> Office managers and HR people plan holiday parties early. One office books every year.</li>
+    <li><b>Fill January to March with cocktail classes.</b> Girls nights and team nights when parties slow down.</li>
+    <li><b>Collect reviews and rebook.</b> A text after every party asks for a review. A text a year later asks for the same date again.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="eyebrow">Right now</div>
+  <h2>It's December. <em>This is party season.</em></h2>
+  <p>Holiday parties are happening in the next three weeks, and plenty of hosts haven't found a bartender. She doesn't need a website to start. A text to her circle this weekend can book her first two or three parties before Christmas.</p>
+  <div class="weeks">
+    <div class="wk"><b>Week 1</b>Buy insurance (or a one-event policy), get certified, put the bar kit together. Text her circle: "I'm booking holiday parties. 3 Saturdays left."</div>
+    <div class="wk"><b>Week 2</b>Website and booking number go live. Every quote request texts her right away.</div>
+    <div class="wk"><b>Week 3</b>Visit 5 event spaces and caterers with the one-page sheet. Ask every host from her first parties for a review.</div>
+    <div class="wk"><b>Week 4</b>Free wedding and party directory profiles so people who look her up find her. Book January cocktail classes.</div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Who does what</div>
+  <h2>She pours. We handle the rest.</h2>
+  <div class="two">
+    <div class="card"><h3>Angel</h3><ul><li>Bartends the parties</li><li>Texts her circle</li><li>Visits venues and caterers</li><li>Replies to quote requests</li></ul></div>
+    <div class="card"><h3>Phyllena Management</h3><ul><li>Website with prices and "check my date" form</li><li>Business number that texts back missed calls</li><li>Review and rebook texts that run on their own</li><li>Partner one-pager and bar sign</li></ul></div>
+  </div>
+  <p style="margin-top:34px"><a class="btn" href="/angel-york/website.html">See her new website</a></p>
+</section>
+
+</main>
+</body>
+</html>
