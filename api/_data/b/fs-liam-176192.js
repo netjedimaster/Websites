@@ -97,17 +97,20 @@ window.BUYER={
   {
    "name": "Jaime G",
    "where": "Posting in the same San Antonio feed as you",
-   "ahead": "539 ratings and a Highly rated badge, and he keeps renewing the same listing so he's always near the top. Customers pick him because hundreds of people already did."
+   "ahead": "539 ratings and a Highly rated badge, and he keeps renewing the same listing so he's always near the top. Customers pick him because hundreds of people already did.",
+   "you": "0 ratings next to his 539"
   },
   {
    "name": "Adri M",
    "where": "Posting in the same San Antonio feed as you",
-   "ahead": "62 ratings and one clear promise, same-day junk removal with a trailer, so a customer knows exactly what they get before they message."
+   "ahead": "62 ratings and one clear promise, same-day junk removal with a trailer, so a customer knows exactly what they get before they message.",
+   "you": "no clear promise, and a $50 price that looks like a placeholder"
   },
   {
    "name": "Lone Star Junk Removal",
    "where": "Posting in the same San Antonio feed as you",
-   "ahead": "A small crew like you, but with a business name, a Highly rated badge and a free quote offer, so they look like a real company next to a first-name ad."
+   "ahead": "A small crew like you, but with a business name, a Highly rated badge and a free quote offer, so they look like a real company next to a first-name ad.",
+   "you": "no business name, so you blend in with the copy-paste ads"
   }
  ]
 };
