@@ -97,19 +97,16 @@ window.BUYER={
  ],
  "competitors": [
   {
-   "name": "Edwards Pressure Washing & Handyman Services",
-   "where": "West side Columbus, just north of you",
-   "ahead": "47 five-star reviews and a website, so a homeowner sees a proven name before they ever find you."
+   "name": "S&D Construction",
+   "where": "Posting in the same Columbus feed as you",
+   "ahead": "Posted 3 times in 4 days under a business name, so he's always near the top when a homeowner scrolls.",
+   "you": "8 ratings, more than him, but no business name"
   },
   {
-   "name": "The Handyman",
-   "where": "South side Columbus",
-   "ahead": "50 reviews at 4.8 stars and a listing that says open 24 hours, so they look ready any time."
-  },
-  {
-   "name": "The Handy Gays LLC",
-   "where": "Georgesville Rd, west side",
-   "ahead": "A business name people remember, 20 reviews and set hours, so they look like a real company."
+   "name": "Dirt to Dazzle",
+   "where": "Posting in the same Columbus feed as you",
+   "ahead": "A business name people remember and one flat $150 price, so a homeowner knows what to expect before they message.",
+   "you": "more ratings, but nothing to remember you by"
   }
  ]
 };

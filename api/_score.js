@@ -121,7 +121,7 @@ function build(B) {
   const month = f[0] * kept;
 
   const comp = (Array.isArray(B.competitors) ? B.competitors : []).filter(c => c && c.name).slice(0, 3).map(c => ({
-    name: c.name, where: clean(c.where), why: clean(c.why || c.ahead), fact: factOf(c),
+    name: c.name, where: clean(c.where), why: clean(c.why || c.ahead), fact: factOf(c), you: clean(c.you || ''),
   }));
 
   const out = {

@@ -20,7 +20,7 @@ window.BUYER={
  "price_high": 250,
  "shops_and": "",
  "score_intro": "<p>You're already out there with an ad, which is more than most people ever do. The catch: your ad is titled Handyman and the words say gutter cleaning, so the homeowner looking for either one scrolls past. Right now, in leaf season, Ellenwood homeowners are looking for someone to clear their gutters, and the ones with a clear name, real photos and a fast reply get the call. Here is the score, the town and the money.</p>",
- "town_block": "<div class=\"stats\">\n    <div class=\"stat hot\"><b>Leaf season</b><span>is when gutters overflow and homeowners start searching</span></div>\n    <div class=\"stat\"><b>$100 to $250</b><span>what a gutter cleaning pays around south Atlanta</span></div>\n    <div class=\"stat\"><b>2\u00d7</b><span>a year a happy customer needs you, spring and fall</span></div>\n  </div>\n  <p class=\"punch\">The gutter cleaner a homeowner can find, trust and book fastest gets the job, and gets it again every spring and fall.</p>\n",
+ "town_block": "<div class=\"stats\">\n    <div class=\"stat hot\"><b>Leaf season</b><span>is when gutters overflow and homeowners start searching</span></div>\n    <div class=\"stat\"><b>$100 to $250</b><span>what a gutter cleaning pays around south Atlanta</span></div>\n    <div class=\"stat\"><b>2×</b><span>a year a happy customer needs you, spring and fall</span></div>\n  </div>\n  <p class=\"punch\">The gutter cleaner a homeowner can find, trust and book fastest gets the job, and gets it again every spring and fall.</p>\n",
  "score_items": [
   [
    "Logo",
@@ -97,19 +97,22 @@ window.BUYER={
  ],
  "competitors": [
   {
-   "name": "Pressure Washing Xperts",
-   "where": "Ellenwood",
-   "ahead": "Right in Ellenwood with 318 five-star reviews, and they list gutter cleaning, so homeowners see a proven name first."
+   "name": "Monster Pressure Washing",
+   "where": "Posting in the same Atlanta feed as you",
+   "ahead": "A business name that sticks, so the homeowner who saw the ad last week can find it again this week.",
+   "you": "no business name, so they can't find you again"
   },
   {
-   "name": "Pro Gutter Cleaning",
-   "where": "Stockbridge, next door",
-   "ahead": "A name that says exactly what they do and 71 reviews at 4.8 stars, so a homeowner trusts them on sight."
+   "name": "Kemiel K",
+   "where": "Posting in the same Atlanta feed as you",
+   "ahead": "Every job he does listed in one clear ad, from TV mounting to doors, so nobody has to message just to ask what he does.",
+   "you": "your ad says Handyman, your words say gutters"
   },
   {
-   "name": "The Brothers That Just Do Gutters",
-   "where": "Decatur, south side",
-   "ahead": "A gutter-only brand with 50 reviews at 4.8 stars, so they look like the specialist."
+   "name": "Bj S",
+   "where": "Posting in the same Decatur feed as you",
+   "ahead": "Offers same-day bookings, so the homeowner who wants it done today messages him first.",
+   "you": "no way to book you for today"
   }
  ]
 };

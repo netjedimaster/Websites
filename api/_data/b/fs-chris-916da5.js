@@ -95,19 +95,22 @@ window.BUYER={
  ],
  "competitors": [
   {
-   "name": "Moving Help Columbus Ohio",
-   "where": "Lane Ave, near campus",
-   "ahead": "240 reviews and a name that says exactly what they do, so a customer searching for moving help finds them first."
+   "name": "Bluechip Moving & Delivery",
+   "where": "Posting in the same Columbus feed as you",
+   "ahead": "41 ratings and a business name, so a customer with a couch to move picks the one that looks like a real company.",
+   "you": "5 ratings and no business name"
   },
   {
-   "name": "Two Men and a Truck",
-   "where": "Westerville Rd, north side",
-   "ahead": "Nearly 3,000 reviews and a name everyone knows, so people call them without thinking twice."
+   "name": "Selina Z",
+   "where": "Posting in the same Columbus feed as you",
+   "ahead": "11 ratings and quotes from a photo, so a customer gets a price without waiting for a call back.",
+   "you": "you make people message and wait for a price"
   },
   {
    "name": "3 Son's Hauling & Moving",
    "where": "East side Columbus",
-   "ahead": "A small crew like you, but with a business name, a map listing and 8 five-star reviews, so they look like a real company."
+   "ahead": "A small crew like you, but with a business name and 8 happy customers on record, so they look like a real company.",
+   "you": "no business name, so there's nothing to look up"
   }
  ]
 };
