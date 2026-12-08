@@ -57,6 +57,8 @@ prepare:function(D){
   D.q_fixlede='This is everything missing from '+biz+', worst first. Each one is a job going to someone else right now. The fixes stay blurred until you unlock your plan.';
   // Kickstart ($97) by default. Desk tag 'na' or 'wt' = a named business: sell done-for-you instead, never the $97.
   var T=X.tier,job=esc(W.job||'job');
+  // Bo 12/8: Kickstart video above the score card (all trades). Removed for NA/WT below.
+  D.q_video='<div class="qcard qvid"><h2>Watch this first</h2><p class="qlede">80 seconds. What the busy ones around you know that you don\'t.</p><video src="/media/kickstart-score.mp4" poster="/media/kickstart-score-poster.jpg" controls playsinline preload="metadata"></video></div>';
   D.q_why='<div class="qwhy"><b>Why is some of this blurred?</b> Because these moves only work while the '+pro+' down the street doesn\'t know them. We only share them with owners in our Kickstart community. Want to see exactly what you get first? <a href="'+D.q_sample+'">Open a sample plan</a>. And if you do all 7 days and don\'t get a single new call in 30 days, you get your $97 back.</div>';
   D.q_cta='<div class="qcta"><h2>Give your business a chance. Dominate the competition.</h2><p>Your Kickstart plan fixes this whole list, built for '+biz+' in '+town+'. Your prices, your streets, and the exact words to copy.</p><a class="qbtn" href="#qbuy">Fix my business. $97</a><div class="small">One time. Less than one job. 30-day money-back guarantee.</div></div>';
   D.q_steps='<div class="qcard"><h2>Your 7 steps, and what each one fixes</h2><p class="qlede">No ads. Go at your own pace. Do it all in a weekend or one step a day. Every step knocks items off the list above, and everything unlocks the second you pay.</p><div class="qdays">'+D.q_days+'</div></div>';
@@ -65,6 +67,7 @@ prepare:function(D){
   D.q_small='<p style="font-size:13px;color:var(--muted);margin:14px 0 0">One-time $97. Not a subscription. Card, debit, Apple Pay, Google Pay and more, through a secure checkout. Rather ask first? <a href="mailto:hello@phyllenamanagement.com?subject=KICKSTART%20question" style="color:inherit;font-weight:700">Email Phyllena</a> and she\'ll answer.</p>';
   D.q_sticky='<div class="qsticky" id="qsticky" hidden><div><b>Unlock my fixes</b><span>Held until '+D.q_hold_short+'</span></div><a class="qbtn" href="#qbuy">$97</a></div>';
   if(T==='na'||T==='wt'){
+    D.q_video='';
     var NA=T==='na',plan=NA?'Neighborhood Authority':'Whole Town',setup=NA?'$397':'$697',mo=NA?'$297':'$497',tot=NA?'$11,851':'$21,701';
     var R=X.repeat,call='sms:+17047413167?&body='+encodeURIComponent('CALL '+(D.score_biz||D.biz||'')+' '+(D.first||''));
     D.q_money=D.q_money.replace('Win your first '+job+' and the $97 plan has paid for itself.','One booked '+job+' a week more than covers your monthly.');
@@ -166,6 +169,7 @@ body:'<style>'+
 '.q{display:grid;gap:18px;min-width:0}.q *{min-width:0}'+
 '.q h1,.q h2,.q h3,.q .qbig{font-family:"Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}'+
 '.q h2{font-size:clamp(24px,3.6vw,32px);color:var(--navy)}.q h3{color:var(--ink)}'+
+'.qvid{text-align:center}.qvid video{width:100%;max-width:360px;aspect-ratio:9/16;border-radius:18px;background:#000;display:block;margin:14px auto 0}'+
 '.qcard{background:#fff;border-radius:26px;box-shadow:var(--qshadow);padding:clamp(20px,3.4vw,34px)}'+
 '.qhero{background:var(--grad);color:#fff;border-radius:26px;box-shadow:0 18px 40px rgba(40,50,110,.25);padding:clamp(22px,3.6vw,36px);display:grid;gap:26px}'+
 '.qgauge{background:radial-gradient(120% 90% at 50% 100%,rgba(255,255,255,.16),rgba(255,255,255,.05) 60%);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:22px 16px 18px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(10,20,60,.18)}'+
@@ -265,6 +269,7 @@ body:'<style>'+
 '</style>'+
 '<header><img src="/media/pm-mark.png" alt="Phyllena Management"><div class="who"><b>Phyllena Management</b><span>{{q_scorename}} for {{first}} · {{town}}, {{st}} · {{score_date}}</span></div></header>'+
 '<div class="q">'+
+'{{q_video}}'+
 '<div class="qhero" id="qhero"><div class="qgauge" id="qgz" data-risk="{{q_risk}}"><svg viewBox="0 0 320 246" role="img" aria-label="Your score {{q_risk}} out of 100"><defs>'+
 '<linearGradient id="qg" gradientUnits="userSpaceOnUse" x1="32" y1="0" x2="288" y2="0"><stop offset="0" stop-color="#ff3d7f"/><stop offset=".22" stop-color="#ff7a7a"/><stop offset=".5" stop-color="#ffc35c"/><stop offset="1" stop-color="#5fe0a6"/></linearGradient>'+
 '<radialGradient id="qgp"><stop offset="0" stop-color="#ff7aa6"/><stop offset="1" stop-color="#c83266"/></radialGradient>'+
