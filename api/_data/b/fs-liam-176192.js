@@ -18,7 +18,7 @@ window.BUYER={
  "price_high": 600,
  "shops_and": "",
  "score_intro": "<p>You offer 7, 15 and 21 yard dumpsters plus full-service removal, which is a stronger combo than most haulers in San Antonio have. The catch: your ad shows $50 and no business name, so it looks like the copy-paste ads that fill the feed, and a customer with a garage to clear can't tell you're real. The hauler a San Antonio customer can find, trust and book in one go gets the job. Here is the score, the town and the money.</p>",
- "town_block": "<div class=\"stats\">\n    <div class=\"stat hot\"><b>3 real haulers</b><span>posted around San Antonio this week. The rest of the feed was copy-paste ads</span></div>\n    <div class=\"stat\"><b>$150 to $600</b><span>what a pickup, half load or full cleanout pays around San Antonio</span></div>\n    <div class=\"stat\"><b>Every move-out</b><span>someone in San Antonio needs a garage, a rental or an estate cleared fast</span></div>\n  </div>\n  <p class=\"punch\">When the feed is full of fake ads, the hauler who looks real and answers first gets the job.</p>\n",
+ "town_block": "<div class=\"stats\">\n    <div class=\"stat hot\"><b>Only a handful</b><span>of real haulers posted around San Antonio this week. The rest of the feed was copy-paste ads</span></div>\n    <div class=\"stat\"><b>$150 to $600</b><span>what a pickup, half load or full cleanout pays around San Antonio</span></div>\n    <div class=\"stat\"><b>Every move-out</b><span>someone in San Antonio needs a garage, a rental or an estate cleared fast</span></div>\n  </div>\n  <p class=\"punch\">When the feed is full of fake ads, the hauler who looks real and answers first gets the job.</p>\n",
  "score_items": [
   [
    "Logo",
@@ -95,19 +95,19 @@ window.BUYER={
  ],
  "competitors": [
   {
-   "name": "JunkStart Junk Removal",
-   "where": "North side, near the airport",
-   "ahead": "Almost 1,000 five-star reviews and a name that says exactly what they do, so they get the first call."
+   "name": "Jaime G",
+   "where": "Posting in the same San Antonio feed as you",
+   "ahead": "539 ratings and a Highly rated badge, and he keeps renewing the same listing so he's always near the top. Customers pick him because hundreds of people already did."
   },
   {
-   "name": "Junk Patrols Junk Removal",
-   "where": "West side",
-   "ahead": "435 five-star reviews and a real website, so customers trust them before they ever call."
+   "name": "Adri M",
+   "where": "Posting in the same San Antonio feed as you",
+   "ahead": "62 ratings and one clear promise, same-day junk removal with a trailer, so a customer knows exactly what they get before they message."
   },
   {
-   "name": "FAM Junk Removal",
-   "where": "East side",
-   "ahead": "A local crew like you, also renting dumpsters, but with a business name, a map listing and 164 five-star reviews."
+   "name": "Lone Star Junk Removal",
+   "where": "Posting in the same San Antonio feed as you",
+   "ahead": "A small crew like you, but with a business name, a Highly rated badge and a free quote offer, so they look like a real company next to a first-name ad."
   }
  ]
 };
