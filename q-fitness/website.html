@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Q Fitness | Personal Training in Harrisburg + Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#111114;--soft:#f6f4f1;--or:#ff6b1a;--or-d:#e3550a;--or2:#ffe3d1;--pink:#ff4f8b;--pink2:#ffe1ec;--muted:#5d5d66;--line:#e7e3de}
+:root{--ink:#111114;--soft:#f6f4f1;--or:#ff6b1a;--or-d:#e3550a;--or2:#ffe3d1;--pink:#ff4f8b;--pink2:#ffe1ec;--gold:#d9a84e;--gold2:#f6dc8f;--muted:#5d5d66;--line:#e7e3de}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
@@ -107,23 +107,31 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .plan li:before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:800}
 .plans.two-up{grid-template-columns:1fr 1fr}
 @media(max-width:900px){.plans,.plans.two-up{grid-template-columns:1fr}}
-.divas{background:linear-gradient(135deg,#1a0f14,#2b0f1d);color:#fff}
-.divas p{color:#f1cddb}
+.divas{background:radial-gradient(700px 400px at 85% 10%,rgba(217,168,78,.22),transparent 60%),radial-gradient(500px 300px at 0% 100%,rgba(217,168,78,.12),transparent 60%),#0b0a08;color:#fff;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.divas p{color:#d8cfbd}
 .divas .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.divas h2 em{color:var(--pink)}
-.divas .eyebrow{color:var(--pink)}
-.divas .photo{aspect-ratio:1/1;background:repeating-linear-gradient(135deg,#3a1a28,#3a1a28 14px,#331522 14px,#331522 28px);border-color:#5a2a40;color:#d79ab4}
-.dv-prices{display:flex;gap:14px;margin:22px 0;flex-wrap:wrap}
-.dv-prices div{background:rgba(255,255,255,.07);border:1px solid rgba(255,79,139,.4);border-radius:16px;padding:14px 18px}
-.dv-prices b{display:block;font-family:Anton,sans-serif;font-size:30px;font-weight:400;color:#fff}
-.dv-prices span{font-size:13px;color:#f1cddb}
-.next{background:var(--pink);color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;display:inline-block;margin-bottom:18px;font-size:14px}
-.dv-vid{position:relative;max-width:360px;margin:0 auto;border-radius:28px;overflow:hidden;border:3px solid var(--pink);box-shadow:0 30px 70px rgba(255,79,139,.25)}
+.divas h2{background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#a87a2c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.divas h2 em{color:transparent;font-family:"Great Vibes",cursive;text-transform:none;font-size:1.25em;letter-spacing:0}
+.divas .eyebrow{color:var(--gold)}
+.crown{font-size:34px;line-height:1;margin-bottom:6px;color:var(--gold)}
+.tagline{letter-spacing:.32em;font-weight:800;font-size:13px;color:var(--gold2);margin:4px 0 18px}
+.dv-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.dv-rules div{border:1px solid rgba(217,168,78,.45);border-radius:14px;padding:10px 12px;text-align:center;font-size:12px;color:#d8cfbd;text-transform:uppercase;letter-spacing:.08em}
+.dv-rules b{display:block;font-family:"Great Vibes",cursive;font-size:24px;text-transform:none;letter-spacing:0;color:var(--gold2);font-weight:400}
+.dv-prices{display:flex;gap:14px;margin:8px 0 22px;flex-wrap:wrap}
+.dv-prices div{background:rgba(217,168,78,.08);border:1px solid rgba(217,168,78,.55);border-radius:16px;padding:14px 18px}
+.dv-prices b{display:block;font-family:Anton,sans-serif;font-size:30px;font-weight:400;color:var(--gold2)}
+.dv-prices span{font-size:13px;color:#d8cfbd}
+.next{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;border-radius:14px;padding:10px 16px;font-weight:800;display:inline-block;margin-bottom:16px;font-size:14px}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206}
+.btn.gold:hover{filter:brightness(1.08);background:linear-gradient(135deg,var(--gold),var(--gold2))}
+.dv-vid{position:relative;max-width:360px;margin:0 auto;border-radius:28px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 30px 70px rgba(217,168,78,.25)}
 .dv-vid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
-.dv-vid .live{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px}
-.dvq{margin-top:26px;border-left:4px solid var(--pink);padding-left:16px}
+.dv-vid .live{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.65);color:var(--gold2);font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px}
+.dvq{margin-top:26px;border-left:4px solid var(--gold);padding-left:16px}
 .dvq blockquote{font-size:18px;font-weight:700;color:#fff}
-.dvq figcaption{font-size:13px;color:#f1cddb;margin-top:6px}
+.dvq figcaption{font-size:13px;color:#d8cfbd;margin-top:6px}
+@media(max-width:520px){.dv-rules{grid-template-columns:1fr}}
 @media(max-width:860px){.divas .wrap{grid-template-columns:1fr}}
 .online .wrap>.grid{display:grid;grid-template-columns:1fr .8fr;gap:44px;align-items:center}
 .steps{list-style:none;counter-reset:s;margin:22px 0}
@@ -279,12 +287,14 @@ footer .small{grid-column:1/-1;border-top:1px solid #2a2a30;padding-top:20px;fon
 
 <section class="divas" id="divas"><div class="wrap">
   <div>
-    <div class="eyebrow">Women's group strength</div>
+    <div class="crown">♛</div>
     <h2>Barbell <em>Divas</em></h2>
-    <span class="next">New classes every month · spots go fast</span>
-    <p>Grab your workout partner. Upper body, lower body, real barbells, real coaching and the best energy in Charlotte. All levels, all ages. You'll leave stronger and with a new group of friends.</p>
+    <div class="tagline">LIFT · TRAIN · EMPOWER</div>
+    <span class="next">Women's group strength · all fitness levels welcome</span>
+    <p>Grab your workout partner. Real barbells, real coaching, and the best energy in Charlotte. You'll leave stronger, and with a new group of friends.</p>
+    <div class="dv-rules"><div>Bring the<b>Energy</b></div><div>Dress in<b>All Black</b></div><div>Let's lift<b>Together</b></div></div>
     <div class="dv-prices"><div><b>$20</b><span>Drop-in</span></div><div><b>$89/mo</b><span>Divas Monthly · every class</span></div></div>
-    <a class="btn pink" href="#book">Save my spot</a>
+    <a class="btn gold" href="#book">Save my spot</a>
     <figure class="dvq"><blockquote>"Coach Q was dope. Great energy, upper body strength training and a good burn."</blockquote><figcaption>Katrina, Barbell Divas class, Dec 6</figcaption></figure>
   </div>
   <div class="dv-vid"><video src="img/divas.mp4" poster="img/divas-poster.jpg" autoplay muted loop playsinline></video><span class="live">● Barbell Divas, Dec 6</span></div>
@@ -325,7 +335,7 @@ footer .small{grid-column:1/-1;border-top:1px solid #2a2a30;padding-top:20px;fon
   <div class="progs">
     <div class="prog"><div class="cover c1"><small>8 weeks · gym</small><div class="display">Barbell Divas Program</div></div><div class="body"><p>The class, as a plan you can follow anywhere. 3 strength days a week with video demos, a progress tracker and a simple meal guide.</p><div class="row"><b>$39</b><button class="btn buy" data-name="Barbell Divas 8-Week Program" data-price="39">Get it</button></div></div></div>
     <div class="prog"><div class="cover c2"><small>6 weeks · gym or home</small><div class="display">Strong at 40+</div></div><div class="body"><p>Joint-friendly strength for women 40 and up. Build muscle, protect your bones, and feel good doing it. Every move has an easier and a harder version.</p><div class="row"><b>$39</b><button class="btn buy" data-name="Strong at 40+" data-price="39">Get it</button></div></div></div>
-    <div class="prog"><div class="cover c3"><small>6 weeks · starts Jan 5</small><div class="display">Summer bodies are built in winter</div></div><div class="body"><p>My 6-week challenge, in the studio or from home. 3 workouts a week, meal guide, Sunday check-ins and a group that keeps you going.</p><div class="row"><b>$49</b><button class="btn buy pink" data-name="Winter Challenge (starts Jan 5)" data-price="49">Join</button></div></div></div>
+    <div class="prog"><div class="cover c3"><small>6 weeks · starts Jan 5</small><div class="display">Summer bodies are built in winter</div></div><div class="body"><p>My 6-week challenge, in the studio or from home. 3 workouts a week, meal guide, Sunday check-ins and a group that keeps you going.</p><div class="row"><b>$49</b><button class="btn buy gold" data-name="Winter Challenge (starts Jan 5)" data-price="49">Join</button></div></div></div>
   </div>
 </div></section>
 
