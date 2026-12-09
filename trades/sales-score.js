@@ -4,7 +4,7 @@
 window.TRADE={v2:true,title:"{{first}}'s Neighborhood Score",defaults:{"checkout_url":"/api/checkout?b={{slug}}"},
 prepare:function(D){
   var X=D.sx||{},W=X.words||{},F=X.full||{},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-  var town=esc(D.town||'your town'),biz=esc(D.score_biz||D.biz||'your business'),pro=esc(W.pro||'pro'),cust=esc(W.cust||'neighbors');
+  var town=esc(D.town||'your town'),biz=esc(D.score_biz||D.biz||'your business'),pro=esc(W.pro||'pro'),pros=/man$/.test(W.pro||'')?pro.replace(/man$/,'men'):pro+'s',cust=esc(W.cust||'neighbors');
   var L='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
   var C=X.competitors||[],fx=X.fixes||[];
   D.q_zipline='';
@@ -14,7 +14,7 @@ prepare:function(D){
   D.q_risk=X.risk==null?20:100-X.risk;D.q_level=({HIGH:'HIGH RISK',RISING:'AT RISK'})[X.risk_level||'HIGH']||X.risk_level;D.q_needle=(-90+D.q_risk*1.8).toFixed(1);D.q_ticks='<line x1="60.0" y1="168.0" x2="48.0" y2="168.0" class="gtk M"/><line x1="56.3" y1="151.6" x2="50.4" y2="150.6" class="gtk"/><line x1="60.1" y1="135.6" x2="54.4" y2="133.7" class="gtk"/><line x1="66.4" y1="120.3" x2="61.1" y2="117.6" class="gtk"/><line x1="75.1" y1="106.3" x2="70.2" y2="102.8" class="gtk"/><line x1="89.3" y1="97.3" x2="80.8" y2="88.8" class="gtk M"/><text x="97.8" y="109.8" text-anchor="middle" class="gtl">25</text><line x1="98.3" y1="83.1" x2="94.8" y2="78.2" class="gtk"/><line x1="112.3" y1="74.4" x2="109.6" y2="69.1" class="gtk"/><line x1="127.6" y1="68.1" x2="125.7" y2="62.4" class="gtk"/><line x1="143.6" y1="64.3" x2="142.6" y2="58.4" class="gtk"/><line x1="160.0" y1="68.0" x2="160.0" y2="56.0" class="gtk M"/><text x="160.0" y="84.0" text-anchor="middle" class="gtl">50</text><line x1="176.4" y1="64.3" x2="177.4" y2="58.4" class="gtk"/><line x1="192.4" y1="68.1" x2="194.3" y2="62.4" class="gtk"/><line x1="207.7" y1="74.4" x2="210.4" y2="69.1" class="gtk"/><line x1="221.7" y1="83.1" x2="225.2" y2="78.2" class="gtk"/><line x1="230.7" y1="97.3" x2="239.2" y2="88.8" class="gtk M"/><text x="222.2" y="109.8" text-anchor="middle" class="gtl">75</text><line x1="244.9" y1="106.3" x2="249.8" y2="102.8" class="gtk"/><line x1="253.6" y1="120.3" x2="258.9" y2="117.6" class="gtk"/><line x1="259.9" y1="135.6" x2="265.6" y2="133.7" class="gtk"/><line x1="263.7" y1="151.6" x2="269.6" y2="150.6" class="gtk"/><line x1="260.0" y1="168.0" x2="272.0" y2="168.0" class="gtk M"/>';
   var crit=fx.filter(function(f){return f[0]==='c'}).length;
   D.q_gsub='We found '+fx.length+' problems, and '+crit+' of them are critical.';
-  D.q_head=(X.score<=30?esc(D.first)+', right now '+town+' can\'t find '+biz+'.':esc(D.first)+', '+town+' is picking other '+pro+'s over '+biz+'.');
+  D.q_head=(X.score<=30?esc(D.first)+', right now '+town+' can\'t find '+biz+'.':esc(D.first)+', '+town+' is picking other '+pros+' over '+biz+'.');
   var names=C.map(function(c){return esc(c.name)});
   var nm=names.length>2?names.slice(0,-1).join(', ')+' or '+names[names.length-1]:names.join(' or ');
   D.q_lead=nm?'When '+town+' '+cust+' need a '+pro+' today, they call '+nm+'. Not you. Every week this stays the same, they keep the '+esc(W.jobs||'jobs')+' you should be doing.':'When '+town+' '+cust+' need a '+pro+' today, they call someone else. Every week this stays the same, they keep the '+esc(W.jobs||'jobs')+' you should be doing.';
@@ -58,7 +58,7 @@ prepare:function(D){
   // Kickstart ($97) by default. Desk tag 'na' or 'wt' = a named business: sell done-for-you instead, never the $97.
   var T=X.tier,job=esc(W.job||'job');
   // Bo 12/8: Kickstart video above the score card (all trades). Removed for NA/WT below.
-  D.q_video='<div class="qcard qvid"><h2>'+esc(D.first||'Hey')+', watch this before you scroll</h2><p class="qlede">We studied '+biz+' and the busy '+pro+'s around '+town+'. In 80 seconds, here\'s how to beat them.</p><video src="/media/kickstart-score.mp4?v=3" poster="/media/kickstart-score-poster.jpg?v=3" controls playsinline preload="metadata"></video><a class="qbtn" href="#qbuy">See everything you get for $97</a></div>';
+  D.q_video='<div class="qcard qvid"><h2>'+esc(D.first||'Hey')+', watch this before you scroll</h2><p class="qlede">We studied '+biz+' and the busy '+pros+' around '+town+'. In 80 seconds, here\'s how to beat them.</p><video src="/media/kickstart-score.mp4?v=3" poster="/media/kickstart-score-poster.jpg?v=3" controls playsinline preload="metadata"></video><a class="qbtn" href="#qbuy">See everything you get for $97</a></div>';
   D.q_why='<div class="qwhy"><b>Why is some of this blurred?</b> Because these moves only work while the '+pro+' down the street doesn\'t know them. We only share them with owners in our Kickstart community. Want to see exactly what you get first? <a href="'+D.q_sample+'">Open a sample plan</a>. And if you do all 7 days and don\'t get a single new call in 30 days, you get your $97 back.</div>';
   D.q_cta='<div class="qcta"><h2>Give your business a chance. Dominate the competition.</h2><p>Your Kickstart plan fixes this whole list, built for '+biz+' in '+town+'. Your prices, your streets, and the exact words to copy.</p><a class="qbtn" href="#qbuy">Fix my business. $97</a><div class="small">One time. Less than one job. 30-day money-back guarantee.</div></div>';
   D.q_steps='<div class="qcard"><h2>Your 7 steps, and what each one fixes</h2><p class="qlede">No ads. Go at your own pace. Do it all in a weekend or one step a day. Every step knocks items off the list above, and everything unlocks the second you pay.</p><div class="qdays">'+D.q_days+'</div></div>';
@@ -99,7 +99,7 @@ prepare:function(D){
     var jobs=esc(W.jobs||'jobs'),Z=X.wt,K=Z.leaks,NA=T==='na',N=Z.na||{},onG=!NA||N.on_google!==false,st=function(v){return v==='y'?'&#10003;':v==='p'?'!':'&#10005;'},lead=K.lead?esc(K.lead):'the leader';
     var stars=function(v){return v?(+v).toFixed(1)+' stars, ':''};
     D.q_scorename=NA?'Neighborhood Score':'Whole Town Score';
-    D.q_gsub='Your '+D.q_scorename+' is <b>'+Z.score+' of 100</b> ('+esc(Z.band)+'). We checked '+Z.spots.length+' spots around '+town+' and compared you with the '+(Z.rivals.length)+' '+pro+'s closest to you.';
+    D.q_gsub='Your '+D.q_scorename+' is <b>'+Z.score+' of 100</b> ('+esc(Z.band)+'). We checked '+Z.spots.length+' spots around '+town+' and compared you with the '+(Z.rivals.length)+' '+pros+' closest to you.';
     // Neighborhood Authority money (Bo 12/3): their own calls and prices leaking. Google searches are the Whole Town step.
     if(NA){K=JSON.parse(JSON.stringify(K));K.l1=N.l1;K.l2=N.l2;K.l3=N.l3;K.c1=N.c1;K.c2=N.c2;K.c3=N.c3;K.list=N.list;K.break_even=N.break_even;K.extra=N.extra;
       var nm_=function(v){return +String(v).replace(/[^\d.]/g,'')||0},tot_=nm_(N.l1)+nm_(N.l2)+nm_(N.l3);K.month='$'+tot_.toLocaleString('en-US');K.year='$'+(tot_*12).toLocaleString('en-US');}
@@ -129,7 +129,7 @@ prepare:function(D){
         (stat.length?'<div class="wstats">'+stat.join('')+'</div>':'')+
         '<ul>'+S.rows.map(srow).join('')+'</ul><p class="wclose">We don\'t build pretty websites. We build the thing that books your '+jobs+'.</p></div>';
     }
-    var free='<div class="wfree">Before you paid us a dollar, we mapped '+town+', counted your searches and '+(onG?esc(Z.free_part||'checked your listing like a customer would'):'found the '+pro+'s taking your calls')+'. <b>That\'s the free part.</b></div>';
+    var free='<div class="wfree">Before you paid us a dollar, we mapped '+town+', counted your searches and '+(onG?esc(Z.free_part||'checked your listing like a customer would'):'found the '+pros+' taking your calls')+'. <b>That\'s the free part.</b></div>';
     D.q_wt='{{q_wsl}}'+card1+card2+card3+cardS+free;
     if(!NA)D.q_zipline='<b>We don\'t sell websites. We sell your ZIP code, and only one '+pro+' gets it.</b> ';
     D.q_cta=D.q_cta.replace('Become the name your whole town calls first.','You don\'t hire us to do marketing. You hire us to take '+town+'.');
