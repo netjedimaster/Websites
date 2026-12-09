@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#111114;--soft:#f6f4f1;--or:#ff6b1a;--or-d:#e3550a;--or2:#ffe3d1;--pink:#ff4f8b;--pink2:#ffe1ec;--gold:#d9a84e;--gold2:#f6dc8f;--muted:#5d5d66;--line:#e7e3de}
+:root{--ink:#111114;--soft:#f6f4f1;--or:#ff6b1a;--or-d:#e3550a;--or2:#ffe3d1;--pink:#ff4f8b;--pink2:#ffe1ec;--gold:#ff6b1a;--gold2:#ffb27a;--muted:#5d5d66;--line:#e7e3de}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
@@ -107,25 +107,25 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .plan li:before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:800}
 .plans.two-up{grid-template-columns:1fr 1fr}
 @media(max-width:900px){.plans,.plans.two-up{grid-template-columns:1fr}}
-.divas{background:radial-gradient(700px 400px at 85% 10%,rgba(217,168,78,.22),transparent 60%),radial-gradient(500px 300px at 0% 100%,rgba(217,168,78,.12),transparent 60%),#0b0a08;color:#fff;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.divas{background:radial-gradient(700px 400px at 85% 10%,rgba(255,107,26,.22),transparent 60%),radial-gradient(500px 300px at 0% 100%,rgba(255,107,26,.12),transparent 60%),#0b0a08;color:#fff;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
 .divas p{color:#d8cfbd}
 .divas .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.divas h2{background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#a87a2c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.divas h2{background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#c2410c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .divas h2 em{color:transparent;font-family:"Great Vibes",cursive;text-transform:none;font-size:1.25em;letter-spacing:0}
 .divas .eyebrow{color:var(--gold)}
 .crown{font-size:34px;line-height:1;margin-bottom:6px;color:var(--gold)}
 .tagline{letter-spacing:.32em;font-weight:800;font-size:13px;color:var(--gold2);margin:4px 0 18px}
 .dv-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
-.dv-rules div{border:1px solid rgba(217,168,78,.45);border-radius:14px;padding:10px 12px;text-align:center;font-size:12px;color:#d8cfbd;text-transform:uppercase;letter-spacing:.08em}
+.dv-rules div{border:1px solid rgba(255,107,26,.45);border-radius:14px;padding:10px 12px;text-align:center;font-size:12px;color:#d8cfbd;text-transform:uppercase;letter-spacing:.08em}
 .dv-rules b{display:block;font-family:"Great Vibes",cursive;font-size:24px;text-transform:none;letter-spacing:0;color:var(--gold2);font-weight:400}
 .dv-prices{display:flex;gap:14px;margin:8px 0 22px;flex-wrap:wrap}
-.dv-prices div{background:rgba(217,168,78,.08);border:1px solid rgba(217,168,78,.55);border-radius:16px;padding:14px 18px}
+.dv-prices div{background:rgba(255,107,26,.08);border:1px solid rgba(255,107,26,.55);border-radius:16px;padding:14px 18px}
 .dv-prices b{display:block;font-family:Anton,sans-serif;font-size:30px;font-weight:400;color:var(--gold2)}
 .dv-prices span{font-size:13px;color:#d8cfbd}
-.next{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;border-radius:14px;padding:10px 16px;font-weight:800;display:inline-block;margin-bottom:16px;font-size:14px}
-.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206}
+.next{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;border-radius:14px;padding:10px 16px;font-weight:800;display:inline-block;margin-bottom:16px;font-size:14px}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff}
 .btn.gold:hover{filter:brightness(1.08);background:linear-gradient(135deg,var(--gold),var(--gold2))}
-.dv-vid{position:relative;max-width:360px;margin:0 auto;border-radius:28px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 30px 70px rgba(217,168,78,.25)}
+.dv-vid{position:relative;max-width:360px;margin:0 auto;border-radius:28px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 30px 70px rgba(255,107,26,.25)}
 .dv-vid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
 .dv-vid .live{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.65);color:var(--gold2);font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px}
 .dvq{margin-top:26px;border-left:4px solid var(--gold);padding-left:16px}
@@ -211,7 +211,7 @@ footer .small{grid-column:1/-1;border-top:1px solid #2a2a30;padding-top:20px;fon
 </style>
 </head>
 <body>
-<div class="mbar"><div class="wrap"><span><b>Website mock-up for Q Fitness</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/q-fitness/plan.html">The Plan</a><a href="/q-fitness/website.html" class="on">Website mock-up</a></div></div></div>
+<div class="mbar"><div class="wrap"><span><b>Website mock-up for Q Fitness</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/q-fitness/plan.html">The Plan</a><a href="/q-fitness/website.html" class="on">Mockup 1</a><a href="/q-fitness/website-2.html">Mockup 2</a></div></div></div>
 
 <div class="rename">MYOR Fitness is now <b>Q Fitness</b>. Same coach, new name, new way to book.</div>
 
