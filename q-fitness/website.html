@@ -149,9 +149,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .cover{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff}
 .cover .display{font-size:32px}
 .cover small{font-weight:700;opacity:.9}
-.c1{background:linear-gradient(135deg,#ff4f8b,#ff6b1a)}
-.c2{background:linear-gradient(135deg,#111114,#4a2a17)}
-.c3{background:linear-gradient(135deg,#ff6b1a,#ffb27a)}
+.c1{background:linear-gradient(180deg,rgba(255,79,139,.05),rgba(255,79,139,.85)),url(img/class.jpg) center/cover}
+.c2{background:linear-gradient(180deg,rgba(17,17,20,.05),rgba(17,17,20,.88)),url(img/40plus.jpg) center/cover}
+.c3{background:linear-gradient(180deg,rgba(255,107,26,.05),rgba(227,85,10,.9)),url(img/meals.jpg) center/cover}
 .prog .body{padding:22px;flex:1;display:flex;flex-direction:column}
 .prog .body p{flex:1;font-size:15px}
 .prog .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
@@ -166,6 +166,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 @media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
 .results{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
 .results .photo{aspect-ratio:1/1;font-size:14px}
+.res-vid{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1/1;background:#000}
+.res-vid video{width:100%;height:100%;object-fit:cover;display:block}
+.res-vid span{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px}
 @media(max-width:760px){.results{grid-template-columns:1fr}}
 .shop{background:var(--ink);color:#fff;border-radius:28px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .shop p{color:#c9c9d1}
@@ -232,7 +235,7 @@ footer .small{grid-column:1/-1;border-top:1px solid #2a2a30;padding-top:20px;fon
       <ul><li>1-on-1 sessions, 45 minutes</li><li>Barbell Divas women's strength class</li><li>Weekly check-ins + meal guide</li></ul>
       <a class="btn" href="#book">See open times</a>
     </div>
-    <div class="door onl">
+    <div class="door onl" style="background:linear-gradient(180deg,rgba(255,107,26,.1) 0%,rgba(227,85,10,.94) 60%),url(img/home.jpg) center 30%/cover">
       <div class="display">Online</div>
       <p>Your plan on your phone, wherever you live.</p>
       <ul><li>Custom program in the app</li><li>Weekly check-in with me</li><li>Form checks by video</li></ul>
@@ -343,7 +346,7 @@ footer .small{grid-column:1/-1;border-top:1px solid #2a2a30;padding-top:20px;fon
   <h2>Client <em>wins</em></h2>
   <p>Real clients, shared with their permission.</p>
   <div class="results">
-    <div class="photo">Client win #1<br>(photo + one line, with their OK)</div>
+    <div class="res-vid"><video src="img/student-lift.mp4" poster="img/student-lift.jpg" autoplay muted loop playsinline></video><span>In the studio: deadlift day</span></div>
     <div class="photo">Client win #2</div>
     <div class="photo">Client win #3</div>
   </div>
