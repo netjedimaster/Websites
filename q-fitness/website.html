@@ -52,11 +52,13 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
 .photo{position:relative;border-radius:28px;overflow:hidden;background:repeating-linear-gradient(135deg,#f3eee8,#f3eee8 14px,#ece5dc 14px,#ece5dc 28px);border:2px dashed #d9cdbf;display:flex;align-items:center;justify-content:center;text-align:center;color:#8a7d70;font-weight:700;font-size:15px;padding:20px}
 .hero .photo{aspect-ratio:4/5}
+.photo.hasimg{padding:0;border:0;background:#222;overflow:visible}
+.photo.hasimg img{width:100%;height:100%;object-fit:cover;border-radius:28px;display:block}
 .hero .badge{position:absolute;left:-14px;bottom:28px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 14px 40px rgba(0,0,0,.12);text-align:left;color:var(--ink);font-weight:500}
 .hero .badge b{display:block;font-family:Anton,sans-serif;font-size:26px;color:var(--or);font-weight:400}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .photo{aspect-ratio:4/3}.hero .badge{left:14px}}
 .doors{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
-.door{border-radius:26px;padding:34px;position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+.door{border-radius:26px;padding:34px;position:relative;overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end}
 .door.inp{background:var(--ink);color:#fff}
 .door.inp p{color:#c9c9d1}
 .door.onl{background:var(--or);color:#fff}
@@ -116,6 +118,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .dv-prices b{display:block;font-family:Anton,sans-serif;font-size:30px;font-weight:400;color:#fff}
 .dv-prices span{font-size:13px;color:#f1cddb}
 .next{background:var(--pink);color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;display:inline-block;margin-bottom:18px;font-size:14px}
+.dv-vid{position:relative;max-width:360px;margin:0 auto;border-radius:28px;overflow:hidden;border:3px solid var(--pink);box-shadow:0 30px 70px rgba(255,79,139,.25)}
+.dv-vid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.dv-vid .live{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px}
+.dvq{margin-top:26px;border-left:4px solid var(--pink);padding-left:16px}
+.dvq blockquote{font-size:18px;font-weight:700;color:#fff}
+.dvq figcaption{font-size:13px;color:#f1cddb;margin-top:6px}
 @media(max-width:860px){.divas .wrap{grid-template-columns:1fr}}
 .online .wrap>.grid{display:grid;grid-template-columns:1fr .8fr;gap:44px;align-items:center}
 .steps{list-style:none;counter-reset:s;margin:22px 0}
@@ -209,7 +217,7 @@ footer .small{grid-column:1/-1;border-top:1px solid #2a2a30;padding-top:20px;fon
     <div class="ctas"><a class="btn" href="#book">Book a session</a><a class="btn ghost" href="#online">Train with me online</a></div>
     <div class="chips"><span>✓ Certified PT</span><span>✓ Judgment-free studio</span><span>✓ Meal guide included</span><span>✓ All ages, 40+ welcome</span></div>
   </div>
-  <div class="photo">Coach Q photo goes here<br>(coaching or lifting, smiling)
+  <div class="photo hasimg"><img src="img/divas-trio.jpg" alt="Coach Q with Barbell Divas members after class">
     <div class="badge"><b>First session $29</b>Nervous? Start here.</div>
   </div>
 </div></header>
@@ -218,7 +226,7 @@ footer .small{grid-column:1/-1;border-top:1px solid #2a2a30;padding-top:20px;fon
   <div class="eyebrow">Two ways to train with me</div>
   <h2>Pick your <em>lane</em></h2>
   <div class="doors">
-    <div class="door inp" id="inperson">
+    <div class="door inp" id="inperson" style="background:linear-gradient(180deg,rgba(17,17,20,.15) 0%,rgba(17,17,20,.92) 62%),url(img/divas-flex.jpg) center 20%/cover">
       <div class="display">In the studio</div>
       <p>Harrisburg, minutes from Concord and Charlotte.</p>
       <ul><li>1-on-1 sessions, 45 minutes</li><li>Barbell Divas women's strength class</li><li>Weekly check-ins + meal guide</li></ul>
@@ -274,8 +282,9 @@ footer .small{grid-column:1/-1;border-top:1px solid #2a2a30;padding-top:20px;fon
     <p>Grab your workout partner. Upper body, lower body, real barbells, real coaching and the best energy in Charlotte. All levels, all ages. You'll leave stronger and with a new group of friends.</p>
     <div class="dv-prices"><div><b>$20</b><span>Drop-in</span></div><div><b>$89/mo</b><span>Divas Monthly · every class</span></div></div>
     <a class="btn pink" href="#book">Save my spot</a>
+    <figure class="dvq"><blockquote>"Coach Q was dope. Great energy, upper body strength training and a good burn."</blockquote><figcaption>Katrina, Barbell Divas class, Dec 6</figcaption></figure>
   </div>
-  <div class="photo">Barbell Divas class photo goes here<br>(the group, mid-lift or celebrating)</div>
+  <div class="dv-vid"><video src="img/divas.mp4" poster="img/divas-poster.jpg" autoplay muted loop playsinline></video><span class="live">● Barbell Divas, Dec 6</span></div>
 </div></section>
 
 <section class="online" id="online"><div class="wrap">
