@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Plan | Q Fitness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0e10;--card:#18181c;--card2:#202026;--or:#ff6b1a;--or2:#ffb27a;--pink:#ff4f8b;--muted:#b4b4bd;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:#fff;line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.08;text-transform:uppercase}
+h1{font-size:clamp(36px,5.4vw,60px);margin-bottom:16px}
+h1 em,h2 em{color:var(--or);font-style:normal}
+h2{font-size:clamp(28px,3.8vw,40px);margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px;font-weight:800}
+.eyebrow{color:var(--or);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:8px}
+p{color:var(--muted)}
+p b,li b,td b{color:#fff}
+section{padding:60px 0;border-bottom:1px solid var(--line)}
+.mbar{background:#fff;color:#111A2E;border-bottom:1px solid #E4E6EE;font-size:14px}
+.mbar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.mtabs{display:flex;gap:6px;overflow-x:auto;align-items:center}
+.mtabs a{flex:0 0 auto;padding:7px 14px;border-radius:99px;font-weight:700;text-decoration:none;background:#EEF2FA;color:#0E1B38}
+.mtabs a.on{background:#C63F68;color:#fff}
+.hero{padding:64px 0;background:radial-gradient(800px 420px at 90% 0%,rgba(255,107,26,.22),transparent 60%),radial-gradient(600px 420px at 0% 100%,rgba(255,79,139,.16),transparent 60%)}
+.hero p.lead{font-size:19px;max-width:720px}
+.avatar{width:96px;height:96px;border-radius:50%;border:3px solid var(--or);margin-bottom:18px;background:linear-gradient(135deg,#2a2a31,#3a2216);display:flex;align-items:center;justify-content:center;font-family:Anton,sans-serif;font-size:44px;color:var(--or)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin-top:34px}
+.vs .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.vs .box.win{border:2px solid var(--or)}
+.vs .big{font-family:Anton,sans-serif;font-size:44px;color:var(--or2)}
+.vs .arrow{font-size:30px;color:var(--or)}
+@media(max-width:760px){.vs{grid-template-columns:1fr}.vs .arrow{text-align:center;transform:rotate(90deg)}}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card .n{font-family:Anton,sans-serif;color:var(--or);font-size:30px}
+.card .tag{display:inline-block;margin-top:10px;background:#000;color:var(--or2);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--or);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+td{color:var(--muted)}
+td.r,th.r{text-align:right}
+td s{color:#77777f}
+tr.tot td{color:#fff;font-weight:800;font-size:17px;border-top:2px solid var(--or)}
+.tw{overflow-x:auto}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.fact b{display:block;font-family:Anton,sans-serif;font-size:36px;color:var(--or2);font-weight:400}
+.fact span{font-size:14px;color:var(--muted)}
+@media(max-width:760px){.facts{grid-template-columns:1fr}}
+ol.path{list-style:none;counter-reset:s;margin-top:22px}
+ol.path li{counter-increment:s;position:relative;padding:16px 0 16px 58px;border-bottom:1px solid var(--line);color:var(--muted)}
+ol.path li:before{content:counter(s);position:absolute;left:0;top:14px;width:40px;height:40px;border-radius:50%;background:var(--or);color:#160800;font-weight:800;display:flex;align-items:center;justify-content:center}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.wk{background:var(--card);border-top:3px solid var(--or);border-radius:14px;padding:18px;font-size:15px;color:var(--muted)}
+.wk b{display:block;color:#fff;margin-bottom:6px}
+@media(max-width:860px){.weeks{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.weeks{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.two ul{list-style:none}
+.two li{padding:7px 0 7px 24px;position:relative;color:var(--muted)}
+.two li:before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:800}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.callout{margin-top:22px;display:flex;gap:20px;align-items:center;background:linear-gradient(135deg,rgba(255,107,26,.18),rgba(255,107,26,.05));border:1.5px solid var(--or);border-radius:18px;padding:20px 24px}
+.callout .ti{font-size:34px}
+.callout h3{font-size:20px;margin-bottom:4px}
+.callout p{margin:0}
+@media(max-width:640px){.callout{flex-direction:column;text-align:center}}
+.terms{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.terms span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:#ddd}
+.terms span b{color:var(--or2)}
+.auto{margin-top:26px;background:linear-gradient(160deg,#2a1a10,#17120f);border:1.5px solid var(--or);border-radius:20px;padding:26px}
+.auto h3{color:#fff;font-size:24px;margin-bottom:14px}
+.auto-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.auto-grid span{background:rgba(255,255,255,.05);border:1px solid rgba(255,107,26,.35);border-radius:12px;padding:10px 14px;color:#fff;font-size:14px}
+.auto p{color:#d9cfc8;margin-top:14px}
+@media(max-width:700px){.auto-grid{grid-template-columns:1fr}}
+.scripts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.scripts>div{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--or);border-radius:14px;padding:18px}
+.scripts .lbl{color:var(--or);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.scripts p{color:#fff;font-style:italic}
+@media(max-width:760px){.scripts{grid-template-columns:1fr}}
+.btn{display:inline-block;background:var(--or);color:#160800;font-weight:800;padding:15px 26px;border-radius:999px;text-decoration:none}
+footer{padding:40px 0 60px;text-align:center}
+</style>
+</head>
+<body>
+<div class="mbar"><div class="wrap"><span><b>The Plan for Q Fitness</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/q-fitness/plan.html" class="on">The Plan</a><a href="/q-fitness/website.html">Website mock-up</a></div></div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="avatar">Q</div>
+  <div class="eyebrow">Where the money is</div>
+  <h1>Q Fitness can grow to about <em>$13,900 a month</em> by month 12.</h1>
+  <p class="lead">You already have the hard part: a studio, a following, and women who show up for Barbell Divas. What's missing is a way for people to <b>book and pay without a DM</b>, prices that match your work, and an online lane so you can train people you'll never meet in Harrisburg.</p>
+  <div class="vs">
+    <div class="box"><div class="eyebrow">Today</div><div class="big">$30</div><p>a 45-minute session, booked on a site that still says MYOR Fitness. No online coaching. Barbell Divas lives only on Instagram.</p></div>
+    <div class="arrow">→</div>
+    <div class="box win"><div class="eyebrow">Month 12</div><div class="big">$13,929/mo</div><p>In-person members, a Barbell Divas membership, 20 online clients and two programs that sell while you sleep. About <b>38 hours a week</b>.</p></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<section>
+  <div class="eyebrow">What we found</div>
+  <h2>Three things jumped out</h2>
+  <div class="facts">
+    <div class="fact"><b>$30 vs $70-130</b><span>what you charge for a session vs what Charlotte trainers typically charge for an hour. One NoDa studio charges $99.</span></div>
+    <div class="fact"><b>1,480</b><span>Charlotte-area Google searches a month for "personal trainer near me" and "personal trainer Charlotte"</span></div>
+    <div class="fact"><b>34,000+</b><span>US searches a month for online coaching and women's workout plans. Your online clients can live anywhere.</span></div>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>You're priced like a gym floor trainer</h3><p>Your 8-session membership is $225, about $28 a session, and it already includes weekly check-ins, meal plans and at-home workouts. Charlotte trainers typically charge $70 to $130 an hour. You don't need to match the top, but you're leaving real money on the table every week.</p></div>
+    <div class="card"><h3>Your old site works against the new name</h3><p>It still says MYOR Fitness, the Results page is empty, the account menu shows a "filler" sign-in, and there's nothing about online training, Barbell Divas or your apparel. Anyone who Googles you after seeing a Reel lands on a business that sounds closed.</p></div>
+    <div class="card"><h3>Your audience is already there</h3><p>4,371 followers, Reels pulling 1,000 to 2,400 views, and your last Barbell Divas post got <b>97 comments</b>. Your "40+ put in work too" Reel hit 1,869 views. People want what you do. They just need a button to press.</p></div>
+    <div class="card"><h3>January is your Super Bowl</h3><p>"Workout plan for women" jumps from 4,400 searches in October to <b>9,900 in January</b>. "Online personal training" nearly doubles. Your own post said it best: <b>"Summer bodies are built in the winter."</b> That's the launch.</p></div>
+  </div>
+  <p class="note">Search numbers: Google Ads data, Charlotte metro and US, pulled today. Price range: Charlotte trainer listings and studio pages (Mona Fitness NoDa lists $99 for 60 minutes).</p>
+</section>
+
+<section>
+  <div class="eyebrow">The 5 changes</div>
+  <h2>What we'd change</h2>
+  <ol class="path">
+    <li><b>New name, new site, same number.</b> Q Fitness gets its own site where people pick a time, pay and get a reminder text, no DM needed. myorfitness.com forwards to the new site so nobody gets lost.</li>
+    <li><b>New prices for new clients.</b> Current clients keep their rate (a thank-you for being first). Everyone new pays the new menu below.</li>
+    <li><b>Turn Barbell Divas into a membership.</b> Drop-ins for newcomers, a monthly pass for regulars. The women already show up. Now they pay monthly and the class fills itself.</li>
+    <li><b>Launch online coaching.</b> Your program in an app, a weekly check-in, form checks by video. Same coaching, no drive to Harrisburg.</li>
+    <li><b>Package what you already teach.</b> Two programs people can buy and start tonight, plus a January challenge that becomes the front door to everything else.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="eyebrow">The new menu</div>
+  <h2>Prices that match the work</h2>
+  <div class="tw"><table>
+    <tr><th>Service</th><th>Today</th><th>New</th><th>Why</th></tr>
+    <tr><td><b>Intro call</b> (15 min)</td><td><s>$20</s></td><td><b>Free</b></td><td>A paid consult stops people. A free call fills your calendar.</td></tr>
+    <tr><td><b>First session</b></td><td>$30</td><td><b>$29</b></td><td>Easy yes for someone nervous about starting.</td></tr>
+    <tr><td><b>Single 1-on-1</b> (45 min)</td><td><s>$30</s></td><td><b>$50</b></td><td>Still well under Charlotte's $70-130.</td></tr>
+    <tr><td><b>2x a week</b> (8 sessions/mo)</td><td><s>$225</s></td><td><b>$320/mo</b></td><td>$40 a session, includes check-ins, meal guide and at-home workouts.</td></tr>
+    <tr><td><b>3x a week</b> (12 sessions/mo)</td><td><s>$325</s></td><td><b>$420/mo</b></td><td>$35 a session. Your best clients get the best rate.</td></tr>
+    <tr><td><b>Barbell Divas</b> drop-in</td><td>?</td><td><b>$20</b></td><td>For first-timers and friends.</td></tr>
+    <tr><td><b>Divas Monthly</b> (every class)</td><td>-</td><td><b>$89/mo</b></td><td>Regulars save and you get paid on the 1st.</td></tr>
+    <tr><td><b>Online Coaching</b></td><td>-</td><td><b>$149/mo</b></td><td>Program in an app, weekly check-in, form checks, meal guide, text access.</td></tr>
+    <tr><td><b>Hybrid</b> (online + 2 in-person/mo)</td><td>-</td><td><b>$229/mo</b></td><td>For clients who move away or travel.</td></tr>
+    <tr><td><b>Barbell Divas 8-Week Program</b></td><td>-</td><td><b>$39</b></td><td>Your class, as a plan they can follow anywhere.</td></tr>
+    <tr><td><b>Strong at 40+</b> (6 weeks)</td><td>-</td><td><b>$39</b></td><td>Your 40+ Reels prove the demand.</td></tr>
+    <tr><td><b>Gym drop-in</b></td><td>$25</td><td><b>$25</b></td><td>Keep it.</td></tr>
+  </table></div>
+  <div class="callout"><div class="ti">💪</div><div><h3>Same 10 clients, about $950 more a month</h3><p>If you have 10 clients on the 2x-a-week plan today, moving them from $225 to $320 when they renew is <b>$950 more a month</b> for the exact same hours. Do it gently: current clients keep their rate for 90 days, with a personal text from you.</p></div></div>
+  <p class="note">These are our suggestions. You know your clients. Every price is easy to change on the site.</p>
+</section>
+
+<section>
+  <div class="eyebrow">The money</div>
+  <h2>Month 6 and month 12</h2>
+  <div class="tw"><table>
+    <tr><th>Lane</th><th>Price</th><th class="r">Month 6</th><th class="r">Month 12</th></tr>
+    <tr><td><b>1-on-1 members</b> (mix of 2x and 3x)</td><td>$370 avg</td><td class="r">8 = $2,960</td><td class="r">12 = $4,440</td></tr>
+    <tr><td><b>Single sessions</b></td><td>$50</td><td class="r">10 = $500</td><td class="r">15 = $750</td></tr>
+    <tr><td><b>Divas Monthly</b></td><td>$89</td><td class="r">15 = $1,335</td><td class="r">25 = $2,225</td></tr>
+    <tr><td><b>Divas drop-ins</b></td><td>$20</td><td class="r">20 = $400</td><td class="r">30 = $600</td></tr>
+    <tr><td><b>Online Coaching</b></td><td>$149</td><td class="r">8 = $1,192</td><td class="r">20 = $2,980</td></tr>
+    <tr><td><b>Hybrid</b></td><td>$229</td><td class="r">3 = $687</td><td class="r">6 = $1,374</td></tr>
+    <tr><td><b>Programs</b> (Divas 8-Week, Strong at 40+)</td><td>$39</td><td class="r">15 = $585</td><td class="r">40 = $1,560</td></tr>
+    <tr class="tot"><td>Total a month</td><td></td><td class="r">$7,659</td><td class="r">$13,929</td></tr>
+  </table></div>
+  <div class="callout"><div class="ti">🔥</div><div><h3>Bonus, not counted: the January challenge</h3><p>40 women x $49 = <b>$1,960</b> in one launch, and run it again in May ("summer is 6 weeks away"). Every finisher gets an offer to keep going online or in the studio.</p></div></div>
+  <p class="note">Math: count x price for each lane. Time at month 12: about 147 one-on-one sessions a month (about 26 hours a week), 2 Divas classes a week, and about 7 hours a week on online check-ins. All of this is your followers, your clients' friends and Google, with $0 on ads.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Online</div>
+  <h2>How you go from in-person to <em>anywhere</em></h2>
+  <p>Online coaching isn't a different business. It's your programming, your check-ins and your energy, delivered through a phone. Here's the order that works:</p>
+  <ol class="path">
+    <li><b>Start with people who already know you.</b> Past clients who moved or got busy, followers who comment "I wish I lived in Charlotte". Your first 5 online clients are already in your DMs.</li>
+    <li><b>Open the January challenge as the front door.</b> "Summer Bodies Are Built in Winter", 6 weeks, $49, in the studio or from home. Low price, big group energy, a clear finish line.</li>
+    <li><b>Turn finishers into clients.</b> Week 5, every challenger gets an offer: keep going with Online Coaching or Divas Monthly, first month $20 off. This is where the monthly money comes from.</li>
+    <li><b>Sell the programs from your bio link.</b> The Divas 8-Week Program and Strong at 40+ are for people who aren't ready for coaching yet. They buy, they get results, they upgrade.</li>
+    <li><b>Post the work, every day.</b> You already do. We just add one line to every caption: "Train with me online, link in bio."</li>
+    <li><b>Add ads last.</b> Only after the challenge has real before-and-afters. Google clicks for "personal trainer Charlotte" cost about $9 each, so ads wait until we know what converts.</li>
+  </ol>
+  <div class="terms">
+    <span>online fitness coach <b>6,600</b></span><span>online personal trainer <b>5,400</b></span><span>workout plan for women <b>5,400</b></span><span>fitness challenge <b>2,900</b></span><span>strength training program for women <b>2,400</b></span><span>online personal training <b>2,400</b></span><span>home workout plan <b>2,400</b></span><span>meal plan for weight loss for women <b>1,900</b></span><span>online workout program <b>1,300</b></span><span>virtual personal trainer <b>1,000</b></span><span>menopause workout <b>880</b></span><span>30 day fitness challenge <b>720</b></span><span>women over 40 workout <b>590</b></span><span>glute workout plan <b>390</b></span>
+  </div>
+  <p class="note">US searches a month. Your Reels and program pages get titled with these exact words so people find you.</p>
+</section>
+
+<section>
+  <div class="eyebrow">The January launch</div>
+  <h2>"Summer bodies are built in the winter"</h2>
+  <div class="cards">
+    <div class="card"><h3>The offer</h3><p>6 weeks, starts Monday, January 5. 3 workouts a week (studio or home version), a simple meal guide, a Sunday check-in, and a group chat. <b>$49.</b> Before-and-after photos at the start and end (private unless they say yes).</p></div>
+    <div class="card"><h3>The waitlist (this month)</h3><p>Starting mid-December, every post ends with "Comment WINTER and I'll send you the details." Each comment gets an automatic message with the signup link. You wake up to a list instead of chasing people.</p><span class="tag">⚡ Automatic</span></div>
+    <div class="card"><h3>During the 6 weeks</h3><p>Weekly reminder texts, a midweek "you got this", and a leaderboard shout-out on your stories. People who feel seen don't quit, and people who finish buy again.</p><span class="tag">⚡ Automatic</span></div>
+    <div class="card"><h3>The finish</h3><p>A finisher post with everyone who said yes, a review ask, and the "keep going" offer. 40 challengers who turn into 10 monthly clients is about <b>$1,500 a month</b> that didn't exist in December.</p></div>
+  </div>
+  <div class="scripts">
+    <div><div class="lbl">Caption line</div><p>"Summer bodies are built in the winter. 6 weeks, starting Jan 5, in my studio or from your living room. Comment WINTER and I'll send you everything."</p></div>
+    <div><div class="lbl">Text to past clients</div><p>"Hey [name]! It's Coach Q. I renamed the business to Q Fitness and I'm starting a 6-week winter challenge Jan 5, in person or online. I'd love to have you back. Want the details?"</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Your system</div>
+  <h2>Booking, payments and follow-up, <em>handled</em></h2>
+  <p>Your old policy page talks about late payments, no-shows and people asking to roll sessions over. Most of that goes away when the system does the reminding for you.</p>
+  <div class="auto"><div class="eyebrow" style="color:var(--or2)">Runs on autopilot, built by Phyllena Management</div><h3>You coach. The rest happens on its own.</h3>
+  <div class="auto-grid"><span>⚡ Book and pay online, 24/7, no DMs</span><span>⚡ Memberships bill on their own every month</span><span>⚡ Failed card? Friendly text with a pay link</span><span>⚡ Reminder texts 24 hours and 2 hours before</span><span>⚡ Missed call? Instant text back</span><span>⚡ Comment WINTER: signup link sent automatically</span><span>⚡ Barbell Divas spots, waitlist and reminders</span><span>⚡ Online check-in form every Sunday</span><span>⚡ Review ask after a client's 4th session</span><span>⚡ "We miss you" text after 30 days away</span><span>⚡ "We're now Q Fitness" announcement to your old list</span><span>⚡ Programs delivered the second they pay</span></div>
+  <p>Your online clients get a members area for their program and videos. No extra app subscription needed to start.</p></div>
+</section>
+
+<section>
+  <div class="eyebrow">Get found</div>
+  <h2>Show up when Charlotte searches</h2>
+  <div class="cards">
+    <div class="card"><h3>Google Business Profile as Q Fitness</h3><p>Update the name, add the studio photos, list every service with prices, and link to the booking page. 1,000 people a month search "personal trainer near me" around Charlotte. The trainers with photos and reviews get the call.</p></div>
+    <div class="card"><h3>Reviews on autopilot</h3><p>After a client's 4th session, one text asks for a Google review. One reminder, then it stops. Ten happy clients turn into ten reviews within a month.</p><span class="tag">⚡ Automatic</span></div>
+    <div class="card"><h3>Instagram does the selling</h3><p>Bio: "Certified PT · Q Fitness · Harrisburg/Charlotte + online. Book or train online ↓". Pin 3 posts: a Barbell Divas class, a client win, "how online coaching works". Highlights: Book, Divas, Online, Results, Shop.</p></div>
+    <div class="card"><h3>Make the name change loud</h3><p>One Reel: "MYOR Fitness is now Q Fitness. Same coach, same studio, new way to book." Update Facebook, TikTok and the Instagram for the studio so every profile says the same thing.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">First 30 days</div>
+  <h2>What happens, week by week</h2>
+  <div class="weeks">
+    <div class="wk"><b>Week 1</b>Pick the domain, finalize prices, send photos. We build the site with booking and payments.</div>
+    <div class="wk"><b>Week 2</b>Site goes live. Old site forwards. "We're Q Fitness now" Reel and text to past clients. Challenge waitlist opens.</div>
+    <div class="wk"><b>Week 3</b>Divas Monthly opens. Programs go on sale. Google profile updated. Review texts start.</div>
+    <div class="wk"><b>Week 4</b>January challenge kicks off. First online clients onboarded into the members area.</div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">What we need from you</div>
+  <h2>Your part</h2>
+  <div class="two">
+    <ul>
+      <li><b>8 to 10 photos:</b> you coaching, a Barbell Divas class, the studio, you lifting</li>
+      <li><b>Your logo</b> for Q Fitness, if you have one</li>
+      <li><b>OK on the prices</b>, or your changes</li>
+      <li><b>Your Barbell Divas schedule</b> and studio hours</li>
+    </ul>
+    <ul>
+      <li><b>A domain:</b> qfitnesscoach.com is open today and works for local and online</li>
+      <li><b>Access to the old site's domain</b> so it forwards to the new one</li>
+      <li><b>2 or 3 client wins</b> with their OK (real results only)</li>
+      <li><b>Which policies to keep</b> from your current rules page</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">
+  <a class="btn" href="/q-fitness/website.html">See your new website →</a>
+  <p class="note" style="margin-top:18px">Prepared for Q Fitness by Phyllena Management. Every number shows its math. Your results depend on your effort and your market.</p>
+</div></footer>
+</body>
+</html>

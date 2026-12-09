@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Q Fitness | Personal Training in Harrisburg + Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111114;--soft:#f6f4f1;--or:#ff6b1a;--or-d:#e3550a;--or2:#ffe3d1;--pink:#ff4f8b;--pink2:#ffe1ec;--muted:#5d5d66;--line:#e7e3de}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,.display{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.01em}
+h1{font-size:clamp(44px,7vw,84px)}
+h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:14px}
+h1 em,h2 em{color:var(--or);font-style:normal}
+h3{font-size:20px;font-weight:800;margin-bottom:6px}
+p{color:var(--muted)}
+.eyebrow{color:var(--or);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px;margin-bottom:10px}
+section{padding:84px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--or);color:#fff;font-weight:800;padding:15px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit;transition:.2s}
+.btn:hover{background:var(--or-d);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.pink{background:var(--pink)}
+.btn.dark{background:var(--ink)}
+.mbar{background:#fff;color:#111A2E;border-bottom:1px solid #E4E6EE;font-size:14px}
+.mbar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.mtabs{display:flex;gap:6px;overflow-x:auto}
+.mtabs a{flex:0 0 auto;padding:7px 14px;border-radius:99px;font-weight:700;text-decoration:none;background:#EEF2FA;color:#0E1B38}
+.mtabs a.on{background:#C63F68;color:#fff}
+.rename{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:9px 16px}
+.rename b{color:var(--or)}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-family:Anton,sans-serif;font-size:30px;text-decoration:none;letter-spacing:.02em}
+.logo span{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--or);color:#fff;margin-right:6px;font-size:24px;vertical-align:middle}
+.links{display:flex;gap:22px;align-items:center;font-weight:700;font-size:15px}
+.links a{text-decoration:none}
+.links a:not(.btn):hover{color:var(--or)}
+.links .btn{padding:11px 20px;font-size:15px}
+@media(max-width:900px){.links a:not(.btn){display:none}}
+.hero{padding:56px 0 70px;background:radial-gradient(900px 500px at 100% 0%,var(--or2),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.hero p.lead{font-size:19px;margin:18px 0 28px;max-width:540px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.photo{position:relative;border-radius:28px;overflow:hidden;background:repeating-linear-gradient(135deg,#f3eee8,#f3eee8 14px,#ece5dc 14px,#ece5dc 28px);border:2px dashed #d9cdbf;display:flex;align-items:center;justify-content:center;text-align:center;color:#8a7d70;font-weight:700;font-size:15px;padding:20px}
+.hero .photo{aspect-ratio:4/5}
+.hero .badge{position:absolute;left:-14px;bottom:28px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 14px 40px rgba(0,0,0,.12);text-align:left;color:var(--ink);font-weight:500}
+.hero .badge b{display:block;font-family:Anton,sans-serif;font-size:26px;color:var(--or);font-weight:400}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .photo{aspect-ratio:4/3}.hero .badge{left:14px}}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.door{border-radius:26px;padding:34px;position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+.door.inp{background:var(--ink);color:#fff}
+.door.inp p{color:#c9c9d1}
+.door.onl{background:var(--or);color:#fff}
+.door.onl p{color:#fff3ea}
+.door .display{font-size:42px;margin-bottom:8px}
+.door ul{list-style:none;margin:12px 0 22px}
+.door li{padding:4px 0 4px 24px;position:relative}
+.door li:before{content:"✓";position:absolute;left:0;font-weight:800}
+.door.inp li:before{color:var(--or)}
+.door .btn{align-self:flex-start}
+.door.onl .btn{background:#fff;color:var(--or-d)}
+@media(max-width:760px){.doors{grid-template-columns:1fr}}
+.soft{background:var(--soft)}
+.book{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;margin-top:30px;align-items:start}
+.svc{display:flex;flex-direction:column;gap:10px}
+.svc button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;font-family:inherit;font-size:15px;transition:.15s}
+.svc button b{display:block;font-size:16px}
+.svc button small{color:var(--muted)}
+.svc button .pr{font-family:Anton,sans-serif;font-size:24px;color:var(--ink);white-space:nowrap}
+.svc button.on{border-color:var(--or);box-shadow:0 0 0 4px var(--or2)}
+.cal{background:#fff;border-radius:22px;border:1px solid var(--line);padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.06)}
+.cal h3{display:flex;justify-content:space-between;align-items:center}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:16px 0}
+.days button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 0;cursor:pointer;font-family:inherit;font-size:12px;color:var(--muted);line-height:1.2}
+.days button b{display:block;font-size:18px;color:var(--ink)}
+.days button.on{border-color:var(--or);background:var(--or);color:#fff}
+.days button.on b{color:#fff}
+.days button:disabled{opacity:.35;cursor:not-allowed}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.times button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 0;font-weight:700;cursor:pointer;font-family:inherit}
+.times button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.sum{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sum p{font-size:14px}
+.sum p b{color:var(--ink)}
+.trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted)}
+@media(max-width:860px){.book{grid-template-columns:1fr}}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--or);position:relative}
+.plan.best:before{content:"Most popular";position:absolute;top:-13px;left:24px;background:var(--or);color:#fff;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.08em}
+.plan .price{font-family:Anton,sans-serif;font-size:46px;margin:6px 0 0}
+.plan .price small{font-family:Inter,sans-serif;font-size:15px;color:var(--muted);font-weight:600}
+.plan .per{font-size:14px;color:var(--or-d);font-weight:700;margin-bottom:12px}
+.plan ul{list-style:none;margin:6px 0 22px;flex:1}
+.plan li{padding:6px 0 6px 24px;position:relative;font-size:15px;color:var(--muted)}
+.plan li:before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:800}
+.plans.two-up{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.plans,.plans.two-up{grid-template-columns:1fr}}
+.divas{background:linear-gradient(135deg,#1a0f14,#2b0f1d);color:#fff}
+.divas p{color:#f1cddb}
+.divas .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.divas h2 em{color:var(--pink)}
+.divas .eyebrow{color:var(--pink)}
+.divas .photo{aspect-ratio:1/1;background:repeating-linear-gradient(135deg,#3a1a28,#3a1a28 14px,#331522 14px,#331522 28px);border-color:#5a2a40;color:#d79ab4}
+.dv-prices{display:flex;gap:14px;margin:22px 0;flex-wrap:wrap}
+.dv-prices div{background:rgba(255,255,255,.07);border:1px solid rgba(255,79,139,.4);border-radius:16px;padding:14px 18px}
+.dv-prices b{display:block;font-family:Anton,sans-serif;font-size:30px;font-weight:400;color:#fff}
+.dv-prices span{font-size:13px;color:#f1cddb}
+.next{background:var(--pink);color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;display:inline-block;margin-bottom:18px;font-size:14px}
+@media(max-width:860px){.divas .wrap{grid-template-columns:1fr}}
+.online .wrap>.grid{display:grid;grid-template-columns:1fr .8fr;gap:44px;align-items:center}
+.steps{list-style:none;counter-reset:s;margin:22px 0}
+.steps li{counter-increment:s;position:relative;padding:12px 0 12px 56px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:10px;width:40px;height:40px;border-radius:50%;background:var(--or2);color:var(--or-d);font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps b{display:block}
+.phone{width:280px;margin:0 auto;background:#111;border-radius:42px;padding:14px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.screen{background:#fff;border-radius:30px;overflow:hidden}
+.screen .top{background:var(--ink);color:#fff;padding:22px 18px 16px}
+.screen .top small{color:#aaa}
+.screen .top b{display:block;font-size:18px}
+.screen .bar{height:8px;background:#333;border-radius:8px;margin-top:10px;overflow:hidden}
+.screen .bar i{display:block;height:100%;width:62%;background:var(--or)}
+.screen .wo{padding:14px 18px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.screen .wo b{display:block}
+.screen .wo small{color:#888}
+.screen .wo .ck{width:24px;height:24px;border-radius:50%;background:var(--or);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.screen .wo .ck.no{background:#eee}
+.screen .msg{margin:14px 18px 18px;background:var(--or2);border-radius:14px;padding:12px;font-size:13px}
+@media(max-width:860px){.online .wrap>.grid{grid-template-columns:1fr}}
+.progs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.prog{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.cover{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff}
+.cover .display{font-size:32px}
+.cover small{font-weight:700;opacity:.9}
+.c1{background:linear-gradient(135deg,#ff4f8b,#ff6b1a)}
+.c2{background:linear-gradient(135deg,#111114,#4a2a17)}
+.c3{background:linear-gradient(135deg,#ff6b1a,#ffb27a)}
+.prog .body{padding:22px;flex:1;display:flex;flex-direction:column}
+.prog .body p{flex:1;font-size:15px}
+.prog .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.prog .row b{font-family:Anton,sans-serif;font-size:30px;font-weight:400}
+.prog .btn{padding:11px 18px;font-size:14px}
+@media(max-width:900px){.progs{grid-template-columns:1fr}}
+.about .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
+.about .photo{aspect-ratio:4/5}
+.about blockquote{font-family:Anton,sans-serif;text-transform:uppercase;font-size:28px;line-height:1.15;margin:20px 0;border-left:5px solid var(--or);padding-left:18px}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.creds span{background:var(--soft);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.results .photo{aspect-ratio:1/1;font-size:14px}
+@media(max-width:760px){.results{grid-template-columns:1fr}}
+.shop{background:var(--ink);color:#fff;border-radius:28px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.shop p{color:#c9c9d1}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{font-weight:800;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary:after{content:"+";color:var(--or);font-size:24px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq details p,.faq details ul{margin-top:10px}
+.faq ul{padding-left:20px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.form{background:#fff;border-radius:24px;padding:30px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.06)}
+.form label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.form input,.form select{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;font-family:inherit}
+.form input:focus,.form select:focus{outline:0;border-color:var(--or)}
+.form .btn{width:100%;justify-content:center;margin-top:18px}
+.ok{display:none;background:var(--or2);border-radius:14px;padding:14px;margin-top:14px;font-weight:700}
+footer{background:var(--ink);color:#c9c9d1;padding:50px 0 34px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer b{color:#fff}
+footer a{text-decoration:none}
+footer .logo{color:#fff}
+footer .small{grid-column:1/-1;border-top:1px solid #2a2a30;padding-top:20px;font-size:13px}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:24px;padding:30px;max-width:420px;width:100%}
+.modal .line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.modal .note{font-size:13px;margin-top:12px}
+.stickybook{display:none}
+@media(max-width:700px){.stickybook{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}}
+</style>
+</head>
+<body>
+<div class="mbar"><div class="wrap"><span><b>Website mock-up for Q Fitness</b> · prepared by Phyllena Management</span><div class="mtabs"><a href="/q-fitness/plan.html">The Plan</a><a href="/q-fitness/website.html" class="on">Website mock-up</a></div></div></div>
+
+<div class="rename">MYOR Fitness is now <b>Q Fitness</b>. Same coach, same studio, new way to book.</div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><span>Q</span>FITNESS</a>
+  <div class="links"><a href="#inperson">In person</a><a href="#divas">Barbell Divas</a><a href="#online">Online</a><a href="#programs">Programs</a><a href="#about">Coach Q</a><a class="btn" href="#book">Book now</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="eyebrow">Personal training · Harrisburg, NC + online</div>
+    <h1>Strong, fit <em>&amp;</em> empowered.</h1>
+    <p class="lead">I'm Coach Q, a certified personal trainer. Train with me in my studio, join the Barbell Divas, or work with me online from anywhere. Pick a time and book it right here.</p>
+    <div class="ctas"><a class="btn" href="#book">Book a session</a><a class="btn ghost" href="#online">Train with me online</a></div>
+    <div class="chips"><span>✓ Certified PT</span><span>✓ Judgment-free studio</span><span>✓ Meal guide included</span><span>✓ All ages, 40+ welcome</span></div>
+  </div>
+  <div class="photo">Coach Q photo goes here<br>(coaching or lifting, smiling)
+    <div class="badge"><b>First session $29</b>Nervous? Start here.</div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="eyebrow">Two ways to train with me</div>
+  <h2>Pick your <em>lane</em></h2>
+  <div class="doors">
+    <div class="door inp" id="inperson">
+      <div class="display">In the studio</div>
+      <p>Harrisburg, minutes from Concord and Charlotte.</p>
+      <ul><li>1-on-1 sessions, 45 minutes</li><li>Barbell Divas women's strength class</li><li>Weekly check-ins + meal guide</li></ul>
+      <a class="btn" href="#book">See open times</a>
+    </div>
+    <div class="door onl">
+      <div class="display">Online</div>
+      <p>Your plan on your phone, wherever you live.</p>
+      <ul><li>Custom program in the app</li><li>Weekly check-in with me</li><li>Form checks by video</li></ul>
+      <a class="btn" href="#online">How it works</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="soft" id="book"><div class="wrap">
+  <div class="eyebrow">Book online</div>
+  <h2>Pick it. Book it. <em>Done.</em></h2>
+  <p>No DMs, no back and forth. You get a text reminder the day before.</p>
+  <div class="book">
+    <div class="svc" id="svc">
+      <button class="on" data-name="Intro call (15 min, phone)" data-price="0"><span><b>Free intro call</b><small>15 min · phone · tell me your goals</small></span><span class="pr">FREE</span></button>
+      <button data-name="First session (45 min)" data-price="29"><span><b>First session</b><small>45 min · studio · new clients</small></span><span class="pr">$29</span></button>
+      <button data-name="1-on-1 session (45 min)" data-price="50"><span><b>1-on-1 session</b><small>45 min · studio</small></span><span class="pr">$50</span></button>
+      <button data-name="Barbell Divas class" data-price="20"><span><b>Barbell Divas drop-in</b><small>60 min · women's group strength</small></span><span class="pr">$20</span></button>
+      <button data-name="Gym drop-in (1 hr)" data-price="25"><span><b>Gym drop-in</b><small>1 hr · open gym</small></span><span class="pr">$25</span></button>
+    </div>
+    <div class="cal">
+      <h3><span id="month">This week</span><small style="color:var(--muted);font-weight:600;font-size:13px">Eastern time</small></h3>
+      <div class="days" id="days"></div>
+      <div class="times" id="times"></div>
+      <div class="sum"><p id="summary"><b>Free intro call</b><br>Pick a day and time</p><button class="btn" id="go" disabled style="opacity:.5">Continue</button></div>
+      <div class="trust"><span>🔒 Secure checkout</span><span>📱 Text reminders</span><span>↺ Reschedule online</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">In-person memberships</div>
+  <h2>Train with me <em>every week</em></h2>
+  <p>Every membership includes weekly accountability check-ins, a meal guide and at-home workouts for your off days.</p>
+  <div class="plans">
+    <div class="plan"><h3>Single session</h3><div class="price">$50</div><div class="per">Pay as you go</div><ul><li>45-minute 1-on-1</li><li>Book any open time</li><li>Great for trying it out</li></ul><a class="btn ghost" href="#book">Book a session</a></div>
+    <div class="plan best"><h3>2x a week</h3><div class="price">$320<small>/month</small></div><div class="per">8 sessions · $40 each</div><ul><li>8 1-on-1 sessions a month</li><li>Weekly check-ins</li><li>Meal guide</li><li>At-home workouts</li><li>Bills monthly, cancel with 30 days notice</li></ul><a class="btn" href="#book">Start with an intro call</a></div>
+    <div class="plan"><h3>3x a week</h3><div class="price">$420<small>/month</small></div><div class="per">12 sessions · $35 each</div><ul><li>12 1-on-1 sessions a month</li><li>Everything in 2x a week</li><li>Priority on time slots</li><li>Best price per session</li></ul><a class="btn ghost" href="#book">Start with an intro call</a></div>
+  </div>
+</div></section>
+
+<section class="divas" id="divas"><div class="wrap">
+  <div>
+    <div class="eyebrow">Women's group strength</div>
+    <h2>Barbell <em>Divas</em></h2>
+    <span class="next">New classes every month · spots go fast</span>
+    <p>Grab your workout partner. Upper body, lower body, real barbells, real coaching and the best energy in Charlotte. All levels, all ages. You'll leave stronger and with a new group of friends.</p>
+    <div class="dv-prices"><div><b>$20</b><span>Drop-in</span></div><div><b>$89/mo</b><span>Divas Monthly · every class</span></div></div>
+    <a class="btn pink" href="#book">Save my spot</a>
+  </div>
+  <div class="photo">Barbell Divas class photo goes here<br>(the group, mid-lift or celebrating)</div>
+</div></section>
+
+<section class="online" id="online"><div class="wrap">
+  <div class="grid">
+    <div>
+      <div class="eyebrow">Online coaching</div>
+      <h2>Your coach, <em>in your pocket</em></h2>
+      <p>Same programming my studio clients get, built for your schedule, your equipment and your goals. Gym, garage or living room.</p>
+      <ol class="steps">
+        <li><b>Free intro call</b>We talk goals, schedule and what you have to work with.</li>
+        <li><b>Your plan in the app</b>Workouts with videos, your meal guide and a weekly goal.</li>
+        <li><b>Sunday check-in</b>Send your numbers and a quick form video. I adjust your week.</li>
+        <li><b>Text me anytime</b>Questions, wins, tough days. I'm in your corner.</li>
+      </ol>
+      <div class="plans two-up" style="margin-top:10px">
+        <div class="plan best"><h3>Online Coaching</h3><div class="price">$149<small>/month</small></div><div class="per">About $5 a day</div><ul><li>Custom program in the app</li><li>Weekly check-in + adjustments</li><li>Form checks by video</li><li>Meal guide</li><li>Text access</li></ul><a class="btn" href="#call">Apply for a spot</a></div>
+        <div class="plan"><h3>Hybrid</h3><div class="price">$229<small>/month</small></div><div class="per">Online + studio</div><ul><li>Everything in Online</li><li>2 in-person sessions a month</li><li>For travel, busy seasons or moving away</li></ul><a class="btn ghost" href="#call">Apply for a spot</a></div>
+      </div>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="top"><small>Week 3 of 8 · Q Fitness</small><b>Lower body strength</b><div class="bar"><i></i></div></div>
+      <div class="wo"><span><b>Barbell squat</b><small>4 x 8 · watch demo</small></span><span class="ck">✓</span></div>
+      <div class="wo"><span><b>Romanian deadlift</b><small>3 x 10</small></span><span class="ck">✓</span></div>
+      <div class="wo"><span><b>Hip thrust</b><small>4 x 12</small></span><span class="ck no"></span></div>
+      <div class="wo"><span><b>Walking lunges</b><small>3 x 20 steps</small></span><span class="ck no"></span></div>
+      <div class="msg"><b>Coach Q:</b> Saw your squat video. Depth looks great! Add 5 lbs this week 💪🏾</div>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="soft" id="programs"><div class="wrap">
+  <div class="eyebrow">Start tonight</div>
+  <h2>Programs you can <em>download now</em></h2>
+  <p>Not ready for coaching? Start with a plan. Pay once, it's yours, and it lands in your inbox in seconds.</p>
+  <div class="progs">
+    <div class="prog"><div class="cover c1"><small>8 weeks · gym</small><div class="display">Barbell Divas Program</div></div><div class="body"><p>The class, as a plan you can follow anywhere. 3 strength days a week with video demos, a progress tracker and a simple meal guide.</p><div class="row"><b>$39</b><button class="btn buy" data-name="Barbell Divas 8-Week Program" data-price="39">Get it</button></div></div></div>
+    <div class="prog"><div class="cover c2"><small>6 weeks · gym or home</small><div class="display">Strong at 40+</div></div><div class="body"><p>Joint-friendly strength for women 40 and up. Build muscle, protect your bones, and feel good doing it. Every move has an easier and a harder version.</p><div class="row"><b>$39</b><button class="btn buy" data-name="Strong at 40+" data-price="39">Get it</button></div></div></div>
+    <div class="prog"><div class="cover c3"><small>6 weeks · starts Jan 5</small><div class="display">Summer bodies are built in winter</div></div><div class="body"><p>My 6-week challenge, in the studio or from home. 3 workouts a week, meal guide, Sunday check-ins and a group that keeps you going.</p><div class="row"><b>$49</b><button class="btn buy pink" data-name="Winter Challenge (starts Jan 5)" data-price="49">Join</button></div></div></div>
+  </div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap">
+  <div class="photo">Coach Q portrait goes here</div>
+  <div>
+    <div class="eyebrow">Meet your coach</div>
+    <h2>Hey, I'm <em>Coach Q</em></h2>
+    <p>I'm a certified personal trainer and the owner of Q Fitness. I built this studio to be a judgment-free zone, built on respect, discipline and effort. Whether it's your first time picking up a barbell or you're 40+ and ready to get strong, I'll meet you where you are and push you where you want to go.</p>
+    <blockquote>Be your own motivation.</blockquote>
+    <p>I also created Barbell Divas, my women's strength class, and Myor Wear, my workout apparel line.</p>
+    <div class="creds"><span>Certified PT</span><span>Studio owner</span><span>Creator of Barbell Divas</span><span>Founder of Myor Wear</span></div>
+  </div>
+</div></section>
+
+<section class="soft"><div class="wrap">
+  <div class="eyebrow">Real results</div>
+  <h2>Client <em>wins</em></h2>
+  <p>Real clients, shared with their permission.</p>
+  <div class="results">
+    <div class="photo">Client win #1<br>(photo + one line, with their OK)</div>
+    <div class="photo">Client win #2</div>
+    <div class="photo">Client win #3</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shop">
+    <div><div class="eyebrow">Myor Wear</div><div class="display" style="font-size:40px">Train in the gear</div><p>Workout apparel by Coach Q.</p></div>
+    <a class="btn" href="https://www.instagram.com/myor_wear/" target="_blank" rel="noopener">Shop Myor Wear</a>
+  </div>
+</div></section>
+
+<section class="faq soft"><div class="wrap cols">
+  <div>
+    <div class="eyebrow">Questions</div>
+    <h2>Good to <em>know</em></h2>
+    <details><summary>I've never worked out. Is this for me?</summary><p>Yes. Most of my clients started exactly there. We start where you are and build from there. No judgment, ever.</p></details>
+    <details><summary>Where is the studio?</summary><p>5644 Harrisburg Industrial Park Dr, Harrisburg, NC 28075. Easy from Concord, Mint Hill and Charlotte.</p></details>
+    <details><summary>How does online coaching work?</summary><p>After a free intro call, you get your program in the app with video demos. Every Sunday you check in, and I adjust your next week. You can text me anytime.</p></details>
+    <details><summary>Do I need a gym for online coaching?</summary><p>No. I build your plan around what you have, from a full gym to a pair of dumbbells at home.</p></details>
+    <details><summary>Can I cancel my membership?</summary><p>Yes, with 30 days notice. No long contracts.</p></details>
+  </div>
+  <div>
+    <div class="eyebrow">Studio rules</div>
+    <h2>How we <em>work</em></h2>
+    <details><summary>Booking</summary><ul><li>Book every session online in advance.</li><li>Sessions are used Monday through Friday of the week they're booked.</li><li>Unused sessions don't roll over.</li><li>Reschedule online within the same week, based on open times.</li></ul></details>
+    <details><summary>Memberships and payment</summary><ul><li>Memberships bill automatically each month.</li><li>Payments are non-refundable and non-transferable.</li><li>If a payment doesn't go through, you'll get a text with a link to update your card. Sessions pause until it's paid.</li></ul></details>
+    <details><summary>Arriving late</summary><ul><li>Sessions start on time and end on time.</li><li>Repeated late arrivals may lose the session.</li></ul></details>
+    <details><summary>Photos and video</summary><ul><li>I'll always ask before filming or taking photos.</li><li>Want to opt out? Just tell me in writing before your session.</li></ul></details>
+    <details><summary>Closures</summary><ul><li>If I cancel or we close for a holiday or weather, your session gets rescheduled or credited.</li><li>You'll get a text and email.</li></ul></details>
+  </div>
+</div></section>
+
+<section id="call"><div class="wrap cols">
+  <div>
+    <div class="eyebrow">Free intro call</div>
+    <h2>Not sure where to <em>start?</em></h2>
+    <p>Tell me your goal and I'll text you to set up a free 15-minute call. We'll figure out if the studio, the Divas or online coaching fits you best.</p>
+    <p style="margin-top:16px"><b style="color:var(--ink)">Prefer to call?</b> <a href="tel:9802028100" style="color:var(--or-d);font-weight:800">(980) 202-8100</a></p>
+  </div>
+  <form class="form" id="lead">
+    <label>Your name</label><input required placeholder="First and last">
+    <label>Mobile number</label><input required type="tel" placeholder="(704) 555-0123">
+    <label>I'm interested in</label>
+    <select><option>In-person training</option><option>Barbell Divas</option><option>Online coaching</option><option>The winter challenge</option><option>Not sure yet</option></select>
+    <label>My main goal</label>
+    <select><option>Lose weight</option><option>Get stronger</option><option>Tone up</option><option>Feel better, more energy</option><option>Get back into it</option></select>
+    <button class="btn" type="submit">Text me about a free call</button>
+    <div class="ok" id="ok">Got it! Coach Q will text you shortly. (Mock-up: in the live site this sends you an instant text.)</div>
+    <p style="font-size:12px;margin-top:10px">By submitting, you agree to receive texts from Q Fitness. Reply STOP to opt out.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#top"><span>Q</span>FITNESS</a><p style="color:#c9c9d1;margin-top:10px">Personal training in Harrisburg, NC and online, anywhere. Formerly MYOR Fitness.</p></div>
+  <div><b>Studio</b><br>5644 Harrisburg Industrial Park Dr<br>Harrisburg, NC 28075<br><a href="tel:9802028100">(980) 202-8100</a><br>By appointment · Sunday closed</div>
+  <div><b>Follow</b><br><a href="https://www.instagram.com/getbodiedby_q/" target="_blank" rel="noopener">Instagram @getbodiedby_q</a><br><a href="https://www.instagram.com/q_fitness1_/" target="_blank" rel="noopener">Studio @q_fitness1_</a><br><a href="https://www.tiktok.com/@fitbyquan" target="_blank" rel="noopener">TikTok</a><br><a href="https://www.instagram.com/myor_wear/" target="_blank" rel="noopener">Myor Wear</a></div>
+  <div class="small">© 2026 Q Fitness · Terms · Privacy · Results vary with effort and consistency.</div>
+</div></footer>
+
+<a class="btn stickybook" href="#book">Book a session</a>
+
+<div class="modal" id="modal"><div class="box">
+  <h3>Checkout</h3>
+  <div class="line"><span id="m-name">Item</span><b id="m-price">$0</b></div>
+  <div class="line"><span>When</span><b id="m-when">-</b></div>
+  <p class="note">Mock-up: on the live site this opens secure checkout, books the time, and sends a confirmation text plus a reminder the day before.</p>
+  <button class="btn" style="width:100%;justify-content:center;margin-top:16px" onclick="document.getElementById('modal').classList.remove('on')">Close</button>
+</div></div>
+
+<script>
+(function(){
+  var svc=document.querySelectorAll('#svc button'),daysEl=document.getElementById('days'),timesEl=document.getElementById('times'),sum=document.getElementById('summary'),go=document.getElementById('go');
+  var state={name:'Intro call (15 min, phone)',price:0,day:null,time:null};
+  var slots=['6:00 AM','7:00 AM','9:00 AM','12:00 PM','5:30 PM','6:30 PM'];
+  var dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var start=new Date();start.setDate(start.getDate()+1);
+  document.getElementById('month').textContent=mn[start.getMonth()]+' '+start.getFullYear();
+  for(var i=0;i<7;i++){var d=new Date(start);d.setDate(start.getDate()+i);var b=document.createElement('button');b.innerHTML=dn[d.getDay()]+'<b>'+d.getDate()+'</b>';b.dataset.label=dn[d.getDay()]+', '+mn[d.getMonth()]+' '+d.getDate();if(d.getDay()===0)b.disabled=true;daysEl.appendChild(b);}
+  function render(){
+    var p=state.price?('$'+state.price):'Free';
+    sum.innerHTML='<b>'+state.name+'</b> · '+p+'<br>'+(state.day?state.day+(state.time?' at '+state.time:' · pick a time'):'Pick a day and time');
+    var ready=state.day&&state.time;go.disabled=!ready;go.style.opacity=ready?1:.5;
+  }
+  svc.forEach(function(b){b.onclick=function(){svc.forEach(function(x){x.classList.remove('on')});b.classList.add('on');state.name=b.dataset.name;state.price=+b.dataset.price;render();};});
+  daysEl.querySelectorAll('button').forEach(function(b){b.onclick=function(){daysEl.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');state.day=b.dataset.label;state.time=null;
+    timesEl.innerHTML='';var seed=b.dataset.label.length;slots.forEach(function(t,k){if((k+seed)%4===0)return;var tb=document.createElement('button');tb.textContent=t;tb.onclick=function(){timesEl.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});tb.classList.add('on');state.time=t;render();};timesEl.appendChild(tb);});render();};});
+  function open(name,price,when){document.getElementById('m-name').textContent=name;document.getElementById('m-price').textContent=price?('$'+price):'Free';document.getElementById('m-when').textContent=when;document.getElementById('modal').classList.add('on');}
+  go.onclick=function(){open(state.name,state.price,state.day+' at '+state.time);};
+  document.querySelectorAll('.buy').forEach(function(b){b.onclick=function(){open(b.dataset.name,+b.dataset.price,'Instant download');};});
+  document.getElementById('lead').onsubmit=function(e){e.preventDefault();document.getElementById('ok').style.display='block';};
+  render();
+})();
+</script>
+</body>
+</html>
