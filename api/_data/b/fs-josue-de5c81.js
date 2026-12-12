@@ -17,7 +17,7 @@ window.BUYER={
  "price_mid": 450,
  "price_high": 600,
  "shops_and": "",
- "score_intro": "<p>You paint homes around Charlotte, you give free estimates, and you show a real $150 starting price, which most painters hide. You also have 5 ratings already, so people who hired you liked the work. The catch: your ad just says \"Painter\" with no photos and no business name. A homeowner picking a painter wants to see a room you finished before they let you in the house, and the painter who shows that gets the call. Here is the score, the town and the money.</p>",
+ "score_intro": "<p>You paint homes around Charlotte, you give free estimates, and you show a real $150 starting price, which most painters hide. You have 5 ratings already, and you just put up photos of finished rooms, so you're ahead of most. The catch: your ad still just says \"Painter\" with no business name. A homeowner can't search for you, can't tell a neighbor who did the job, and the painter with a name they remember gets the next call. Here is the score, the town and the money.</p>",
  "town_block": "<div class=\"stats\">\n    <div class=\"stat hot\"><b>Only 4</b><span>real painters posting around Charlotte this week, the rest are copy-paste ads</span></div>\n    <div class=\"stat\"><b>$350 to $600</b><span>what one room pays around Charlotte, and a whole house pays many times that</span></div>\n    <div class=\"stat\"><b>Almost none</b><span>show finished rooms, a real price and a business name together, so that lane is open</span></div>\n  </div>\n  <p class=\"punch\">The painter a homeowner can see, price and trust fastest gets the room, and the rest of the house after it.</p>\n",
  "score_items": [
   [
@@ -34,8 +34,8 @@ window.BUYER={
   ],
   [
    "Real before and after photos",
-   "Nothing we found shows a room or a wall you painted, before and after.",
-   0,
+   "You just added photos of finished rooms, which most painters skip. Before and after shots side by side would do even more.",
+   3,
    5
   ],
   [
