@@ -98,7 +98,7 @@ window.BUYER={
    "name": "Cristian F",
    "where": "Posting in the same Charlotte feed as you",
    "ahead": "7 ratings and a clear price up top, so a homeowner knows what to expect before they ask.",
-   "you": "5 ratings next to his 7, close, but no photos to show for them"
+   "you": "5 ratings next to his 7, close enough to pass him"
   },
   {
    "name": "EC Painting",
