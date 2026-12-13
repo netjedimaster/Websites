@@ -23,7 +23,7 @@
   ],
   "headers": [
     {
-      "source": "/(p|s|u|k|m|trades)/(.*)",
+      "source": "/(p|s|u|k|m|b|trades)/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
