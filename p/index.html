@@ -749,6 +749,7 @@ footer .conf{color:var(--rose);font-weight:700}
     try{day5Print(D)}catch(e){if(window.console)console.warn(e)}
     try{getReady(D)}catch(e){if(window.console)console.warn(e)}
     try{lowball(D)}catch(e){if(window.console)console.warn(e)}
+    try{mpDom(D)}catch(e){if(window.console)console.warn(e)}
     // No past town (or the same town): drop the "include people from [past town]" line so it never reads blank.
     if(!D.past_town||String(D.past_town).toLowerCase()===String(D.town||'').toLowerCase()){[].forEach.call(document.querySelectorAll('.step li'),function(li){li.innerHTML=li.innerHTML.replace(/\s*Include people from [^.]*\.?/,'')})}
     // The page step used to say to use a photo for the cover. Point it at the banner instead.
@@ -943,6 +944,45 @@ footer .conf{color:var(--rose);font-weight:700}
     var st=[].slice.call(a.querySelectorAll(':scope > .step')).filter(function(x){var h=x.querySelector('h3');return h&&/marketplace listings/i.test(h.textContent)})[0];if(!st)return;
     st.insertAdjacentHTML('beforeend','<p class="tip"><b>See someone posting a $10 price?</b> Don\'t match it. That\'s not their real price. Marketplace makes everyone put a price, so some people type a tiny one to show up cheap. The customer messages them, gets quoted 3 times that, and feels tricked. That\'s who books you next. Keep your real price on every listing, answer within 5 minutes, and show your before and after photos. The $10 listing has none of that. You win on trust, not on being the cheapest.</p>'+
       '<div class="say"><span class="lbl">If someone asks why you cost more than the $10 listing</span><p>Fair question! That $10 is just to get you to message. Ask them for the real total and I bet it\'s close to mine. My price is the whole price, no surprises, and I show up when I say I will. Want me to hold a spot for you this week?</p><button class="copy" type="button">Copy</button></div>');
+  }
+  // ---- Day 4 Marketplace Domination (Bo 12/12): the 3 listings are the floor. These are the weekly moves the busy sellers make.
+  // Facts: Facebook flags exact copies as duplicates; changing one listing's location can move them all; Very Responsive + Highly Rated badges show on the Marketplace profile.
+  function mpDom(D){
+    var a=document.querySelector('article.day[data-day="4"]');if(!a)return;
+    var st=[].slice.call(a.querySelectorAll(':scope > .step')).filter(function(x){var h=x.querySelector('h3');return h&&/marketplace listings/i.test(h.textContent)})[0];if(!st)return;
+    var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var ASK={junk:'a photo of what needs to go',cleaning:'how many bedrooms and bathrooms',decks:'a photo of the deck',lawn:'a photo of the yard','pressure-washing':'a photo of what needs washing',handyman:'a photo of the job',moving:'where you\'re moving from and to',painting:'a photo of the room',flooring:'a photo of the floor',pest:'what you\'re seeing and where',pool:'a photo of the pool'};
+    var first=esc(D.first),biz=esc(D.biz),town=esc(D.town),near=esc(D.near||''),svc=esc(D.service||D.pro||'this work'),ask=ASK[D.trade]||'a photo of the job';
+    var area=town+(near&&near.toLowerCase()!==town.toLowerCase()?', '+near:'')+' and the towns around it';
+    function say(lbl,txt){return '<div class="say"><span class="lbl">'+lbl+'</span><p>'+txt+'</p><button class="copy" type="button">Copy</button></div>'}
+    var box=document.createElement('div');box.className='step';box.setAttribute('data-x','mpd');
+    box.innerHTML='<h3>1b. Marketplace Domination: get on top and stay on top</h3>'+
+      '<p>Your 3 listings are up. Most sellers stop there. These 6 moves are what the busy ones do, and most of them take 5 minutes a week.</p>'+
+      '<p><b>Move 1. Say where you go, in words.</b> People search by the job and the place. Your titles already start with the job and '+town+'. Now paste this line at the end of every description, so nearby towns see you too.</p>'+
+      say('Add to the end of every description','Serving '+area+'. Message me and I\'ll get you a price today.')+
+      '<p><b>Move 2. Never post copies.</b> Facebook marks the same listing posted twice as a duplicate and shows it less. One listing per kind of job. Want a 4th? Make it a different job, not a copy. And don\'t change a listing\'s location to another town to reach it. On a lot of phones that moves all your listings at once. Move 1 covers the nearby towns.</p>'+
+      '<p><b>Move 3. Get your first 5 ratings this week.</b> Ratings are the first thing a neighbor checks before picking you or the other guy. Facebook only lets people who messaged you on Marketplace rate you, so start with people you already worked for.</p><ol>'+
+      '<li>Open <b>Facebook</b>, tap <b>Menu</b> (the 3 lines), then <b>Marketplace</b>.</li>'+
+      '<li>Tap <b>Profile</b> (the person icon), then <b>Marketplace profile</b>.</li>'+
+      '<li>Tap <b>Request ratings</b>. Send a request to every person who messaged you there and got the work done, even if it was months ago.</li>'+
+      '<li>Text each one the words below so they know to look for it.</li></ol>'+
+      say('Text to a past Marketplace customer','Hi [name], it\'s '+first+' from '+biz+'. You found me on Facebook Marketplace a while back. I just sent you a rating request there. If you were happy with the work, would you take 30 seconds to tap the stars? It helps my small business more than anything. Thank you!')+
+      '<p>About 5 or 6 good ratings put the <b>Highly Rated</b> badge on your profile, the same badge the busiest sellers in '+town+' have.</p>'+
+      '<p><b>Move 4. Answer fast, every time.</b> Facebook shows a <b>Very Responsive</b> badge on sellers who answer quickly, and the first one to answer usually gets the job.</p><ol>'+
+      '<li>Go to <b>Menu</b>, tap the <b>gear</b> (Settings), then <b>Notifications</b>, then <b>Marketplace</b>. Turn everything on.</li>'+
+      '<li>Answer every message within 15 minutes, even if the answer is no. Up a ladder? Send the first line below and finish later.</li></ol>'+
+      say('When someone asks "Is this still available?"','Yes! I\'m '+first+' with '+biz+'. Send me '+ask+' and I\'ll get you a price today.')+
+      say('When you\'re on a job and can\'t talk yet','Hi! I\'m on a job right now. I\'ll send you a price within the hour. What\'s the best number to text you?')+
+      say('When it\'s too far or not a job you do','Thanks for reaching out! That one\'s outside what I do, but I\'d hate to leave you stuck. Try asking in your town\'s Facebook group. Good luck!')+
+      '<p><b>Move 5. The Monday refresh, 5 minutes.</b> Listings slide down as they get older. Put a weekly reminder in your phone for Monday at 7 AM.</p><ol>'+
+      '<li>Open <b>Marketplace</b>, tap <b>Selling</b> (or <b>Your listings</b>).</li>'+
+      '<li>Tap <b>Renew</b> on every listing that shows it. Renew, don\'t delete and post again.</li>'+
+      '<li>Every other Monday, swap the first photo for your newest before and after. Fresh photos get tapped.</li></ol>'+
+      '<p><b>Move 6. Make your profile close the sale.</b> Buyers tap your name before they message. Pin one public post at the top of your profile so the first thing they see is your work.</p><ol>'+
+      '<li>On your profile, tap <b>What\'s on your mind?</b>, add your best before and after, paste the words below, and set it to <b>Public</b>. Tap <b>Post</b>.</li>'+
+      '<li>Tap the <b>three dots</b> on that post and tap <b>Pin post</b> (or <b>Feature</b>).</li></ol>'+
+      say('Your pinned post','I\'m '+first+', owner of '+biz+'. I do '+svc+' in '+town+' and nearby. Message me a photo of the job and I\'ll get you a price today.');
+    st.parentNode.insertBefore(box,st.nextSibling);
   }
   function getReady(D){
     function stepIn(day,re){var a=document.querySelector('article.day[data-day="'+day+'"]');if(!a)return null;return [].slice.call(a.querySelectorAll(':scope > .step')).filter(function(x){var h=x.querySelector('h3');return h&&re.test(h.textContent)})[0]||null}
