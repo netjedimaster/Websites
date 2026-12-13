@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .day small{display:block;font-size:11px;color:#5b6472;font-weight:600}.day strong{font-size:18px}
 .day.on{background:#0f1c2e;color:#fff;border-color:#0f1c2e}.day.on small{color:#f5b301}
 .day.on2{border-color:#0f1c2e}
-.times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
 .time{background:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:14px;border:2px solid #fff}
 .time.on{border-color:#0f1c2e;background:#0f1c2e;color:#fff}
 .hint{font-size:12.5px;color:#5b6472;margin:2px 0 18px}
@@ -58,16 +58,16 @@ input:focus{border-color:#f5b301}
 <div class="wrap">
  <div class="step"><b>1</b>What needs fixing?</div>
  <div id="jobs"></div>
- <div class="step" style="margin-top:18px"><b>2</b>Pick a day <i>(tap 2 if you can)</i></div>
+ <div class="step" style="margin-top:18px"><b>2</b>Pick a day and time</div>
  <div class="days" id="days"></div>
  <div class="times" id="times"></div>
- <div class="hint" id="dayhint">First tap = your first choice. Second tap = backup day.</div>
+ <div class="hint" id="dayhint">Second day tap = your backup day (optional).</div>
  <div class="step"><b>3</b>Where?</div>
  <input id="addr" placeholder="Street address" autocomplete="street-address">
  <input id="nm" placeholder="Your first name" autocomplete="given-name">
  <div class="how"><b>What happens next:</b> the button opens a text to Benjamin with all of this filled in. Hit send and you're booked. If the time needs to change, Benjamin will call you.</div>
 </div>
-<div class="bar"><div class="in"><a class="btn off" id="go" href="#">Text Benjamin to book</a><div class="note" id="note">Pick a job and a day first</div></div></div>
+<div class="bar"><div class="in"><a class="btn off" id="go" href="#">Text Benjamin to book</a><div class="note" id="note">Pick a job, a day and a time first</div></div></div>
 <div class="ok" id="ok"><div class="ck">✓</div><h2>You're booked!</h2><p><span class="w" id="okw"></span><br>Benjamin will text you when he's on the way.</p><p>If the time needs to change, he'll call you.</p><small>Didn't send the text? Tap below and send it.</small><button onclick="document.getElementById('ok').classList.remove('show')">Go back</button></div>
 </div>
 <script>
@@ -82,17 +82,17 @@ var daysEl=document.getElementById('days');
 days.forEach(function(x,i){var b=document.createElement('button');b.className='day';b.innerHTML='<small>'+DN[x.getDay()]+'</small><strong>'+x.getDate()+'</strong>';
  b.onclick=function(){var k=st.days.indexOf(i);if(k>=0)st.days.splice(k,1);else{st.days.push(i);if(st.days.length>2)st.days.shift()}draw()};daysEl.appendChild(b)});
 var timesEl=document.getElementById('times');
-['Morning','Afternoon'].forEach(function(t){var b=document.createElement('button');b.className='time';b.textContent=t;b.onclick=function(){st.time=t;draw()};timesEl.appendChild(b)});
+['8:00 AM','10:00 AM','12:00 PM','2:00 PM','4:00 PM'].forEach(function(t){var b=document.createElement('button');b.className='time';b.textContent=t;b.onclick=function(){st.time=t;draw()};timesEl.appendChild(b)});
 ['addr','nm'].forEach(function(id){document.getElementById(id).oninput=draw});
 function lbl(x){return DN[x.getDay()].charAt(0)+DN[x.getDay()].slice(1).toLowerCase()+' '+(x.getMonth()+1)+'/'+x.getDate()}
 function draw(){
  [].forEach.call(jobsEl.children,function(b,i){b.classList.toggle('on',st.job===i)});
  [].forEach.call(daysEl.children,function(b,i){b.classList.toggle('on',st.days[0]===i);b.classList.toggle('on2',st.days[1]===i)});
  [].forEach.call(timesEl.children,function(b){b.classList.toggle('on',st.time===b.textContent)});
- var ready=st.job!==null&&st.days.length>0,go=document.getElementById('go'),note=document.getElementById('note');
+ var ready=st.job!==null&&st.days.length>0&&st.time,go=document.getElementById('go'),note=document.getElementById('note');
  go.classList.toggle('off',!ready);
- if(!ready){go.href='#';note.textContent='Pick a job and a day first';return}
- var j=JOBS[st.job],when=lbl(days[st.days[0]])+(st.time?' '+st.time.toLowerCase():'');
+ if(!ready){go.href='#';note.textContent='Pick a job, a day and a time first';return}
+ var j=JOBS[st.job],when=lbl(days[st.days[0]])+(st.time?' at '+st.time:'');
  if(st.days[1]!==undefined)when+=' (or '+lbl(days[st.days[1]])+')';
  lastWhen=when;
  var a=document.getElementById('addr').value.trim(),n=document.getElementById('nm').value.trim();
