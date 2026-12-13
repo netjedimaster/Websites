@@ -50,12 +50,14 @@ input:focus{border-color:#f5b301}
 .btn.off{background:#b9bec7}
 .note{text-align:center;font-size:12px;color:#5b6472;margin-top:8px}
 .ok{position:fixed;inset:0;background:#0f1c2e;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;z-index:9}.ok.show{display:flex}.ok .ck{width:84px;height:84px;border-radius:50%;background:#f5b301;color:#0f1c2e;font-size:46px;font-weight:900;display:grid;place-items:center;margin-bottom:22px}.ok h2{font-size:30px;font-weight:900;letter-spacing:-.02em}.ok p{font-size:16px;line-height:1.5;opacity:.92;margin-top:12px;max-width:320px}.ok .w{color:#f5b301;font-weight:800}.ok small{display:block;margin-top:26px;font-size:13px;opacity:.7}.ok button{margin-top:22px;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:12px;padding:12px 18px;font-weight:700}
+.save{background:#f5b301;color:#0f1c2e;font-weight:800;font-size:15px;text-align:center;border-radius:12px;padding:11px;margin-bottom:16px}.save:before{content:'🏷️ '}.job .p s{color:#a0a7b2;font-weight:600}
 .demo{background:#f5b301;color:#0f1c2e;font-size:12px;font-weight:700;text-align:center;padding:7px}
 </style></head><body><div class="app">
 <div class="demo">DEMO for Bo: the button texts your own cell</div>
 <div class="hero"><div class="in"><span class="tag">Winter Park · Orlando · Maitland</span><h1>Benjamin's Drywall</h1><div class="sub">Holes gone. Same day. Ready to paint.</div></div></div>
 <div class="trust"><span>Clean-up included</span><span>Price before work</span><span>Local</span></div>
 <div class="wrap">
+ <div class="save">Book here and save 5% on any job</div>
  <div class="step"><b>1</b>What needs fixing?</div>
  <div id="jobs"></div>
  <div class="step" style="margin-top:18px"><b>2</b>Pick a day and time</div>
@@ -71,11 +73,13 @@ input:focus{border-color:#f5b301}
 <div class="ok" id="ok"><div class="ck">✓</div><h2>You're booked!</h2><p><span class="w" id="okw"></span><br>Benjamin will text you when he's on the way.</p><p>If the time needs to change, he'll call you.</p><small>Didn't send the text? Tap below and send it.</small><button onclick="document.getElementById('ok').classList.remove('show')">Go back</button></div>
 </div>
 <script>
-var PHONE='+13127940000', NAME='Benjamin';
-var JOBS=[['Hole patch','Fixed same visit','$150'],['Ceiling repair','Water spots, cracks','$450'],['Full room','Taped and finished','$1,200']];
+var PHONE='+13127940000', NAME='Benjamin', OFF=5;
+function usd(n){return '$'+n.toLocaleString('en-US')}
+var JOBS=[['Hole patch','Fixed same visit',150],['Ceiling repair','Water spots, cracks',450],['Full room','Taped and finished',1200]];
+JOBS.forEach(function(j){j[3]=Math.round(j[2]*(100-OFF)/100)});
 var st={job:null,days:[],time:null};
 var jobsEl=document.getElementById('jobs');
-JOBS.forEach(function(j,i){var b=document.createElement('button');b.className='job';b.innerHTML='<div><div class="n">'+j[0]+'</div><div class="d">'+j[1]+'</div></div><div class="p"><small>FROM</small><strong>'+j[2]+'</strong></div>';b.onclick=function(){st.job=i;draw()};jobsEl.appendChild(b)});
+JOBS.forEach(function(j,i){var b=document.createElement('button');b.className='job';b.innerHTML='<div><div class="n">'+j[0]+'</div><div class="d">'+j[1]+'</div></div><div class="p"><small>FROM <s>'+usd(j[2])+'</s></small><strong>'+usd(j[3])+'</strong></div>';b.onclick=function(){st.job=i;draw()};jobsEl.appendChild(b)});
 var DN=['SUN','MON','TUE','WED','THU','FRI','SAT'],days=[],d=new Date();
 while(days.length<5){d.setDate(d.getDate()+1);if(d.getDay()!==0)days.push(new Date(d))}
 var daysEl=document.getElementById('days');
@@ -96,12 +100,12 @@ function draw(){
  if(st.days[1]!==undefined)when+=' (or '+lbl(days[st.days[1]])+')';
  lastWhen=when;
  var a=document.getElementById('addr').value.trim(),n=document.getElementById('nm').value.trim();
- var msg='Hi '+NAME+', '+(n?'this is '+n+'. ':'')+"I'd like to book a "+j[0].toLowerCase()+' (from '+j[2]+'). '+when+'.'+(a?' Address: '+a+'.':'');
+ var msg='Hi '+NAME+', '+(n?'this is '+n+'. ':'')+"I'd like to book a "+j[0].toLowerCase()+' (from '+usd(j[3])+' with the '+OFF+'% online discount). '+when+'.'+(a?' Address: '+a+'.':'');
  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
  go.href='sms:'+PHONE+(ios?'&':'?')+'body='+encodeURIComponent(msg);
  go.textContent='Text '+NAME+' to book →';note.textContent='No app. No signup. Just a text.';
 }
 var lastWhen='';
-document.getElementById('go').onclick=function(e){if(this.classList.contains('off')){e.preventDefault();return}var j=JOBS[st.job];document.getElementById('okw').textContent=j[0]+', '+lastWhen;setTimeout(function(){document.getElementById('ok').classList.add('show');window.scrollTo(0,0)},700)};
+document.getElementById('go').onclick=function(e){if(this.classList.contains('off')){e.preventDefault();return}var j=JOBS[st.job];document.getElementById('okw').textContent=j[0]+', '+lastWhen+'. Your 5% online discount is locked in.';setTimeout(function(){document.getElementById('ok').classList.add('show');window.scrollTo(0,0)},700)};
 </script>
 </body></html>
