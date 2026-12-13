@@ -56,6 +56,8 @@ prepare:function(D){
   D.q_moneycard='<div class="qcard"><h2>What a full schedule pays you</h2><p class="qlede">{{q_moneylede}}</p>{{q_money}}{{q_slider}}</div>';
   D.q_fixlede='This is everything missing from '+biz+', worst first. Each one is a job going to someone else right now. The fixes stay blurred until you unlock your plan.';
   // Kickstart ($97) by default. Desk tag 'na' or 'wt' = a named business: sell done-for-you instead, never the $97.
+  D.q_herotext0='<h1>{{q_head}}</h1><p>{{q_lead}}</p><div class="qbleed">{{q_bleed}}</div><div class="qhold">{{q_holdline}}</div><a class="qbtn w" href="#qfix">Show me how to fix it</a>';
+  D.q_moneycard0=D.q_moneycard;D.q_valblock0='<h2 style="margin-bottom:14px">{{q_valhead}}</h2><table class="qval"><tbody>{{q_val}}</tbody></table>';
   var T=X.tier,job=esc(W.job||'job');
   // Bo 12/8: Kickstart video above the score card (all trades). Removed for NA/WT below.
   D.q_guar='<div class="qgx"><a class="qgtop" href="#qguar"><svg class="qgseal" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l7 5 8.6-.6 3.3 8 7.6 4.1-1.4 8.5L62 35l-5.3 6.8.2 8.6-8.2 2.6-4.6 7.3-8.4-1.8L32 61l-3.9-2.5-8.4 1.8-4.6-7.3-8.2-2.6.2-8.6L2 35l4.9-7-1.4-8.5 7.6-4.1 3.3-8L25 8z" fill="#C83266"/><circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/><path d="M23 32.5l6 6 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>GUARANTEED</b><i>Tap to see how it works</i></span></a><ul><li><b>Made for you.</b> Built around '+biz+' and '+town+'. Not a course.</li><li><b>Little known.</b> Moves the '+pros+' down the street don\'t use.</li></ul></div>';
@@ -67,8 +69,18 @@ prepare:function(D){
   D.q_price='<div class="qprice"><div style="font-weight:700">Your price today</div><div class="qbig">$97</div><div><s>$2,901</s> if you hired it all out</div><a class="qbtn" href="{{checkout_url}}" style="display:block">Yes, fix my business. $97</a><p class="usec"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-1px;margin-right:5px"><path d="M12 1a5 5 0 0 0-5 5v4H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V11a1 1 0 0 0-1-1h-2V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 0 1 6 0v4H9z"/></svg>Secure checkout by Stripe. Apple Pay, Google Pay, Cash App or card.</p><div class="qguar"><a href="'+D.q_sample+'">See a sample plan first</a><br><b>30-day guarantee.</b> Do all 7 days. If you don\'t get a single new call or message in 30 days, I refund your $97.</div>';
   D.q_small='<p style="font-size:13px;color:var(--muted);margin:14px 0 0">One-time $97. Not a subscription. Card, debit, Apple Pay, Google Pay and more, through a secure checkout. Rather ask first? <a href="mailto:hello@phyllenamanagement.com?subject=KICKSTART%20question" style="color:inherit;font-weight:700">Email Phyllena</a> and she\'ll answer.</p>';
   D.q_sticky='<div class="qsticky" id="qsticky" hidden><div><b>Unlock my fixes</b><span>Held until '+D.q_hold_short+'</span></div><a class="qbtn" href="#qbuy">$97</a></div>';
+  // Bo 12/12 mockup: the first screen does the whole job in 30 seconds. Score, the one rival beating them and why, the $97 plan, the button.
+  // Video + its $97 button move right under it. Problem boxes stay open. The long sales copy folds into tap-to-open sections.
+  var r0=C[0],fold=function(id,t,sub,inner){return '<details class="qfold"'+(id?' id="'+id+'"':'')+'><summary><span><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><i aria-hidden="true"></i></summary><div class="qfoldin">'+inner+'</div></details>'};
+  D.q_herotext='<h1>'+D.q_head+'</h1>'+(r0?'<div class="qone"><span>Who\'s beating you</span><b>'+esc(r0.name)+'</b>'+(r0.why?'<p>'+esc(r0.why)+'</p>':'')+'</div>':'')+
+    '<div class="qoffer"><b>The fix: a 7-day plan built for '+biz+' in '+town+'.</b><span>$97 one time. Yours to keep. 30-day money-back guarantee.</span></div>'+
+    '<a class="qbtn" href="{{checkout_url}}" style="display:block">Get my plan. $97</a><a class="qmore" href="#qfix">Or see what\'s wrong first &darr;</a>';
+  D.q_video2=D.q_video;D.q_video='';D.q_herocls=' q30';
+  D.q_moneycard=fold('','What a full schedule pays you','Slide it and see your month','<p class="qlede">{{q_moneylede}}</p>{{q_money}}{{q_slider}}');
+  D.q_steps=fold('','Your 7 steps, and what each one fixes','No ads. Your pace. One step a day or all in a weekend.','<div class="qdays">'+D.q_days+'</div>');
+  D.q_valblock=fold('','Everything you get for $97','$2,901 if you hired it all out','<table class="qval"><tbody>{{q_val}}</tbody></table>');
   if(T==='na'||T==='wt'){
-    D.q_video='';
+    D.q_video='';D.q_video2='';D.q_herocls='';D.q_herotext=D.q_herotext0;D.q_moneycard0&&(D.q_moneycard=D.q_moneycard0);D.q_valblock=D.q_valblock0;
     var NA=T==='na',plan=NA?'Neighborhood Authority':'Whole Town',setup=NA?'$397':'$697',mo=NA?'$297':'$497',tot=NA?'$11,851':'$21,701';
     var R=X.repeat,call='sms:+17047413167?&body='+encodeURIComponent('CALL '+(D.score_biz||D.biz||'')+' '+(D.first||''));
     D.q_money=D.q_money.replace('Win your first '+job+' and the $97 plan has paid for itself.','One booked '+job+' a week more than covers your monthly.');
@@ -264,6 +276,14 @@ body:'<style>'+
 '.wsum{margin-top:16px;background:var(--grad);color:#fff;border-radius:16px;padding:16px;text-align:center;font-size:16px}.wsum b{font:800 20px "Plus Jakarta Sans",sans-serif}.wnote{font-size:13px;color:var(--muted);margin:12px 0 0}'+
 '.wroi{background:#fff;border-radius:14px;padding:12px;margin:14px 0 4px;font-size:15px}'+
 '@media(max-width:520px){.wpin b{display:none}.wpin.me b{display:block}.wspot{font-size:10px;padding:2px 6px}}'+
+'.q30{gap:12px;padding:16px 16px 18px}.q30 .qgauge{padding:8px 10px 10px;display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:4px 12px;text-align:left}.q30 .qgauge svg{max-width:150px;grid-row:span 3}.q30 .qgauge .lbl{font-size:14px;align-self:end}.q30 .qgauge .lvl{justify-self:start;font-size:13px;padding:4px 10px;margin:0}.q30 .qgauge .sub{margin:0;font-size:13px;align-self:start;line-height:1.35}.q30 h1{font-size:clamp(23px,6vw,40px)}.q30 .qone{margin-top:10px;padding:10px 14px}.q30 .qone b{font-size:17px}.q30.qhero .qone p{font-size:14px;line-height:1.35}.q30 .qoffer{margin-top:10px}.q30 .qoffer b{font-size:17px}.q30 .qoffer span{font-size:14px}.q30 .qbtn{margin-top:12px;padding:15px 20px}'+
+'.qone{margin-top:14px;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px}.qone span{display:block;font:800 11.5px "Plus Jakarta Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}.qone b{font:800 19px "Plus Jakarta Sans",sans-serif}.qhero .qone p{margin:2px 0 0;font-size:15px;color:var(--muted)}'+
+'.qoffer{margin-top:12px;font-size:17px;line-height:1.35}.qoffer b{display:block;font:800 19px/1.25 "Plus Jakarta Sans",sans-serif}.qoffer span{display:block;margin-top:4px;color:#f1edf6;font-size:15px}.q30 .qbtn{margin-top:14px;font-size:19px}'+
+'.qmore{display:block;text-align:center;margin-top:10px;color:#fff;font-size:14px;opacity:.85}'+
+'.qfold{background:#fff;border-radius:22px;box-shadow:var(--qshadow)}.qfold summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px}.qfold summary::-webkit-details-marker{display:none}'+
+'.qfold summary b{display:block;font:800 19px "Plus Jakarta Sans",sans-serif;color:var(--navy)}.qfold summary small{display:block;font-size:14px;color:var(--muted);margin-top:2px}'+
+'.qfold summary i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--roseb);position:relative}.qfold summary i:before,.qfold summary i:after{content:"";position:absolute;left:10px;right:10px;top:16px;height:2.5px;border-radius:2px;background:var(--rose)}.qfold summary i:after{transform:rotate(90deg);transition:transform .2s}'+
+'.qfold[open] summary i:after{transform:rotate(0)}.qfoldin{padding:0 20px 20px}.qstack .qfold{box-shadow:none;border:1px solid var(--line)}'+
 '.qfoot{padding:4px 4px 90px;font-size:13px;color:var(--muted);text-align:center}'+
 '@media(min-width:700px){.qstack{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}'+
 '@media(max-width:520px){.qfx{grid-template-columns:minmax(0,1fr)}.qfx .qpri{grid-row:auto;justify-self:start}.qfx .qlock{grid-column:1}}'+
@@ -271,7 +291,7 @@ body:'<style>'+
 '<header><img src="/media/pm-mark.png" alt="Phyllena Management"><div class="who"><b>Phyllena Management</b><span>{{q_scorename}} for {{first}} · {{town}}, {{st}} · {{score_date}}</span></div></header>'+
 '<div class="q">'+
 '{{q_video}}'+
-'<div class="qhero" id="qhero"><div class="qgauge" id="qgz" data-risk="{{q_risk}}"><svg viewBox="0 0 320 246" role="img" aria-label="Your score {{q_risk}} out of 100"><defs>'+
+'<div class="qhero{{q_herocls}}" id="qhero"><div class="qgauge" id="qgz" data-risk="{{q_risk}}"><svg viewBox="0 0 320 246" role="img" aria-label="Your score {{q_risk}} out of 100"><defs>'+
 '<linearGradient id="qg" gradientUnits="userSpaceOnUse" x1="32" y1="0" x2="288" y2="0"><stop offset="0" stop-color="#ff3d7f"/><stop offset=".22" stop-color="#ff7a7a"/><stop offset=".5" stop-color="#ffc35c"/><stop offset="1" stop-color="#5fe0a6"/></linearGradient>'+
 '<radialGradient id="qgp"><stop offset="0" stop-color="#ff7aa6"/><stop offset="1" stop-color="#c83266"/></radialGradient>'+
 '<filter id="qgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>'+
@@ -284,7 +304,8 @@ body:'<style>'+
 '<text x="32" y="196" text-anchor="middle" class="gend">FAILING</text><text x="288" y="196" text-anchor="middle" class="gend">SAFE</text>'+
 '<text x="160" y="240" text-anchor="middle" class="gnum"><tspan class="gn">{{q_risk}}</tspan><tspan class="gof" dx="4">/100</tspan></text></svg>'+
 '<div class="lbl">Your Score</div><span class="lvl">{{q_level}}</span><div class="sub">{{q_gsub}}</div></div>'+
-'<div><h1>{{q_head}}</h1><p>{{q_lead}}</p><div class="qbleed">{{q_bleed}}</div><div class="qhold">{{q_holdline}}</div><a class="qbtn w" href="#qfix">Show me how to fix it</a></div></div>'+
+'<div>{{q_herotext}}</div></div>'+
+'{{q_video2}}'+
 '{{q_wt}}'+
 '<div class="qcard"><h2>Who\'s taking your jobs</h2><p class="qlede">These are the names {{q_town}} neighbors find before they ever hear of you.</p><div class="qrivals">{{q_rivals}}</div>{{q_vs}}<div class="qlockcard">{{q_lk1}}</div></div>'+
 '<div class="qcard" id="qfix"><h2>Fix these now, or keep losing jobs</h2><p class="qlede">{{q_fixlede}}</p>'+
@@ -294,7 +315,7 @@ body:'<style>'+
 '{{q_moneycard}}'+
 '{{q_cta}}'+
 '{{q_steps}}'+
-'<div class="qcard qstack" id="qbuy"><div><h2 style="margin-bottom:14px">{{q_valhead}}</h2><table class="qval"><tbody>{{q_val}}</tbody></table></div>'+
+'<div class="qcard qstack" id="qbuy"><div>{{q_valblock}}</div>'+
 '{{q_price}}'+'<div class="qspot">{{q_zipline}}We only take one {{q_pro}} per ZIP code for our done-for-you service. First come, first served. Once a {{q_pro}} in your ZIP signs up, it\'s taken, and everyone else goes on the waiting list.</div>'+
 '<div class="qme"><img src="/media/phyllena-face.jpg" alt="Phyllena Parker"><div><b style="color:var(--ink)">Phyllena Parker, MBA</b><br>I\'ve done over a million dollars in sales online. My team and I studied your business, your town and your competition.</div></div>'+
 '{{q_small}}</div></div>'+
