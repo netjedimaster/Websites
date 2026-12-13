@@ -72,8 +72,12 @@ prepare:function(D){
   // Bo 12/12 mockup: the first screen does the whole job in 30 seconds. Score, the one rival beating them and why, the $97 plan, the button.
   // Video + its $97 button move right under it. Problem boxes stay open. The long sales copy folds into tap-to-open sections.
   var r0=C[0],fold=function(id,t,sub,inner){return '<details class="qfold"'+(id?' id="'+id+'"':'')+'><summary><span><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><i aria-hidden="true"></i></summary><div class="qfoldin">'+inner+'</div></details>'};
-  D.q_herotext='<h1>'+D.q_head+'</h1>'+(r0?'<div class="qone"><span>Who\'s beating you</span><b>'+esc(r0.name)+'</b>'+(r0.why?'<p>'+esc(r0.why)+'</p>':'')+'</div>':'')+
-    '<div class="qoffer"><b>The fix: a 7-day plan built for '+biz+' in '+town+'.</b><span>$97 one time. Yours to keep. 30-day money-back guarantee.</span></div>'+
+  D.q_herotext='<h1>'+D.q_head+'</h1>'+
+    '<div class="qone"><div class="qbig">'+F.month+'<small> a month</small></div><p>is what a full schedule of '+esc(W.service||D.service||pro+' work')+' pays in '+town+'.'+(r0?' Right now it\'s going to <b>'+esc(r0.name)+'</b>.':'')+'</p></div>'+
+    '<div class="qoffer"><b>Your 7-day plan to take it back. $97.</b><ul>'+
+    '<li><em>&#9201;</em>One step a day, or all of it in a weekend.</li>'+
+    '<li><em>$</em>Win one '+F.mid+' '+esc(W.job||'job')+' and it paid for itself.</li>'+
+    '<li><em>&#10003;</em>Yours to keep. Money-back guarantee.</li></ul></div>'+
     '<a class="qbtn" href="{{checkout_url}}" style="display:block">Get my plan. $97</a><a class="qmore" href="#qfix">Or see what\'s wrong first &darr;</a>';
   D.q_video2=D.q_video;D.q_video='';D.q_herocls=' q30';
   D.q_moneycard=fold('','What a full schedule pays you','Slide it and see your month','<p class="qlede">{{q_moneylede}}</p>{{q_money}}{{q_slider}}');
@@ -276,9 +280,11 @@ body:'<style>'+
 '.wsum{margin-top:16px;background:var(--grad);color:#fff;border-radius:16px;padding:16px;text-align:center;font-size:16px}.wsum b{font:800 20px "Plus Jakarta Sans",sans-serif}.wnote{font-size:13px;color:var(--muted);margin:12px 0 0}'+
 '.wroi{background:#fff;border-radius:14px;padding:12px;margin:14px 0 4px;font-size:15px}'+
 '@media(max-width:520px){.wpin b{display:none}.wpin.me b{display:block}.wspot{font-size:10px;padding:2px 6px}}'+
-'.q30{gap:12px;padding:16px 16px 18px}.q30 .qgauge{padding:8px 10px 10px;display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:4px 12px;text-align:left}.q30 .qgauge svg{max-width:150px;grid-row:span 3}.q30 .qgauge .lbl{font-size:14px;align-self:end}.q30 .qgauge .lvl{justify-self:start;font-size:13px;padding:4px 10px;margin:0}.q30 .qgauge .sub{margin:0;font-size:13px;align-self:start;line-height:1.35}.q30 h1{font-size:clamp(23px,6vw,40px)}.q30 .qone{margin-top:10px;padding:10px 14px}.q30 .qone b{font-size:17px}.q30.qhero .qone p{font-size:14px;line-height:1.35}.q30 .qoffer{margin-top:10px}.q30 .qoffer b{font-size:17px}.q30 .qoffer span{font-size:14px}.q30 .qbtn{margin-top:12px;padding:15px 20px}'+
+'.q30{gap:12px;padding:16px 16px 18px}.q30 .qgauge{padding:8px 10px 10px;display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:4px 12px;text-align:left}.q30 .qgauge svg{max-width:150px;grid-row:span 3}.q30 .qgauge .lbl{font-size:14px;align-self:end}.q30 .qgauge .lvl{justify-self:start;font-size:13px;padding:4px 10px;margin:0}.q30 .qgauge .sub{margin:0;font-size:13px;align-self:start;line-height:1.35}.q30 h1{font-size:clamp(22px,5.6vw,40px)}.q30 .qone{margin-top:10px;padding:10px 14px}.q30 .qone b{font-size:17px}.q30.qhero .qone p{font-size:14px;line-height:1.35}.q30 .qoffer{margin-top:8px}.q30 .qoffer li{font-size:14px}.q30 .qoffer b{font-size:17px}.q30 .qoffer span{font-size:14px}.q30 .qbtn{margin-top:12px;padding:15px 20px}'+
 '.qone{margin-top:14px;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px}.qone span{display:block;font:800 11.5px "Plus Jakarta Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}.qone b{font:800 19px "Plus Jakarta Sans",sans-serif}.qhero .qone p{margin:2px 0 0;font-size:15px;color:var(--muted)}'+
 '.qoffer{margin-top:12px;font-size:17px;line-height:1.35}.qoffer b{display:block;font:800 19px/1.25 "Plus Jakarta Sans",sans-serif}.qoffer span{display:block;margin-top:4px;color:#f1edf6;font-size:15px}.q30 .qbtn{margin-top:14px;font-size:19px}'+
+'.qone .qbig{font-size:clamp(34px,10vw,46px);color:var(--rose);line-height:1}.qone .qbig small{font-size:.45em;color:var(--ink);letter-spacing:0}.qone p b{color:var(--ink);font-weight:800}.q30 .qone p{margin-top:4px}'+
+'.qoffer ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}.qoffer li{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.3;color:#f1edf6}.qoffer li em{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.2);font:800 12px/22px "Plus Jakarta Sans",sans-serif;font-style:normal;text-align:center;color:#fff}'+
 '.qmore{display:block;text-align:center;margin-top:10px;color:#fff;font-size:14px;opacity:.85}'+
 '.qfold{background:#fff;border-radius:22px;box-shadow:var(--qshadow)}.qfold summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px}.qfold summary::-webkit-details-marker{display:none}'+
 '.qfold summary b{display:block;font:800 19px "Plus Jakarta Sans",sans-serif;color:var(--navy)}.qfold summary small{display:block;font-size:14px;color:var(--muted);margin-top:2px}'+
