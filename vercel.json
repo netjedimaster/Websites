@@ -1,6 +1,26 @@
 {
   "rewrites": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "booktoppro.com"
+        }
+      ],
+      "destination": "/b/index.html"
+    },
+    {
+      "source": "/:slug([a-z0-9-]+)/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "booktoppro.com"
+        }
+      ],
+      "destination": "/b/:slug/:path*"
+    },
+    {
       "source": "/p/:slug([a-z0-9-]+)",
       "destination": "/p/index.html"
     },
@@ -57,5 +77,18 @@
     "api/ready.js": {
       "includeFiles": "api/_data/b/**"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/:slug([a-z0-9-]+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "booktoppro.com"
+        }
+      ],
+      "destination": "/:slug/",
+      "permanent": false
+    }
+  ]
 }
