@@ -11,6 +11,26 @@
       "destination": "/b/index.html"
     },
     {
+      "source": "/:slug([a-z0-9-]+)/",
+      "has": [
+        {
+          "type": "host",
+          "value": "booktoppro.com"
+        }
+      ],
+      "destination": "/b/:slug/index.html"
+    },
+    {
+      "source": "/:slug([a-z0-9-]+)/:sub([a-z0-9-]+)/",
+      "has": [
+        {
+          "type": "host",
+          "value": "booktoppro.com"
+        }
+      ],
+      "destination": "/b/:slug/:sub/index.html"
+    },
+    {
       "source": "/:slug([a-z0-9-]+)/:path*",
       "has": [
         {
