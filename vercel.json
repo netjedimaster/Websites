@@ -1,16 +1,6 @@
 {
   "rewrites": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "booktoppro.com"
-        }
-      ],
-      "destination": "/b/index.html"
-    },
-    {
       "source": "/:slug([a-z0-9-]+)/",
       "has": [
         {
@@ -99,6 +89,17 @@
     }
   },
   "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "booktoppro.com"
+        }
+      ],
+      "destination": "/pros/",
+      "permanent": false
+    },
     {
       "source": "/:slug([a-z0-9-]+)",
       "has": [
