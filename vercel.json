@@ -1,14 +1,24 @@
 {
   "rewrites": [
     {
-      "source": "/",
+      "source": "/:slug([a-z0-9-]+)/",
       "has": [
         {
           "type": "host",
           "value": "booktoppro.com"
         }
       ],
-      "destination": "/b/index.html"
+      "destination": "/b/:slug/index.html"
+    },
+    {
+      "source": "/:slug([a-z0-9-]+)/:sub([a-z0-9-]+)/",
+      "has": [
+        {
+          "type": "host",
+          "value": "booktoppro.com"
+        }
+      ],
+      "destination": "/b/:slug/:sub/index.html"
     },
     {
       "source": "/:slug([a-z0-9-]+)/:path*",
@@ -79,6 +89,17 @@
     }
   },
   "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "booktoppro.com"
+        }
+      ],
+      "destination": "/pros/",
+      "permanent": false
+    },
     {
       "source": "/:slug([a-z0-9-]+)",
       "has": [
