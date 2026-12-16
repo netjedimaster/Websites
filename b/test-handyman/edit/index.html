@@ -44,6 +44,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 .ft{text-align:center;font-size:12px;color:#5b6577;margin-top:18px;line-height:1.6}.ft a{color:#173663;font-weight:700}
 .toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#173663;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:10px 18px;display:none;z-index:9;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .how{margin:0 0 12px 18px;font-size:13px;color:#3b4452;line-height:1.5}.how li{margin:2px 0}.how b{color:#0f1c2e}
+.lgw{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#lgp{width:76px;height:76px;object-fit:contain;border:1px solid #e3e7ee;border-radius:14px;padding:6px;background:#fff}.lgb{position:relative;overflow:hidden}.lgb input{position:absolute;inset:0;opacity:0;cursor:pointer}.lgx{border:0;background:none;color:#c0392b;font:800 15px Inter,sans-serif;cursor:pointer}
 .tip{font-size:12.5px;color:#5b6577;background:#f6f4f0;border-radius:10px;padding:9px 11px;margin-top:12px;line-height:1.4}
 .svc{border:2px solid #eef0f3;border-radius:14px;padding:12px;margin-bottom:10px}
 .svc .field{font-size:16px;padding:10px 12px;margin-bottom:8px}.svc .nt{font-size:14px;font-weight:500}
@@ -82,6 +83,10 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 <div class="chips" id="trs"></div>
 <div class="addt"><input class="field" id="trn" maxlength="32" placeholder="Example: 15 years experience"><button class="btn" onclick="addTr()">Add</button></div>
 <div class="tip">Only pick what's true.</div></div>
+<div class="card"><h2>🖼️ Your logo (optional)</h2>
+<ol class="how"><li>Tap <b>Add my logo</b> and pick it from your photos.</li><li>It shows at the top of your app and on your videos.</li></ol>
+<div class="lgw"><img id="lgp" alt="" style="display:none"><label class="btn lgb" id="lgb">Add my logo<input type="file" accept="image/*" onchange="lgPick(this)"></label><button class="lgx" id="lgx" style="display:none" onclick="lgSet('')">Remove</button></div>
+<div class="tip">No logo? Skip this. Your name shows instead.</div></div>
 <div class="card"><h2>📱 Your phone</h2><ol class="how"><li>Type the number you want booking texts sent to.</li></ol><input class="field" id="ph" type="tel" autocomplete="tel" placeholder="(555) 555-5555"></div>
 <div class="card"><h2>📅 Days you work</h2><ol class="how"><li>Tap a day to turn it on or off. Navy means customers can book it.</li></ol><div class="chips" id="dys"></div></div>
 <div class="card"><h2>⏰ Your hours</h2><div class="sub">Answer 2 questions. Your app makes the time buttons for you.</div>
@@ -100,7 +105,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 <div class="toast" id="toast"></div>
 <script>
 var P=location.pathname.split('/').filter(Boolean),SLUG=P[P.indexOf('edit')-1]||'',KEY='bk-'+SLUG+'-ek';
-var API='/api/app?a='+SLUG,K='',ED={},OF=5,PH='',S=[],TW=[],TE=[],TR=[],TRD=[],WH=[8,18,8,18,2],bday=0,BD=[];
+var API='/api/app?a='+SLUG,K='',LG='',ED={},OF=5,PH='',S=[],TW=[],TE=[],TR=[],TRD=[],WH=[8,18,8,18,2],bday=0,BD=[];
 var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],HR=[8,10,12,14,16];
 var PRE=['Insured','Licensed','Background checked','10+ years experience','Same-day service','Free estimates','Price before we start','Family owned','Local','Satisfaction guaranteed','Clean and on time','Pet friendly'];
 function $(i){return document.getElementById(i)}
@@ -130,6 +135,7 @@ function load(){Promise.all([fetch('../').then(function(r){return r.text()}),j(A
  S=ED.j&&ED.j.length?ED.j.map(function(v){return v.slice()}):JOBS.map(function(jb,i){return [jb[0],jb[1],(ED.p&&ED.p[i]>0)?ED.p[i]:jb[2],FL[i]||'']});
  TW=(ED.tw||HR).slice();TE=(ED.te||HR).slice();TR=(ED.tr||TRD).slice(0,3);BD=(ED.b||[]).slice();
  if(ED.st){$('sr').value=ED.st[0];$('sn').value=ED.st[1]}
+ LG=ED.lg||'';lgShow();
  OF=ED.of!==undefined?ED.of:5;
  draw();$('ed').style.display='';$('bar').style.display=''}).catch(function(){err('Could not load your app. Check your signal and reload.')})}
 function fmt(p){var d=String(p||'').replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');return d.length==10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):p||''}
@@ -179,6 +185,13 @@ function bdays(){var open=onDays()||'123456',d=new Date(),n=0;DAYS=[];while(DAYS
 function btimes(){var x=DAYS[bday],box=$('btimes');box.innerHTML='';if(!x)return;$('blbl').textContent=DN[x.getDay()]+' '+(x.getMonth()+1)+'/'+x.getDate()+': tap a time you already have a job';
  dayHrs(x).forEach(function(h){var id=dk(x)+'-'+hh(h),on=BD.indexOf(id)>=0,c=el('button','chip'+(on?' bk':''),on?hl(h)+' · Booked':hl(h));
   c.onclick=function(){var i=BD.indexOf(id);if(i>=0)BD.splice(i,1);else BD.push(id);bdays()};box.appendChild(c)})}
+// His logo: shrunk on his phone to a small picture (fits in his saved settings), never a big upload.
+function lgShow(){$('lgp').src=LG||'';$('lgp').style.display=LG?'':'none';$('lgx').style.display=LG?'':'none';$('lgb').firstChild.nodeValue=LG?'Change logo':'Add my logo'}
+function lgSet(v){LG=v;lgShow();if(!v)t('Logo removed. Tap Save.')}
+function lgEnc(im){var Z=[200,160,128,96,72];for(var i=0;i<Z.length;i++){var k=Math.min(1,Z[i]/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));var x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);
+ var u=c.toDataURL('image/webp',.85);if(u.indexOf('data:image/webp')!==0)u=c.toDataURL('image/png');if(u.length<=7900)return u;
+ x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);u=c.toDataURL('image/jpeg',.82);if(u.length<=7900)return u}return ''}
+function lgPick(inp){var f=inp.files[0];if(!f)return;var im=new Image();im.onload=function(){var u=lgEnc(im);URL.revokeObjectURL(im.src);inp.value='';if(!u)return t("That picture didn't work. Try another.");LG=u;lgShow();t('Looks good. Tap Save.')};im.onerror=function(){t("That picture didn't work. Try another.")};im.src=URL.createObjectURL(f)}
 function save(){
  for(var i=0;i<S.length;i++){var v=S[i];v[0]=String(v[0]||'').trim();if(!v[0]){t('Service '+(i+1)+' needs a name');return}if((v[3]||'').indexOf('e')<0&&!(v[2]>0)){t('"'+v[0]+'" needs a price, or tap Free estimate');return}}
  var sr=$('sr').value.trim(),sn=$('sn').value.trim(),st=[];
@@ -188,7 +201,7 @@ function save(){
  if(/[1-5]/.test(d)&&!TW.length){t('Check your Monday to Friday hours');return}
  if(/[06]/.test(d)&&!TE.length){t('Check your Saturday and Sunday hours');return}
  var b=$('save');b.disabled=true;b.textContent='Saving...';
- j(API+'&do=save&k='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({of:OF,j:S,ph:ph,d:d,tw:TW.join(','),te:TE.join(','),wh:WH[0]+'-'+WH[1]+','+WH[2]+'-'+WH[3]+','+WH[4],b:BD,tr:TR,st:st})}).then(function(r){b.disabled=false;b.textContent='Save changes';
-  if(r.ok){ED=r.ed||{};PH=r.phone||PH;t('✓ Saved. Your app shows it within a minute.')}else t(r.error==='phone'?'Phone needs 10 digits':'Could not save. Try again.')}).catch(function(){b.disabled=false;b.textContent='Save changes';t('Could not save. Check your signal.')})}
+ j(API+'&do=save&k='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lg:LG,of:OF,j:S,ph:ph,d:d,tw:TW.join(','),te:TE.join(','),wh:WH[0]+'-'+WH[1]+','+WH[2]+'-'+WH[3]+','+WH[4],b:BD,tr:TR,st:st})}).then(function(r){b.disabled=false;b.textContent='Save changes';
+  if(r.ok){ED=r.ed||{};PH=r.phone||PH;ls('bk-'+SLUG+'-logo',LG);t('✓ Saved. Your app shows it within a minute.')}else t(r.error==='phone'?'Phone needs 10 digits':r.error==='logo'?'Logo too big. Try another picture.':'Could not save. Try again.')}).catch(function(){b.disabled=false;b.textContent='Save changes';t('Could not save. Check your signal.')})}
 start();
 </script></body></html>

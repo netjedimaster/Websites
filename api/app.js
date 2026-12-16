@@ -53,6 +53,7 @@ async function findPaid(slug, offer) {
 // ed_j0..ed_j3 his services as JSON [[name, note, price, flags], ...] split into 450-char pieces (flags: e = free estimate,
 // m/h/r/n = the trade's own), ed_tw / ed_te start hours on weekdays / weekends "8,10,12,14,16", ed_b booked "261217-08,..."
 // (date-hour), ed_tr trust lines "Insured|Same-day", ed_st stars "4.9,23", ed_of online discount % "5" (0 = off),
+// ed_l0..ed_l15 his logo as a small data:image URL (max 8000 chars) split into 500-char pieces,
 // ed_wh his answers on the edit page "8-17,9-13,3" (weekday from-to, weekend from-to, job hours, 0 = all day); ed_tw/ed_te come from them.
 // Older saves: ed_p prices "150,250" (one per built-in job), ed_t "01234" (8, 10, 12, 2, 4), ed_b "261217-1" (date-slot).
 async function owner(slug) {
@@ -66,6 +67,7 @@ async function owner(slug) {
 }
 function today6() { const d = new Date(Date.now() - 5 * 3600e3); return String(d.getUTCFullYear()).slice(2) + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0'); }
 const OLDH = [8, 10, 12, 14, 16];
+const LGN = 16, LGRX = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/]+=*$/;
 function hrs(v) { return [...new Set(String(v || '').split(',').map(Number).filter(h => Number.isInteger(h) && h >= 6 && h <= 20))].sort((a, b) => a - b); }
 function hh(h) { return String(h).padStart(2, '0'); }
 function edOf(m) {
@@ -82,6 +84,8 @@ function edOf(m) {
   if (m.ed_tr) ed.tr = m.ed_tr.split('|').filter(Boolean);
   if (m.ed_of !== undefined && m.ed_of !== '') ed.of = Math.max(0, Math.min(30, Math.round(+m.ed_of) || 0));
   if (m.ed_st) { const [r, n] = m.ed_st.split(',').map(Number); if (r && n) ed.st = [r, n]; }
+  const lg = Array.from({ length: LGN }, (_, i) => m['ed_l' + i] || '').join('');
+  if (LGRX.test(lg)) ed.lg = lg;
   return ed;
 }
 const txt = (v, n) => String(v == null ? '' : v).replace(/[<>"\\\n\r\t|]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -157,6 +161,10 @@ module.exports = async (req, res) => {
       if (Array.isArray(b.st)) {
         const r = Math.round(Number(b.st[0]) * 10) / 10, n = Math.round(Number(b.st[1]));
         f.set('metadata[ed_st]', r >= 1 && r <= 5 && n >= 1 && n <= 99999 ? r + ',' + n : '');
+      }
+      if (typeof b.lg === 'string') {
+        if (b.lg && (b.lg.length > LGN * 500 || !LGRX.test(b.lg))) { res.statusCode = 400; return res.end('{"error":"logo"}'); }
+        for (let i = 0; i < LGN; i++) f.set(`metadata[ed_l${i}]`, b.lg.slice(i * 500, (i + 1) * 500));
       }
       if (typeof b.ph === 'string') {
         const dg = b.ph.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
