@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+.stars{margin-top:8px;font-size:14px;font-weight:700}.stars b{color:#f5b301;letter-spacing:1px;margin-right:4px}.tnone{grid-column:1/-1;font-size:13px;color:#5b6472;padding:6px 2px}.time:disabled{opacity:.35;text-decoration:line-through}
 .hi{position:absolute;right:18px;top:14px;font-size:84px;opacity:.9;z-index:2}.pvgo{display:block;margin-top:24px;background:#9be15d;color:#1f4d2b;font-weight:900;font-size:19px;border-radius:14px;padding:16px 22px;text-decoration:none}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:Inter,system-ui,sans-serif;background:#f4f1ea;color:#1f4d2b;-webkit-font-smoothing:antialiased}
@@ -57,11 +58,11 @@ input:focus{border-color:#9be15d}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}.chip{background:#fff;border:2px solid #fff;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px}.chip.on{background:#1f4d2b;color:#fff;border-color:#1f4d2b}.q{font-size:14px;font-weight:800;margin:4px 0 8px}textarea{width:100%;font:inherit;font-size:16px;background:#fff;border:2px solid #9be15d;border-radius:12px;padding:12px;margin:2px 0 14px;min-height:84px;outline:none;resize:vertical}.time:disabled{opacity:.35}.urgent{display:block;background:#c62828;color:#fff;text-align:center;font-size:16px;font-weight:700;border-radius:12px;padding:13px;margin-bottom:12px;text-decoration:none}.urgent b{font-weight:900}.photo{background:#fffaf0;border:1px dashed #9be15d;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin:0 0 14px}
 </style></head><body><div class="app">
 <div class="demo">👋 Bigdullaah, this is YOUR app. Built from your ad. Try booking yourself.<a class="backbig" href="get/">See everything it does →</a></div>
-<div class="hero"><div class="hi">🌿</div><div class="in"><span class="tag">Richmond</span><h1>Bigdullaah&#x27;s Lawn Care</h1><div class="sub">Cut, edged and blown clean.</div></div></div>
+<div class="hero"><div class="hi">🌿</div><div class="in"><span class="tag">Richmond</span><h1>Bigdullaah&#x27;s Lawn Care</h1><div class="sub">Cut, edged and blown clean.</div><div class="stars" id="stars" style="display:none"></div></div></div>
 <div class="trust"><span>Clippings cleaned up</span><span>Price before work</span><span>Local</span></div>
 <div class="wrap">
  <a class="urgent" id="urgent" href="#" style="display:none">🚨 Need help today? <b>Call Bigdullaah now</b></a>
- <div class="save">Book here and save 5% on any job</div>
+ <div class="save" id="savebn">Book here and save 5% on any job</div>
  <div class="step"><b>1</b>What does the yard need?</div>
  <div id="sizeq"></div>
  <div id="jobs"></div>
@@ -101,9 +102,10 @@ function fl(i,c){return i!==null&&(JF[i]||'').indexOf(c)>=0}
 function priced(i){return i!==null&&!fl(i,'e')&&!fl(i,'x')}
 function pr(i,k){var p=JOBS[i][k];if(TR.size&&priced(i)&&!fl(i,'n'))p=Math.round(p*TR.size.opts[st.size][1]/5)*5;return p}
 var jobsEl=document.getElementById('jobs');
-JOBS.forEach(function(j,i){var b=document.createElement('button');b.className='job';b.onclick=function(){st.job=i;draw()};jobsEl.appendChild(b)});
-function jobsDraw(){[].forEach.call(jobsEl.children,function(b,i){var j=JOBS[i],p=fl(i,'e')?'<small>FREE</small><strong>Estimate</strong>':fl(i,'x')?'<small>PRICE</small><strong>Quote</strong>':'<small>FROM <s>'+usd(pr(i,2))+'</s></small><strong>'+usd(pr(i,3))+'</strong>';
- b.innerHTML='<div><div class="n">'+j[0]+'</div><div class="d">'+j[1]+'</div></div><div class="p">'+p+'</div>';b.classList.toggle('on',st.job===i)})}
+function mkJobs(){jobsEl.innerHTML='';JOBS.forEach(function(j,i){var b=document.createElement('button');b.className='job';b.onclick=function(){st.job=i;draw()};jobsEl.appendChild(b)})}
+mkJobs();
+function jobsDraw(){[].forEach.call(jobsEl.children,function(b,i){var j=JOBS[i],p=fl(i,'e')?'<small>FREE</small><strong>Estimate</strong>':fl(i,'x')?'<small>PRICE</small><strong>Quote</strong>':(OFF?'<small>FROM <s>'+usd(pr(i,2))+'</s></small><strong>'+usd(pr(i,3))+'</strong>':'<small>FROM</small><strong>'+usd(pr(i,2))+'</strong>');
+ b.innerHTML='<div><div class="n"></div><div class="d"></div></div><div class="p">'+p+'</div>';b.querySelector('.n').textContent=j[0];b.querySelector('.d').textContent=j[1];b.classList.toggle('on',st.job===i)})}
 function chips(el,q,opts,key){el.innerHTML='<div class="q">'+q+'</div><div class="chips"></div>';var c=el.lastChild;
  opts.forEach(function(o,k){var b=document.createElement('button');b.className='chip';b.textContent=o;b.onclick=function(){st[key]=k;draw()};c.appendChild(b)})}
 var sizeEl=document.getElementById('sizeq'),oftenEl=document.getElementById('oftenq');
@@ -117,14 +119,21 @@ function mkDays(){days=[];var d=new Date(),open=ED.d||'123456',n=0;daysEl.innerH
  days.forEach(function(x,i){var b=document.createElement('button');b.className='day';b.innerHTML='<small>'+DN[x.getDay()]+'</small><strong>'+x.getDate()+'</strong>';
  b.onclick=function(){var k=st.days.indexOf(i);if(k>=0)st.days.splice(k,1);else{st.days.push(i);if(st.days.length>2)st.days.shift()}draw()};daysEl.appendChild(b)})}
 mkDays();
-var TIMES=['8:00 AM','10:00 AM','12:00 PM','2:00 PM','4:00 PM'],timesEl=document.getElementById('times');
-TIMES.forEach(function(t){var b=document.createElement('button');b.className='time';b.textContent=t;b.onclick=function(){st.time=t;draw()};timesEl.appendChild(b)});
+// Start times are hours (6 = 6 AM ... 20 = 8 PM). He sets his own for weekdays and for weekends on his edit page.
+var HR=[8,10,12,14,16],timesEl=document.getElementById('times');
+function hl(h){return (h%12||12)+':00 '+(h<12?'AM':'PM')}
+function hh(h){return ('0'+h).slice(-2)}
+function dayHrs(x){var we=x.getDay()===0||x.getDay()===6;return (we?ED.te:ED.tw)||HR}
 ['addr','nm','to','what'].forEach(function(id){document.getElementById(id).oninput=draw});
 function dk(x){return String(x.getFullYear()).slice(2)+('0'+(x.getMonth()+1)).slice(-2)+('0'+x.getDate()).slice(-2)}
-function tOpen(k){if((ED.t||'01234').indexOf(String(k))<0)return false;return !(st.days.length&&(ED.b||[]).indexOf(dk(days[st.days[0]])+'-'+k)>=0)}
-function edApply(){if(ED.p)ED.p.forEach(function(p,i){if(JOBS[i]&&JF[i]!=='x'&&p>0){JOBS[i][2]=p;JOBS[i][3]=Math.round(p*(100-OFF)/100)}});if(ED.d){st.days=[];mkDays()}}
+function tOpen(h){return !(st.days.length&&(ED.b||[]).indexOf(dk(days[st.days[0]])+'-'+hh(h))>=0)}
+function edApply(){
+ if(ED.of!==undefined){OFF=ED.of;var sb=document.getElementById('savebn');sb.textContent='Book here and save '+OFF+'% on any job';sb.style.display=OFF?'':'none'}
+ if(ED.j&&ED.j.length){JOBS=ED.j.map(function(x){return [x[0],x[1]||'',x[2]||0]});JF=ED.j.map(function(x){return x[3]||''});JOBS.push(['Something else','Tell '+NAME+' what you need',0]);JF.push('x');JOBS.forEach(function(j){j[3]=Math.round(j[2]*(100-OFF)/100)});st.job=null;mkJobs()}
+ if(ED.tr&&ED.tr.length){var tb=document.querySelector('.trust');tb.innerHTML='';ED.tr.forEach(function(t){var s=document.createElement('span');s.textContent=t;tb.appendChild(s)})}
+ if(ED.st){var se=document.getElementById('stars'),r=ED.st[0];se.innerHTML='<b>'+'★★★★★'.slice(0,Math.round(r))+'☆☆☆☆☆'.slice(0,5-Math.round(r))+'</b>'+r.toFixed(1)+' · '+ED.st[1]+' rating'+(ED.st[1]==1?'':'s');se.style.display=''}
+ if(!ED.j&&ED.p)ED.p.forEach(function(p,i){if(JOBS[i]&&JF[i]!=='x'&&p>0){JOBS[i][2]=p;JOBS[i][3]=Math.round(p*(100-OFF)/100)}});JOBS.forEach(function(j){j[3]=Math.round(j[2]*(100-OFF)/100)});if(ED.d){st.days=[];mkDays()}}
 function lbl(x){return DN[x.getDay()].charAt(0)+DN[x.getDay()].slice(1).toLowerCase()+' '+(x.getMonth()+1)+'/'+x.getDate()}
-function nTimes(){return fl(st.job,'m')?2:fl(st.job,'h')?3:5}
 function draw(){
  jobsDraw();var J=st.job;
  sizeEl.style.display=TR.size?'':'none';[].forEach.call(sizeEl.querySelectorAll('.chip'),function(b,k){b.classList.toggle('on',st.size===k)});
@@ -132,22 +141,24 @@ function draw(){
  document.getElementById('whatq').style.display=fl(J,'x')?'':'none';
  document.getElementById('photo').style.display=J!==null&&(TR.photo||!priced(J))?'':'none';
  document.getElementById('whenq').textContent=fl(J,'e')?'Pick a day for your free estimate':fl(J,'m')?'Pick a day and a morning start':'Pick a day and time';
- var nt=nTimes();if(st.time&&TIMES.indexOf(st.time)>=nt)st.time=null;
- if(st.time&&!tOpen(TIMES.indexOf(st.time)))st.time=null;
- [].forEach.call(timesEl.children,function(b,k){b.disabled=k>=nt||!tOpen(k);b.classList.toggle('on',st.time===b.textContent)});
+ // Big morning-only jobs keep to morning starts, unless he only takes later ones that day.
+ var tl=st.days.length?dayHrs(days[st.days[0]]):[],lim=fl(J,'m')?11:fl(J,'h')?12:20,tl2=tl.filter(function(h){return h<=lim});if(!tl2.length)tl2=tl;
+ if(st.time&&(tl2.indexOf(st.time)<0||!tOpen(st.time)))st.time=null;
+ timesEl.innerHTML=st.days.length?'':'<div class="tnone">Pick a day to see open times</div>';
+ tl2.forEach(function(h){var b=document.createElement('button');b.className='time'+(st.time===h?' on':'');b.textContent=hl(h);b.disabled=!tOpen(h);b.onclick=function(){st.time=h;draw()};timesEl.appendChild(b)});
  [].forEach.call(daysEl.children,function(b,i){b.classList.toggle('on',st.days[0]===i);b.classList.toggle('on2',st.days[1]===i)});
  var what=document.getElementById('what').value.trim();
  var ready=J!==null&&st.days.length>0&&st.time&&(!fl(J,'x')||what),go=document.getElementById('go'),note=document.getElementById('note');
  go.classList.toggle('off',!ready);
  if(!ready){go.href='#';note.textContent=fl(J,'x')&&!what?'Tell '+NAME+' what you need first':'Pick a job, a day and a time first';return}
- var j=JOBS[J],when=lbl(days[st.days[0]])+(st.time?' at '+st.time:'');
+ var j=JOBS[J],when=lbl(days[st.days[0]])+(st.time?' at '+hl(st.time):'');
  if(st.days[1]!==undefined)when+=' (or '+lbl(days[st.days[1]])+')';
  lastWhen=when;
  var a=document.getElementById('addr').value.trim(),n=document.getElementById('nm').value.trim(),to=document.getElementById('to').value.trim();
  var ask;
  if(fl(J,'e'))ask="I'd like a free estimate: "+j[0]+'.';
  else if(fl(J,'x'))ask='I need: '+what+(/[.!?]$/.test(what)?'':'.');
- else ask="I'd like to book: "+j[0]+(TR.size&&!fl(J,'n')?' ('+TR.size.say.replace('{}',TR.size.opts[st.size][0])+')':'')+(TR.often&&fl(J,'r')&&st.often>0?', '+TR.often[st.often].toLowerCase():'')+' (from '+usd(pr(J,3))+' with the '+OFF+'% online discount).';
+ else ask="I'd like to book: "+j[0]+(TR.size&&!fl(J,'n')?' ('+TR.size.say.replace('{}',TR.size.opts[st.size][0])+')':'')+(TR.often&&fl(J,'r')&&st.often>0?', '+TR.often[st.often].toLowerCase():'')+' (from '+usd(pr(J,3))+(OFF?' with the '+OFF+'% online discount':'')+').';
  var msg='Hi '+NAME+', '+(n?'this is '+n+'. ':'')+ask+' '+when+'.'+(a?' Address: '+a+'.':'')+(to?' Moving to: '+to+'.':'')+(TR.photo||!priced(J)?" Here's a photo:":'');
  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
  go.href='sms:'+PHONE+(ios?'&':'?')+'body='+encodeURIComponent(msg);
@@ -156,6 +167,6 @@ function draw(){
 var lastWhen='';
 var urg=document.getElementById('urgent');if(TR.urgent){urg.style.display='';urg.onclick=function(e){if(!PHONE){e.preventDefault();document.getElementById('pv').classList.add('show');return}this.href='tel:'+PHONE}}
 draw();
-document.getElementById('go').onclick=function(e){if(this.classList.contains('off')){e.preventDefault();return}if(!PHONE){e.preventDefault();document.getElementById('pv').classList.add('show');return}var J=st.job,j=JOBS[J];document.getElementById('okw').textContent=(fl(J,'e')?'Free estimate':fl(J,'x')?'Your request':j[0])+', '+lastWhen+'.'+(priced(J)?' Your 5% online discount is locked in.':'');setTimeout(function(){document.getElementById('ok').classList.add('show');window.scrollTo(0,0)},700)};
+document.getElementById('go').onclick=function(e){if(this.classList.contains('off')){e.preventDefault();return}if(!PHONE){e.preventDefault();document.getElementById('pv').classList.add('show');return}var J=st.job,j=JOBS[J];document.getElementById('okw').textContent=(fl(J,'e')?'Free estimate':fl(J,'x')?'Your request':j[0])+', '+lastWhen+'.'+(priced(J)&&OFF?' Your '+OFF+'% online discount is locked in.':'');setTimeout(function(){document.getElementById('ok').classList.add('show');window.scrollTo(0,0)},700)};
 </script>
 </body></html>

@@ -1307,4 +1307,8 @@ footer .conf{color:var(--rose);font-weight:700}
     sec.querySelectorAll('.tpl .mk').forEach(function(b){b.addEventListener('click',function(){if(needPh())return;var el=b.parentNode;var go=function(){make(el)};if(document.fonts&&document.fonts.load)document.fonts.load('800 60px "Plus Jakarta Sans"').then(go,go);else go();})});
   }
 </script>
+<script>/* Booking app setup page "Make my banner" opens the plan with ?go=cb: jump to the cover banner maker (Day 2, step 2b). */
+(function(){if(!/[?&]go=cb(&|$)/.test(location.search))return;var n=0,iv=setInterval(function(){var b=document.querySelector('details[data-k$="-cb"],[data-x="cb"]');if(!b&&++n<60)return;clearInterval(iv);if(!b)return;
+var days=[].slice.call(document.querySelectorAll('.day')),i=days.indexOf(b.closest('.day')),btn=document.querySelectorAll('#days button')[i];if(btn)btn.click();
+var a=b.closest('details');if(a)a.open=true;window.scrollTo(0,0);setTimeout(function(){b.scrollIntoView({behavior:'smooth',block:'start'})},500)},250)})();</script>
 </body></html>
