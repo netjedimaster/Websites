@@ -7,9 +7,14 @@
 //                                       Only for a paid app; someone who already has the kit goes to /done/?plus=1.
 // GET  /api/app?do=has&a=<slug>     ->  {"kit": true|false}. His done page asks this on every open, so the kit shows unlocked however he got there.
 // GET  /api/app?do=plan&a=<slug>&s=<checkout session>  ->  his 7-day plan (/p/<slug>?k=...), once his receipt matches and the plan is built.
-// GET  /api/app?do=phone&a=<slug>   ->  {"phone": "+1..."} once his $27 is paid, else {"phone": ""}. His app calls this to switch on.
+// GET  /api/app?do=phone&a=<slug>   ->  {"phone": "+1...", "ed": {...}} once his $27 is paid, else {"phone": ""}. His app calls this to switch on
+//                                       and to pick up his edits (prices, work days, start times, booked times, phone).
+// GET  /api/app?do=edit&a=<slug>&k=<edit key>   ->  his saved edits, for the edit page.
+// POST /api/app?do=save&a=<slug>&k=<edit key>   ->  saves them. Kept on his Stripe customer (metadata), no other storage.
+// GET  /api/app?do=editkey&a=<slug>&s=<receipt> or &em=<checkout email>  ->  {"k": "..."}: opens the edit page from his setup page.
 // The webhook (api/stripe-webhook.js) tells HighLevel about each sale. Card numbers never touch this server.
-const { siteUrl, readyToken, planKey } = require('./_plan');
+const { siteUrl, readyToken, planKey, editKey } = require('./_plan');
+const crypto = require('crypto');
 const STRIPE = process.env.STRIPE_API_BASE || 'https://api.stripe.com';
 const SLUG = /^[a-z0-9-]{3,60}$/;
 const FRONT = 2700, KIT = 7000, KIT_LATER = 17000;
@@ -43,6 +48,30 @@ async function findPaid(slug, offer) {
   const r = await stripe('GET', `/v1/payment_intents/search?query=${sq}&limit=1`);
   return r.data && r.data[0];
 }
+// His edits live on the Stripe customer from his $27 checkout: ed_p prices "150,250", ed_d work days "123456" (0 = Sun),
+// ed_t start times "01234" (8, 10, 12, 2, 4), ed_b booked "261217-1,..." (date-time), ed_ph phone "+1...".
+async function owner(slug) {
+  const pi = await findPaid(slug, 'app');
+  if (!pi) return null;
+  const cus = typeof pi.customer === 'string' ? pi.customer : pi.customer && pi.customer.id;
+  const ss = await stripe('GET', `/v1/checkout/sessions?payment_intent=${pi.id}&limit=1`);
+  const cd = (ss.data && ss.data[0] && ss.data[0].customer_details) || {};
+  const C = cus ? await stripe('GET', `/v1/customers/${cus}`) : null;
+  return { cus, phone: cd.phone || '', email: (cd.email || '').toLowerCase(), meta: (C && C.metadata) || {} };
+}
+function today6() { const d = new Date(Date.now() - 5 * 3600e3); return String(d.getUTCFullYear()).slice(2) + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0'); }
+function edOf(m) {
+  const ed = {};
+  if (m.ed_p) ed.p = m.ed_p.split(',').map(Number);
+  if (m.ed_d) ed.d = m.ed_d;
+  if (m.ed_t) ed.t = m.ed_t;
+  if (m.ed_b) { const t = today6(); ed.b = m.ed_b.split(',').filter(x => x.slice(0, 6) >= t); }
+  return ed;
+}
+function keyOk(slug, k) {
+  k = String(k || '').toLowerCase();
+  try { return /^[a-f0-9]{16}$/.test(k) && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(editKey(slug))); } catch (e) { return false; }
+}
 const TERMS = 'By paying, you agree to our [terms](https://go.phyllenamanagement.com/terms/) and to get texts and emails about your app. Message and data rates may apply. Reply STOP to opt out.';
 
 module.exports = async (req, res) => {
@@ -59,17 +88,50 @@ module.exports = async (req, res) => {
       const slug = String(q.a || '').toLowerCase();
       res.setHeader('Content-Type', 'application/json'); res.setHeader('Access-Control-Allow-Origin', '*');
       if (!SLUG.test(slug)) { res.statusCode = 400; return res.end('{"phone":""}'); }
-      let phone = '';
-      const sq = encodeURIComponent(`metadata['slug']:'${slug}' AND metadata['offer']:'app' AND status:'succeeded'`);
-      const found = await stripe('GET', `/v1/payment_intents/search?query=${sq}&limit=1`);
-      const pi = found.data && found.data[0];
-      if (pi) {
-        const ss = await stripe('GET', `/v1/checkout/sessions?payment_intent=${pi.id}&limit=1`);
-        phone = (ss.data && ss.data[0] && ss.data[0].customer_details && ss.data[0].customer_details.phone) || '';
+      const o = await owner(slug);
+      const phone = o ? (o.meta.ed_ph || o.phone) : '';
+      // Paid apps are asked again every minute (so his edits show fast); unpaid previews every 2 minutes.
+      res.setHeader('Cache-Control', phone ? 'public, s-maxage=60, stale-while-revalidate=600' : 'public, s-maxage=120');
+      return res.end(JSON.stringify(phone ? { phone, ed: edOf(o.meta) } : { phone }));
+    }
+
+    if (act === 'editkey') {
+      const slug = String(q.a || '').toLowerCase(), sid = String(q.s || ''), em = String(q.em || '').trim().toLowerCase();
+      res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store');
+      if (!SLUG.test(slug)) { res.statusCode = 400; return res.end('{"k":""}'); }
+      let ok = false;
+      if (/^cs_[A-Za-z0-9_]{10,200}$/.test(sid)) {
+        try { const S = await stripe('GET', `/v1/checkout/sessions/${sid}`); ok = S.payment_status === 'paid' && (S.metadata || {}).slug === slug; } catch (e) { ok = false; }
+      } else if (/^[^\s@]+@[^\s@]+$/.test(em)) {
+        const o = await owner(slug); ok = !!(o && o.email && o.email === em);
       }
-      // Paid apps change rarely; unpaid previews are asked again every 2 minutes.
-      res.setHeader('Cache-Control', phone ? 'public, s-maxage=3600, stale-while-revalidate=86400' : 'public, s-maxage=120');
-      return res.end(JSON.stringify({ phone }));
+      if (!ok) { res.statusCode = 403; return res.end('{"k":""}'); }
+      return res.end(JSON.stringify({ k: editKey(slug) }));
+    }
+
+    if (act === 'edit' || act === 'save') {
+      const slug = String(q.a || '').toLowerCase();
+      res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store');
+      if (!SLUG.test(slug) || !keyOk(slug, q.k)) { res.statusCode = 403; return res.end('{"error":"bad link"}'); }
+      const o = await owner(slug);
+      if (!o || !o.cus) { res.statusCode = 404; return res.end('{"error":"not paid"}'); }
+      if (act === 'edit') return res.end(JSON.stringify({ ed: edOf(o.meta), phone: o.meta.ed_ph || o.phone }));
+      if (req.method !== 'POST') { res.statusCode = 405; return res.end('{"error":"POST"}'); }
+      let b = req.body || {};
+      if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
+      const f = new URLSearchParams();
+      const p = Array.isArray(b.p) ? b.p.slice(0, 12).map(n => Math.max(0, Math.min(99999, Math.round(Number(n) || 0)))) : null;
+      if (p) f.set('metadata[ed_p]', p.join(','));
+      if (typeof b.d === 'string') { const d = [...new Set(b.d.replace(/[^0-6]/g, ''))].sort().join(''); f.set('metadata[ed_d]', d || '123456'); }
+      if (typeof b.t === 'string') { const t = [...new Set(b.t.replace(/[^0-4]/g, ''))].sort().join(''); f.set('metadata[ed_t]', t || '01234'); }
+      if (Array.isArray(b.b)) { const t = today6(); f.set('metadata[ed_b]', [...new Set(b.b.map(String).filter(x => /^\d{6}-[0-4]$/.test(x) && x.slice(0, 6) >= t))].sort().slice(0, 55).join(',')); }
+      if (typeof b.ph === 'string') {
+        const dg = b.ph.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+        if (dg && dg.length !== 10) { res.statusCode = 400; return res.end('{"error":"phone"}'); }
+        f.set('metadata[ed_ph]', dg ? '+1' + dg : '');
+      }
+      const C = await stripe('POST', `/v1/customers/${o.cus}`, f);
+      return res.end(JSON.stringify({ ok: true, ed: edOf(C.metadata || {}), phone: (C.metadata || {}).ed_ph || o.phone }));
     }
 
     if (act === 'has') {
@@ -201,7 +263,7 @@ function appPayload(o) {
   return {
     event: o.offer === 'app_kit' ? 'booking_app_kit_paid' : 'booking_app_paid', offer: o.offer, offer_detail: o.offer, tier: '',
     slug: o.slug, name: o.name, first_name: o.first, email: o.email, phone: o.phone, amount: o.amount,
-    biz: appName(o.slug) || '', app_url: `${b}/`, kit_url: `https://booktoppro.com/api/app?do=kit&a=${o.slug}`, done_url: `${b}/done/?${o.offer === 'app_kit' ? 'plus=1&' : ''}s=${o.session}`,
+    biz: appName(o.slug) || '', app_url: `${b}/`, kit_url: `https://booktoppro.com/api/app?do=kit&a=${o.slug}`, done_url: `${b}/done/?${o.offer === 'app_kit' ? 'plus=1&' : ''}s=${o.session}`, edit_url: `${b}/edit/?k=${editKey(o.slug)}`,
     tag: o.offer === 'app_kit' ? 'booking-app-kit' : 'booking-app-buyer', stripe_session: o.session,
   };
 }
