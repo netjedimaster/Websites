@@ -37,7 +37,8 @@ async function handler(req, res) {
       const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payloadA) });
       if (!r.ok) { console.error('GHL webhook failed', r.status); res.statusCode = 500; return res.end('ghl failed'); }
     }
-    res.statusCode = 200; return res.end('ok app');
+    const kitFire = m.offer === 'app-oto' ? await require('./app').fireKitPlan(slugA, s.id) : '';
+    res.statusCode = 200; return res.end('ok app' + (kitFire ? ' plan-builder=' + kitFire : ''));
   }
   // Direct tier sales (Compare page, or Whole Town from a plan page). From Compare they carry no slug.
   const direct = /^(na|wt)-(setup|monthly)$/.test(offer) ? offer.replace('-', '_') : '';

@@ -28,6 +28,9 @@ h1{font-size:32px;font-weight:900;line-height:1.08;margin-top:16px}h1 span{color
 /* light theme */
 body{background:#f6f7fb;color:#0f1c2e}h1 span,.prog span{color:#C83266}.link{background:#fff;box-shadow:0 2px 10px rgba(15,28,46,.08)}.link code{color:#0f1c2e}
 .btn.w{background:#173663;color:#fff}.bar{background:rgba(15,28,46,.1)}.st{box-shadow:0 2px 10px rgba(15,28,46,.08)}.kit{background:#fff0f5;border-color:#C83266}.ft a{color:#0f1c2e}
+.mk{background:#fff;color:#1a1f36;border-radius:16px;padding:14px;margin-top:20px;box-shadow:0 2px 10px rgba(15,28,46,.08)}.mk b{font-size:17px}.mk p{font-size:14px;line-height:1.4;color:#3c4257;margin-top:6px}
+.slots{display:flex;gap:8px;margin-top:10px}.slot{flex:1;aspect-ratio:1/1;border:2px dashed #b9c0cc;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#697386;background:#f6f7fb center/cover;position:relative;overflow:hidden}.slot input{position:absolute;inset:0;opacity:0}.slot.has{border-style:solid;border-color:#1e8e3e;color:transparent}
+.mkbar{height:8px;background:#e8ebf1;border-radius:8px;margin-top:10px;overflow:hidden}.mkbar i{display:block;height:100%;width:0;background:#C83266}
 </style></head><body><div class="app">
 <div class="ok">✓ Paid. Your app is live.</div>
 <h1>You're in, {{FIRST}}. <span>Let's get you booked.</span></h1>
@@ -65,6 +68,12 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.prog span{color:#C83266}.link{bac
 <div class="acts"><button class="btn" onclick="cpEl('st')">Copy text</button></div>
 <button class="mark" onclick="mk(4)">Done ✓</button></div>
 
+<div class="mk" id="mk"><b>🎬 Make your next video + before &amp; after</b>
+<p id="mkleft"></p>
+<div class="slots"><label class="slot" id="sl-b">Before photo<input type="file" accept="image/*" onchange="mkPick(this,'b')"></label><label class="slot" id="sl-a">After photo<input type="file" accept="image/*" onchange="mkPick(this,'a')"></label></div>
+<div class="acts"><button class="btn" onclick="mkBA()">Make before + after</button><button class="btn" onclick="mkVid()">Make video ad</button></div>
+<div class="mkbar"><i id="mkp"></i></div><p id="mkmsg">Your photos never leave your phone.</p>
+<canvas id="mkc" width="1080" height="1080" style="display:none"></canvas></div>
 <div class="kit" id="kit"></div>
 <div class="ft">Questions? hello@phyllenamanagement.com · Built by Phyllena Management · <a href="#">Get more jobs</a></div>
 </div><div class="toast" id="toast"></div>
@@ -78,4 +87,32 @@ function t(m){var e=document.getElementById('toast');e.textContent=m;e.style.dis
 function cp(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){t('Copied')},function(){prompt('Copy this:',s)})}
 function cpEl(id){cp(document.getElementById(id).innerText)}
 draw();
+// The maker: his own photos, on his phone. $27 = 2 more of each (the first ones we made). The kit = unlimited.
+var MK={{MAKERJS}},mkImg={b:null,a:null},MKK='bk-'+MK.slug+'-made';
+function mkGet(){try{return JSON.parse(localStorage.getItem(MKK)||'{"ba":0,"v":0}')}catch(e){return{ba:0,v:0}}}
+function mkLeft(k){return plus?99:Math.max(0,2-mkGet()[k])}
+function mkShow(){document.getElementById('mkleft').textContent=plus?'Unlimited with your Town Domination Kit. Every finished job = a new ad.':'Pick a before and an after from your phone. You have '+mkLeft('v')+(mkLeft('v')==1?' video':' videos')+' and '+mkLeft('ba')+(mkLeft('ba')==1?' before + after':' before + afters')+' left. Unlimited comes with the Town Domination Kit.'}
+function mkUse(k){var d=mkGet();d[k]++;localStorage.setItem(MKK,JSON.stringify(d));mkShow()}
+function mkPick(inp,k){var f=inp.files[0];if(!f)return;var u=URL.createObjectURL(f),i=new Image();i.onload=function(){mkImg[k]=i};i.src=u;var s=document.getElementById('sl-'+k);s.style.backgroundImage='url('+u+')';s.classList.add('has')}
+function mkCover(x,im,X,Y,W,H){var r=Math.max(W/im.width,H/im.height),iw=im.width*r,ih=im.height*r;x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.drawImage(im,X+(W-iw)/2,Y+(H-ih)/2,iw,ih);x.restore()}
+function mkRR(x,X,Y,W,H,R){x.beginPath();if(x.roundRect)x.roundRect(X,Y,W,H,R);else x.rect(X,Y,W,H);x.fill()}
+function mkTag(x,t,X,col){x.font='900 40px Inter, Arial';var w=x.measureText(t).width+52;x.fillStyle=col;mkRR(x,X,28,w,64,8);x.fillStyle='#fff';x.fillText(t,X+26,75)}
+function mkBar(x){x.fillStyle=MK.dark;x.fillRect(0,900,1080,180);x.fillStyle='#fff';x.font='800 52px Inter, Arial';x.fillText(MK.biz,44,975);x.font='500 32px Inter, Arial';x.globalAlpha=.9;x.fillText(MK.town,44,1030);x.globalAlpha=1;x.font='900 46px Inter, Arial';var w=x.measureText(MK.price).width+52;x.fillStyle=MK.accent;mkRR(x,1080-44-w,952,w,82,12);x.fillStyle=MK.dark;x.fillText(MK.price,1080-44-w+26,1010)}
+function mkSplit(x){x.fillStyle='#e6e1d6';x.fillRect(0,0,1080,900);mkCover(x,mkImg.b,0,0,540,900);mkCover(x,mkImg.a,540,0,540,900);x.fillStyle='#fff';x.fillRect(537,0,6,900);mkTag(x,'BEFORE',28,'#c0392b');mkTag(x,'AFTER',568,'#1e8e3e');mkBar(x)}
+function mkFrame(x,t){x.clearRect(0,0,1080,1080);
+ if(t<3){mkCover(x,mkImg.b,0,0,1080,900);mkTag(x,'BEFORE',28,'#c0392b');mkBar(x)}else if(t<6){mkCover(x,mkImg.a,0,0,1080,900);mkTag(x,'AFTER',28,'#1e8e3e');mkBar(x)}
+ else if(t<10)mkSplit(x);
+ else{x.fillStyle=MK.dark;x.fillRect(0,0,1080,1080);x.textAlign='center';x.fillStyle=MK.accent;x.font='900 44px Inter, Arial';x.fillText(MK.kicker,540,330);x.fillStyle='#fff';x.font='900 84px Inter, Arial';x.fillText(MK.biz,540,450);x.fillStyle=MK.accent;x.font='900 120px Inter, Arial';x.fillText(MK.price,540,620);x.fillStyle='#fff';x.font='700 54px Inter, Arial';x.fillText('Message me to book',540,780);x.font='500 38px Inter, Arial';x.globalAlpha=.8;x.fillText('Pick your time, save 5%',540,850);x.globalAlpha=1;x.textAlign='left'}}
+function mkReady(k){var m=document.getElementById('mkmsg');if(!mkImg.b||!mkImg.a){m.textContent='Pick a before photo and an after photo first.';return false}if(mkLeft(k)<1){m.textContent='You used your free ones. Unlimited comes with the Town Domination Kit.';return false}return true}
+function mkSave(blob,name){var f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}}
+function mkBA(){if(!mkReady('ba'))return;var c=document.getElementById('mkc'),x=c.getContext('2d');mkSplit(x);c.toBlob(function(b){mkUse('ba');document.getElementById('mkmsg').textContent='✓ Done. Tap Save Image to keep it.';mkSave(b,'before-after.jpg')},'image/jpeg',.92)}
+function mkVid(){if(!mkReady('v'))return;var c=document.getElementById('mkc'),x=c.getContext('2d'),m=document.getElementById('mkmsg'),p=document.getElementById('mkp');
+ var ty=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return window.MediaRecorder&&MediaRecorder.isTypeSupported(t)})[0];
+ if(!ty||!c.captureStream){m.textContent="This phone can't make videos here. Email your 2 photos to hello@phyllenamanagement.com and we'll make it.";return}
+ var rec=new MediaRecorder(c.captureStream(30),{mimeType:ty,videoBitsPerSecond:4e6}),ch=[];rec.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};
+ rec.onstop=function(){var b=new Blob(ch,{type:ty});mkUse('v');m.textContent='✓ Done. Save it, then add it when you post your listing.';mkSave(b,'my-ad-video.'+(ty.indexOf('mp4')>=0?'mp4':'webm'))};
+ rec.start();var t0=performance.now();m.textContent='Making your video... keep this screen open (15 seconds).';
+ (function loop(){var t=(performance.now()-t0)/1000;mkFrame(x,Math.min(t,14.99));p.style.width=Math.min(100,t/15*100)+'%';if(t<15)requestAnimationFrame(loop);else rec.stop()})()}
+mkShow();
+
 </script></body></html>

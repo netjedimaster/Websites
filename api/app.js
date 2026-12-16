@@ -5,7 +5,7 @@
 //                                       If the bank wants a check (3-D Secure) or the card can't be reused: a normal $70 checkout.
 // GET  /api/app?do=phone&a=<slug>   ->  {"phone": "+1..."} once his $27 is paid, else {"phone": ""}. His app calls this to switch on.
 // The webhook (api/stripe-webhook.js) tells HighLevel about each sale. Card numbers never touch this server.
-const { siteUrl } = require('./_plan');
+const { siteUrl, readyToken } = require('./_plan');
 const STRIPE = process.env.STRIPE_API_BASE || 'https://api.stripe.com';
 const SLUG = /^[a-z0-9-]{3,60}$/;
 const FRONT = 2700, KIT = 7000;
@@ -21,6 +21,9 @@ async function stripe(method, path, form, idem) {
 }
 function appExists(slug) {
   try { return require('fs').existsSync(require('path').join(__dirname, '..', 'b', slug, 'manifest.json')); } catch (e) { return false; }
+}
+function appInfo(slug) {
+  try { return JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'b', slug, 'manifest.json'), 'utf8')).pm || {}; } catch (e) { return {}; }
 }
 function appName(slug) {
   try { return JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'b', slug, 'manifest.json'), 'utf8')).name || ''; } catch (e) { return ''; }
@@ -126,8 +129,9 @@ module.exports = async (req, res) => {
 
 // One-tap kit sale: no checkout session, so the webhook never sees it. Tell HighLevel here (same payload shape as the webhook).
 async function tellHL(S, slug, offer, amount) {
-  if (!process.env.GHL_WEBHOOK_URL) return;
   const cd = S.customer_details || {};
+  if (offer === 'app_kit') await fireKitPlan(slug, S.id);
+  if (!process.env.GHL_WEBHOOK_URL) return;
   const first = ((cd.name || '').trim().split(/\s+/)[0]) || 'there';
   const payload = appPayload({ slug, offer, amount, name: cd.name || '', first, email: cd.email || '', phone: cd.phone || '', session: S.id });
   try { const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); if (!r.ok) console.error('GHL failed', r.status); } catch (e) { console.error('GHL error', e.message); }
@@ -142,4 +146,20 @@ function appPayload(o) {
     tag: o.offer === 'app_kit' ? 'booking-app-kit' : 'booking-app-buyer', stripe_session: o.session,
   };
 }
+// $70 kit = the Kickstart 7-day plan (with the second free place, banners, Vault plays): ring the same plan builder a Kickstart sale rings.
+// It builds /p/<slug> and calls /api/ready, which sends the plan link by text and email (HighLevel "plan ready").
+async function fireKitPlan(slug, session) {
+  const token = (process.env.PLAN_BUILDER_TOKEN || '').trim();
+  if (!token) return 'no-token';
+  const i = appInfo(slug);
+  const url = process.env.PLAN_BUILDER_URL || 'https://api.anthropic.com/v1/claude_code/routines/trig_01UTRGeVpvjPEPx1ETb9x9NX/fire';
+  const text = `New Kickstart sale. slug=${slug} | first=${i.first || ''} | biz=${appName(slug)} | trade=${i.trade || 'other'} | town=${i.town || ''} | session=${session} | ready=${readyToken(slug)}`
+    + ((i.trade || 'other') === 'other' && i.service ? ` | service=${i.service}` : '') + ' | source=booking-app-kit';
+  try {
+    const f = await fetch(url, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'anthropic-beta': 'experimental-cc-routine-2026-04-01', 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+    if (!f.ok) console.error('kit plan builder fire failed', f.status);
+    return String(f.status);
+  } catch (e) { console.error('kit plan builder fire error', e.message); return 'error'; }
+}
 module.exports.appPayload = appPayload;
+module.exports.fireKitPlan = fireKitPlan;

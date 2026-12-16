@@ -19,6 +19,7 @@ Writes b/<slug>/ : app, get/, pay/, yes/, done/ (video + before/after if 2 photo
 import argparse, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+PLAN_TRADE = {'junk': 'junk', 'cleaning': 'cleaning', 'lawn': 'lawn', 'pressure': 'pressure-washing', 'handyman': 'handyman', 'moving': 'moving', 'flooring': 'flooring', 'painting': 'painting', 'pest': 'pest', 'pool': 'pool', 'fence': 'decks'}
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = '/usr/share/fonts/opentype/inter/Inter-%s.otf'
 E = html.escape
@@ -234,6 +235,8 @@ def build(s, root, shot=True):
     short = "%s's" % first
     json.dump({'name': biz, 'short_name': short, 'start_url': './', 'display': 'standalone',
                'background_color': '#f4f1ea', 'theme_color': dark,
+               # Read by api/app.js when he buys the $70 kit: the Kickstart plan builder needs his trade and town.
+               'pm': {'first': first, 'trade': PLAN_TRADE.get(tk, 'other'), 'service': tr['label'], 'town': town},
                'icons': [{'src': 'icon-180.png', 'sizes': '180x180', 'type': 'image/png'},
                          {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]},
               open(os.path.join(out, 'manifest.json'), 'w'))
@@ -293,7 +296,8 @@ def build(s, root, shot=True):
     desc = '%s %s. Price before I start.\n%s from %s. %s from %s.\nServing %s.\nMessage me to book. Book online and save 5%%.' % (
         tr['tagline'], tr['trust'][0], jobs[0][0], usd(jobs[0][2]), jobs[1][0], usd(jobs[1][2]), ', '.join(towns[:3]))
     p = os.path.join(out, 'done', 'index.html')
-    patch(p, {
+    maker = json.dumps({'slug': slug, 'biz': biz, 'town': c['town'], 'price': c['from'], 'kicker': c['kicker'], 'dark': dark, 'accent': accent})
+    patch(p, {'MAKERJS': maker,
         'FIRST': E(first), 'SLUG': slug, 'READY': ready, 'AGUY': E(tr['guy']),
         'LTITLE': E('%s · %s · Save 5%% Online' % (tr['label'], town)), 'LDESC': E(desc),
         'AUTO': E('Yes! %s from %s. Pick your time here and save 5%%: %s' % (jobs[0][0], usd(p0), link)),
