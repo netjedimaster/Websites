@@ -11,6 +11,8 @@
 //                                       and to pick up his edits (prices, work days, start times, booked times, phone).
 // GET  /api/app?do=edit&a=<slug>&k=<edit key>   ->  his saved edits, for the edit page.
 // POST /api/app?do=save&a=<slug>&k=<edit key>   ->  saves them. Kept on his Stripe customer (metadata), no other storage.
+// GET  /api/app?do=hero&a=<slug>&v=<version>  ->  small copy of his own banner photo, kept on his $27 payment (hp0..hp39).
+//                                       The sharp copy is a Stripe file link (ed_hu); the app shows it over the small one.
 // GET  /api/app?do=editkey&a=<slug>&s=<receipt> or &em=<checkout email>  ->  {"k": "..."}: opens the edit page from his setup page.
 // The webhook (api/stripe-webhook.js) tells HighLevel about each sale. Card numbers never touch this server.
 const { siteUrl, readyToken, planKey, editKey } = require('./_plan');
@@ -63,11 +65,30 @@ async function owner(slug) {
   const ss = await stripe('GET', `/v1/checkout/sessions?payment_intent=${pi.id}&limit=1`);
   const cd = (ss.data && ss.data[0] && ss.data[0].customer_details) || {};
   const C = cus ? await stripe('GET', `/v1/customers/${cus}`) : null;
-  return { cus, session: (ss.data && ss.data[0] && ss.data[0].id) || '', phone: cd.phone || '', email: (cd.email || '').toLowerCase(), meta: (C && C.metadata) || {} };
+  return { cus, pid: pi.id, pm: pi.metadata || {}, session: (ss.data && ss.data[0] && ss.data[0].id) || '', phone: cd.phone || '', email: (cd.email || '').toLowerCase(), meta: (C && C.metadata) || {} };
 }
 function today6() { const d = new Date(Date.now() - 5 * 3600e3); return String(d.getUTCFullYear()).slice(2) + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0'); }
 const OLDH = [8, 10, 12, 14, 16];
 const LGN = 16, LGRX = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/]+=*$/;
+// His own banner photo (Bo 12/16): too big for the customer, so it sits on his $27 payment as hp0..hp39 (500-char pieces).
+// ed_hm on the customer = which banner shows: '' our trade photo, 'o' his photo, 'p' plain color. ed_hv = photo version (new URL per save).
+const HPN = 40, HPRX = /^data:image\/(jpeg|webp);base64,[A-Za-z0-9+\/]+=*$/;
+// The sharp copy (up to ~500 KB JPEG) goes to Stripe's file storage with a public link (ed_hu); the small copy above is the fallback.
+const STRIPE_FILES = process.env.STRIPE_FILES_BASE || 'https://files.stripe.com', HBRX = /^data:image\/jpeg;base64,[A-Za-z0-9+\/]+=*$/, HURX = /^https:\/\/files\.stripe\.com\/links\/[A-Za-z0-9_-]{10,300}$/;
+async function heroUpload(slug, dataUrl) {
+  const buf = Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64');
+  if (buf.length > 500000) return '';
+  const fd = new FormData();
+  fd.append('purpose', 'business_logo');
+  fd.append('file_link_data[create]', 'true');
+  fd.append('file', new Blob([buf], { type: 'image/jpeg' }), `banner-${slug}.jpg`);
+  const r = await fetch(STRIPE_FILES + '/v1/files', { method: 'POST', headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` }, body: fd });
+  const j = await r.json().catch(() => ({}));
+  const u = r.ok && j.links && j.links.data && j.links.data[0] && j.links.data[0].url;
+  if (!u) console.log('banner upload failed', slug, r.status, j && j.error && j.error.message);
+  return u && HURX.test(u) ? u : '';
+}
+const hpOf = (pm) => Array.from({ length: HPN }, (_, i) => (pm || {})['hp' + i] || '').join('');
 function hrs(v) { return [...new Set(String(v || '').split(',').map(Number).filter(h => Number.isInteger(h) && h >= 6 && h <= 20))].sort((a, b) => a - b); }
 function hh(h) { return String(h).padStart(2, '0'); }
 function edOf(m) {
@@ -86,6 +107,9 @@ function edOf(m) {
   if (m.ed_st) { const [r, n] = m.ed_st.split(',').map(Number); if (r && n) ed.st = [r, n]; }
   const lg = Array.from({ length: LGN }, (_, i) => m['ed_l' + i] || '').join('');
   if (LGRX.test(lg)) ed.lg = lg;
+  if (m.ed_hm === 'o' || m.ed_hm === 'p') ed.hm = m.ed_hm;
+  if (HURX.test(m.ed_hu || '')) ed.hu = m.ed_hu;
+  if (m.ed_hv) ed.hv = String(m.ed_hv).replace(/[^a-z0-9]/g, '').slice(0, 12);
   return ed;
 }
 const txt = (v, n) => String(v == null ? '' : v).replace(/[<>"\\\n\r\t|]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -114,6 +138,18 @@ module.exports = async (req, res) => {
       // Paid apps are asked again every minute (so his edits show fast); unpaid previews every 2 minutes.
       res.setHeader('Cache-Control', phone ? 'public, s-maxage=60, stale-while-revalidate=600' : 'public, s-maxage=120');
       return res.end(JSON.stringify(phone ? { phone, ed: edOf(o.meta) } : { phone }));
+    }
+
+    if (act === 'hero') {
+      const slug = String(q.a || '').toLowerCase();
+      if (!SLUG.test(slug)) { res.statusCode = 400; return res.end(); }
+      const o = await owner(slug), hp = o && o.pid ? hpOf((await stripe('GET', `/v1/payment_intents/${o.pid}`)).metadata) : '';
+      if (!HPRX.test(hp)) { res.statusCode = 404; res.setHeader('Cache-Control', 'public, s-maxage=60'); return res.end(); }
+      res.setHeader('Content-Type', hp.slice(5, hp.indexOf(';')));
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      // The app asks with ?v=<version>, so a new photo gets a new URL and this one can be kept a long time.
+      res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=31536000, immutable');
+      return res.end(Buffer.from(hp.slice(hp.indexOf(',') + 1), 'base64'));
     }
 
     if (act === 'editkey') {
@@ -170,6 +206,20 @@ module.exports = async (req, res) => {
         const dg = b.ph.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
         if (dg && dg.length !== 10) { res.statusCode = 400; return res.end('{"error":"phone"}'); }
         f.set('metadata[ed_ph]', dg ? '+1' + dg : '');
+      }
+      if (typeof b.hm === 'string') {
+        const hm = b.hm === 'o' || b.hm === 'p' ? b.hm : '';
+        if (typeof b.hp === 'string' && b.hp) {
+          if (b.hp.length > HPN * 500 || !HPRX.test(b.hp)) { res.statusCode = 400; return res.end('{"error":"banner"}'); }
+          const g = new URLSearchParams();
+          for (let i = 0; i < HPN; i++) g.set(`metadata[hp${i}]`, b.hp.slice(i * 500, (i + 1) * 500));
+          await stripe('POST', `/v1/payment_intents/${o.pid}`, g);
+          f.set('metadata[ed_hv]', Date.now().toString(36));
+          let hu = '';
+          if (typeof b.hb === 'string' && b.hb.length <= 700000 && HBRX.test(b.hb)) { try { hu = await heroUpload(slug, b.hb); } catch (e) { console.log('banner upload error', slug, e.message); } }
+          f.set('metadata[ed_hu]', hu);
+        } else if (hm === 'o' && !HPRX.test(hpOf(o.pm))) { res.statusCode = 400; return res.end('{"error":"banner"}'); }
+        f.set('metadata[ed_hm]', hm);
       }
       const C = await stripe('POST', `/v1/customers/${o.cus}`, f);
       return res.end(JSON.stringify({ ok: true, ed: edOf(C.metadata || {}), phone: (C.metadata || {}).ed_ph || o.phone }));
