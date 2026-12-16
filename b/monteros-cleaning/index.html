@@ -130,6 +130,10 @@ function dayHrs(x){var we=x.getDay()===0||x.getDay()===6;return (we?ED.te:ED.tw)
 function dk(x){return String(x.getFullYear()).slice(2)+('0'+(x.getMonth()+1)).slice(-2)+('0'+x.getDate()).slice(-2)}
 function tOpen(h){return !(st.days.length&&(ED.b||[]).indexOf(dk(days[st.days[0]])+'-'+hh(h))>=0)}
 function edApply(){
+ // Top of the app: his own photo (o) or a plain color (p); nothing set = our trade photo.
+ var hb=document.querySelector('.hero');if(hb&&ED.hm&&!hb.getAttribute('data-hm')){var dk=getComputedStyle(hb).backgroundColor,tg=document.querySelector('.tag');hb.setAttribute('data-hm',ED.hm);
+  if(ED.hm==='o'&&ED.hv)hb.style.background=(ED.hu?'url("'+ED.hu+'") center/cover,':'')+'url("/api/app?do=hero&a='+SLUG+'&v='+ED.hv+'") center/cover '+dk;
+  else if(ED.hm==='p')hb.style.background='linear-gradient(135deg,'+dk+' 0%,'+(tg?getComputedStyle(tg).backgroundColor:dk)+' 140%)'}
  if(ED.lg&&/^data:image\/(png|jpeg|webp);base64,/.test(ED.lg)){var li=document.getElementById('lgo');if(!li){li=document.createElement('img');li.id='lgo';li.alt='';var hin=document.querySelector('.hero .in');hin.insertBefore(li,hin.firstChild)}li.src=ED.lg}
  if(ED.of!==undefined){OFF=ED.of;var sb=document.getElementById('savebn');sb.textContent='Book here and save '+OFF+'% on any job';sb.style.display=OFF?'':'none'}
  if(ED.j&&ED.j.length){JOBS=ED.j.map(function(x){return [x[0],x[1]||'',x[2]||0]});JF=ED.j.map(function(x){return x[3]||''});JOBS.push(['Something else','Tell '+NAME+' what you need',0]);JF.push('x');JOBS.forEach(function(j){j[3]=Math.round(j[2]*(100-OFF)/100)});st.job=null;mkJobs()}

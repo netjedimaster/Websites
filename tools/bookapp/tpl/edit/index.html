@@ -45,6 +45,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 .ft{text-align:center;font-size:12px;color:#5b6577;margin-top:18px;line-height:1.6}.ft a{color:#173663;font-weight:700}
 .toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#173663;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:10px 18px;display:none;z-index:9;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .how{margin:0 0 12px 18px;font-size:13px;color:#3b4452;line-height:1.5}.how li{margin:2px 0}.how b{color:#0f1c2e}
+.bns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 12px}.bn{border:2px solid #d9dde4;background:#fff;border-radius:14px;padding:6px 6px 8px;font:800 13px Inter,sans-serif;color:#0f1c2e;cursor:pointer;text-align:center}.bn.on{border-color:#173663;box-shadow:inset 0 0 0 2px #173663}.bp{height:72px;border-radius:9px;margin-bottom:7px;background:#e9ecf1 center/cover;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}.bn.on .bp:after{content:'✓';background:#173663;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:13px;justify-self:end;align-self:start;margin:5px;text-shadow:none}
 .lgw{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#lgp{width:76px;height:76px;object-fit:contain;border:1px solid #e3e7ee;border-radius:14px;padding:6px;background:#fff}.lgb{position:relative;overflow:hidden}.lgb input{position:absolute;inset:0;opacity:0;cursor:pointer}.lgx{border:0;background:none;color:#c0392b;font:800 15px Inter,sans-serif;cursor:pointer}
 .tip{font-size:12.5px;color:#5b6577;background:#f6f4f0;border-radius:10px;padding:9px 11px;margin-top:12px;line-height:1.4}
 .svc{border:2px solid #eef0f3;border-radius:14px;padding:12px;margin-bottom:10px}
@@ -88,6 +89,11 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 <ol class="how"><li>Tap <b>Add my logo</b> and pick it from your photos.</li><li>It shows at the top of your app and on your videos.</li></ol>
 <div class="lgw"><img id="lgp" alt="" style="display:none"><label class="btn lgb" id="lgb">Add my logo<input type="file" accept="image/*" onchange="lgPick(this)"></label><button class="lgx" id="lgx" style="display:none" onclick="lgSet('')">Remove</button></div>
 <div class="tip">No logo? Skip this. Your name shows instead.</div></div>
+<div class="card"><h2>🌄 Top of your app</h2>
+<ol class="how"><li>Pick what shows at the top of your app.</li><li>Want your own? Tap <b>My photo</b> and pick your best job or your truck.</li><li>Tap <b>Save changes</b>.</li></ol>
+<div class="bns" id="bns"></div>
+<label class="btn lgb" id="hpb" style="display:none">Pick a different photo<input type="file" accept="image/*" onchange="hpPick(this)"></label><input type="file" id="hpi" accept="image/*" style="display:none" onchange="hpPick(this)">
+<div class="tip">Wide photos look best. Your name sits on the bottom part.</div></div>
 <div class="card"><h2>📱 Your phone</h2><ol class="how"><li>Type the number you want booking texts sent to.</li></ol><input class="field" id="ph" type="tel" autocomplete="tel" placeholder="(555) 555-5555"></div>
 <div class="card"><h2>📅 Days you work</h2><ol class="how"><li>Tap a day to turn it on or off. Navy means customers can book it.</li></ol><div class="chips" id="dys"></div></div>
 <div class="card"><h2>⏰ Your hours</h2><div class="sub">Answer 2 questions. Your app makes the time buttons for you.</div>
@@ -106,7 +112,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 <div class="toast" id="toast"></div>
 <script>
 var P=location.pathname.split('/').filter(Boolean),SLUG=P[P.indexOf('edit')-1]||'',KEY='bk-'+SLUG+'-ek';
-var API='/api/app?a='+SLUG,K='',LG='',ED={},OF=5,PH='',S=[],TW=[],TE=[],TR=[],TRD=[],WH=[8,18,8,18,2],bday=0,BD=[];
+var API='/api/app?a='+SLUG,K='',LG='',HM='',HP='',HG='',HB={dk:'#0f1c2e',ac:'#f5b301',tk:''},ED={},OF=5,PH='',S=[],TW=[],TE=[],TR=[],TRD=[],WH=[8,18,8,18,2],bday=0,BD=[];
 var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],HR=[8,10,12,14,16];
 var PRE=['Insured','Licensed','Background checked','10+ years experience','Same-day service','Free estimates','Price before we start','Family owned','Local','Satisfaction guaranteed','Clean and on time','Pet friendly'];
 function $(i){return document.getElementById(i)}
@@ -137,6 +143,8 @@ function load(){Promise.all([fetch('../').then(function(r){return r.text()}),j(A
  TW=(ED.tw||HR).slice();TE=(ED.te||HR).slice();TR=(ED.tr||TRD).slice(0,3);BD=(ED.b||[]).slice();
  if(ED.st){$('sr').value=ED.st[0];$('sn').value=ED.st[1]}
  LG=ED.lg||'';lgShow();
+ var hm=h.match(/\.hero\{[^}]*background:(#[0-9a-fA-F]{6})/),ht=h.match(/shared\/hero\/([a-z]+)\.jpg/),ha=h.match(/\.tag\{[^}]*background:(#[0-9a-fA-F]{6})/);
+ HB={dk:hm?hm[1]:'#0f1c2e',ac:ha?ha[1]:'#f5b301',tk:ht?ht[1]:''};HM=ED.hm||'';HP='';bnDraw();
  OF=ED.of!==undefined?ED.of:5;
  draw();fold();$('ed').style.display='';$('bar').style.display=''}).catch(function(){err('Could not load your app. Check your signal and reload.')})}
 // Folded sections: each card is one line with what's set now; tap to open.
@@ -144,7 +152,7 @@ var DNF=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function dsum(d){if(d==='0123456')return 'Every day';if(d==='12345')return 'Mon-Fri';if(d==='123456')return 'Mon-Sat';return d.split('').map(function(k){return DNF[+k]}).join(', ')||'No days'}
 var SUM={'💵':function(){return S.length+' service'+(S.length==1?'':'s')},'🏷':function(){return OF?OF+'% off when they book online':'No discount'},
  '⭐':function(){var r=$('sr').value.trim(),n=$('sn').value.trim();return r&&n?r+' stars · '+n+' ratings':'Not shown'},'✅':function(){return TR.length?TR.join(' · '):'None picked'},
- '🖼':function(){return LG?'Logo added':'No logo yet'},'📱':function(){return $('ph').value||'Not set'},'📅':function(){return dsum(onDays())},
+ '🖼':function(){return LG?'Logo added':'No logo yet'},'🌄':function(){return HM==='o'?'Your photo':HM==='p'?'Plain color':'Our photo'},'📱':function(){return $('ph').value||'Not set'},'📅':function(){return dsum(onDays())},
  '⏰':function(){return hl(WH[0])+' to '+hl(WH[1])+' · '+(WH[4]?WH[4]+'-hour jobs':'all-day jobs')},'📌':function(){return BD.length?BD.length+' time'+(BD.length==1?'':'s')+' blocked out':'Block out every booking you confirm'}};
 function oc(k){var e=document.querySelector('#ed .fs[data-k="'+k+'"]');if(e){var c=e.closest('.card');c.classList.add('open');c.scrollIntoView({behavior:'smooth',block:'start'})}}
 function sums(){[].forEach.call(document.querySelectorAll('#ed .fs'),function(e){var f=SUM[e.getAttribute('data-k')];if(f)try{e.textContent=f()}catch(x){}})}
@@ -207,6 +215,20 @@ function lgEnc(im){var Z=[200,160,128,96,72];for(var i=0;i<Z.length;i++){var k=M
  var u=c.toDataURL('image/webp',.85);if(u.indexOf('data:image/webp')!==0)u=c.toDataURL('image/png');if(u.length<=7900)return u;
  x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);u=c.toDataURL('image/jpeg',.82);if(u.length<=7900)return u}return ''}
 function lgPick(inp){var f=inp.files[0];if(!f)return;var im=new Image();im.onload=function(){var u=lgEnc(im);URL.revokeObjectURL(im.src);inp.value='';if(!u)return t("That picture didn't work. Try another.");LG=u;lgShow();t('Looks good. Tap Save.')};im.onerror=function(){t("That picture didn't work. Try another.")};im.src=URL.createObjectURL(f)}
+// Top of his app (Bo 12/16): our trade photo, his own photo, or a plain color. His photo is shrunk on his phone (max 20,000 chars).
+function bnSrc(k){if(k==='o')return HP||ED.hu||(ED.hv?API+'&do=hero&v='+ED.hv:'');return k===''&&HB.tk?'../../shared/hero/'+HB.tk+'.jpg':''}
+function bnDraw(){var box=$('bns');box.innerHTML='';[['','Our photo'],['o','My photo'],['p','Plain color']].forEach(function(o){var k=o[0],b=el('button','bn'+(HM===k?' on':'')),p=el('div','bp'),u=bnSrc(k);b.type='button';
+  if(k==='p'||(k===''&&!u))p.style.background='linear-gradient(135deg,'+HB.dk+' 0%,'+HB.ac+' 140%)';else if(u)p.style.backgroundImage='url("'+u+'")';else{p.style.background=HB.dk;p.textContent='📷 Add'}
+  b.appendChild(p);b.appendChild(document.createTextNode(o[1]));b.onclick=function(){if(k==='o'&&!bnSrc('o')){$('hpi').click();return}HM=k;bnDraw()};box.appendChild(b)});
+ $('hpb').style.display=HM==='o'&&bnSrc('o')?'':'none'}
+function hpEnc(im){var r=4/3,sw=im.width,sh=im.height,sx=0,sy=0;if(sw/sh>r){sw=Math.round(sh*r);sx=Math.round((im.width-sw)/2)}else{sh=Math.round(sw/r);sy=Math.round((im.height-sh)/2)}
+ var W=[800,720,640,560,480,420,360],Q=[.62,.52,.42,.34,.28];for(var i=0;i<W.length;i++){var w=Math.min(W[i],sw),c=document.createElement('canvas');c.width=w;c.height=Math.round(w/r);c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);
+  for(var q=0;q<Q.length;q++){var u=c.toDataURL('image/webp',Q[q]);if(u.indexOf('data:image/webp')!==0)u=c.toDataURL('image/jpeg',Q[q]);if(u.length<=19900)return u}}return ''}
+// Sharp copy for the top of his app: JPEG, about 1000 wide, under 500 KB.
+function hgEnc(im){var r=4/3,sw=im.width,sh=im.height,sx=0,sy=0;if(sw/sh>r){sw=Math.round(sh*r);sx=Math.round((im.width-sw)/2)}else{sh=Math.round(sw/r);sy=Math.round((im.height-sh)/2)}
+ var W=[1080,900,760],Q=[.78,.68,.58];for(var i=0;i<W.length;i++){var w=Math.min(W[i],sw),c=document.createElement('canvas');c.width=w;c.height=Math.round(w/r);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);
+  for(var q=0;q<Q.length;q++){var u=c.toDataURL('image/jpeg',Q[q]);if(u.length<=640000)return u}}return ''}
+function hpPick(inp){var f=inp.files[0];if(!f)return;var im=new Image();im.onload=function(){var u=hpEnc(im);inp.value='';if(!u)return t("That picture didn't work. Try another.");HP=u;HG=hgEnc(im)||'';URL.revokeObjectURL(im.src);HM='o';bnDraw();setTimeout(sums,0);t('Looks good. Tap Save.')};im.onerror=function(){t("That picture didn't work. Try another.")};im.src=URL.createObjectURL(f)}
 function save(){
  for(var i=0;i<S.length;i++){var v=S[i];v[0]=String(v[0]||'').trim();if(!v[0]){oc('💵');t('Service '+(i+1)+' needs a name');return}if((v[3]||'').indexOf('e')<0&&!(v[2]>0)){oc('💵');t('"'+v[0]+'" needs a price, or tap Free estimate');return}}
  var sr=$('sr').value.trim(),sn=$('sn').value.trim(),st=[];
@@ -216,7 +238,7 @@ function save(){
  if(/[1-5]/.test(d)&&!TW.length){t('Check your Monday to Friday hours');return}
  if(/[06]/.test(d)&&!TE.length){t('Check your Saturday and Sunday hours');return}
  var b=$('save');b.disabled=true;b.textContent='Saving...';
- j(API+'&do=save&k='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lg:LG,of:OF,j:S,ph:ph,d:d,tw:TW.join(','),te:TE.join(','),wh:WH[0]+'-'+WH[1]+','+WH[2]+'-'+WH[3]+','+WH[4],b:BD,tr:TR,st:st})}).then(function(r){b.disabled=false;b.textContent='Save changes';
-  if(r.ok){ED=r.ed||{};PH=r.phone||PH;ls('bk-'+SLUG+'-logo',LG);t('✓ Saved. Your app shows it within a minute.')}else t(r.error==='phone'?'Phone needs 10 digits':r.error==='logo'?'Logo too big. Try another picture.':'Could not save. Try again.')}).catch(function(){b.disabled=false;b.textContent='Save changes';t('Could not save. Check your signal.')})}
+ j(API+'&do=save&k='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({hm:HM,hp:HM==='o'&&HP?HP:undefined,hb:HM==='o'&&HP&&HG?HG:undefined,lg:LG,of:OF,j:S,ph:ph,d:d,tw:TW.join(','),te:TE.join(','),wh:WH[0]+'-'+WH[1]+','+WH[2]+'-'+WH[3]+','+WH[4],b:BD,tr:TR,st:st})}).then(function(r){b.disabled=false;b.textContent='Save changes';
+  if(r.ok){ED=r.ed||{};PH=r.phone||PH;HP='';HG='';bnDraw();ls('bk-'+SLUG+'-logo',LG);t('✓ Saved. Your app shows it within a minute.')}else t(r.error==='phone'?'Phone needs 10 digits':r.error==='logo'?'Logo too big. Try another picture.':r.error==='banner'?(oc('🌄'),'Pick a photo for the top of your app, or tap Our photo.'):'Could not save. Try again.')}).catch(function(){b.disabled=false;b.textContent='Save changes';t('Could not save. Check your signal.')})}
 start();
 </script></body></html>
