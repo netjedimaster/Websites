@@ -53,7 +53,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 .segs{display:flex;background:#eef0f3;border-radius:12px;padding:4px;margin-bottom:4px}
 .seg{flex:1;border:0;background:none;font:800 14px Inter,sans-serif;padding:10px;border-radius:9px;color:#5b6577;cursor:pointer}
 .seg.on{background:#fff;color:#173663;box-shadow:0 1px 4px rgba(0,0,0,.1)}
-.pv{background:#eef0f3;border-radius:12px;padding:12px;margin-top:14px;font-size:13px;font-weight:700;color:#5b6577}.pv .pvt{display:inline-block;background:#fff;border:2px solid #0f1c2e;color:#0f1c2e;border-radius:10px;padding:8px 10px;font-size:14px;margin:8px 6px 0 0}.pv i{display:block;font-style:normal;font-weight:600;margin-top:8px;color:#C83266}
+.pv{background:#eef0f3;border-radius:12px;padding:12px;margin-top:14px;font-size:13px;font-weight:700;color:#5b6577}.pv div{margin-top:6px}.pv .pvt{display:inline-block;background:#fff;border:2px solid #0f1c2e;color:#0f1c2e;border-radius:10px;padding:8px 10px;font-size:14px;margin:8px 6px 0 0}.pv i{display:block;font-style:normal;font-weight:600;margin-top:8px;color:#C83266}
 .hr{min-width:66px;text-align:center;padding:9px 8px}
 .two{display:flex;gap:10px}.two label{flex:1;font-size:13px;font-weight:700;color:#5b6577}.two .field{margin-top:6px}
 .addt{display:flex;gap:8px;margin-top:12px}.addt .field{font-size:15px;padding:10px 12px}.addt .btn{padding:10px 14px;font-size:15px;flex:none}
@@ -84,10 +84,11 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 <div class="tip">Only pick what's true.</div></div>
 <div class="card"><h2>📱 Your phone</h2><ol class="how"><li>Type the number you want booking texts sent to.</li></ol><input class="field" id="ph" type="tel" autocomplete="tel" placeholder="(555) 555-5555"></div>
 <div class="card"><h2>📅 Days you work</h2><ol class="how"><li>Tap a day to turn it on or off. Navy means customers can book it.</li></ol><div class="chips" id="dys"></div></div>
-<div class="card"><h2>⏰ Times customers can book</h2><div class="sub">Each time you turn on becomes a button customers can tap to book you.</div>
-<ol class="how"><li>Tap <b>Mon to Fri</b>. Tap the times you can start a job. Tap again to remove one.</li><li>Tap <b>Sat and Sun</b> and do the same.</li><li>Look at the gray box. That's exactly what customers see. Then tap Save.</li></ol>
-<div class="segs"><button class="seg on" id="sgw" onclick="seg(0)">Mon to Fri</button><button class="seg" id="sge" onclick="seg(1)">Sat and Sun</button></div>
-<div id="hrs"></div><div class="pv" id="pv"></div><div class="tip" id="htip">Only turn on times you can really start. Jobs take you about 3 hours? Turn on 8 AM and 11 AM, not 8, 9 and 10. Then nobody books you while you're still at the last job.</div></div>
+<div class="card"><h2>⏰ Your hours</h2><div class="sub">Answer 2 questions. Your app makes the time buttons for you.</div>
+<div class="lbl">1. What hours do you work Monday to Friday?</div><div class="two"><label>From<select class="field" id="wf"></select></label><label>To<select class="field" id="wt"></select></label></div>
+<div id="weq"><div class="lbl">On Saturday and Sunday?</div><div class="two"><label>From<select class="field" id="ef"></select></label><label>To<select class="field" id="et"></select></label></div></div>
+<div class="lbl">2. How long does a job usually take you?</div><div class="chips" id="jl"></div>
+<div class="pv" id="pv"></div></div>
 <div class="card"><h2>📌 Already booked?</h2>
 <div class="msg">📌 <b>Every time you confirm a booking, block out that time here.</b> Your app can't do it for you. Skip it and another customer can book the same time.</div>
 <ol class="how"><li>Confirmed a booking, from your app or anywhere else? Tap the day.</li><li>Tap the time. It turns pink and customers can't pick it.</li><li>Tap it again to free it up.</li></ol>
@@ -99,7 +100,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 <div class="toast" id="toast"></div>
 <script>
 var P=location.pathname.split('/').filter(Boolean),SLUG=P[P.indexOf('edit')-1]||'',KEY='bk-'+SLUG+'-ek';
-var API='/api/app?a='+SLUG,K='',ED={},OF=5,PH='',S=[],TW=[],TE=[],TR=[],TRD=[],sg=0,bday=0,BD=[];
+var API='/api/app?a='+SLUG,K='',ED={},OF=5,PH='',S=[],TW=[],TE=[],TR=[],TRD=[],WH=[8,18,8,18,2],bday=0,BD=[];
 var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],HR=[8,10,12,14,16];
 var PRE=['Insured','Licensed','Background checked','10+ years experience','Same-day service','Free estimates','Price before we start','Family owned','Local','Satisfaction guaranteed','Clean and on time','Pet friendly'];
 function $(i){return document.getElementById(i)}
@@ -137,7 +138,7 @@ function hl(h){return (h%12||12)+' '+(h<12?'AM':'PM')}
 function hh(h){return ('0'+h).slice(-2)}
 function draw(){svcs();trs();ofs();$('ph').value=fmt(PH);
  var open=ED.d||'123456',dy=$('dys');dy.innerHTML='';DN.forEach(function(n,k){var c=el('button','chip'+(open.indexOf(k)>=0?' on':''),n);c.onclick=function(){c.classList.toggle('on');hrs();bdays()};dy.appendChild(c)});
- hrs();bdays()}
+ hrsInit();bdays()}
 // Services: name, short note, price or free estimate.
 function svcs(){var box=$('svcs');box.innerHTML='';S.forEach(function(v,i){var est=(v[3]||'').indexOf('e')>=0,d=el('div','svc');
  var nm=el('input','field nm');nm.maxLength=30;nm.placeholder='Service name';nm.value=v[0];nm.oninput=function(){v[0]=nm.value};
@@ -154,16 +155,20 @@ function trs(){var box=$('trs');box.innerHTML='';var all=TR.concat(TRD,PRE).filt
  all.forEach(function(n){var on=TR.indexOf(n)>=0,c=el('button','chip'+(on?' on':''),(on?'✓ ':'')+n);c.onclick=function(){var k=TR.indexOf(n);if(k>=0)TR.splice(k,1);else{if(TR.length>=3){t('Pick up to 3. Tap one to turn it off first.');return}TR.push(n)}trs()};box.appendChild(c)})}
 function addTr(){var v=$('trn').value.replace(/[<>"|]/g,'').trim();if(!v)return;if(TR.indexOf(v)<0){if(TR.length>=3){t('Pick up to 3. Tap one to turn it off first.');return}TR.push(v)}$('trn').value='';trs()}
 // Start hours: weekdays and weekends.
-function seg(n){sg=n;$('sgw').classList.toggle('on',!n);$('sge').classList.toggle('on',!!n);hrs()}
-function hrs(){var A=sg?TE:TW,box=$('hrs'),d=onDays();box.innerHTML='';
- var wk=/[1-5]/.test(d),we=/[06]/.test(d);
- if((sg&&!we)||(!sg&&!wk)){var n=el('div','tip',sg?"You don't work weekends. Turn on Sat or Sun under Days you work to set these.":"You don't work weekdays. Turn on a weekday under Days you work to set these.");box.appendChild(n)}
- [['Morning',6,11],['Afternoon',12,16],['Evening',17,20]].forEach(function(g){box.appendChild(el('div','lbl',g[0]));var c=el('div','chips');
-  for(var h=g[1];h<=g[2];h++)(function(h){var b=el('button','chip hr'+(A.indexOf(h)>=0?' on':''),hl(h));b.onclick=function(){var k=A.indexOf(h);if(k>=0)A.splice(k,1);else{A.push(h);A.sort(function(a,b){return a-b})}hrs();btimes()};c.appendChild(b)})(h);
-  box.appendChild(c)});
- var pv=$('pv'),sh=A.slice().sort(function(a,b){return a-b});pv.innerHTML='';pv.appendChild(el('div','',sg?'What customers see on a Saturday or Sunday:':'What customers see on a weekday:'));
- if(!sh.length)pv.appendChild(el('i','','No times. Customers can\'t book you '+(sg?'on weekends.':'on weekdays.')));
- sh.forEach(function(h){pv.appendChild(el('span','pvt',(h%12||12)+':00 '+(h<12?'AM':'PM')))})}
+// Hours: he says when he works and how long a job takes; the app's start times come from that.
+// WH = [weekday from, weekday to, weekend from, weekend to, job hours (0 = all day)]. Starts = from, from+len, ... while the job ends by "to".
+function starts(f,t,L){var r=[];if(!L)return f<t?[f]:[];for(var h=f;h+L<=t&&h<=20;h+=L)r.push(h);if(!r.length&&f<t&&f<=20)r.push(f);return r}
+function guess(A){A=(A&&A.length?A:HR).slice().sort(function(a,b){return a-b});var L=99;for(var i=1;i<A.length;i++)L=Math.min(L,A[i]-A[i-1]);if(L>4)L=2;return [A[0],Math.min(22,A[A.length-1]+L),L]}
+function opt(sel,from,to,v){sel.innerHTML='';for(var h=from;h<=to;h++){var o=el('option','',hl(h));o.value=h;if(h===v)o.selected=true;sel.appendChild(o)}}
+function hrsInit(){if(ED.wh){WH=ED.wh.split(/[-,]/).map(Number)}else{var w=guess(ED.tw),e=guess(ED.te);WH=[w[0],w[1],e[0],e[1],w[2]]}
+ opt($('wf'),6,20,WH[0]);opt($('wt'),7,22,WH[1]);opt($('ef'),6,20,WH[2]);opt($('et'),7,22,WH[3]);
+ ['wf','wt','ef','et'].forEach(function(id,i){$(id).onchange=function(){WH[i]=+this.value;hrs();btimes()}});hrs()}
+function hrs(){var d=onDays(),wk=/[1-5]/.test(d),we=/[06]/.test(d);$('weq').style.display=we?'':'none';
+ var jl=$('jl');jl.innerHTML='';[[1,'1 hour'],[2,'2 hours'],[3,'3 hours'],[4,'4 hours'],[0,'All day']].forEach(function(o){var c=el('button','chip'+(WH[4]===o[0]?' on':''),o[1]);c.onclick=function(){WH[4]=o[0];hrs();btimes()};jl.appendChild(c)});
+ TW=starts(WH[0],WH[1],WH[4]);TE=starts(WH[2],WH[3],WH[4]);
+ var pv=$('pv');pv.innerHTML='';
+ [[wk,'Monday to Friday',TW],[we,'Saturday and Sunday',TE]].forEach(function(x){if(!x[0])return;pv.appendChild(el('div','','Customers can book you '+x[1]+' at:'));
+  if(!x[2].length)pv.appendChild(el('i','','No times. Check your From and To.'));x[2].forEach(function(h){pv.appendChild(el('span','pvt',(h%12||12)+':00 '+(h<12?'AM':'PM')))});pv.appendChild(el('div','',''))})}
 function onDays(){var s='';[].forEach.call($('dys').children,function(c,k){if(c.classList.contains('on'))s+=k});return s}
 function dayHrs(x){return (x.getDay()===0||x.getDay()===6)?TE:TW}
 // Booked times: the next 14 days he works.
@@ -180,10 +185,10 @@ function save(){
  if(sr||sn){var r=Number(sr.replace(',','.')),n=Math.round(Number(sn.replace(/\D/g,'')));if(!(r>=1&&r<=5)){t('Stars must be 1 to 5, like 4.9');return}if(!(n>=1)){t('Type how many ratings you have');return}st=[r,n]}
  var ph=$('ph').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');if(ph.length!==10){t('Phone needs 10 digits');return}
  var d=onDays();if(!d){t('Pick at least one day');return}
- if(/[1-5]/.test(d)&&!TW.length){seg(0);t('Pick at least one weekday start time');return}
- if(/[06]/.test(d)&&!TE.length){seg(1);t('Pick at least one weekend start time');return}
+ if(/[1-5]/.test(d)&&!TW.length){t('Check your Monday to Friday hours');return}
+ if(/[06]/.test(d)&&!TE.length){t('Check your Saturday and Sunday hours');return}
  var b=$('save');b.disabled=true;b.textContent='Saving...';
- j(API+'&do=save&k='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({of:OF,j:S,ph:ph,d:d,tw:TW.join(','),te:TE.join(','),b:BD,tr:TR,st:st})}).then(function(r){b.disabled=false;b.textContent='Save changes';
+ j(API+'&do=save&k='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({of:OF,j:S,ph:ph,d:d,tw:TW.join(','),te:TE.join(','),wh:WH[0]+'-'+WH[1]+','+WH[2]+'-'+WH[3]+','+WH[4],b:BD,tr:TR,st:st})}).then(function(r){b.disabled=false;b.textContent='Save changes';
   if(r.ok){ED=r.ed||{};PH=r.phone||PH;t('✓ Saved. Your app shows it within a minute.')}else t(r.error==='phone'?'Phone needs 10 digits':'Could not save. Try again.')}).catch(function(){b.disabled=false;b.textContent='Save changes';t('Could not save. Check your signal.')})}
 start();
 </script></body></html>
