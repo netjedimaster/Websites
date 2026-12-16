@@ -25,8 +25,17 @@ module.exports = async (req, res) => {
   if (!r.ok) return send(res, 502, 'stripe lookup failed');
   const s = await r.json();
   const owner = s.client_reference_id || (s.metadata && s.metadata.slug);
-  if (owner !== slug || s.payment_status !== 'paid') return send(res, 403, 'session does not match');
-  const cd = s.customer_details || {}, m = s.metadata || {}, site = siteUrl(req), who = buyerName(cd, m, slug);
+  // Booking app kit buyers: the plan is ks-<app slug>, paid on the app's own checkout ($27 one-tap or the $170 kit).
+  const appKit = /^app(-oto)?$/.test((s.metadata || {}).offer || '') && slug === 'ks-' + owner;
+  if ((owner !== slug && !appKit) || s.payment_status !== 'paid') return send(res, 403, 'session does not match');
+  const cd = s.customer_details || {}, m = Object.assign({}, s.metadata || {}), site = siteUrl(req), who = buyerName(cd, m, slug);
+  if (appKit) {
+    try {
+      const man = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'b', owner, 'manifest.json'), 'utf8'));
+      m.biz = m.biz || man.name || ''; m.trade = m.trade || (man.pm && man.pm.trade) || ''; m.town = m.town || (man.pm && man.pm.town) || '';
+      if (!who.first || who.first === 'there') who.first = (man.pm && man.pm.first) || who.first;
+    } catch (e) { /* no app file: keep what Stripe has */ }
+  }
   // Short plan link: /p/<business>-<code>. Falls back to the long link if the file has no business name.
   const sh = shortFor(slug);
   const shortPlan = sh ? `${site}/p/${sh}-${shortCode(slug)}` : `${site}/p/${slug}?k=${planKey(slug)}`;
