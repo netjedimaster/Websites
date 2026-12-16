@@ -53,6 +53,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 .segs{display:flex;background:#eef0f3;border-radius:12px;padding:4px;margin-bottom:4px}
 .seg{flex:1;border:0;background:none;font:800 14px Inter,sans-serif;padding:10px;border-radius:9px;color:#5b6577;cursor:pointer}
 .seg.on{background:#fff;color:#173663;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.pv{background:#eef0f3;border-radius:12px;padding:12px;margin-top:14px;font-size:13px;font-weight:700;color:#5b6577}.pv .pvt{display:inline-block;background:#fff;border:2px solid #0f1c2e;color:#0f1c2e;border-radius:10px;padding:8px 10px;font-size:14px;margin:8px 6px 0 0}.pv i{display:block;font-style:normal;font-weight:600;margin-top:8px;color:#C83266}
 .hr{min-width:66px;text-align:center;padding:9px 8px}
 .two{display:flex;gap:10px}.two label{flex:1;font-size:13px;font-weight:700;color:#5b6577}.two .field{margin-top:6px}
 .addt{display:flex;gap:8px;margin-top:12px}.addt .field{font-size:15px;padding:10px 12px}.addt .btn{padding:10px 14px;font-size:15px;flex:none}
@@ -83,10 +84,10 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 <div class="tip">Only pick what's true.</div></div>
 <div class="card"><h2>📱 Your phone</h2><ol class="how"><li>Type the number you want booking texts sent to.</li></ol><input class="field" id="ph" type="tel" autocomplete="tel" placeholder="(555) 555-5555"></div>
 <div class="card"><h2>📅 Days you work</h2><ol class="how"><li>Tap a day to turn it on or off. Navy means customers can book it.</li></ol><div class="chips" id="dys"></div></div>
-<div class="card"><h2>⏰ When can a job start?</h2>
-<ol class="how"><li>Tap <b>Weekdays</b>. Tap every hour you can start a job. Navy means on.</li><li>Tap <b>Weekends</b> and do the same.</li><li>Tap Save at the bottom.</li></ol>
-<div class="segs"><button class="seg on" id="sgw" onclick="seg(0)">Weekdays</button><button class="seg" id="sge" onclick="seg(1)">Weekends</button></div>
-<div id="hrs"></div><div class="tip" id="htip">Every time you turn on is a job someone can book. Jobs take you about 3 hours? Turn on 8 AM and 11 AM, not 8, 9 and 10. That way nobody books you while you're still at the last job.</div></div>
+<div class="card"><h2>⏰ Times customers can book</h2><div class="sub">Each time you turn on becomes a button customers can tap to book you.</div>
+<ol class="how"><li>Tap <b>Mon to Fri</b>. Tap the times you can start a job. Tap again to remove one.</li><li>Tap <b>Sat and Sun</b> and do the same.</li><li>Look at the gray box. That's exactly what customers see. Then tap Save.</li></ol>
+<div class="segs"><button class="seg on" id="sgw" onclick="seg(0)">Mon to Fri</button><button class="seg" id="sge" onclick="seg(1)">Sat and Sun</button></div>
+<div id="hrs"></div><div class="pv" id="pv"></div><div class="tip" id="htip">Only turn on times you can really start. Jobs take you about 3 hours? Turn on 8 AM and 11 AM, not 8, 9 and 10. Then nobody books you while you're still at the last job.</div></div>
 <div class="card"><h2>📌 Already booked?</h2>
 <div class="msg">📌 <b>Every time you confirm a booking, block out that time here.</b> Your app can't do it for you. Skip it and another customer can book the same time.</div>
 <ol class="how"><li>Confirmed a booking, from your app or anywhere else? Tap the day.</li><li>Tap the time. It turns pink and customers can't pick it.</li><li>Tap it again to free it up.</li></ol>
@@ -159,7 +160,10 @@ function hrs(){var A=sg?TE:TW,box=$('hrs'),d=onDays();box.innerHTML='';
  if((sg&&!we)||(!sg&&!wk)){var n=el('div','tip',sg?"You don't work weekends. Turn on Sat or Sun under Days you work to set these.":"You don't work weekdays. Turn on a weekday under Days you work to set these.");box.appendChild(n)}
  [['Morning',6,11],['Afternoon',12,16],['Evening',17,20]].forEach(function(g){box.appendChild(el('div','lbl',g[0]));var c=el('div','chips');
   for(var h=g[1];h<=g[2];h++)(function(h){var b=el('button','chip hr'+(A.indexOf(h)>=0?' on':''),hl(h));b.onclick=function(){var k=A.indexOf(h);if(k>=0)A.splice(k,1);else{A.push(h);A.sort(function(a,b){return a-b})}hrs();btimes()};c.appendChild(b)})(h);
-  box.appendChild(c)})}
+  box.appendChild(c)});
+ var pv=$('pv'),sh=A.slice().sort(function(a,b){return a-b});pv.innerHTML='';pv.appendChild(el('div','',sg?'What customers see on a Saturday or Sunday:':'What customers see on a weekday:'));
+ if(!sh.length)pv.appendChild(el('i','','No times. Customers can\'t book you '+(sg?'on weekends.':'on weekdays.')));
+ sh.forEach(function(h){pv.appendChild(el('span','pvt',(h%12||12)+':00 '+(h<12?'AM':'PM')))})}
 function onDays(){var s='';[].forEach.call($('dys').children,function(c,k){if(c.classList.contains('on'))s+=k});return s}
 function dayHrs(x){return (x.getDay()===0||x.getDay()===6)?TE:TW}
 // Booked times: the next 14 days he works.
