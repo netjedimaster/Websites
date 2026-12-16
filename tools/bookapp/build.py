@@ -8,6 +8,8 @@ seller.json fields:
   trade     "Handyman" (free text; matched to trades.json) or tradeKey
   towns     ["Dallas", "Irving"]  (or town)
   price     150 (ad price, optional; sets the first job's price)
+  local_prices  [99, 150, 300] (optional: prices on other sellers' ads for this trade in his town;
+            each job gets the local going rate instead of our standard price)
   phone     "+12145550000" (leave out for a preview: book button pitches $27)
   biz       optional business name (default "<First>'s <Trade label>")
   photos    optional {"before": path, "after": path} or [path, ...] (ad photos)
@@ -49,6 +51,31 @@ def pick_trade(trades, s):
         if any(m in t for m in v['match']):
             return k
     return 'handyman'
+
+
+def local_rates(jobs, prices):
+    """Set each job to the going rate in his town: rival ad prices go to the job they fit best (median per job);
+    jobs no rival priced move by the town's overall ratio (kept between 0.6x and 1.6x). Prices round to $5."""
+    import math, statistics
+    base = [j[2] for j in jobs]
+    hits = {}
+    for p in prices:
+        try:
+            p = float(p)
+        except (TypeError, ValueError):
+            continue
+        if p < 20:  # $0, $1, "$5 and up" placeholders
+            continue
+        i = min(range(len(jobs)), key=lambda k: abs(math.log(p / base[k])))
+        if .4 <= p / base[i] <= 2.5:
+            hits.setdefault(i, []).append(p)
+    if not hits:
+        return
+    ratio = statistics.median([v / base[i] for i, vs in hits.items() for v in vs])
+    ratio = min(1.6, max(0.6, ratio))
+    r5 = lambda x: max(5, int(round(x / 5.0)) * 5)
+    for i, j in enumerate(jobs):
+        j[2] = r5(statistics.median(hits[i])) if i in hits else r5(base[i] * ratio)
 
 
 def patch(p, d):
@@ -191,6 +218,7 @@ def build(s, root, shot=True):
     slug = s.get('slug') or pick_slug(root, biz, town, s.get('listingUrl') or s['name'])
     dark, accent = s.get('dark') or tr['dark'], s.get('accent') or tr['accent']
     jobs = [list(j) for j in tr['jobs']]
+    local_rates(jobs, s.get('local_prices') or [])
     price = s.get('price')
     if price:  # his ad's price goes on the job it fits best, and that job leads
         import math
