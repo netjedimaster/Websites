@@ -37,7 +37,15 @@
   "post": "Anyone know someone who can haul away an old couch and some boxes this week? 🙏",
   "emoji": "🚛",
   "dark": "#1d2228",
-  "accent": "#ff7a1a"
+  "accent": "#ff7a1a",
+  "booking": {
+   "photo": true,
+   "flags": [
+    "",
+    "",
+    "m"
+   ]
+  }
  },
  "cleaning": {
   "match": [
@@ -76,7 +84,42 @@
   "post": "Anyone have a house cleaner they love? Family coming for Christmas and I need help 🙏",
   "emoji": "🧽",
   "dark": "#0b4f6c",
-  "accent": "#3dd6c4"
+  "accent": "#3dd6c4",
+  "booking": {
+   "size": {
+    "q": "How many bedrooms?",
+    "say": "{} bedrooms",
+    "opts": [
+     [
+      "1-2",
+      1
+     ],
+     [
+      "3",
+      1.25
+     ],
+     [
+      "4",
+      1.5
+     ],
+     [
+      "5+",
+      1.8
+     ]
+    ]
+   },
+   "often": [
+    "One time",
+    "Every week",
+    "Every 2 weeks",
+    "Every month"
+   ],
+   "flags": [
+    "r",
+    "m",
+    "m"
+   ]
+  }
  },
  "lawn": {
   "match": [
@@ -118,7 +161,38 @@
   "post": "Who do you use for leaf cleanup? Our yard is buried 🍂",
   "emoji": "🌿",
   "dark": "#1f4d2b",
-  "accent": "#9be15d"
+  "accent": "#9be15d",
+  "booking": {
+   "size": {
+    "q": "How big is the yard?",
+    "say": "{} yard",
+    "opts": [
+     [
+      "Small",
+      1
+     ],
+     [
+      "Medium",
+      1.5
+     ],
+     [
+      "Large",
+      2.2
+     ]
+    ]
+   },
+   "often": [
+    "One time",
+    "Every week",
+    "Every 2 weeks"
+   ],
+   "photo": true,
+   "flags": [
+    "r",
+    "",
+    "m"
+   ]
+  }
  },
  "pressure": {
   "match": [
@@ -157,7 +231,33 @@
   "post": "Anyone recommend someone to pressure wash our driveway before the holidays?",
   "emoji": "💦",
   "dark": "#0b3c6e",
-  "accent": "#2fb5ff"
+  "accent": "#2fb5ff",
+  "booking": {
+   "size": {
+    "q": "How big?",
+    "say": "{}",
+    "opts": [
+     [
+      "Small",
+      1
+     ],
+     [
+      "Medium",
+      1.4
+     ],
+     [
+      "Large",
+      1.9
+     ]
+    ]
+   },
+   "photo": true,
+   "flags": [
+    "",
+    "m",
+    ""
+   ]
+  }
  },
  "drywall": {
   "match": [
@@ -187,14 +287,22 @@
    ],
    [
     "Full room",
-    "Taped and finished",
+    "Taped and finished. Free look first",
     1200
    ]
   ],
   "post": "Anyone know a good drywall guy? Big crack in our living room ceiling. Need it fixed before Christmas 🙏",
   "emoji": "🧱",
   "dark": "#0f1c2e",
-  "accent": "#f5b301"
+  "accent": "#f5b301",
+  "booking": {
+   "photo": true,
+   "flags": [
+    "",
+    "",
+    "e"
+   ]
+  }
  },
  "painting": {
   "match": [
@@ -223,14 +331,22 @@
    ],
    [
     "Whole inside",
-    "Every room, one price",
+    "Free walk-through first",
     1800
    ]
   ],
   "post": "Can anyone recommend a painter? Want the living room done before family comes 🎨",
   "emoji": "🎨",
   "dark": "#3b2a5a",
-  "accent": "#f4a259"
+  "accent": "#f4a259",
+  "booking": {
+   "photo": true,
+   "flags": [
+    "",
+    "m",
+    "e"
+   ]
+  }
  },
  "moving": {
   "match": [
@@ -268,7 +384,15 @@
   "post": "Anyone know good movers for a small move this month? Just a few big pieces 🙏",
   "emoji": "📦",
   "dark": "#2b2d42",
-  "accent": "#ef4444"
+  "accent": "#ef4444",
+  "booking": {
+   "to": true,
+   "flags": [
+    "m",
+    "m",
+    "m"
+   ]
+  }
  },
  "pest": {
   "match": [
@@ -310,7 +434,19 @@
   "post": "Who do you use for pest control? Seeing roaches in the kitchen 😩",
   "emoji": "🐜",
   "dark": "#233d2a",
-  "accent": "#d4e157"
+  "accent": "#d4e157",
+  "booking": {
+   "often": [
+    "One time",
+    "Every month",
+    "Every 3 months"
+   ],
+   "flags": [
+    "r",
+    "r",
+    ""
+   ]
+  }
  },
  "pool": {
   "match": [
@@ -346,7 +482,20 @@
   "post": "Anyone have a pool guy they trust? Ours went green 😬",
   "emoji": "🏊",
   "dark": "#04506b",
-  "accent": "#4dd0e1"
+  "accent": "#4dd0e1",
+  "booking": {
+   "often": [
+    "One time",
+    "Every week",
+    "Every 2 weeks"
+   ],
+   "photo": true,
+   "flags": [
+    "r",
+    "m",
+    ""
+   ]
+  }
  },
  "flooring": {
   "match": [
@@ -386,7 +535,15 @@
   "post": "Can anyone recommend someone to put in new floors? Want LVP in the den.",
   "emoji": "🪵",
   "dark": "#3e2c23",
-  "accent": "#e0a96d"
+  "accent": "#e0a96d",
+  "booking": {
+   "photo": true,
+   "flags": [
+    "",
+    "m",
+    "e"
+   ]
+  }
  },
  "fence": {
   "match": [
@@ -424,7 +581,15 @@
   "post": "Anyone know a good fence guy? Storm knocked a section of ours down.",
   "emoji": "🔨",
   "dark": "#3b2f25",
-  "accent": "#e8b04b"
+  "accent": "#e8b04b",
+  "booking": {
+   "photo": true,
+   "flags": [
+    "",
+    "m",
+    "e"
+   ]
+  }
  },
  "gutters": {
   "match": [
@@ -460,7 +625,18 @@
   "post": "Who cleans gutters around here? Ours are overflowing 🍂",
   "emoji": "🏠",
   "dark": "#263238",
-  "accent": "#7ec8e3"
+  "accent": "#7ec8e3",
+  "booking": {
+   "often": [
+    "One time",
+    "Twice a year"
+   ],
+   "flags": [
+    "r",
+    "r",
+    ""
+   ]
+  }
  },
  "lights": {
   "match": [
@@ -498,7 +674,15 @@
   "post": "Anyone know someone who hangs Christmas lights? Not climbing that roof this year 🎄",
   "emoji": "🎄",
   "dark": "#1b1f3b",
-  "accent": "#ffcf3f"
+  "accent": "#ffcf3f",
+  "booking": {
+   "photo": true,
+   "flags": [
+    "",
+    "",
+    ""
+   ]
+  }
  },
  "handyman": {
   "match": [
@@ -538,6 +722,14 @@
   "post": "Anyone have a handyman they trust? Need a TV mounted and a door fixed 🙏",
   "emoji": "🛠️",
   "dark": "#0f1c2e",
-  "accent": "#f5b301"
+  "accent": "#f5b301",
+  "booking": {
+   "photo": true,
+   "flags": [
+    "",
+    "h",
+    "m"
+   ]
+  }
  }
 }

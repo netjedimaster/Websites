@@ -54,6 +54,7 @@ input:focus{border-color:#f5b301}
 .save{background:#f5b301;color:#0f1c2e;font-weight:800;font-size:15px;text-align:center;border-radius:12px;padding:11px;margin-bottom:16px}.save:before{content:'🏷️ '}.job .p s{color:#a0a7b2;font-weight:600}
 .demo{background:#f5b301;color:#0f1c2e;font-size:12px;font-weight:700;text-align:center;padding:7px 10px 10px}
 .backbig{display:block;margin:8px auto 0;max-width:460px;background:#0f1c2e;color:#fff;font-size:18px;font-weight:900;border-radius:12px;padding:13px;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}.chip{background:#fff;border:2px solid #fff;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px}.chip.on{background:#0f1c2e;color:#fff;border-color:#0f1c2e}.q{font-size:14px;font-weight:800;margin:4px 0 8px}textarea{width:100%;font:inherit;font-size:16px;background:#fff;border:2px solid #f5b301;border-radius:12px;padding:12px;margin:2px 0 14px;min-height:84px;outline:none;resize:vertical}.time:disabled{opacity:.35}.photo{background:#fffaf0;border:1px dashed #f5b301;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin:0 0 14px}
 </style></head><body><div class="app">
 <div class="demo">👋 Kaden, this is YOUR app. Built from your ad. Try booking yourself.<a class="backbig" href="get/">See everything it does →</a></div>
 <div class="hero"><div class="hi">🛠️</div><div class="in"><span class="tag">Tempe</span><h1>Kaden&#x27;s Handyman</h1><div class="sub">Your to-do list, done in one visit.</div></div></div>
@@ -61,14 +62,18 @@ input:focus{border-color:#f5b301}
 <div class="wrap">
  <div class="save">Book here and save 5% on any job</div>
  <div class="step"><b>1</b>What needs doing?</div>
+ <div id="sizeq"></div>
  <div id="jobs"></div>
- <div class="step" style="margin-top:18px"><b>2</b>Pick a day and time</div>
+ <div id="more"><div id="oftenq"></div><div id="whatq" style="display:none"><div class="q">What do you need done?</div><textarea id="what" placeholder="Tell Kaden about the job"></textarea></div></div>
+ <div class="step" style="margin-top:18px"><b>2</b><span id="whenq">Pick a day and time</span></div>
  <div class="days" id="days"></div>
  <div class="times" id="times"></div>
  <div class="hint" id="dayhint">Second day tap = your backup day (optional).</div>
  <div class="step"><b>3</b>Where?</div>
  <input id="addr" placeholder="Street address" autocomplete="street-address">
+ <input id="to" placeholder="Moving to (address)" style="display:none">
  <input id="nm" placeholder="Your first name" autocomplete="given-name">
+ <div class="photo" id="photo" style="display:none">📷 Have a photo of the job? Add it to the text before you hit send. It gets you an exact price faster.</div>
  <div class="how"><b>What happens next:</b> the button opens a text to Kaden with all of this filled in. Hit send and you're booked. If the time needs to change, Kaden will call you.</div>
 </div>
 <div class="bar"><div class="in"><a class="btn off" id="go" href="#">Text Kaden to book</a><div class="note" id="note">Pick a job, a day and a time first</div></div></div>
@@ -82,37 +87,63 @@ if(!PHONE){(function(){var pv=document.querySelector('.demo');if(pv)pv.style.dis
  fetch('/api/app?do=phone&a='+SLUG+(/paid=1/.test(location.search)?'&f='+Date.now():'')).then(function(r){return r.json()}).then(function(j){
   if(j&&j.phone){PHONE=j.phone;if(pv)pv.remove();draw()}else if(pv)pv.style.display=''}).catch(function(){if(pv)pv.style.display=''})})()}
 function usd(n){return '$'+n.toLocaleString('en-US')}
+var TR={"photo": true, "flags": ["", "h", "m"]};
 var JOBS=[["Small fix", "TV mount, shelves, doors", 50], ["Half day", "Up to 4 hours of fixes", 250], ["Full day", "Knock out the whole list", 450]];
+var JF=(TR.flags||[]).slice(0,JOBS.length);
+JOBS.push(['Something else','Tell '+NAME+' what you need',0]);JF[JOBS.length-1]='x';
 JOBS.forEach(function(j){j[3]=Math.round(j[2]*(100-OFF)/100)});
-var st={job:null,days:[],time:null};
+var st={job:null,days:[],time:null,size:0,often:0};
+function fl(i,c){return i!==null&&(JF[i]||'').indexOf(c)>=0}
+function priced(i){return i!==null&&!fl(i,'e')&&!fl(i,'x')}
+function pr(i,k){var p=JOBS[i][k];if(TR.size&&priced(i))p=Math.round(p*TR.size.opts[st.size][1]/5)*5;return p}
 var jobsEl=document.getElementById('jobs');
-JOBS.forEach(function(j,i){var b=document.createElement('button');b.className='job';b.innerHTML='<div><div class="n">'+j[0]+'</div><div class="d">'+j[1]+'</div></div><div class="p"><small>FROM <s>'+usd(j[2])+'</s></small><strong>'+usd(j[3])+'</strong></div>';b.onclick=function(){st.job=i;draw()};jobsEl.appendChild(b)});
+JOBS.forEach(function(j,i){var b=document.createElement('button');b.className='job';b.onclick=function(){st.job=i;draw()};jobsEl.appendChild(b)});
+function jobsDraw(){[].forEach.call(jobsEl.children,function(b,i){var j=JOBS[i],p=fl(i,'e')?'<small>FREE</small><strong>Estimate</strong>':fl(i,'x')?'<small>PRICE</small><strong>Quote</strong>':'<small>FROM <s>'+usd(pr(i,2))+'</s></small><strong>'+usd(pr(i,3))+'</strong>';
+ b.innerHTML='<div><div class="n">'+j[0]+'</div><div class="d">'+j[1]+'</div></div><div class="p">'+p+'</div>';b.classList.toggle('on',st.job===i)})}
+function chips(el,q,opts,key){el.innerHTML='<div class="q">'+q+'</div><div class="chips"></div>';var c=el.lastChild;
+ opts.forEach(function(o,k){var b=document.createElement('button');b.className='chip';b.textContent=o;b.onclick=function(){st[key]=k;draw()};c.appendChild(b)})}
+var sizeEl=document.getElementById('sizeq'),oftenEl=document.getElementById('oftenq');
+if(TR.size)chips(sizeEl,TR.size.q,TR.size.opts.map(function(o){return o[0]}),'size');
+if(TR.often)chips(oftenEl,'How often?',TR.often,'often');
+if(TR.to)document.getElementById('to').style.display='';
 var DN=['SUN','MON','TUE','WED','THU','FRI','SAT'],days=[],d=new Date();
 while(days.length<5){d.setDate(d.getDate()+1);if(d.getDay()!==0)days.push(new Date(d))}
 var daysEl=document.getElementById('days');
 days.forEach(function(x,i){var b=document.createElement('button');b.className='day';b.innerHTML='<small>'+DN[x.getDay()]+'</small><strong>'+x.getDate()+'</strong>';
  b.onclick=function(){var k=st.days.indexOf(i);if(k>=0)st.days.splice(k,1);else{st.days.push(i);if(st.days.length>2)st.days.shift()}draw()};daysEl.appendChild(b)});
-var timesEl=document.getElementById('times');
-['8:00 AM','10:00 AM','12:00 PM','2:00 PM','4:00 PM'].forEach(function(t){var b=document.createElement('button');b.className='time';b.textContent=t;b.onclick=function(){st.time=t;draw()};timesEl.appendChild(b)});
-['addr','nm'].forEach(function(id){document.getElementById(id).oninput=draw});
+var TIMES=['8:00 AM','10:00 AM','12:00 PM','2:00 PM','4:00 PM'],timesEl=document.getElementById('times');
+TIMES.forEach(function(t){var b=document.createElement('button');b.className='time';b.textContent=t;b.onclick=function(){st.time=t;draw()};timesEl.appendChild(b)});
+['addr','nm','to','what'].forEach(function(id){document.getElementById(id).oninput=draw});
 function lbl(x){return DN[x.getDay()].charAt(0)+DN[x.getDay()].slice(1).toLowerCase()+' '+(x.getMonth()+1)+'/'+x.getDate()}
+function nTimes(){return fl(st.job,'m')?2:fl(st.job,'h')?3:5}
 function draw(){
- [].forEach.call(jobsEl.children,function(b,i){b.classList.toggle('on',st.job===i)});
+ jobsDraw();var J=st.job;
+ sizeEl.style.display=TR.size?'':'none';[].forEach.call(sizeEl.querySelectorAll('.chip'),function(b,k){b.classList.toggle('on',st.size===k)});
+ oftenEl.style.display=TR.often&&fl(J,'r')?'':'none';[].forEach.call(oftenEl.querySelectorAll('.chip'),function(b,k){b.classList.toggle('on',st.often===k)});
+ document.getElementById('whatq').style.display=fl(J,'x')?'':'none';
+ document.getElementById('photo').style.display=J!==null&&(TR.photo||!priced(J))?'':'none';
+ document.getElementById('whenq').textContent=fl(J,'e')?'Pick a day for your free estimate':fl(J,'m')?'Pick a day and a morning start':'Pick a day and time';
+ var nt=nTimes();if(st.time&&TIMES.indexOf(st.time)>=nt)st.time=null;
+ [].forEach.call(timesEl.children,function(b,k){b.disabled=k>=nt;b.classList.toggle('on',st.time===b.textContent)});
  [].forEach.call(daysEl.children,function(b,i){b.classList.toggle('on',st.days[0]===i);b.classList.toggle('on2',st.days[1]===i)});
- [].forEach.call(timesEl.children,function(b){b.classList.toggle('on',st.time===b.textContent)});
- var ready=st.job!==null&&st.days.length>0&&st.time,go=document.getElementById('go'),note=document.getElementById('note');
+ var what=document.getElementById('what').value.trim();
+ var ready=J!==null&&st.days.length>0&&st.time&&(!fl(J,'x')||what),go=document.getElementById('go'),note=document.getElementById('note');
  go.classList.toggle('off',!ready);
- if(!ready){go.href='#';note.textContent='Pick a job, a day and a time first';return}
- var j=JOBS[st.job],when=lbl(days[st.days[0]])+(st.time?' at '+st.time:'');
+ if(!ready){go.href='#';note.textContent=fl(J,'x')&&!what?'Tell '+NAME+' what you need first':'Pick a job, a day and a time first';return}
+ var j=JOBS[J],when=lbl(days[st.days[0]])+(st.time?' at '+st.time:'');
  if(st.days[1]!==undefined)when+=' (or '+lbl(days[st.days[1]])+')';
  lastWhen=when;
- var a=document.getElementById('addr').value.trim(),n=document.getElementById('nm').value.trim();
- var msg='Hi '+NAME+', '+(n?'this is '+n+'. ':'')+"I'd like to book a "+j[0].toLowerCase()+' (from '+usd(j[3])+' with the '+OFF+'% online discount). '+when+'.'+(a?' Address: '+a+'.':'');
+ var a=document.getElementById('addr').value.trim(),n=document.getElementById('nm').value.trim(),to=document.getElementById('to').value.trim();
+ var ask;
+ if(fl(J,'e'))ask="I'd like a free estimate: "+j[0]+'.';
+ else if(fl(J,'x'))ask='I need: '+what+(/[.!?]$/.test(what)?'':'.');
+ else ask="I'd like to book: "+j[0]+(TR.size?' ('+TR.size.say.replace('{}',TR.size.opts[st.size][0])+')':'')+(TR.often&&fl(J,'r')&&st.often>0?', '+TR.often[st.often].toLowerCase():'')+' (from '+usd(pr(J,3))+' with the '+OFF+'% online discount).';
+ var msg='Hi '+NAME+', '+(n?'this is '+n+'. ':'')+ask+' '+when+'.'+(a?' Address: '+a+'.':'')+(to?' Moving to: '+to+'.':'')+(TR.photo||!priced(J)?" Here's a photo:":'');
  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
  go.href='sms:'+PHONE+(ios?'&':'?')+'body='+encodeURIComponent(msg);
  go.textContent='Text '+NAME+' to book →';note.textContent='No app. No signup. Just a text.';
 }
-var lastWhen='';
-document.getElementById('go').onclick=function(e){if(this.classList.contains('off')){e.preventDefault();return}if(!PHONE){e.preventDefault();document.getElementById('pv').classList.add('show');return}var j=JOBS[st.job];document.getElementById('okw').textContent=j[0]+', '+lastWhen+'. Your 5% online discount is locked in.';setTimeout(function(){document.getElementById('ok').classList.add('show');window.scrollTo(0,0)},700)};
+var lastWhen='';draw();
+document.getElementById('go').onclick=function(e){if(this.classList.contains('off')){e.preventDefault();return}if(!PHONE){e.preventDefault();document.getElementById('pv').classList.add('show');return}var J=st.job,j=JOBS[J];document.getElementById('okw').textContent=(fl(J,'e')?'Free estimate':fl(J,'x')?'Your request':j[0])+', '+lastWhen+'.'+(priced(J)?' Your 5% online discount is locked in.':'');setTimeout(function(){document.getElementById('ok').classList.add('show');window.scrollTo(0,0)},700)};
 </script>
 </body></html>
