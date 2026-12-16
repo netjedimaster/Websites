@@ -8,3 +8,7 @@
 - 2 ad photos (before, after) = 15s video ad + before/after made into done/.
 - Shared videos live in b/shared/ (how.mp4, oto.mp4).
 - tools/ is in .vercelignore, so none of this is served.
+
+## Daily: apps for new leads, cleanup (Bo 12/16)
+- `python3 tools/bookapp/batch.py prospects.json --map /mnt/project-files/outreach-dashboard/app-urls.json` builds an app for every new side lead on the desk (no appUrl yet), with the seller's ad price and rivalPrices as local prices. Prints lead id -> app URL. Then commit `b/` + `tools/bookapp/sellers.json` to main and write appUrl on each desk card.
+- `python3 tools/bookapp/cleanup.py prospects.json --map ...` deletes apps of leads with no reply 7+ days after sending. Never touches replied/page/call/paid leads or any app someone bought (checks /api/app?do=phone). Use `--dry` to see the list first. Clear appUrl on the cards it prints.
