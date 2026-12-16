@@ -10,7 +10,7 @@
 // GET /api/checkout?o=na          ->  $397 Neighborhood Authority setup     GET /api/checkout?o=na-monthly ->  $297 a month
 // GET /api/checkout?o=wt          ->  $697 Whole Town setup                 GET /api/checkout?o=wt-monthly ->  $497 a month
 // Add &trade=<trade>&zip=<zip> to o=na or o=wt (public Compare page): stops before payment if that trade+ZIP is taken.
-// GET /api/checkout?o=ks&first=&biz=&trade=&town=  ->  $97 Neighborhood Kickstart from the general /kickstart page (no score page first).
+// GET /api/checkout?o=ks&first=&biz=&trade=&town=  ->  $197 Neighborhood Kickstart from the general /kickstart page (no score page first).
 //                                               Makes a new person-link ks-<name>-<random>. The plan is researched after payment and goes
 //                                               up at /p/<link> once api/_data/b/<link>.js is added; until then that link says it is being built.
 // No payment_method_types are set, so every method turned on in the Stripe dashboard shows (card, Apple Pay, Cash App, Afterpay...).
@@ -192,12 +192,10 @@ module.exports = async (req, res) => {
     const s = `ks-${nm}-${require('crypto').randomBytes(4).toString('hex').slice(0, 6)}`;
     const f = new URLSearchParams();
     f.set('mode', 'payment');
-    if (process.env.STRIPE_PRICE_ID) f.set('line_items[0][price]', process.env.STRIPE_PRICE_ID);
-    else {
-      f.set('line_items[0][price_data][currency]', 'usd');
-      f.set('line_items[0][price_data][unit_amount]', '9700');
-      f.set('line_items[0][price_data][product_data][name]', 'Neighborhood Kickstart (7-day plan)');
-    }
+    // $197 since the booking app joined Kickstart (the old STRIPE_PRICE_ID is the $97 price, so it isn't used here).
+    f.set('line_items[0][price_data][currency]', 'usd');
+    f.set('line_items[0][price_data][unit_amount]', '19700');
+    f.set('line_items[0][price_data][product_data][name]', 'Neighborhood Kickstart (booking app + 7-day plan)');
     f.set('line_items[0][quantity]', '1');
     f.set('client_reference_id', s);
     const meta = { slug: s, offer: 'plan', source: 'kickstart', first, biz, trade, town };
