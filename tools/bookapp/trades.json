@@ -1,16 +1,543 @@
 {
- "junk":{"match":["junk","haul","debris","clean out","cleanout"],"label":"Junk Removal","guy":"a junk guy","ask":"What needs to go?","noun":"haul","tagline":"Gone today. We load it, haul it, sweep up.","trust":["We do the lifting","Price before we load","Local"],"jobs":[["Single item","Couch, mattress, appliance",99],["Pickup load","Garage, shed or yard pile",299],["Full clean-out","Whole room or garage",599]],"post":"Anyone know someone who can haul away an old couch and some boxes this week? 🙏","emoji":"🚛","dark":"#1d2228","accent":"#ff7a1a"},
- "cleaning":{"match":["clean","maid","housekeep"],"label":"Cleaning","guy":"a good cleaner","ask":"What kind of clean?","noun":"clean","tagline":"Walk in to a clean home. Every time.","trust":["Supplies included","Price before we start","Local"],"jobs":[["Standard clean","Kitchen, baths, floors, dust",120],["Deep clean","Baseboards, inside appliances",220],["Move-out clean","Empty home, top to bottom",280]],"post":"Anyone have a house cleaner they love? Family coming for Christmas and I need help 🙏","emoji":"🧽","dark":"#0b4f6c","accent":"#3dd6c4"},
- "lawn":{"match":["lawn","mow","yard","landscap","grass","leaf","leaves"],"label":"Lawn Care","guy":"a lawn guy","ask":"What does the yard need?","noun":"cut","tagline":"Cut, edged and blown clean.","trust":["Clippings cleaned up","Price before work","Local"],"jobs":[["Mow + edge","Front and back, blown clean",45],["Leaf cleanup","Leaves bagged or hauled",150],["Yard makeover","Trim, weed, mulch, clean",300]],"post":"Who do you use for leaf cleanup? Our yard is buried 🍂","emoji":"🌿","dark":"#1f4d2b","accent":"#9be15d"},
- "pressure":{"match":["pressure","power wash","soft wash","powerwash"],"label":"Pressure Washing","guy":"someone to pressure wash","ask":"What needs washing?","noun":"driveway","tagline":"Your driveway looks new by tonight.","trust":["Safe on siding","Price before work","Local"],"jobs":[["Driveway","Oil, mildew, tire marks",125],["House wash","Siding, gentle soft wash",250],["Deck or patio","Wood, pavers, concrete",150]],"post":"Anyone recommend someone to pressure wash our driveway before the holidays?","emoji":"💦","dark":"#0b3c6e","accent":"#2fb5ff"},
- "drywall":{"match":["drywall","sheetrock"],"label":"Drywall","guy":"a drywall guy","ask":"What needs fixing?","noun":"drywall job","tagline":"Holes gone. Same day. Ready to paint.","trust":["Clean-up included","Price before work","Local"],"jobs":[["Hole patch","Fixed same visit",150],["Ceiling repair","Water spots, cracks",450],["Full room","Taped and finished",1200]],"post":"Anyone know a good drywall guy? Big crack in our living room ceiling. Need it fixed before Christmas 🙏","emoji":"🧱","dark":"#0f1c2e","accent":"#f5b301"},
- "painting":{"match":["paint"],"label":"Painting","guy":"a painter","ask":"What needs painting?","noun":"room","tagline":"Clean lines. No mess left behind.","trust":["Furniture covered","Price before work","Local"],"jobs":[["Accent wall or trim","One wall, doors or trim",150],["One room","Walls, two coats",350],["Whole inside","Every room, one price",1800]],"post":"Can anyone recommend a painter? Want the living room done before family comes 🎨","emoji":"🎨","dark":"#3b2a5a","accent":"#f4a259"},
- "moving":{"match":["moving","mover","move "],"label":"Moving","guy":"movers","ask":"How big is the move?","noun":"move","tagline":"Two guys, a truck, no stress.","trust":["Blankets and straps","Price before we load","Local"],"jobs":[["Small move","Studio or a few big items",199],["Apartment","1 to 2 bedrooms",399],["House","3 bedrooms or more",699]],"post":"Anyone know good movers for a small move this month? Just a few big pieces 🙏","emoji":"📦","dark":"#2b2d42","accent":"#ef4444"},
- "pest":{"match":["pest","bug","roach","termite","exterminat","mosquito","rodent"],"label":"Pest Control","guy":"a pest guy","ask":"What's bugging you?","noun":"treatment","tagline":"Bugs gone. Safe for kids and pets.","trust":["Kid and pet safe","Price before we spray","Local"],"jobs":[["Ants or roaches","Inside and out",129],["Mosquito yard spray","Whole yard",89],["Rodent check","Find and seal entry points",149]],"post":"Who do you use for pest control? Seeing roaches in the kitchen 😩","emoji":"🐜","dark":"#233d2a","accent":"#d4e157"},
- "pool":{"match":["pool"],"label":"Pool Care","guy":"a pool guy","ask":"What does the pool need?","noun":"clean","tagline":"Clear water. Every week.","trust":["Chemicals included","Price before work","Local"],"jobs":[["One-time clean","Skim, brush, vacuum",120],["Green to clean","Green pool rescue",299],["Weekly visit","Per visit, every week",45]],"post":"Anyone have a pool guy they trust? Ours went green 😬","emoji":"🏊","dark":"#04506b","accent":"#4dd0e1"},
- "flooring":{"match":["floor","tile","laminate","vinyl plank","carpet"],"label":"Flooring","guy":"a flooring guy","ask":"What floor job?","noun":"room","tagline":"New floors. Done right.","trust":["Old floor hauled off","Price before work","Local"],"jobs":[["Repair","Boards, tiles, transitions",150],["One room","Up to 150 sq ft",450],["Whole floor","Free measure first",1800]],"post":"Can anyone recommend someone to put in new floors? Want LVP in the den.","emoji":"🪵","dark":"#3e2c23","accent":"#e0a96d"},
- "fence":{"match":["fence","deck","gate"],"label":"Fence & Deck","guy":"a fence guy","ask":"What do you need built or fixed?","noun":"job","tagline":"Built solid. Built to last.","trust":["Clean-up included","Price before work","Local"],"jobs":[["Repair","Boards, posts, gates",200],["Stain or seal","Deck or fence",350],["New build","Free measure first",2500]],"post":"Anyone know a good fence guy? Storm knocked a section of ours down.","emoji":"🔨","dark":"#3b2f25","accent":"#e8b04b"},
- "gutters":{"match":["gutter"],"label":"Gutter Cleaning","guy":"a gutter guy","ask":"How tall is the house?","noun":"clean","tagline":"Clean gutters. No ladder for you.","trust":["Downspouts flushed","Price before work","Local"],"jobs":[["One story","Gutters and downspouts",120],["Two story","Gutters and downspouts",180],["Gutter guards","Keep leaves out for good",400]],"post":"Who cleans gutters around here? Ours are overflowing 🍂","emoji":"🏠","dark":"#263238","accent":"#7ec8e3"},
- "lights":{"match":["light","christmas","holiday"],"label":"Holiday Lights","guy":"someone to hang Christmas lights","ask":"What should we light up?","noun":"house","tagline":"Your house, the best on the street.","trust":["We bring the ladder","Price before we hang","Local"],"jobs":[["Roofline","Front of the house",299],["Trees and bushes","Wrapped and lit",149],["Take-down","Removed and packed",99]],"post":"Anyone know someone who hangs Christmas lights? Not climbing that roof this year 🎄","emoji":"🎄","dark":"#1b1f3b","accent":"#ffcf3f"},
- "handyman":{"match":["handy","repair","fix","mount","assembl"],"label":"Handyman","guy":"a handyman","ask":"What needs doing?","noun":"job","tagline":"Your to-do list, done in one visit.","trust":["Clean-up included","Price before work","Local"],"jobs":[["Small fix","TV mount, shelves, doors",95],["Half day","Up to 4 hours of fixes",250],["Full day","Knock out the whole list",450]],"post":"Anyone have a handyman they trust? Need a TV mounted and a door fixed 🙏","emoji":"🛠️","dark":"#0f1c2e","accent":"#f5b301"}
+ "junk": {
+  "match": [
+   "junk",
+   "haul",
+   "debris",
+   "clean out",
+   "cleanout"
+  ],
+  "label": "Junk Removal",
+  "guy": "a junk guy",
+  "ask": "What needs to go?",
+  "noun": "haul",
+  "tagline": "Gone today. We load it, haul it, sweep up.",
+  "trust": [
+   "We do the lifting",
+   "Price before we load",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Single item",
+    "Couch, mattress, appliance",
+    99
+   ],
+   [
+    "Pickup load",
+    "Garage, shed or yard pile",
+    299
+   ],
+   [
+    "Full clean-out",
+    "Whole room or garage",
+    599
+   ]
+  ],
+  "post": "Anyone know someone who can haul away an old couch and some boxes this week? 🙏",
+  "emoji": "🚛",
+  "dark": "#1d2228",
+  "accent": "#ff7a1a"
+ },
+ "cleaning": {
+  "match": [
+   "cleaning",
+   "maid",
+   "housekeep",
+   "cleaner"
+  ],
+  "label": "Cleaning",
+  "guy": "a good cleaner",
+  "ask": "What kind of clean?",
+  "noun": "clean",
+  "tagline": "Walk in to a clean home. Every time.",
+  "trust": [
+   "Supplies included",
+   "Price before we start",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Standard clean",
+    "Kitchen, baths, floors, dust",
+    120
+   ],
+   [
+    "Deep clean",
+    "Baseboards, inside appliances",
+    220
+   ],
+   [
+    "Move-out clean",
+    "Empty home, top to bottom",
+    280
+   ]
+  ],
+  "post": "Anyone have a house cleaner they love? Family coming for Christmas and I need help 🙏",
+  "emoji": "🧽",
+  "dark": "#0b4f6c",
+  "accent": "#3dd6c4"
+ },
+ "lawn": {
+  "match": [
+   "lawn",
+   "mow",
+   "yard",
+   "landscap",
+   "grass",
+   "leaf",
+   "leaves"
+  ],
+  "label": "Lawn Care",
+  "guy": "a lawn guy",
+  "ask": "What does the yard need?",
+  "noun": "cut",
+  "tagline": "Cut, edged and blown clean.",
+  "trust": [
+   "Clippings cleaned up",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Mow + edge",
+    "Front and back, blown clean",
+    45
+   ],
+   [
+    "Leaf cleanup",
+    "Leaves bagged or hauled",
+    150
+   ],
+   [
+    "Yard makeover",
+    "Trim, weed, mulch, clean",
+    300
+   ]
+  ],
+  "post": "Who do you use for leaf cleanup? Our yard is buried 🍂",
+  "emoji": "🌿",
+  "dark": "#1f4d2b",
+  "accent": "#9be15d"
+ },
+ "pressure": {
+  "match": [
+   "pressure",
+   "power wash",
+   "soft wash",
+   "powerwash"
+  ],
+  "label": "Pressure Washing",
+  "guy": "someone to pressure wash",
+  "ask": "What needs washing?",
+  "noun": "driveway",
+  "tagline": "Your driveway looks new by tonight.",
+  "trust": [
+   "Safe on siding",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Driveway",
+    "Oil, mildew, tire marks",
+    125
+   ],
+   [
+    "House wash",
+    "Siding, gentle soft wash",
+    250
+   ],
+   [
+    "Deck or patio",
+    "Wood, pavers, concrete",
+    150
+   ]
+  ],
+  "post": "Anyone recommend someone to pressure wash our driveway before the holidays?",
+  "emoji": "💦",
+  "dark": "#0b3c6e",
+  "accent": "#2fb5ff"
+ },
+ "drywall": {
+  "match": [
+   "drywall",
+   "sheetrock"
+  ],
+  "label": "Drywall",
+  "guy": "a drywall guy",
+  "ask": "What needs fixing?",
+  "noun": "drywall job",
+  "tagline": "Holes gone. Same day. Ready to paint.",
+  "trust": [
+   "Clean-up included",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Hole patch",
+    "Fixed same visit",
+    150
+   ],
+   [
+    "Ceiling repair",
+    "Water spots, cracks",
+    450
+   ],
+   [
+    "Full room",
+    "Taped and finished",
+    1200
+   ]
+  ],
+  "post": "Anyone know a good drywall guy? Big crack in our living room ceiling. Need it fixed before Christmas 🙏",
+  "emoji": "🧱",
+  "dark": "#0f1c2e",
+  "accent": "#f5b301"
+ },
+ "painting": {
+  "match": [
+   "paint"
+  ],
+  "label": "Painting",
+  "guy": "a painter",
+  "ask": "What needs painting?",
+  "noun": "room",
+  "tagline": "Clean lines. No mess left behind.",
+  "trust": [
+   "Furniture covered",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Accent wall or trim",
+    "One wall, doors or trim",
+    150
+   ],
+   [
+    "One room",
+    "Walls, two coats",
+    350
+   ],
+   [
+    "Whole inside",
+    "Every room, one price",
+    1800
+   ]
+  ],
+  "post": "Can anyone recommend a painter? Want the living room done before family comes 🎨",
+  "emoji": "🎨",
+  "dark": "#3b2a5a",
+  "accent": "#f4a259"
+ },
+ "moving": {
+  "match": [
+   "moving",
+   "mover",
+   "move "
+  ],
+  "label": "Moving",
+  "guy": "movers",
+  "ask": "How big is the move?",
+  "noun": "move",
+  "tagline": "Two guys, a truck, no stress.",
+  "trust": [
+   "Blankets and straps",
+   "Price before we load",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Small move",
+    "Studio or a few big items",
+    199
+   ],
+   [
+    "Apartment",
+    "1 to 2 bedrooms",
+    399
+   ],
+   [
+    "House",
+    "3 bedrooms or more",
+    699
+   ]
+  ],
+  "post": "Anyone know good movers for a small move this month? Just a few big pieces 🙏",
+  "emoji": "📦",
+  "dark": "#2b2d42",
+  "accent": "#ef4444"
+ },
+ "pest": {
+  "match": [
+   "pest",
+   "bug",
+   "roach",
+   "termite",
+   "exterminat",
+   "mosquito",
+   "rodent"
+  ],
+  "label": "Pest Control",
+  "guy": "a pest guy",
+  "ask": "What's bugging you?",
+  "noun": "treatment",
+  "tagline": "Bugs gone. Safe for kids and pets.",
+  "trust": [
+   "Kid and pet safe",
+   "Price before we spray",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Ants or roaches",
+    "Inside and out",
+    129
+   ],
+   [
+    "Mosquito yard spray",
+    "Whole yard",
+    89
+   ],
+   [
+    "Rodent check",
+    "Find and seal entry points",
+    149
+   ]
+  ],
+  "post": "Who do you use for pest control? Seeing roaches in the kitchen 😩",
+  "emoji": "🐜",
+  "dark": "#233d2a",
+  "accent": "#d4e157"
+ },
+ "pool": {
+  "match": [
+   "pool"
+  ],
+  "label": "Pool Care",
+  "guy": "a pool guy",
+  "ask": "What does the pool need?",
+  "noun": "clean",
+  "tagline": "Clear water. Every week.",
+  "trust": [
+   "Chemicals included",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "One-time clean",
+    "Skim, brush, vacuum",
+    120
+   ],
+   [
+    "Green to clean",
+    "Green pool rescue",
+    299
+   ],
+   [
+    "Weekly visit",
+    "Per visit, every week",
+    45
+   ]
+  ],
+  "post": "Anyone have a pool guy they trust? Ours went green 😬",
+  "emoji": "🏊",
+  "dark": "#04506b",
+  "accent": "#4dd0e1"
+ },
+ "flooring": {
+  "match": [
+   "floor",
+   "tile",
+   "laminate",
+   "vinyl plank",
+   "carpet"
+  ],
+  "label": "Flooring",
+  "guy": "a flooring guy",
+  "ask": "What floor job?",
+  "noun": "room",
+  "tagline": "New floors. Done right.",
+  "trust": [
+   "Old floor hauled off",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Repair",
+    "Boards, tiles, transitions",
+    150
+   ],
+   [
+    "One room",
+    "Up to 150 sq ft",
+    450
+   ],
+   [
+    "Whole floor",
+    "Free measure first",
+    1800
+   ]
+  ],
+  "post": "Can anyone recommend someone to put in new floors? Want LVP in the den.",
+  "emoji": "🪵",
+  "dark": "#3e2c23",
+  "accent": "#e0a96d"
+ },
+ "fence": {
+  "match": [
+   "fence",
+   "deck",
+   "gate"
+  ],
+  "label": "Fence & Deck",
+  "guy": "a fence guy",
+  "ask": "What do you need built or fixed?",
+  "noun": "job",
+  "tagline": "Built solid. Built to last.",
+  "trust": [
+   "Clean-up included",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Repair",
+    "Boards, posts, gates",
+    200
+   ],
+   [
+    "Stain or seal",
+    "Deck or fence",
+    350
+   ],
+   [
+    "New build",
+    "Free measure first",
+    2500
+   ]
+  ],
+  "post": "Anyone know a good fence guy? Storm knocked a section of ours down.",
+  "emoji": "🔨",
+  "dark": "#3b2f25",
+  "accent": "#e8b04b"
+ },
+ "gutters": {
+  "match": [
+   "gutter"
+  ],
+  "label": "Gutter Cleaning",
+  "guy": "a gutter guy",
+  "ask": "How tall is the house?",
+  "noun": "clean",
+  "tagline": "Clean gutters. No ladder for you.",
+  "trust": [
+   "Downspouts flushed",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "One story",
+    "Gutters and downspouts",
+    120
+   ],
+   [
+    "Two story",
+    "Gutters and downspouts",
+    180
+   ],
+   [
+    "Gutter guards",
+    "Keep leaves out for good",
+    400
+   ]
+  ],
+  "post": "Who cleans gutters around here? Ours are overflowing 🍂",
+  "emoji": "🏠",
+  "dark": "#263238",
+  "accent": "#7ec8e3"
+ },
+ "lights": {
+  "match": [
+   "light",
+   "christmas",
+   "holiday"
+  ],
+  "label": "Holiday Lights",
+  "guy": "someone to hang Christmas lights",
+  "ask": "What should we light up?",
+  "noun": "house",
+  "tagline": "Your house, the best on the street.",
+  "trust": [
+   "We bring the ladder",
+   "Price before we hang",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Roofline",
+    "Front of the house",
+    299
+   ],
+   [
+    "Trees and bushes",
+    "Wrapped and lit",
+    149
+   ],
+   [
+    "Take-down",
+    "Removed and packed",
+    99
+   ]
+  ],
+  "post": "Anyone know someone who hangs Christmas lights? Not climbing that roof this year 🎄",
+  "emoji": "🎄",
+  "dark": "#1b1f3b",
+  "accent": "#ffcf3f"
+ },
+ "handyman": {
+  "match": [
+   "handy",
+   "repair",
+   "fix",
+   "mount",
+   "assembl"
+  ],
+  "label": "Handyman",
+  "guy": "a handyman",
+  "ask": "What needs doing?",
+  "noun": "job",
+  "tagline": "Your to-do list, done in one visit.",
+  "trust": [
+   "Clean-up included",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Small fix",
+    "TV mount, shelves, doors",
+    95
+   ],
+   [
+    "Half day",
+    "Up to 4 hours of fixes",
+    250
+   ],
+   [
+    "Full day",
+    "Knock out the whole list",
+    450
+   ]
+  ],
+  "post": "Anyone have a handyman they trust? Need a TV mounted and a door fixed 🙏",
+  "emoji": "🛠️",
+  "dark": "#0f1c2e",
+  "accent": "#f5b301"
+ }
 }
