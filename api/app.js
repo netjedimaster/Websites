@@ -14,6 +14,7 @@
 // GET  /api/app?do=editkey&a=<slug>&s=<receipt> or &em=<checkout email>  ->  {"k": "..."}: opens the edit page from his setup page.
 // The webhook (api/stripe-webhook.js) tells HighLevel about each sale. Card numbers never touch this server.
 const { siteUrl, readyToken, planKey, editKey } = require('./_plan');
+const { townWithState } = require('./_town');
 const crypto = require('crypto');
 const STRIPE = process.env.STRIPE_API_BASE || 'https://api.stripe.com';
 const SLUG = /^[a-z0-9-]{3,60}$/;
@@ -57,7 +58,7 @@ async function owner(slug) {
   const ss = await stripe('GET', `/v1/checkout/sessions?payment_intent=${pi.id}&limit=1`);
   const cd = (ss.data && ss.data[0] && ss.data[0].customer_details) || {};
   const C = cus ? await stripe('GET', `/v1/customers/${cus}`) : null;
-  return { cus, phone: cd.phone || '', email: (cd.email || '').toLowerCase(), meta: (C && C.metadata) || {} };
+  return { cus, session: (ss.data && ss.data[0] && ss.data[0].id) || '', phone: cd.phone || '', email: (cd.email || '').toLowerCase(), meta: (C && C.metadata) || {} };
 }
 function today6() { const d = new Date(Date.now() - 5 * 3600e3); return String(d.getUTCFullYear()).slice(2) + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0'); }
 function edOf(m) {
@@ -139,22 +140,30 @@ module.exports = async (req, res) => {
       res.setHeader('Content-Type', 'application/json');
       if (!SLUG.test(slug)) { res.statusCode = 400; return res.end('{"kit":false}'); }
       const kit = !!(await findPaid(slug, 'app-oto'));
-      res.setHeader('Cache-Control', kit ? 'public, s-maxage=3600, stale-while-revalidate=86400' : 'no-store');
-      return res.end(JSON.stringify({ kit }));
+      const plan = kit && require('fs').existsSync(require('path').join(__dirname, '_data', 'b', planSlug(slug) + '.js'));
+      if (kit && !plan) await retryPlan(slug);
+      res.setHeader('Cache-Control', kit ? 'public, s-maxage=60, stale-while-revalidate=600' : 'no-store');
+      return res.end(JSON.stringify({ kit, plan }));
     }
 
     if (act === 'plan') {
-      const slug = String(q.a || '').toLowerCase(), sid = String(q.s || '');
+      const slug = String(q.a || '').toLowerCase(), sid = String(q.s || ''), em = String(q.em || '').trim().toLowerCase();
       if (!SLUG.test(slug) || !appExists(slug)) return oops('We could not find that app.', 404);
-      let mine = false;
+      let mine = false, session = '';
       if (/^cs_[A-Za-z0-9_]{10,200}$/.test(sid)) {
-        try { const S = await stripe('GET', `/v1/checkout/sessions/${sid}`); mine = S.payment_status === 'paid' && (S.metadata || {}).slug === slug; } catch (e) { mine = false; }
+        try { const S = await stripe('GET', `/v1/checkout/sessions/${sid}`); mine = S.payment_status === 'paid' && (S.metadata || {}).slug === slug; session = sid; } catch (e) { mine = false; }
       }
-      if (!mine) return oops('Your 7-day plan link comes by text and email. Tap the link in that message to open it.', 200);
+      const o = await owner(slug);
+      if (!mine && em && o && o.email === em) { mine = true; session = o.session; }
+      if (!mine) {
+        res.statusCode = 200; res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.setHeader('Cache-Control', 'no-store');
+        return res.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Your 7-day plan</title><body style="font-family:system-ui,sans-serif;max-width:480px;margin:40px auto;padding:0 16px;line-height:1.6;color:#0f1c2e"><h1 style="font-size:24px">Open your 7-day plan</h1>${em ? '<p style="color:#C83266;font-weight:700">That email doesn\'t match this app. Use the email from your receipt.</p>' : ''}<p>Type the email you used when you paid.</p><form method="get" action="/api/app"><input type="hidden" name="do" value="plan"><input type="hidden" name="a" value="${slug}"><input name="em" type="email" required placeholder="you@email.com" style="width:100%;font-size:18px;padding:12px;border:2px solid #d9dde4;border-radius:10px;box-sizing:border-box"><button style="margin-top:12px;background:#173663;color:#fff;border:0;border-radius:12px;font-size:17px;font-weight:800;padding:13px 18px">Open my plan</button></form><p>Questions? Email hello@phyllenamanagement.com.</p></body>`);
+      }
       if (!(await findPaid(slug, 'app-oto'))) return go(`${base(req, slug)}/done/`);
-      const built = require('fs').existsSync(require('path').join(__dirname, '_data', 'b', slug + '.js'));
-      if (!built) return oops("Your 7-day plan is being built. We'll text and email you the link the moment it's ready (within 1 business day).", 200);
-      return go(`${process.env.SITE_URL ? process.env.SITE_URL.replace(/\/$/, '') : 'https://go.phyllenamanagement.com'}/p/${slug}?k=${planKey(slug)}`);
+      const ps = planSlug(slug), built = require('fs').existsSync(require('path').join(__dirname, '_data', 'b', ps + '.js'));
+      if (built) return go(`${process.env.SITE_URL ? process.env.SITE_URL.replace(/\/$/, '') : 'https://go.phyllenamanagement.com'}/p/${ps}?k=${planKey(ps)}`);
+      await retryPlan(slug);
+      return oops("Your 7-day plan is being custom built for you right now. Check back later today. We'll also text and email you the link the moment it's ready.", 200);
     }
 
     if (act === 'buy') {
@@ -268,14 +277,41 @@ function appPayload(o) {
   };
 }
 // $70 kit = the Kickstart 7-day plan (with the second free place, banners, Vault plays): ring the same plan builder a Kickstart sale rings.
-// It builds /p/<slug> and calls /api/ready, which sends the plan link by text and email (HighLevel "plan ready").
-async function fireKitPlan(slug, session) {
+// It builds /p/ks-<slug> and calls /api/ready, which sends the plan link by text and email (HighLevel "plan ready").
+// The builder only accepts its Kickstart format: slug ks-..., town "Town, ST", no extra fields.
+const CITY_ST = { tampa: 'FL', orlando: 'FL', jacksonville: 'FL', miami: 'FL', phoenix: 'AZ', tempe: 'AZ', mesa: 'AZ', houston: 'TX', dallas: 'TX',
+  'san antonio': 'TX', austin: 'TX', 'fort worth': 'TX', columbus: 'OH', nashville: 'TN', memphis: 'TN', raleigh: 'NC', charlotte: 'NC', concord: 'NC',
+  atlanta: 'GA', 'kansas city': 'MO', indianapolis: 'IN', birmingham: 'AL', louisville: 'KY', richmond: 'VA', greenville: 'SC', columbia: 'SC',
+  'oklahoma city': 'OK', tulsa: 'OK' };
+function planSlug(slug) { return 'ks-' + slug; }
+// Paid kit, plan still not built (a failed run): ask the builder again, at most every 2 hours. The time is kept on his Stripe customer.
+async function retryPlan(slug) {
+  try {
+    const o = await owner(slug);
+    if (!o || !o.cus || !o.session || Date.now() - Number(o.meta.plan_fired || 0) < 2 * 3600e3) return 'wait';
+    return await fireKitPlan(slug, o.session, o.cus);
+  } catch (e) { console.error('plan retry error', e.message); return 'error'; }
+}
+async function fireKitPlan(slug, session, cus) {
   const token = (process.env.PLAN_BUILDER_TOKEN || '').trim();
   if (!token) return 'no-token';
+  try {  // mark first, so a page open during the build doesn't start a second one
+    if (!cus) { const pi = await findPaid(slug, 'app'); cus = pi && (typeof pi.customer === 'string' ? pi.customer : pi.customer && pi.customer.id); }
+    if (cus) { const f = new URLSearchParams(); f.set('metadata[plan_fired]', String(Date.now())); await stripe('POST', `/v1/customers/${cus}`, f); }
+  } catch (e) { console.error('plan_fired mark failed', e.message); }
   const i = appInfo(slug);
+  let town = String(i.town || '').trim();
+  if (town && !/,\s*[A-Za-z]{2}$/.test(town)) {
+    let addr = null;
+    try { const S = await stripe('GET', `/v1/checkout/sessions/${session}`); addr = S.customer_details && S.customer_details.address; } catch (e) { addr = null; }
+    town = townWithState(town, addr);
+    if (!/,\s*[A-Za-z]{2}$/.test(town) && CITY_ST[town.toLowerCase()]) town = `${town}, ${CITY_ST[town.toLowerCase()]}`;
+  }
+  const clean = (v, n) => String(v || '').replace(/[|\n\r]/g, ' ').trim().slice(0, n);
+  const ps = planSlug(slug), trade = i.trade || 'other';
+  const text = `New Kickstart sale. slug=${ps} | first=${clean(i.first, 40)} | biz=${clean(appName(slug), 60)} | trade=${trade} | town=${clean(town, 60)} | session=${session} | ready=${readyToken(ps)}`
+    + (trade === 'other' ? ` | service=${clean(i.service, 40).replace(/[^A-Za-z0-9 &'-]/g, '')}` : '');
   const url = process.env.PLAN_BUILDER_URL || 'https://api.anthropic.com/v1/claude_code/routines/trig_01UTRGeVpvjPEPx1ETb9x9NX/fire';
-  const text = `New Kickstart sale. slug=${slug} | first=${i.first || ''} | biz=${appName(slug)} | trade=${i.trade || 'other'} | town=${i.town || ''} | session=${session} | ready=${readyToken(slug)}`
-    + ((i.trade || 'other') === 'other' && i.service ? ` | service=${i.service}` : '') + ' | source=booking-app-kit';
   try {
     const f = await fetch(url, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'anthropic-beta': 'experimental-cc-routine-2026-04-01', 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
     if (!f.ok) console.error('kit plan builder fire failed', f.status);
@@ -284,3 +320,4 @@ async function fireKitPlan(slug, session) {
 }
 module.exports.appPayload = appPayload;
 module.exports.fireKitPlan = fireKitPlan;
+module.exports.planSlug = planSlug;
