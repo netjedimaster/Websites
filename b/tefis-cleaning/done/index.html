@@ -38,6 +38,7 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.prog span{color:#C83266}.link{bac
 .st .bd{display:none;padding:0 14px 14px}.st.open .bd{display:block}.st.done{opacity:1}.st.done .h small{color:#1e8e3e}
 .st h4{font-size:14px;margin-top:14px;color:#173663}.st ol{margin:8px 0 0 20px;font-size:14px;line-height:1.5;color:#3c4257}.st ol li{margin-top:4px}
 .st ol b,.st .why b,.st .tip b{font-size:inherit}.st .why{font-size:14px;line-height:1.45;color:#3c4257;margin-top:2px}.st .tip{background:#eef3fb;border-radius:10px;padding:10px;font-size:13px;line-height:1.4;color:#173663;margin-top:10px}
+.mksteps{margin:10px 0 12px 20px;font-size:14px;line-height:1.45}.mksteps li{margin-bottom:6px}.mksteps b{font-size:inherit}
 </style></head><body><div class="app">
 <div class="ok">✓ Paid. Your app is live.</div>
 <h1>You're in, Tefi. <span>Let's get you booked.</span></h1>
@@ -123,7 +124,7 @@ Message me to book. Book online and save 5%.</div>
 
 <div class="mk" id="mk"><b>🎬 Make your next video + before &amp; after</b>
 <p id="mkleft"></p>
-<div class="slots"><label class="slot" id="sl-b">Before photo<input type="file" accept="image/*" onchange="mkPick(this,'b')"></label><label class="slot" id="sl-a">After photo<input type="file" accept="image/*" onchange="mkPick(this,'a')"></label></div>
+<ol class="mksteps"><li>Tap the <b>Before</b> box and pick a photo from before the job.</li><li>Tap the <b>After</b> box and pick a photo of the finished job.</li><li>Tap <b>Make before + after</b> for a picture, or <b>Make video ad</b> for a 15-second video.</li><li>When your phone asks, tap <b>Save Image</b> or <b>Save Video</b>. It goes to your photos, ready to post.</li></ol><div class="slots"><label class="slot" id="sl-b">1. Tap to add<br>BEFORE photo<input type="file" accept="image/*" onchange="mkPick(this,'b')"></label><label class="slot" id="sl-a">2. Tap to add<br>AFTER photo<input type="file" accept="image/*" onchange="mkPick(this,'a')"></label></div>
 <div class="acts"><button class="btn" onclick="mkBA()">Make before + after</button><button class="btn" onclick="mkVid()">Make video ad</button></div>
 <div class="mkbar"><i id="mkp"></i></div><p id="mkmsg">Your photos never leave your phone.</p>
 <canvas id="mkc" width="1080" height="1080" style="display:none"></canvas></div>
