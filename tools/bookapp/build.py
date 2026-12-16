@@ -43,6 +43,8 @@ def pick_trade(trades, s):
     if key in trades:
         return key
     t = ' ' + (s.get('trade', '') + ' ' + s.get('title', '')).lower() + ' '
+    if 'handy' in t:  # "Handyman: plumbing, electrical" is still a handyman
+        return 'handyman'
     for k, v in trades.items():
         if any(m in t for m in v['match']):
             return k

@@ -54,12 +54,13 @@ input:focus{border-color:#e0a96d}
 .save{background:#e0a96d;color:#3e2c23;font-weight:800;font-size:15px;text-align:center;border-radius:12px;padding:11px;margin-bottom:16px}.save:before{content:'🏷️ '}.job .p s{color:#a0a7b2;font-weight:600}
 .demo{background:#e0a96d;color:#3e2c23;font-size:12px;font-weight:700;text-align:center;padding:7px 10px 10px}
 .backbig{display:block;margin:8px auto 0;max-width:460px;background:#3e2c23;color:#fff;font-size:18px;font-weight:900;border-radius:12px;padding:13px;text-decoration:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}.chip{background:#fff;border:2px solid #fff;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px}.chip.on{background:#3e2c23;color:#fff;border-color:#3e2c23}.q{font-size:14px;font-weight:800;margin:4px 0 8px}textarea{width:100%;font:inherit;font-size:16px;background:#fff;border:2px solid #e0a96d;border-radius:12px;padding:12px;margin:2px 0 14px;min-height:84px;outline:none;resize:vertical}.time:disabled{opacity:.35}.photo{background:#fffaf0;border:1px dashed #e0a96d;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}.chip{background:#fff;border:2px solid #fff;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px}.chip.on{background:#3e2c23;color:#fff;border-color:#3e2c23}.q{font-size:14px;font-weight:800;margin:4px 0 8px}textarea{width:100%;font:inherit;font-size:16px;background:#fff;border:2px solid #e0a96d;border-radius:12px;padding:12px;margin:2px 0 14px;min-height:84px;outline:none;resize:vertical}.time:disabled{opacity:.35}.urgent{display:block;background:#c62828;color:#fff;text-align:center;font-size:16px;font-weight:700;border-radius:12px;padding:13px;margin-bottom:12px;text-decoration:none}.urgent b{font-weight:900}.photo{background:#fffaf0;border:1px dashed #e0a96d;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin:0 0 14px}
 </style></head><body><div class="app">
 <div class="demo">👋 William, this is YOUR app. Built from your ad. Try booking yourself.<a class="backbig" href="get/">See everything it does →</a></div>
 <div class="hero"><div class="hi">🪵</div><div class="in"><span class="tag">Winter Park</span><h1>William&#x27;s Flooring</h1><div class="sub">New floors. Done right.</div></div></div>
 <div class="trust"><span>Old floor hauled off</span><span>Price before work</span><span>Local</span></div>
 <div class="wrap">
+ <a class="urgent" id="urgent" href="#" style="display:none">🚨 Need help today? <b>Call William now</b></a>
  <div class="save">Book here and save 5% on any job</div>
  <div class="step"><b>1</b>What floor job?</div>
  <div id="sizeq"></div>
@@ -95,7 +96,7 @@ JOBS.forEach(function(j){j[3]=Math.round(j[2]*(100-OFF)/100)});
 var st={job:null,days:[],time:null,size:0,often:0};
 function fl(i,c){return i!==null&&(JF[i]||'').indexOf(c)>=0}
 function priced(i){return i!==null&&!fl(i,'e')&&!fl(i,'x')}
-function pr(i,k){var p=JOBS[i][k];if(TR.size&&priced(i))p=Math.round(p*TR.size.opts[st.size][1]/5)*5;return p}
+function pr(i,k){var p=JOBS[i][k];if(TR.size&&priced(i)&&!fl(i,'n'))p=Math.round(p*TR.size.opts[st.size][1]/5)*5;return p}
 var jobsEl=document.getElementById('jobs');
 JOBS.forEach(function(j,i){var b=document.createElement('button');b.className='job';b.onclick=function(){st.job=i;draw()};jobsEl.appendChild(b)});
 function jobsDraw(){[].forEach.call(jobsEl.children,function(b,i){var j=JOBS[i],p=fl(i,'e')?'<small>FREE</small><strong>Estimate</strong>':fl(i,'x')?'<small>PRICE</small><strong>Quote</strong>':'<small>FROM <s>'+usd(pr(i,2))+'</s></small><strong>'+usd(pr(i,3))+'</strong>';
@@ -137,13 +138,15 @@ function draw(){
  var ask;
  if(fl(J,'e'))ask="I'd like a free estimate: "+j[0]+'.';
  else if(fl(J,'x'))ask='I need: '+what+(/[.!?]$/.test(what)?'':'.');
- else ask="I'd like to book: "+j[0]+(TR.size?' ('+TR.size.say.replace('{}',TR.size.opts[st.size][0])+')':'')+(TR.often&&fl(J,'r')&&st.often>0?', '+TR.often[st.often].toLowerCase():'')+' (from '+usd(pr(J,3))+' with the '+OFF+'% online discount).';
+ else ask="I'd like to book: "+j[0]+(TR.size&&!fl(J,'n')?' ('+TR.size.say.replace('{}',TR.size.opts[st.size][0])+')':'')+(TR.often&&fl(J,'r')&&st.often>0?', '+TR.often[st.often].toLowerCase():'')+' (from '+usd(pr(J,3))+' with the '+OFF+'% online discount).';
  var msg='Hi '+NAME+', '+(n?'this is '+n+'. ':'')+ask+' '+when+'.'+(a?' Address: '+a+'.':'')+(to?' Moving to: '+to+'.':'')+(TR.photo||!priced(J)?" Here's a photo:":'');
  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
  go.href='sms:'+PHONE+(ios?'&':'?')+'body='+encodeURIComponent(msg);
  go.textContent='Text '+NAME+' to book →';note.textContent='No app. No signup. Just a text.';
 }
-var lastWhen='';draw();
+var lastWhen='';
+var urg=document.getElementById('urgent');if(TR.urgent){urg.style.display='';urg.onclick=function(e){if(!PHONE){e.preventDefault();document.getElementById('pv').classList.add('show');return}this.href='tel:'+PHONE}}
+draw();
 document.getElementById('go').onclick=function(e){if(this.classList.contains('off')){e.preventDefault();return}if(!PHONE){e.preventDefault();document.getElementById('pv').classList.add('show');return}var J=st.job,j=JOBS[J];document.getElementById('okw').textContent=(fl(J,'e')?'Free estimate':fl(J,'x')?'Your request':j[0])+', '+lastWhen+'.'+(priced(J)?' Your 5% online discount is locked in.':'');setTimeout(function(){document.getElementById('ok').classList.add('show');window.scrollTo(0,0)},700)};
 </script>
 </body></html>
