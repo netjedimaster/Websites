@@ -3,12 +3,14 @@
 //                                       Success: /<slug>/yes/?s=<session>   Cancel: /<slug>/get/
 // POST /api/app?do=oto&s=<session>  ->  one-tap $70 Town Domination Kit on the card saved at the $27 checkout (within 3 hours).
 //                                       If the bank wants a check (3-D Secure) or the card can't be reused: a normal $70 checkout.
+// GET  /api/app?do=kit&a=<slug>     ->  the same kit later (emails, kit card on /done/): $170 checkout, his $27 counts toward the $197.
+//                                       Only for a paid app; someone who already has the kit goes to /done/?plus=1.
 // GET  /api/app?do=phone&a=<slug>   ->  {"phone": "+1..."} once his $27 is paid, else {"phone": ""}. His app calls this to switch on.
 // The webhook (api/stripe-webhook.js) tells HighLevel about each sale. Card numbers never touch this server.
 const { siteUrl, readyToken } = require('./_plan');
 const STRIPE = process.env.STRIPE_API_BASE || 'https://api.stripe.com';
 const SLUG = /^[a-z0-9-]{3,60}$/;
-const FRONT = 2700, KIT = 7000;
+const FRONT = 2700, KIT = 7000, KIT_LATER = 17000;
 
 async function stripe(method, path, form, idem) {
   const headers = { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` };
@@ -85,6 +87,36 @@ module.exports = async (req, res) => {
       return go(s.url);
     }
 
+    if (act === 'kit') {
+      const slug = String(q.a || '').toLowerCase();
+      if (!SLUG.test(slug) || !appExists(slug)) return oops('We could not find that app.', 404);
+      const b = base(req, slug);
+      const find = async (offer) => {
+        const sq = encodeURIComponent(`metadata['slug']:'${slug}' AND metadata['offer']:'${offer}' AND status:'succeeded'`);
+        const r = await stripe('GET', `/v1/payment_intents/search?query=${sq}&limit=1`);
+        return r.data && r.data[0];
+      };
+      const paid = await find('app');
+      if (!paid) return go(`${b}/get/`);
+      if (await find('app-oto')) return go(`${b}/done/?plus=1`);
+      const cust = typeof paid.customer === 'string' ? paid.customer : paid.customer && paid.customer.id;
+      const f = new URLSearchParams();
+      f.set('mode', 'payment');
+      if (cust) f.set('customer', cust);
+      f.set('line_items[0][price_data][currency]', 'usd');
+      f.set('line_items[0][price_data][unit_amount]', String(KIT_LATER));
+      f.set('line_items[0][price_data][product_data][name]', 'Town Domination Kit');
+      f.set('line_items[0][price_data][product_data][description]', 'Your 7-Day Kickstart Plan, the Secret Vault, the second free place, unlimited video ads and before + afters, and your badges. Your $27 counts toward the $197.');
+      f.set('line_items[0][quantity]', '1');
+      f.set('client_reference_id', slug);
+      for (const k of ['metadata', 'payment_intent_data[metadata]']) { f.set(`${k}[slug]`, slug); f.set(`${k}[offer]`, 'app-oto'); f.set(`${k}[parent]`, 'later'); }
+      f.set('custom_text[submit][message]', 'One time. No subscription. ' + TERMS);
+      f.set('success_url', `${b}/done/?plus=1`);
+      f.set('cancel_url', `${b}/done/`);
+      const C = await stripe('POST', '/v1/checkout/sessions', f);
+      return go(C.url);
+    }
+
     if (act === 'oto') {
       if (req.method !== 'POST') return oops('Use the button on the offer screen.', 405);
       const sid = String(q.s || (req.body && req.body.s) || '');
@@ -142,7 +174,7 @@ function appPayload(o) {
   return {
     event: o.offer === 'app_kit' ? 'booking_app_kit_paid' : 'booking_app_paid', offer: o.offer, offer_detail: o.offer, tier: '',
     slug: o.slug, name: o.name, first_name: o.first, email: o.email, phone: o.phone, amount: o.amount,
-    biz: appName(o.slug) || '', app_url: `${b}/`, done_url: `${b}/done/${o.offer === 'app_kit' ? '?plus=1' : ''}`,
+    biz: appName(o.slug) || '', app_url: `${b}/`, kit_url: `https://booktoppro.com/api/app?do=kit&a=${o.slug}`, done_url: `${b}/done/${o.offer === 'app_kit' ? '?plus=1' : ''}`,
     tag: o.offer === 'app_kit' ? 'booking-app-kit' : 'booking-app-buyer', stripe_session: o.session,
   };
 }
