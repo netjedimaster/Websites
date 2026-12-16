@@ -1,0 +1,165 @@
+// Booking app sales (booktoppro.com/<slug>/, built by tools/bookapp/build.py).
+// GET  /api/app?do=buy&a=<slug>     ->  $27 Stripe checkout. Saves the card for the one-tap offer. The phone he types = his booking number.
+//                                       Success: /<slug>/yes/?s=<session>   Cancel: /<slug>/get/
+// POST /api/app?do=oto&s=<session>  ->  one-tap $70 Town Domination Kit on the card saved at the $27 checkout (within 3 hours).
+//                                       If the bank wants a check (3-D Secure) or the card can't be reused: a normal $70 checkout.
+// GET  /api/app?do=phone&a=<slug>   ->  {"phone": "+1..."} once his $27 is paid, else {"phone": ""}. His app calls this to switch on.
+// The webhook (api/stripe-webhook.js) tells HighLevel about each sale. Card numbers never touch this server.
+const { siteUrl, readyToken } = require('./_plan');
+const STRIPE = process.env.STRIPE_API_BASE || 'https://api.stripe.com';
+const SLUG = /^[a-z0-9-]{3,60}$/;
+const FRONT = 2700, KIT = 7000;
+
+async function stripe(method, path, form, idem) {
+  const headers = { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` };
+  if (form) headers['Content-Type'] = 'application/x-www-form-urlencoded';
+  if (idem) headers['Idempotency-Key'] = idem;
+  const r = await fetch(STRIPE + path, { method, headers, body: form ? form.toString() : undefined });
+  const j = await r.json();
+  if (!r.ok) { const e = new Error((j && j.error && j.error.message) || 'Stripe ' + r.status); e.code = j && j.error && (j.error.decline_code || j.error.code); e.pi = j && j.error && j.error.payment_intent; throw e; }
+  return j;
+}
+function appExists(slug) {
+  try { return require('fs').existsSync(require('path').join(__dirname, '..', 'b', slug, 'manifest.json')); } catch (e) { return false; }
+}
+function appInfo(slug) {
+  try { return JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'b', slug, 'manifest.json'), 'utf8')).pm || {}; } catch (e) { return {}; }
+}
+function appName(slug) {
+  try { return JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'b', slug, 'manifest.json'), 'utf8')).name || ''; } catch (e) { return ''; }
+}
+// booktoppro.com/<slug> on the app domain, go.phyllenamanagement.com/b/<slug> everywhere else.
+function base(req, slug) {
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '');
+  return /booktoppro\.com$/.test(host) ? `https://booktoppro.com/${slug}` : `${siteUrl(req)}/b/${slug}`;
+}
+const TERMS = 'By paying, you agree to our [terms](https://go.phyllenamanagement.com/terms/) and to get texts and emails about your app. Message and data rates may apply. Reply STOP to opt out.';
+
+module.exports = async (req, res) => {
+  const q = req.query || {};
+  const act = String(q.do || '');
+  const oops = (msg, code) => {
+    res.statusCode = code || 400; res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.setHeader('Cache-Control', 'no-store');
+    res.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>One moment</title><body style="font-family:system-ui,sans-serif;max-width:480px;margin:40px auto;padding:0 16px;line-height:1.6;color:#0f1c2e"><h1 style="font-size:24px">${msg}</h1><p>Questions? Email hello@phyllenamanagement.com and we'll sort it out fast.</p></body>`);
+  };
+  const go = (url) => { res.statusCode = 303; res.setHeader('Location', url); res.setHeader('Cache-Control', 'no-store'); res.end(); };
+
+  try {
+    if (act === 'phone') {
+      const slug = String(q.a || '').toLowerCase();
+      res.setHeader('Content-Type', 'application/json'); res.setHeader('Access-Control-Allow-Origin', '*');
+      if (!SLUG.test(slug)) { res.statusCode = 400; return res.end('{"phone":""}'); }
+      let phone = '';
+      const sq = encodeURIComponent(`metadata['slug']:'${slug}' AND metadata['offer']:'app' AND status:'succeeded'`);
+      const found = await stripe('GET', `/v1/payment_intents/search?query=${sq}&limit=1`);
+      const pi = found.data && found.data[0];
+      if (pi) {
+        const ss = await stripe('GET', `/v1/checkout/sessions?payment_intent=${pi.id}&limit=1`);
+        phone = (ss.data && ss.data[0] && ss.data[0].customer_details && ss.data[0].customer_details.phone) || '';
+      }
+      // Paid apps change rarely; unpaid previews are asked again every 2 minutes.
+      res.setHeader('Cache-Control', phone ? 'public, s-maxage=3600, stale-while-revalidate=86400' : 'public, s-maxage=120');
+      return res.end(JSON.stringify({ phone }));
+    }
+
+    if (act === 'buy') {
+      const slug = String(q.a || '').toLowerCase();
+      if (!SLUG.test(slug) || !appExists(slug)) return oops('We could not find that app.', 404);
+      const b = base(req, slug), name = appName(slug) || 'Your';
+      const f = new URLSearchParams();
+      f.set('mode', 'payment');
+      f.set('line_items[0][price_data][currency]', 'usd');
+      f.set('line_items[0][price_data][unit_amount]', String(FRONT));
+      f.set('line_items[0][price_data][product_data][name]', `${name} booking app`);
+      f.set('line_items[0][price_data][product_data][description]', 'Your booking app, your first video ad and before + after, your listing words and auto-answer words, and your edit link. One time. No subscription.');
+      f.set('line_items[0][quantity]', '1');
+      f.set('client_reference_id', slug);
+      for (const k of ['metadata', 'payment_intent_data[metadata]']) { f.set(`${k}[slug]`, slug); f.set(`${k}[offer]`, 'app'); }
+      f.set('customer_creation', 'always');
+      f.set('payment_intent_data[setup_future_usage]', 'off_session');
+      f.set('phone_number_collection[enabled]', 'true');
+      f.set('custom_text[submit][message]', 'The phone number above gets your booking texts. One time, no subscription. We keep this card on file so the next screen is one tap. ' + TERMS);
+      f.set('success_url', `${b}/yes/?s={CHECKOUT_SESSION_ID}`);
+      f.set('cancel_url', `${b}/get/`);
+      const s = await stripe('POST', '/v1/checkout/sessions', f);
+      return go(s.url);
+    }
+
+    if (act === 'oto') {
+      if (req.method !== 'POST') return oops('Use the button on the offer screen.', 405);
+      const sid = String(q.s || (req.body && req.body.s) || '');
+      if (!/^cs_[A-Za-z0-9_]{10,200}$/.test(sid)) return oops('This offer link is missing your receipt.');
+      const S = await stripe('GET', `/v1/checkout/sessions/${sid}?expand[]=payment_intent`);
+      const m = S.metadata || {}, slug = m.slug || '';
+      if (m.offer !== 'app' || S.payment_status !== 'paid' || !SLUG.test(slug)) return oops('We could not find your $27 app purchase.');
+      const b = base(req, slug), done = `${b}/done/?plus=1&s=${sid}`;
+      if (Date.now() / 1000 - S.created > 3 * 3600) return oops('This one-time offer has ended.', 410);
+      const P = S.payment_intent && typeof S.payment_intent === 'object' ? S.payment_intent : null;
+      const pm = P && (typeof P.payment_method === 'string' ? P.payment_method : P.payment_method && P.payment_method.id);
+      const cust = typeof S.customer === 'string' ? S.customer : S.customer && S.customer.id;
+      const meta = (f) => { for (const [k, v] of Object.entries({ slug, offer: 'app-oto', parent: sid })) f.set(`metadata[${k}]`, v); };
+      if (pm && cust) {
+        try {
+          const f = new URLSearchParams({ amount: String(KIT), currency: 'usd', customer: cust, payment_method: pm, off_session: 'true', confirm: 'true',
+            description: `${appName(slug) || slug} Town Domination Kit (one-time offer)` });
+          meta(f);
+          const K = await stripe('POST', '/v1/payment_intents', f, 'app-oto-' + sid);
+          if (K.status === 'succeeded') { await tellHL(S, slug, 'app_kit', KIT / 100); return go(done); }
+        } catch (e) { console.error('one-tap kit failed', e.code || e.message); }
+      }
+      // Bank wants a check, or the card can't be reused (some wallets): a normal $70 checkout, same price, card details prefilled when Stripe can.
+      const f = new URLSearchParams();
+      f.set('mode', 'payment');
+      if (cust) f.set('customer', cust);
+      f.set('line_items[0][price_data][currency]', 'usd');
+      f.set('line_items[0][price_data][unit_amount]', String(KIT));
+      f.set('line_items[0][price_data][product_data][name]', 'Town Domination Kit (one-time offer)');
+      f.set('line_items[0][quantity]', '1');
+      f.set('client_reference_id', slug);
+      for (const k of ['metadata', 'payment_intent_data[metadata]']) { f.set(`${k}[slug]`, slug); f.set(`${k}[offer]`, 'app-oto'); f.set(`${k}[parent]`, sid); }
+      f.set('custom_text[submit][message]', 'One time. No subscription. ' + TERMS);
+      f.set('success_url', done);
+      f.set('cancel_url', `${b}/yes/?s=${sid}`);
+      const C = await stripe('POST', '/v1/checkout/sessions', f);
+      return go(C.url);
+    }
+    return oops('Nothing here.', 404);
+  } catch (e) { console.error(e); return oops('Checkout is not working right now. Try again in a minute.', 502); }
+};
+
+// One-tap kit sale: no checkout session, so the webhook never sees it. Tell HighLevel here (same payload shape as the webhook).
+async function tellHL(S, slug, offer, amount) {
+  const cd = S.customer_details || {};
+  if (offer === 'app_kit') await fireKitPlan(slug, S.id);
+  if (!process.env.GHL_WEBHOOK_URL) return;
+  const first = ((cd.name || '').trim().split(/\s+/)[0]) || 'there';
+  const payload = appPayload({ slug, offer, amount, name: cd.name || '', first, email: cd.email || '', phone: cd.phone || '', session: S.id });
+  try { const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); if (!r.ok) console.error('GHL failed', r.status); } catch (e) { console.error('GHL error', e.message); }
+}
+// Links in texts and emails always use the app domain.
+function appPayload(o) {
+  const b = `https://booktoppro.com/${o.slug}`;
+  return {
+    event: o.offer === 'app_kit' ? 'booking_app_kit_paid' : 'booking_app_paid', offer: o.offer, offer_detail: o.offer, tier: '',
+    slug: o.slug, name: o.name, first_name: o.first, email: o.email, phone: o.phone, amount: o.amount,
+    biz: appName(o.slug) || '', app_url: `${b}/`, done_url: `${b}/done/${o.offer === 'app_kit' ? '?plus=1' : ''}`,
+    tag: o.offer === 'app_kit' ? 'booking-app-kit' : 'booking-app-buyer', stripe_session: o.session,
+  };
+}
+// $70 kit = the Kickstart 7-day plan (with the second free place, banners, Vault plays): ring the same plan builder a Kickstart sale rings.
+// It builds /p/<slug> and calls /api/ready, which sends the plan link by text and email (HighLevel "plan ready").
+async function fireKitPlan(slug, session) {
+  const token = (process.env.PLAN_BUILDER_TOKEN || '').trim();
+  if (!token) return 'no-token';
+  const i = appInfo(slug);
+  const url = process.env.PLAN_BUILDER_URL || 'https://api.anthropic.com/v1/claude_code/routines/trig_01UTRGeVpvjPEPx1ETb9x9NX/fire';
+  const text = `New Kickstart sale. slug=${slug} | first=${i.first || ''} | biz=${appName(slug)} | trade=${i.trade || 'other'} | town=${i.town || ''} | session=${session} | ready=${readyToken(slug)}`
+    + ((i.trade || 'other') === 'other' && i.service ? ` | service=${i.service}` : '') + ' | source=booking-app-kit';
+  try {
+    const f = await fetch(url, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'anthropic-beta': 'experimental-cc-routine-2026-04-01', 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+    if (!f.ok) console.error('kit plan builder fire failed', f.status);
+    return String(f.status);
+  } catch (e) { console.error('kit plan builder fire error', e.message); return 'error'; }
+}
+module.exports.appPayload = appPayload;
+module.exports.fireKitPlan = fireKitPlan;

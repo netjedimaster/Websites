@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""Build a seller's booking app from his Marketplace ad.
+
+Usage: python3 tools/bookapp/build.py seller.json [--root .] [--no-shot]
+
+seller.json fields:
+  name      "Adan Gonzalez" (first word = first name)
+  trade     "Handyman" (free text; matched to trades.json) or tradeKey
+  towns     ["Dallas", "Irving"]  (or town)
+  price     150 (ad price, optional; sets the first job's price)
+  phone     "+12145550000" (leave out for a preview: book button pitches $27)
+  biz       optional business name (default "<First>'s <Trade label>")
+  photos    optional {"before": path, "after": path} or [path, ...] (ad photos)
+  slug      optional (default first-name + 6 hex)
+  dark, accent  optional brand colors (default = trade colors)
+
+Writes b/<slug>/ : app, get/, pay/, yes/, done/ (video + before/after if 2 photos).
+"""
+import argparse, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+PLAN_TRADE = {'junk': 'junk', 'cleaning': 'cleaning', 'lawn': 'lawn', 'pressure': 'pressure-washing', 'handyman': 'handyman', 'moving': 'moving', 'flooring': 'flooring', 'painting': 'painting', 'pest': 'pest', 'pool': 'pool', 'fence': 'decks'}
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONT = '/usr/share/fonts/opentype/inter/Inter-%s.otf'
+E = html.escape
+
+
+def font(w, size):
+    return ImageFont.truetype(FONT % w, size)
+
+
+def usd(n):
+    return '$' + format(int(n), ',')
+
+
+def rgb(h):
+    h = h.lstrip('#')
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def pick_trade(trades, s):
+    key = s.get('tradeKey')
+    if key in trades:
+        return key
+    t = ' ' + (s.get('trade', '') + ' ' + s.get('title', '')).lower() + ' '
+    for k, v in trades.items():
+        if any(m in t for m in v['match']):
+            return k
+    return 'handyman'
+
+
+def patch(p, d):
+    t = open(p).read()
+    open(p, 'w').write(fill(t, d))
+
+
+def fill(text, d):
+    for k, v in d.items():
+        text = text.replace('{{%s}}' % k, v)
+    left = re.findall(r'\{\{[A-Z0-9]+\}\}', text)
+    if left:
+        raise SystemExit('unfilled: %s' % left)
+    return text
+
+
+def slugify(t):
+    return re.sub('-+', '-', re.sub('[^a-z0-9]+', '-', t.lower().replace("'", ''))).strip('-')
+
+
+def pick_slug(root, biz, town, key):
+    """Business name first (adans-handyman), then + town, then + number. Registry is not served."""
+    reg_p = os.path.join(HERE, 'sellers.json')
+    reg = json.load(open(reg_p)) if os.path.exists(reg_p) else {}
+    for k, v in reg.items():
+        if v == key:
+            return k
+    base = slugify(biz)
+    tries = [base, base + '-' + slugify(town)] + ['%s-%s-%d' % (base, slugify(town), i) for i in range(2, 99)]
+    for t in tries:
+        if t not in reg and not os.path.exists(os.path.join(root, 'b', t)):
+            reg[t] = key
+            json.dump(reg, open(reg_p, 'w'), indent=0, sort_keys=True)
+            return t
+
+
+# ---------- pictures ----------
+def cover(im, w, h):
+    return ImageOps.fit(im.convert('RGB'), (w, h), Image.LANCZOS)
+
+
+def rrect(d, box, r, fill):
+    d.rounded_rectangle(box, r, fill=fill)
+
+
+def tag(d, t, x, col):
+    f = font('Black', 40)
+    w = d.textlength(t, font=f) + 52
+    rrect(d, (x, 28, x + w, 92), 8, col)
+    d.text((x + 26, 75), t, font=f, fill='white', anchor='ls')
+
+
+def bar(img, c):
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 900, 1080, 1080), fill=c['dark'])
+    d.text((44, 975), c['biz'], font=font('ExtraBold', 52), fill='white', anchor='ls')
+    d.text((44, 1030), c['town'], font=font('Medium', 32), fill=(235, 238, 242), anchor='ls')
+    p = c['from']
+    f = font('Black', 46)
+    w = d.textlength(p, font=f) + 52
+    rrect(d, (1080 - 44 - w, 952, 1080 - 44, 1034), 12, c['accent'])
+    d.text((1080 - 44 - w + 26, 1010), p, font=f, fill=c['dark'], anchor='ls')
+
+
+def split_img(b, a, c):
+    img = Image.new('RGB', (1080, 1080), '#e6e1d6')
+    img.paste(cover(b, 540, 900), (0, 0))
+    img.paste(cover(a, 540, 900), (540, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle((537, 0, 543, 900), fill='white')
+    tag(d, 'BEFORE', 28, '#c0392b')
+    tag(d, 'AFTER', 568, '#1e8e3e')
+    bar(img, c)
+    return img
+
+
+def single(im, label, col, c):
+    img = Image.new('RGB', (1080, 1080), '#e6e1d6')
+    img.paste(cover(im, 1080, 900), (0, 0))
+    d = ImageDraw.Draw(img)
+    tag(d, label, 28, col)
+    bar(img, c)
+    return img
+
+
+def end_card(c):
+    img = Image.new('RGB', (1080, 1080), c['dark'])
+    d = ImageDraw.Draw(img)
+    d.text((540, 330), c['kicker'], font=font('Black', 44), fill=c['accent'], anchor='ms')
+    bf = 92
+    while d.textlength(c['biz'], font=font('Black', bf)) > 980:
+        bf -= 4
+    d.text((540, 450), c['biz'], font=font('Black', bf), fill='white', anchor='ms')
+    d.text((540, 620), c['from'], font=font('Black', 120), fill=c['accent'], anchor='ms')
+    d.text((540, 780), 'Message me to book', font=font('Bold', 54), fill='white', anchor='ms')
+    d.text((540, 850), 'Pick your time, save 5%', font=font('Medium', 38), fill=(205, 210, 218), anchor='ms')
+    return img
+
+
+def make_video(frames, out):
+    """frames: list of (PIL image, seconds). 1080 square, subtle zoom, crossfades."""
+    tmp = tempfile.mkdtemp()
+    ins, parts = [], []
+    for i, (im, sec) in enumerate(frames):
+        p = os.path.join(tmp, '%d.png' % i)
+        im.save(p)
+        ins += ['-loop', '1', '-t', str(sec + 0.5), '-i', p]
+        n = int((sec + 0.5) * 30)
+        parts.append('[%d:v]scale=1188:1188,zoompan=z=\'min(zoom+0.0007,1.06)\':x=\'iw/2-(iw/zoom/2)\':y=\'ih/2-(ih/zoom/2)\':d=%d:s=1080x1080:fps=30,format=yuv420p,setsar=1[v%d]' % (i, n, i))
+    chain, last, t = [], 'v0', 0
+    for i in range(1, len(frames)):
+        t += frames[i - 1][1]
+        chain.append('[%s][v%d]xfade=transition=fade:duration=0.5:offset=%.2f[x%d]' % (last, i, t, i))
+        last = 'x%d' % i
+    fc = ';'.join(parts + chain)
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error'] + ins + ['-filter_complex', fc, '-map', '[%s]' % last,
+           '-t', str(sum(s for _, s in frames)), '-c:v', 'libx264', '-crf', '24', '-preset', 'medium',
+           '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]
+    subprocess.run(cmd, check=True)
+    shutil.rmtree(tmp)
+
+
+def icon(c, size, out):
+    img = Image.new('RGB', (size, size), c['dark'])
+    d = ImageDraw.Draw(img)
+    letter = c['biz'][0].upper()
+    d.text((size / 2, size / 2), letter, font=font('Black', int(size * .62)), fill=c['accent'], anchor='mm')
+    img.save(out)
+
+
+# ---------- build ----------
+def build(s, root, shot=True):
+    trades = json.load(open(os.path.join(HERE, 'trades.json')))
+    tk = pick_trade(trades, s)
+    tr = trades[tk]
+    first = (s.get('first') or s['name'].split()[0]).strip().title()
+    biz = s.get('biz') or "%s's %s" % (first, tr['label'])
+    towns = s.get('towns') or [s.get('town', 'your area')]
+    town = towns[0]
+    slug = s.get('slug') or pick_slug(root, biz, town, s.get('listingUrl') or s['name'])
+    dark, accent = s.get('dark') or tr['dark'], s.get('accent') or tr['accent']
+    jobs = [list(j) for j in tr['jobs']]
+    price = s.get('price')
+    if price:  # his ad's price goes on the job it fits best, and that job leads
+        import math
+        best = min(range(len(jobs)), key=lambda i: abs(math.log(price / jobs[i][2])))
+        if .4 <= price / jobs[best][2] <= 2.5:
+            jobs[best][2] = int(price)
+            jobs.insert(0, jobs.pop(best))
+    p0 = jobs[0][2]
+    phone = s.get('phone') or ''
+    preview = not phone
+    out = os.path.join(root, 'b', slug)
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    shutil.copytree(os.path.join(HERE, 'tpl'), out)
+    noun = tr['noun']
+    jobword = 'One %s job' % tr['label'].lower().replace('&', 'or')
+    n = p0 // 27
+    pays = '%s pays for it %d times over.' % (jobword, n) if n >= 2 else (
+        '%s pays for it.' % jobword if n == 1 else 'Two jobs pay for it.')
+    covers = '%s covers it.' % jobword if p0 >= 77 else 'A couple of jobs cover it.'
+
+    # photos
+    ph = s.get('photos') or {}
+    if isinstance(ph, list):
+        ph = {'before': ph[0], 'after': ph[1]} if len(ph) >= 2 else ({'after': ph[0]} if ph else {})
+    c = {'dark': dark, 'accent': accent, 'biz': biz, 'town': ' · '.join(towns[:2]),
+         'from': 'From ' + usd(p0), 'kicker': ('%s · %s' % (tr['label'], town)).upper()}
+    have_ba = 'before' in ph and 'after' in ph
+    hero_photo = ph.get('after') or ph.get('before')
+    if hero_photo:
+        cover(Image.open(hero_photo), 960, 500).save(os.path.join(out, 'work.jpg'), quality=82)
+    if have_ba:
+        b, a = Image.open(ph['before']), Image.open(ph['after'])
+        ba = split_img(b, a, c)
+        ba.save(os.path.join(out, 'done', 'before-after.jpg'), quality=90)
+        ba.resize((300, 300)).save(os.path.join(out, 'done', 'ba.jpg'), quality=80)
+        make_video([(single(b, 'BEFORE', '#c0392b', c), 3), (single(a, 'AFTER', '#1e8e3e', c), 3),
+                    (ba, 4), (end_card(c), 5)], os.path.join(out, 'done', 'video.mp4'))
+        end_card(c).resize((300, 300)).save(os.path.join(out, 'done', 'poster.jpg'), quality=80)
+
+    # icons + manifest
+    icon(c, 180, os.path.join(out, 'icon-180.png'))
+    icon(c, 512, os.path.join(out, 'icon-512.png'))
+    short = "%s's" % first
+    json.dump({'name': biz, 'short_name': short, 'start_url': './', 'display': 'standalone',
+               'background_color': '#f4f1ea', 'theme_color': dark,
+               # Read by api/app.js when he buys the $70 kit: the Kickstart plan builder needs his trade and town.
+               'pm': {'first': first, 'trade': PLAN_TRADE.get(tk, 'other'), 'service': tr['label'], 'town': town},
+               'icons': [{'src': 'icon-180.png', 'sizes': '180x180', 'type': 'image/png'},
+                         {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]},
+              open(os.path.join(out, 'manifest.json'), 'w'))
+
+    # app page
+    r, g, bl = rgb(dark)
+    if hero_photo:
+        herobg, heroicon = 'url(work.jpg) center/cover', ''
+    else:
+        herobg = 'linear-gradient(135deg,%s 0%%,%s 140%%)' % (dark, accent)
+        heroicon = '<div class="hi">%s</div>' % tr['emoji']
+    strip = sheet = css = ''
+    if preview:
+        strip = ('<div class="demo">👋 %s, this is YOUR app. Built from your ad. Try booking yourself.'
+                 '<a class="backbig" href="get/">See everything it does →</a></div>') % E(first)
+        sheet = ('<div class="ok" id="pv"><div class="ck">📲</div><h2>This is what your customers see.</h2>'
+                 '<p>When they tap this, a text with the job, day, time and address goes straight to '
+                 '<span class="w">your phone</span>.</p><p>No phone tag. No back and forth. Booked.</p>'
+                 '<a class="pvgo" href="get/">Make it mine. $27 one time</a>'
+                 '<button onclick="document.getElementById(\'pv\').classList.remove(\'show\')">Keep looking</button></div>')
+    css = ('.hi{position:absolute;right:18px;top:14px;font-size:84px;opacity:.9;z-index:2}'
+           '.pvgo{display:block;margin-top:24px;background:%s;color:%s;font-weight:900;font-size:19px;'
+           'border-radius:14px;padding:16px 22px;text-decoration:none}' % (accent, dark))
+    app = open(os.path.join(out, 'index.html')).read()
+    app = app.replace('#0f1c2e', dark).replace('#f5b301', accent).replace('rgba(15,28,46,', 'rgba(%d,%d,%d,' % (r, g, bl))
+    jobsjs = json.dumps([[j[0], j[1], j[2]] for j in jobs])
+    app = fill(app, {
+        'BIZ': E(biz), 'SHORT': E(short), 'DARK': dark, 'CSSVARS': css, 'HEROBG': herobg, 'STRIP': strip,
+        'HEROICON': heroicon, 'TOWNS': E(' · '.join(towns[:3])), 'TAGLINE': E(tr['tagline']),
+        'TRUST': ''.join('<span>%s</span>' % E(t) for t in tr['trust']), 'ASK': E(tr['ask']),
+        'FIRST': E(first), 'SLUGJS': json.dumps(slug), 'PHONEJS': json.dumps(phone), 'FIRSTJS': json.dumps(first), 'JOBSJS': jobsjs,
+        'PREVIEWSHEET': sheet})
+    open(os.path.join(out, 'index.html'), 'w').write(app)
+
+    # sales page
+    th1 = '<img src="../done/poster.jpg">' if have_ba else '<div class="ic">🎬</div>'
+    th2 = '<img src="../done/ba.jpg">' if have_ba else '<div class="ic">📸</div>'
+    p = os.path.join(out, 'get', 'index.html')
+    patch(p, {'FIRST': E(first), 'GETSTRIP': '', 'PAYS': E(pays), 'SLUG': slug,
+                                             'THUMB1': th1, 'THUMB2': th2})
+    p = os.path.join(out, 'yes', 'index.html')
+    patch(p, {'AGUY': E(tr['guy']), 'TOWN': E(town), 'ASKPOST': E(tr['post']),
+                                             'COVERS': E(covers)})
+
+    # buyer kit
+    link = 'booktoppro.com/' + slug
+    if have_ba:
+        ready = ('<p><b>Your first video ad and before + after are ready.</b> Save both, then post a new listing '
+                 'on your phone with them and these words.</p>'
+                 '<div class="thumbs"><video src="video.mp4" muted autoplay loop playsinline></video>'
+                 '<img src="before-after.jpg"></div>'
+                 '<div class="acts"><a class="btn" href="video.mp4" download>Save video</a>'
+                 '<a class="btn" href="before-after.jpg" download>Save before + after</a></div>')
+    else:
+        ready = ('<p><b>Send us 2 photos of one job</b> (a before and an after) in our Messenger chat. Your video ad '
+                 'and before + after show up right here, ready to post. Then post a new listing with them and these words.</p>')
+    desc = '%s %s. Price before I start.\n%s from %s. %s from %s.\nServing %s.\nMessage me to book. Book online and save 5%%.' % (
+        tr['tagline'], tr['trust'][0], jobs[0][0], usd(jobs[0][2]), jobs[1][0], usd(jobs[1][2]), ', '.join(towns[:3]))
+    p = os.path.join(out, 'done', 'index.html')
+    maker = json.dumps({'slug': slug, 'biz': biz, 'town': c['town'], 'price': c['from'], 'kicker': c['kicker'], 'dark': dark, 'accent': accent})
+    patch(p, {'MAKERJS': maker,
+        'FIRST': E(first), 'SLUG': slug, 'READY': ready, 'AGUY': E(tr['guy']),
+        'LTITLE': E('%s · %s · Save 5%% Online' % (tr['label'], town)), 'LDESC': E(desc),
+        'AUTO': E('Yes! %s from %s. Pick your time here and save 5%%: %s' % (jobs[0][0], usd(p0), link)),
+        'BIO': E('%s, %s. Book here: %s' % (tr['label'], town, link))})
+
+    if shot:
+        js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"
+              "const p=await b.newPage({viewport:{width:400,height:620}});await p.goto('file://%s/index.html');"
+              "await p.evaluate(()=>{var d=document.querySelector('.demo');if(d)d.remove()});"
+              "await p.waitForTimeout(600);await p.screenshot({path:'%s/get/app.jpg',type:'jpeg',quality:80});"
+              "await b.close()})()") % (os.path.abspath(out), os.path.abspath(out))
+        subprocess.run(['node', '-e', js], check=True)
+    return slug, tk
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('seller')
+    ap.add_argument('--root', default='.')
+    ap.add_argument('--no-shot', action='store_true')
+    a = ap.parse_args()
+    slug, tk = build(json.load(open(a.seller)), a.root, not a.no_shot)
+    print(slug, tk)

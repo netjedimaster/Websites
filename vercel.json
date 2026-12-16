@@ -79,13 +79,16 @@
       "includeFiles": "api/_data/b/**"
     },
     "api/stripe-webhook.js": {
-      "includeFiles": "api/_data/b/**"
+      "includeFiles": "{api/_data/b/**,b/*/manifest.json}"
     },
     "api/score-ready.js": {
       "includeFiles": "api/_data/b/**"
     },
     "api/ready.js": {
       "includeFiles": "api/_data/b/**"
+    },
+    "api/app.js": {
+      "includeFiles": "b/*/manifest.json"
     }
   },
   "redirects": [

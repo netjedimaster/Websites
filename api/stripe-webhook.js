@@ -28,6 +28,18 @@ async function handler(req, res) {
   if (s.payment_status !== 'paid') { res.statusCode = 200; return res.end('not paid'); }
   const m = s.metadata || {};
   const offer = m.offer || 'plan';
+  // Booking app sales (api/app.js): $27 app, or the $70 kit when the one-tap charge fell back to a checkout.
+  if (m.offer === 'app' || m.offer === 'app-oto') {
+    const slugA = s.client_reference_id || m.slug || '', cdA = s.customer_details || {};
+    const payloadA = require('./app').appPayload({ slug: slugA, offer: m.offer === 'app' ? 'app' : 'app_kit', amount: (s.amount_total || 0) / 100,
+      name: cdA.name || '', first: ((cdA.name || '').trim().split(/\s+/)[0]) || 'there', email: cdA.email || '', phone: cdA.phone || '', session: s.id });
+    if (process.env.GHL_WEBHOOK_URL) {
+      const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payloadA) });
+      if (!r.ok) { console.error('GHL webhook failed', r.status); res.statusCode = 500; return res.end('ghl failed'); }
+    }
+    const kitFire = m.offer === 'app-oto' ? await require('./app').fireKitPlan(slugA, s.id) : '';
+    res.statusCode = 200; return res.end('ok app' + (kitFire ? ' plan-builder=' + kitFire : ''));
+  }
   // Direct tier sales (Compare page, or Whole Town from a plan page). From Compare they carry no slug.
   const direct = /^(na|wt)-(setup|monthly)$/.test(offer) ? offer.replace('-', '_') : '';
   const slug = s.client_reference_id || m.slug || '';
