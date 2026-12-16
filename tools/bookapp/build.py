@@ -62,6 +62,26 @@ def fill(text, d):
     return text
 
 
+def slugify(t):
+    return re.sub('-+', '-', re.sub('[^a-z0-9]+', '-', t.lower().replace("'", ''))).strip('-')
+
+
+def pick_slug(root, biz, town, key):
+    """Business name first (adans-handyman), then + town, then + number. Registry is not served."""
+    reg_p = os.path.join(HERE, 'sellers.json')
+    reg = json.load(open(reg_p)) if os.path.exists(reg_p) else {}
+    for k, v in reg.items():
+        if v == key:
+            return k
+    base = slugify(biz)
+    tries = [base, base + '-' + slugify(town)] + ['%s-%s-%d' % (base, slugify(town), i) for i in range(2, 99)]
+    for t in tries:
+        if t not in reg and not os.path.exists(os.path.join(root, 'b', t)):
+            reg[t] = key
+            json.dump(reg, open(reg_p, 'w'), indent=0, sort_keys=True)
+            return t
+
+
 # ---------- pictures ----------
 def cover(im, w, h):
     return ImageOps.fit(im.convert('RGB'), (w, h), Image.LANCZOS)
@@ -165,8 +185,7 @@ def build(s, root, shot=True):
     biz = s.get('biz') or "%s's %s" % (first, tr['label'])
     towns = s.get('towns') or [s.get('town', 'your area')]
     town = towns[0]
-    slug = s.get('slug') or '%s-%s' % (re.sub('[^a-z0-9]', '', first.lower()) or 'pro',
-                                      hashlib.sha1((s.get('listingUrl') or s['name'] + town).encode()).hexdigest()[:6])
+    slug = s.get('slug') or pick_slug(root, biz, town, s.get('listingUrl') or s['name'])
     dark, accent = s.get('dark') or tr['dark'], s.get('accent') or tr['accent']
     jobs = [list(j) for j in tr['jobs']]
     price = s.get('price')
