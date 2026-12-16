@@ -55,7 +55,7 @@ input:focus{border-color:#ff7a1a}
 .save{background:#ff7a1a;color:#1d2228;font-weight:800;font-size:15px;text-align:center;border-radius:12px;padding:11px;margin-bottom:16px}.save:before{content:'🏷️ '}.job .p s{color:#a0a7b2;font-weight:600}
 .demo{background:#ff7a1a;color:#1d2228;font-size:12px;font-weight:700;text-align:center;padding:7px 10px 10px}
 .backbig{display:block;margin:8px auto 0;max-width:460px;background:#1d2228;color:#fff;font-size:18px;font-weight:900;border-radius:12px;padding:13px;text-decoration:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}.chip{background:#fff;border:2px solid #fff;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px}.chip.on{background:#1d2228;color:#fff;border-color:#1d2228}.q{font-size:14px;font-weight:800;margin:4px 0 8px}textarea{width:100%;font:inherit;font-size:16px;background:#fff;border:2px solid #ff7a1a;border-radius:12px;padding:12px;margin:2px 0 14px;min-height:84px;outline:none;resize:vertical}.time:disabled{opacity:.35}.urgent{display:block;background:#c62828;color:#fff;text-align:center;font-size:16px;font-weight:700;border-radius:12px;padding:13px;margin-bottom:12px;text-decoration:none}.urgent b{font-weight:900}.photo{background:#fffaf0;border:1px dashed #ff7a1a;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}.chip{background:#fff;border:2px solid #fff;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px}.chip.on{background:#1d2228;color:#fff;border-color:#1d2228}.q{font-size:14px;font-weight:800;margin:4px 0 8px}textarea{width:100%;font:inherit;font-size:16px;background:#fff;border:2px solid #ff7a1a;border-radius:12px;padding:12px;margin:2px 0 14px;min-height:84px;outline:none;resize:vertical}.time:disabled{opacity:.35}.urgent{display:block;background:#c62828;color:#fff;text-align:center;font-size:16px;font-weight:700;border-radius:12px;padding:13px;margin-bottom:12px;text-decoration:none}.urgent b{font-weight:900}.photo{background:#fffaf0;border:2px dashed #ff7a1a;border-radius:12px;padding:14px;font-size:15px;font-weight:600;line-height:1.45;margin:0 0 14px}
 </style></head><body><div class="app">
 <div class="demo">👋 Cody, this is YOUR app. Built from your ad. Try booking yourself.<a class="backbig" href="get/">See everything it does →</a></div>
 <div class="hero"><div class="hi">🚛</div><div class="in"><span class="tag">Dallas</span><h1>Cody&#x27;s Junk Removal</h1><div class="sub">Gone today. We load it, haul it, sweep up.</div><div class="stars" id="stars" style="display:none"></div></div></div>
@@ -75,7 +75,7 @@ input:focus{border-color:#ff7a1a}
  <input id="addr" placeholder="Street address" autocomplete="street-address">
  <input id="to" placeholder="Moving to (address)" style="display:none">
  <input id="nm" placeholder="Your first name" autocomplete="given-name">
- <div class="photo" id="photo" style="display:none">📷 Have a photo of the job? Add it to the text before you hit send. It gets you an exact price faster.</div>
+ <div class="photo" id="photo" style="display:none">📷 <b>Optional:</b> after your text opens, tap the camera icon next to the message box and add a photo of the job. You'll get an exact price faster.</div>
  <div class="how"><b>What happens next:</b> the button opens a text to Cody with all of this filled in. Hit send and you're booked. If the time needs to change, Cody will call you.</div>
 </div>
 <div class="bar"><div class="in"><a class="btn off" id="go" href="#">Text Cody to book</a><div class="note" id="note">Pick a job, a day and a time first</div></div></div>
@@ -139,7 +139,7 @@ function draw(){
  sizeEl.style.display=TR.size?'':'none';[].forEach.call(sizeEl.querySelectorAll('.chip'),function(b,k){b.classList.toggle('on',st.size===k)});
  oftenEl.style.display=TR.often&&fl(J,'r')?'':'none';[].forEach.call(oftenEl.querySelectorAll('.chip'),function(b,k){b.classList.toggle('on',st.often===k)});
  document.getElementById('whatq').style.display=fl(J,'x')?'':'none';
- document.getElementById('photo').style.display=J!==null&&(TR.photo||!priced(J))?'':'none';
+ document.getElementById('photo').style.display=J!==null?'':'none';
  document.getElementById('whenq').textContent=fl(J,'e')?'Pick a day for your free estimate':fl(J,'m')?'Pick a day and a morning start':'Pick a day and time';
  // Big morning-only jobs keep to morning starts, unless he only takes later ones that day.
  var tl=st.days.length?dayHrs(days[st.days[0]]):[],lim=fl(J,'m')?11:fl(J,'h')?12:20,tl2=tl.filter(function(h){return h<=lim});if(!tl2.length)tl2=tl;
@@ -159,7 +159,7 @@ function draw(){
  if(fl(J,'e'))ask="I'd like a free estimate: "+j[0]+'.';
  else if(fl(J,'x'))ask='I need: '+what+(/[.!?]$/.test(what)?'':'.');
  else ask="I'd like to book: "+j[0]+(TR.size&&!fl(J,'n')?' ('+TR.size.say.replace('{}',TR.size.opts[st.size][0])+')':'')+(TR.often&&fl(J,'r')&&st.often>0?', '+TR.often[st.often].toLowerCase():'')+' (from '+usd(pr(J,3))+(OFF?' with the '+OFF+'% online discount':'')+').';
- var msg='Hi '+NAME+', '+(n?'this is '+n+'. ':'')+ask+' '+when+'.'+(a?' Address: '+a+'.':'')+(to?' Moving to: '+to+'.':'')+(TR.photo||!priced(J)?" Here's a photo:":'');
+ var msg='Hi '+NAME+', '+(n?'this is '+n+'. ':'')+ask+' '+when+'.'+(a?' Address: '+a+'.':'')+(to?' Moving to: '+to+'.':'');
  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
  go.href='sms:'+PHONE+(ios?'&':'?')+'body='+encodeURIComponent(msg);
  go.textContent='Text '+NAME+' to book →';note.textContent='No app. No signup. Just a text.';
