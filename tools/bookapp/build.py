@@ -43,6 +43,8 @@ def pick_trade(trades, s):
     if key in trades:
         return key
     t = ' ' + (s.get('trade', '') + ' ' + s.get('title', '')).lower() + ' '
+    if 'handy' in t:  # "Handyman: plumbing, electrical" is still a handyman
+        return 'handyman'
     for k, v in trades.items():
         if any(m in t for m in v['match']):
             return k
@@ -195,6 +197,7 @@ def build(s, root, shot=True):
         best = min(range(len(jobs)), key=lambda i: abs(math.log(price / jobs[i][2])))
         if .4 <= price / jobs[best][2] <= 2.5:
             jobs[best][2] = int(price)
+            jobs[best].append('priced')  # his real price shows, even on a free-estimate job
             jobs.insert(0, jobs.pop(best))
     p0 = jobs[0][2]
     phone = s.get('phone') or ''
@@ -263,11 +266,14 @@ def build(s, root, shot=True):
     app = open(os.path.join(out, 'index.html')).read()
     app = app.replace('#0f1c2e', dark).replace('#f5b301', accent).replace('rgba(15,28,46,', 'rgba(%d,%d,%d,' % (r, g, bl))
     jobsjs = json.dumps([[j[0], j[1], j[2]] for j in jobs])
+    bk = dict(tr.get('booking', {}))  # size question, how often, photo tip, 2nd address, per-job flags
+    flag = {j[0]: f for j, f in zip(tr['jobs'], bk.get('flags', []))}
+    bk['flags'] = [flag.get(j[0], '').replace('e', '') if 'priced' in j[3:] else flag.get(j[0], '') for j in jobs]
     app = fill(app, {
         'BIZ': E(biz), 'SHORT': E(short), 'DARK': dark, 'CSSVARS': css, 'HEROBG': herobg, 'STRIP': strip,
         'HEROICON': heroicon, 'TOWNS': E(' · '.join(towns[:3])), 'TAGLINE': E(tr['tagline']),
         'TRUST': ''.join('<span>%s</span>' % E(t) for t in tr['trust']), 'ASK': E(tr['ask']),
-        'FIRST': E(first), 'SLUGJS': json.dumps(slug), 'PHONEJS': json.dumps(phone), 'FIRSTJS': json.dumps(first), 'JOBSJS': jobsjs,
+        'FIRST': E(first), 'SLUGJS': json.dumps(slug), 'PHONEJS': json.dumps(phone), 'FIRSTJS': json.dumps(first), 'JOBSJS': jobsjs, 'TRADEJS': json.dumps(bk, ensure_ascii=False),
         'PREVIEWSHEET': sheet})
     open(os.path.join(out, 'index.html'), 'w').write(app)
 
