@@ -5,9 +5,11 @@
 //                                       If the bank wants a check (3-D Secure) or the card can't be reused: a normal $70 checkout.
 // GET  /api/app?do=kit&a=<slug>     ->  the same kit later (emails, kit card on /done/): $170 checkout, his $27 counts toward the $197.
 //                                       Only for a paid app; someone who already has the kit goes to /done/?plus=1.
+// GET  /api/app?do=has&a=<slug>     ->  {"kit": true|false}. His done page asks this on every open, so the kit shows unlocked however he got there.
+// GET  /api/app?do=plan&a=<slug>&s=<checkout session>  ->  his 7-day plan (/p/<slug>?k=...), once his receipt matches and the plan is built.
 // GET  /api/app?do=phone&a=<slug>   ->  {"phone": "+1..."} once his $27 is paid, else {"phone": ""}. His app calls this to switch on.
 // The webhook (api/stripe-webhook.js) tells HighLevel about each sale. Card numbers never touch this server.
-const { siteUrl, readyToken } = require('./_plan');
+const { siteUrl, readyToken, planKey } = require('./_plan');
 const STRIPE = process.env.STRIPE_API_BASE || 'https://api.stripe.com';
 const SLUG = /^[a-z0-9-]{3,60}$/;
 const FRONT = 2700, KIT = 7000, KIT_LATER = 17000;
@@ -34,6 +36,12 @@ function appName(slug) {
 function base(req, slug) {
   const host = String(req.headers['x-forwarded-host'] || req.headers.host || '');
   return /booktoppro\.com$/.test(host) ? `https://booktoppro.com/${slug}` : `${siteUrl(req)}/b/${slug}`;
+}
+// A paid charge for this app: offer 'app' = the $27, 'app-oto' = the kit (one tap, or later).
+async function findPaid(slug, offer) {
+  const sq = encodeURIComponent(`metadata['slug']:'${slug}' AND metadata['offer']:'${offer}' AND status:'succeeded'`);
+  const r = await stripe('GET', `/v1/payment_intents/search?query=${sq}&limit=1`);
+  return r.data && r.data[0];
 }
 const TERMS = 'By paying, you agree to our [terms](https://go.phyllenamanagement.com/terms/) and to get texts and emails about your app. Message and data rates may apply. Reply STOP to opt out.';
 
@@ -64,6 +72,29 @@ module.exports = async (req, res) => {
       return res.end(JSON.stringify({ phone }));
     }
 
+    if (act === 'has') {
+      const slug = String(q.a || '').toLowerCase();
+      res.setHeader('Content-Type', 'application/json');
+      if (!SLUG.test(slug)) { res.statusCode = 400; return res.end('{"kit":false}'); }
+      const kit = !!(await findPaid(slug, 'app-oto'));
+      res.setHeader('Cache-Control', kit ? 'public, s-maxage=3600, stale-while-revalidate=86400' : 'no-store');
+      return res.end(JSON.stringify({ kit }));
+    }
+
+    if (act === 'plan') {
+      const slug = String(q.a || '').toLowerCase(), sid = String(q.s || '');
+      if (!SLUG.test(slug) || !appExists(slug)) return oops('We could not find that app.', 404);
+      let mine = false;
+      if (/^cs_[A-Za-z0-9_]{10,200}$/.test(sid)) {
+        try { const S = await stripe('GET', `/v1/checkout/sessions/${sid}`); mine = S.payment_status === 'paid' && (S.metadata || {}).slug === slug; } catch (e) { mine = false; }
+      }
+      if (!mine) return oops('Your 7-day plan link comes by text and email. Tap the link in that message to open it.', 200);
+      if (!(await findPaid(slug, 'app-oto'))) return go(`${base(req, slug)}/done/`);
+      const built = require('fs').existsSync(require('path').join(__dirname, '_data', 'b', slug + '.js'));
+      if (!built) return oops("Your 7-day plan is being built. We'll text and email you the link the moment it's ready (within 1 business day).", 200);
+      return go(`${process.env.SITE_URL ? process.env.SITE_URL.replace(/\/$/, '') : 'https://go.phyllenamanagement.com'}/p/${slug}?k=${planKey(slug)}`);
+    }
+
     if (act === 'buy') {
       const slug = String(q.a || '').toLowerCase();
       if (!SLUG.test(slug) || !appExists(slug)) return oops('We could not find that app.', 404);
@@ -91,11 +122,7 @@ module.exports = async (req, res) => {
       const slug = String(q.a || '').toLowerCase();
       if (!SLUG.test(slug) || !appExists(slug)) return oops('We could not find that app.', 404);
       const b = base(req, slug);
-      const find = async (offer) => {
-        const sq = encodeURIComponent(`metadata['slug']:'${slug}' AND metadata['offer']:'${offer}' AND status:'succeeded'`);
-        const r = await stripe('GET', `/v1/payment_intents/search?query=${sq}&limit=1`);
-        return r.data && r.data[0];
-      };
+      const find = (offer) => findPaid(slug, offer);
       const paid = await find('app');
       if (!paid) return go(`${b}/get/`);
       if (await find('app-oto')) return go(`${b}/done/?plus=1`);
@@ -111,7 +138,7 @@ module.exports = async (req, res) => {
       f.set('client_reference_id', slug);
       for (const k of ['metadata', 'payment_intent_data[metadata]']) { f.set(`${k}[slug]`, slug); f.set(`${k}[offer]`, 'app-oto'); f.set(`${k}[parent]`, 'later'); }
       f.set('custom_text[submit][message]', 'One time. No subscription. ' + TERMS);
-      f.set('success_url', `${b}/done/?plus=1`);
+      f.set('success_url', `${b}/done/?plus=1&s={CHECKOUT_SESSION_ID}`);
       f.set('cancel_url', `${b}/done/`);
       const C = await stripe('POST', '/v1/checkout/sessions', f);
       return go(C.url);
@@ -174,7 +201,7 @@ function appPayload(o) {
   return {
     event: o.offer === 'app_kit' ? 'booking_app_kit_paid' : 'booking_app_paid', offer: o.offer, offer_detail: o.offer, tier: '',
     slug: o.slug, name: o.name, first_name: o.first, email: o.email, phone: o.phone, amount: o.amount,
-    biz: appName(o.slug) || '', app_url: `${b}/`, kit_url: `https://booktoppro.com/api/app?do=kit&a=${o.slug}`, done_url: `${b}/done/${o.offer === 'app_kit' ? '?plus=1' : ''}`,
+    biz: appName(o.slug) || '', app_url: `${b}/`, kit_url: `https://booktoppro.com/api/app?do=kit&a=${o.slug}`, done_url: `${b}/done/?${o.offer === 'app_kit' ? 'plus=1&' : ''}s=${o.session}`,
     tag: o.offer === 'app_kit' ? 'booking-app-kit' : 'booking-app-buyer', stripe_session: o.session,
   };
 }
