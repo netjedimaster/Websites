@@ -84,9 +84,12 @@ input:focus{border-color:#f5b301}
 var PHONE="", NAME="Tiffany", OFF=5;
 // Preview until his $27 is paid: then the phone he gave at checkout becomes the book button's number (no rebuild needed).
 var SLUG="tiffanys-handyman";
-if(!PHONE){(function(){var pv=document.querySelector('.demo');if(pv)pv.style.display='none';
- fetch('/api/app?do=phone&a='+SLUG+(/paid=1/.test(location.search)?'&f='+Date.now():'')).then(function(r){return r.json()}).then(function(j){
-  if(j&&j.phone){PHONE=j.phone;if(pv)pv.remove();draw()}else if(pv)pv.style.display=''}).catch(function(){if(pv)pv.style.display=''})})()}
+// His edits (prices, days, start times, booked times, phone) come back with the phone. ?f=1 skips the cache right after he saves.
+var ED={};
+(function(){var pv=document.querySelector('.demo');if(!PHONE&&pv)pv.style.display='none';
+ fetch('/api/app?do=phone&a='+SLUG+(/paid=1|f=1/.test(location.search)?'&f='+Date.now():'')).then(function(r){return r.json()}).then(function(j){
+  if(j&&j.phone){PHONE=j.phone;if(pv)pv.remove()}else if(pv)pv.style.display='';
+  if(j&&j.ed){ED=j.ed;edApply()}draw()}).catch(function(){if(pv)pv.style.display=''})})();
 function usd(n){return '$'+n.toLocaleString('en-US')}
 var TR={"photo": true, "flags": ["", "h", "m"]};
 var JOBS=[["Small fix", "TV mount, shelves, doors", 95], ["Half day", "Up to 4 hours of fixes", 250], ["Full day", "Knock out the whole list", 450]];
@@ -108,13 +111,18 @@ if(TR.size)chips(sizeEl,TR.size.q,TR.size.opts.map(function(o){return o[0]}),'si
 if(TR.often)chips(oftenEl,'How often?',TR.often,'often');
 if(TR.to)document.getElementById('to').style.display='';
 var DN=['SUN','MON','TUE','WED','THU','FRI','SAT'],days=[],d=new Date();
-while(days.length<5){d.setDate(d.getDate()+1);if(d.getDay()!==0)days.push(new Date(d))}
 var daysEl=document.getElementById('days');
-days.forEach(function(x,i){var b=document.createElement('button');b.className='day';b.innerHTML='<small>'+DN[x.getDay()]+'</small><strong>'+x.getDate()+'</strong>';
- b.onclick=function(){var k=st.days.indexOf(i);if(k>=0)st.days.splice(k,1);else{st.days.push(i);if(st.days.length>2)st.days.shift()}draw()};daysEl.appendChild(b)});
+function mkDays(){days=[];var d=new Date(),open=ED.d||'123456',n=0;daysEl.innerHTML='';
+ while(days.length<5&&n++<60){d.setDate(d.getDate()+1);if(open.indexOf(String(d.getDay()))>=0)days.push(new Date(d))}
+ days.forEach(function(x,i){var b=document.createElement('button');b.className='day';b.innerHTML='<small>'+DN[x.getDay()]+'</small><strong>'+x.getDate()+'</strong>';
+ b.onclick=function(){var k=st.days.indexOf(i);if(k>=0)st.days.splice(k,1);else{st.days.push(i);if(st.days.length>2)st.days.shift()}draw()};daysEl.appendChild(b)})}
+mkDays();
 var TIMES=['8:00 AM','10:00 AM','12:00 PM','2:00 PM','4:00 PM'],timesEl=document.getElementById('times');
 TIMES.forEach(function(t){var b=document.createElement('button');b.className='time';b.textContent=t;b.onclick=function(){st.time=t;draw()};timesEl.appendChild(b)});
 ['addr','nm','to','what'].forEach(function(id){document.getElementById(id).oninput=draw});
+function dk(x){return String(x.getFullYear()).slice(2)+('0'+(x.getMonth()+1)).slice(-2)+('0'+x.getDate()).slice(-2)}
+function tOpen(k){if((ED.t||'01234').indexOf(String(k))<0)return false;return !(st.days.length&&(ED.b||[]).indexOf(dk(days[st.days[0]])+'-'+k)>=0)}
+function edApply(){if(ED.p)ED.p.forEach(function(p,i){if(JOBS[i]&&JF[i]!=='x'&&p>0){JOBS[i][2]=p;JOBS[i][3]=Math.round(p*(100-OFF)/100)}});if(ED.d){st.days=[];mkDays()}}
 function lbl(x){return DN[x.getDay()].charAt(0)+DN[x.getDay()].slice(1).toLowerCase()+' '+(x.getMonth()+1)+'/'+x.getDate()}
 function nTimes(){return fl(st.job,'m')?2:fl(st.job,'h')?3:5}
 function draw(){
@@ -125,7 +133,8 @@ function draw(){
  document.getElementById('photo').style.display=J!==null&&(TR.photo||!priced(J))?'':'none';
  document.getElementById('whenq').textContent=fl(J,'e')?'Pick a day for your free estimate':fl(J,'m')?'Pick a day and a morning start':'Pick a day and time';
  var nt=nTimes();if(st.time&&TIMES.indexOf(st.time)>=nt)st.time=null;
- [].forEach.call(timesEl.children,function(b,k){b.disabled=k>=nt;b.classList.toggle('on',st.time===b.textContent)});
+ if(st.time&&!tOpen(TIMES.indexOf(st.time)))st.time=null;
+ [].forEach.call(timesEl.children,function(b,k){b.disabled=k>=nt||!tOpen(k);b.classList.toggle('on',st.time===b.textContent)});
  [].forEach.call(daysEl.children,function(b,i){b.classList.toggle('on',st.days[0]===i);b.classList.toggle('on2',st.days[1]===i)});
  var what=document.getElementById('what').value.trim();
  var ready=J!==null&&st.days.length>0&&st.time&&(!fl(J,'x')||what),go=document.getElementById('go'),note=document.getElementById('note');
