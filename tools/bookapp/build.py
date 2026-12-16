@@ -276,6 +276,9 @@ def build(s, root, shot=True):
     r, g, bl = rgb(dark)
     if hero_photo:
         herobg, heroicon = 'url(work.jpg) center/cover', ''
+    elif os.path.exists(os.path.join(root, 'b', 'shared', 'hero', tk + '.jpg')):
+        # premium trade banner (OpenArt, Bo 12/16: emoji looked cheesy)
+        herobg, heroicon = '%s url(../shared/hero/%s.jpg) center 40%%/cover' % (dark, tk), ''
     else:
         herobg = 'linear-gradient(135deg,%s 0%%,%s 140%%)' % (dark, accent)
         heroicon = '<div class="hi">%s</div>' % tr['emoji']
