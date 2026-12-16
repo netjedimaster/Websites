@@ -19,7 +19,7 @@ h1{font-size:29px;font-weight:900;line-height:1.08;letter-spacing:-.02em;margin-
 .pr .l{display:block;font-size:13px;opacity:.75;margin-bottom:2px}
 .only{text-align:center;margin-top:18px;font-weight:900;font-size:17px;color:#fff;border-top:1px solid rgba(255,255,255,.15);padding-top:14px}
 .demo{background:#ffe066;color:#3a2e00;font:700 12px Inter,Arial;text-align:center;padding:6px}
-.go{cursor:pointer}
+.go{cursor:pointer}button.go{width:100%;border:0;font-family:inherit}
 .oto{background:#e0201b;color:#fff;text-align:center;border-radius:14px;padding:12px 10px 11px;margin-top:16px;font-weight:900;font-size:30px;letter-spacing:.02em;line-height:1.05;box-shadow:0 0 0 3px rgba(224,32,27,.35);animation:pl 1.4s ease-in-out infinite}
 .v{margin:14px 0 6px;border-radius:18px;overflow:hidden;aspect-ratio:1/1;background:#000}.v video{width:100%;height:100%;object-fit:cover;display:block}.vcap{text-align:center;font-size:12.5px;opacity:.7;margin:0 0 6px}
 .oto .w{display:block;font-size:15px;letter-spacing:.2em;opacity:.95;margin-bottom:3px}.oto small{display:block;font-size:13px;font-weight:700;letter-spacing:0;margin-top:5px;opacity:.95}
@@ -36,9 +36,9 @@ h1{font-size:34px}
 body{background:#f6f7fb;color:#0f1c2e}h1 span,.k,.hd,.lead b,.sub b,.big span,.why .wh,.pr b{color:#C83266}
 .it{background:#fff;box-shadow:0 2px 10px rgba(15,28,46,.08)}.hot{background:#fff0f5;border-color:#C83266}.post{box-shadow:0 6px 20px rgba(15,28,46,.12)}
 .only{color:#0f1c2e;border-top-color:rgba(15,28,46,.12)}.why{background:#fff;box-shadow:0 2px 10px rgba(15,28,46,.08)}.no{color:#0f1c2e}.vcap{opacity:.6}
-</style></head><body><div class="demo">PREVIEW for Bo: checkout not connected yet</div>
+</style></head><body>
 <div class="app">
-<div class="ok">✓ Done. Your app is being built right now.</div>
+<div class="ok">✓ Paid. Your app is switching on now.</div>
 <div class="oto"><span class="w">WAIT!</span>ONE-TIME OFFER<small>Only on this screen. Leave and the $70 price is gone.</small></div>
 <div class="v"><video src="../../shared/oto.mp4?v=1" poster="../../shared/oto.jpg?v=1" controls playsinline preload="metadata"></video></div><div class="vcap">Tap play. 60 seconds, sound on.</div>
 <div class="kick">Your app is about to work. Here's how to make it work twice as hard.</div>
@@ -62,7 +62,9 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.k,.hd,.lead b,.sub b,.big span,.w
 <div class="pay">{{COVERS}}</div>
 <div class="only">You won't find this anywhere else.</div>
 <div class="pr"><span class="l">Everyone else pays $197. You, right now:</span><s>$197</s><b>$70</b></div>
-<a class="go" href="../done/?plus=1">Yes! Show me where. $70</a>
+<form method="post" id="oto" action="/api/app?do=oto"><button class="go" id="otob">Yes! Show me where. $70</button></form>
 <div class="s">One tap. Same card. One time. No subscription.</div>
-<a class="no" href="../done/">No thanks. I'll let the other guys answer Jen. (Later it's $197.)</a>
-</div></body></html>
+<a class="no" id="nob" href="../done/">No thanks. I'll let the other guys answer Jen. (Later it's $197.)</a>
+</div><script>(function(){var s=(location.search.match(/[?&]s=(cs_[A-Za-z0-9_]+)/)||[])[1];var f=document.getElementById('oto');
+if(s){f.action='/api/app?do=oto&s='+s;document.getElementById('nob').href='../done/?s='+s;f.onsubmit=function(){var b=document.getElementById('otob');b.disabled=true;b.textContent='Adding it to your order...'}}
+else{f.onsubmit=function(e){e.preventDefault();location.href='../get/'}}})();</script></body></html>

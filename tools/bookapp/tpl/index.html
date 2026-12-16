@@ -76,6 +76,11 @@ input:focus{border-color:#f5b301}
 {{PREVIEWSHEET}}</div>
 <script>
 var PHONE={{PHONEJS}}, NAME={{FIRSTJS}}, OFF=5;
+// Preview until his $27 is paid: then the phone he gave at checkout becomes the book button's number (no rebuild needed).
+var SLUG={{SLUGJS}};
+if(!PHONE){(function(){var pv=document.querySelector('.demo');if(pv)pv.style.display='none';
+ fetch('/api/app?do=phone&a='+SLUG+(/paid=1/.test(location.search)?'&f='+Date.now():'')).then(function(r){return r.json()}).then(function(j){
+  if(j&&j.phone){PHONE=j.phone;if(pv)pv.remove();draw()}else if(pv)pv.style.display=''}).catch(function(){if(pv)pv.style.display=''})})()}
 function usd(n){return '$'+n.toLocaleString('en-US')}
 var JOBS={{JOBSJS}};
 JOBS.forEach(function(j){j[3]=Math.round(j[2]*(100-OFF)/100)});
