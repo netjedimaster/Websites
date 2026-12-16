@@ -49,8 +49,11 @@ async function findPaid(slug, offer) {
   const r = await stripe('GET', `/v1/payment_intents/search?query=${sq}&limit=1`);
   return r.data && r.data[0];
 }
-// His edits live on the Stripe customer from his $27 checkout: ed_p prices "150,250", ed_d work days "123456" (0 = Sun),
-// ed_t start times "01234" (8, 10, 12, 2, 4), ed_b booked "261217-1,..." (date-time), ed_ph phone "+1...".
+// His edits live on the Stripe customer from his $27 checkout: ed_d work days "123456" (0 = Sun), ed_ph phone "+1...",
+// ed_j0..ed_j3 his services as JSON [[name, note, price, flags], ...] split into 450-char pieces (flags: e = free estimate,
+// m/h/r/n = the trade's own), ed_tw / ed_te start hours on weekdays / weekends "8,10,12,14,16", ed_b booked "261217-08,..."
+// (date-hour), ed_tr trust lines "Insured|Same-day", ed_st stars "4.9,23", ed_of online discount % "5" (0 = off).
+// Older saves: ed_p prices "150,250" (one per built-in job), ed_t "01234" (8, 10, 12, 2, 4), ed_b "261217-1" (date-slot).
 async function owner(slug) {
   const pi = await findPaid(slug, 'app');
   if (!pi) return null;
@@ -61,14 +64,25 @@ async function owner(slug) {
   return { cus, session: (ss.data && ss.data[0] && ss.data[0].id) || '', phone: cd.phone || '', email: (cd.email || '').toLowerCase(), meta: (C && C.metadata) || {} };
 }
 function today6() { const d = new Date(Date.now() - 5 * 3600e3); return String(d.getUTCFullYear()).slice(2) + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0'); }
+const OLDH = [8, 10, 12, 14, 16];
+function hrs(v) { return [...new Set(String(v || '').split(',').map(Number).filter(h => Number.isInteger(h) && h >= 6 && h <= 20))].sort((a, b) => a - b); }
+function hh(h) { return String(h).padStart(2, '0'); }
 function edOf(m) {
   const ed = {};
-  if (m.ed_p) ed.p = m.ed_p.split(',').map(Number);
+  const js = ['ed_j0', 'ed_j1', 'ed_j2', 'ed_j3'].map(k => m[k] || '').join('');
+  if (js) { try { ed.j = JSON.parse(js); } catch (e) { /* half-written: fall back to the built-in jobs */ } }
+  if (!ed.j && m.ed_p) ed.p = m.ed_p.split(',').map(Number);
   if (m.ed_d) ed.d = m.ed_d;
-  if (m.ed_t) ed.t = m.ed_t;
-  if (m.ed_b) { const t = today6(); ed.b = m.ed_b.split(',').filter(x => x.slice(0, 6) >= t); }
+  const old = m.ed_t ? m.ed_t.split('').map(k => OLDH[+k]).filter(Boolean).join(',') : '';
+  if (m.ed_tw || old) ed.tw = hrs(m.ed_tw || old);
+  if (m.ed_te || old) ed.te = hrs(m.ed_te || m.ed_tw || old);
+  if (m.ed_b) { const t = today6(); ed.b = m.ed_b.split(',').filter(x => x.slice(0, 6) >= t).map(x => /-\d$/.test(x) ? x.slice(0, 7) + hh(OLDH[+x.slice(7)]) : x); }
+  if (m.ed_tr) ed.tr = m.ed_tr.split('|').filter(Boolean);
+  if (m.ed_of !== undefined && m.ed_of !== '') ed.of = Math.max(0, Math.min(30, Math.round(+m.ed_of) || 0));
+  if (m.ed_st) { const [r, n] = m.ed_st.split(',').map(Number); if (r && n) ed.st = [r, n]; }
   return ed;
 }
+const txt = (v, n) => String(v == null ? '' : v).replace(/[<>"\\\n\r\t|]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
 function keyOk(slug, k) {
   k = String(k || '').toLowerCase();
   try { return /^[a-f0-9]{16}$/.test(k) && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(editKey(slug))); } catch (e) { return false; }
@@ -121,11 +135,26 @@ module.exports = async (req, res) => {
       let b = req.body || {};
       if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
       const f = new URLSearchParams();
-      const p = Array.isArray(b.p) ? b.p.slice(0, 12).map(n => Math.max(0, Math.min(99999, Math.round(Number(n) || 0)))) : null;
-      if (p) f.set('metadata[ed_p]', p.join(','));
+      if (Array.isArray(b.j)) {
+        const J = b.j.slice(0, 10).map(x => Array.isArray(x) ? x : []).map(x => {
+          const fl = [...new Set(String(x[3] || '').replace(/[^mhrne]/g, ''))].join('');
+          return [txt(x[0], 30), txt(x[1], 50), fl.includes('e') ? 0 : Math.max(0, Math.min(99999, Math.round(Number(x[2]) || 0))), fl];
+        }).filter(x => x[0]);
+        if (!J.length) { res.statusCode = 400; return res.end('{"error":"jobs"}'); }
+        const js = JSON.stringify(J);
+        for (let i = 0; i < 4; i++) f.set(`metadata[ed_j${i}]`, js.slice(i * 450, (i + 1) * 450));
+        f.set('metadata[ed_p]', '');
+      }
       if (typeof b.d === 'string') { const d = [...new Set(b.d.replace(/[^0-6]/g, ''))].sort().join(''); f.set('metadata[ed_d]', d || '123456'); }
-      if (typeof b.t === 'string') { const t = [...new Set(b.t.replace(/[^0-4]/g, ''))].sort().join(''); f.set('metadata[ed_t]', t || '01234'); }
-      if (Array.isArray(b.b)) { const t = today6(); f.set('metadata[ed_b]', [...new Set(b.b.map(String).filter(x => /^\d{6}-[0-4]$/.test(x) && x.slice(0, 6) >= t))].sort().slice(0, 55).join(',')); }
+      if (b.tw !== undefined) { f.set('metadata[ed_tw]', hrs(b.tw).join(',') || OLDH.join(',')); f.set('metadata[ed_t]', ''); }
+      if (b.te !== undefined) f.set('metadata[ed_te]', hrs(b.te).join(',') || OLDH.join(','));
+      if (Array.isArray(b.b)) { const t = today6(); f.set('metadata[ed_b]', [...new Set(b.b.map(String).filter(x => /^\d{6}-\d\d$/.test(x) && x.slice(0, 6) >= t && +x.slice(7) >= 6 && +x.slice(7) <= 20))].sort().slice(0, 45).join(',')); }
+      if (Array.isArray(b.tr)) f.set('metadata[ed_tr]', b.tr.slice(0, 3).map(x => txt(x, 32)).filter(Boolean).join('|'));
+      if (b.of !== undefined) f.set('metadata[ed_of]', String(Math.max(0, Math.min(30, Math.round(Number(b.of)) || 0))));
+      if (Array.isArray(b.st)) {
+        const r = Math.round(Number(b.st[0]) * 10) / 10, n = Math.round(Number(b.st[1]));
+        f.set('metadata[ed_st]', r >= 1 && r <= 5 && n >= 1 && n <= 99999 ? r + ',' + n : '');
+      }
       if (typeof b.ph === 'string') {
         const dg = b.ph.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
         if (dg && dg.length !== 10) { res.statusCode = 400; return res.end('{"error":"phone"}'); }
@@ -161,7 +190,7 @@ module.exports = async (req, res) => {
       }
       if (!(await findPaid(slug, 'app-oto'))) return go(`${base(req, slug)}/done/`);
       const ps = planSlug(slug), built = require('fs').existsSync(require('path').join(__dirname, '_data', 'b', ps + '.js'));
-      if (built) return go(`${process.env.SITE_URL ? process.env.SITE_URL.replace(/\/$/, '') : 'https://go.phyllenamanagement.com'}/p/${ps}?k=${planKey(ps)}`);
+      if (built) return go(`${process.env.SITE_URL ? process.env.SITE_URL.replace(/\/$/, '') : 'https://go.phyllenamanagement.com'}/p/${ps}?k=${planKey(ps)}${q.go === 'cb' ? '&go=cb' : ''}`);
       await retryPlan(slug);
       return oops("Your 7-day plan is being custom built for you right now. Check back later today. We'll also text and email you the link the moment it's ready.", 200);
     }
