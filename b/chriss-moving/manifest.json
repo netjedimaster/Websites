@@ -1,0 +1,1 @@
+{"name": "Chris's Moving", "short_name": "Chris's", "start_url": "./", "display": "standalone", "background_color": "#f4f1ea", "theme_color": "#2b2d42", "pm": {"first": "Chris", "trade": "moving", "service": "Moving", "town": "Columbus"}, "icons": [{"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}

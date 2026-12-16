@@ -57,7 +57,8 @@ def ad_price(p):
     if p.get('hasPrice') is False:
         return None
     for line in p.get('research') or []:
-        m = re.search(r'\$(\d[\d,]*)\s*(listed|price|flat|and up|\+)', str(line), re.I)
+        m = (re.search(r'\$(\d[\d,]*)\s*(listed|price|flat|and up|\+)', str(line), re.I)
+             or re.search(r'price:?\s*\$(\d[\d,]*)', str(line), re.I))
         if m:
             v = int(m.group(1).replace(',', ''))
             if v not in PLACEHOLDER and v >= 20:
@@ -83,13 +84,14 @@ def main():
     ap.add_argument('--root', default=os.path.abspath(os.path.join(HERE, '..', '..')))
     ap.add_argument('--map', help='lead id -> app URL json file to merge into')
     ap.add_argument('--no-shot', action='store_true')
+    ap.add_argument('--any-status', action='store_true', help='also build for leads past "new" (repliers moved to the app pitch)')
     a = ap.parse_args()
 
     done = json.load(open(a.map)) if a.map and os.path.exists(a.map) else {}
     built, skipped = {}, []
     for p in load(a.prospects):
         pid = p['id']
-        if p.get('maturity') != 'side' or p.get('appUrl') or pid in done or p.get('status', 'new') != 'new':
+        if p.get('maturity') != 'side' or p.get('appUrl') or pid in done or (p.get('status', 'new') != 'new' and not a.any_status):
             continue
         if not (p.get('name') and p.get('trade')):
             skipped.append((pid, 'no name or trade'))
