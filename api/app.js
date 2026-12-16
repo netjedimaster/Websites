@@ -52,7 +52,8 @@ async function findPaid(slug, offer) {
 // His edits live on the Stripe customer from his $27 checkout: ed_d work days "123456" (0 = Sun), ed_ph phone "+1...",
 // ed_j0..ed_j3 his services as JSON [[name, note, price, flags], ...] split into 450-char pieces (flags: e = free estimate,
 // m/h/r/n = the trade's own), ed_tw / ed_te start hours on weekdays / weekends "8,10,12,14,16", ed_b booked "261217-08,..."
-// (date-hour), ed_tr trust lines "Insured|Same-day", ed_st stars "4.9,23", ed_of online discount % "5" (0 = off).
+// (date-hour), ed_tr trust lines "Insured|Same-day", ed_st stars "4.9,23", ed_of online discount % "5" (0 = off),
+// ed_wh his answers on the edit page "8-17,9-13,3" (weekday from-to, weekend from-to, job hours, 0 = all day); ed_tw/ed_te come from them.
 // Older saves: ed_p prices "150,250" (one per built-in job), ed_t "01234" (8, 10, 12, 2, 4), ed_b "261217-1" (date-slot).
 async function owner(slug) {
   const pi = await findPaid(slug, 'app');
@@ -77,6 +78,7 @@ function edOf(m) {
   if (m.ed_tw || old) ed.tw = hrs(m.ed_tw || old);
   if (m.ed_te || old) ed.te = hrs(m.ed_te || m.ed_tw || old);
   if (m.ed_b) { const t = today6(); ed.b = m.ed_b.split(',').filter(x => x.slice(0, 6) >= t).map(x => /-\d$/.test(x) ? x.slice(0, 7) + hh(OLDH[+x.slice(7)]) : x); }
+  if (/^\d{1,2}-\d{1,2},\d{1,2}-\d{1,2},[0-4]$/.test(m.ed_wh || '')) ed.wh = m.ed_wh;
   if (m.ed_tr) ed.tr = m.ed_tr.split('|').filter(Boolean);
   if (m.ed_of !== undefined && m.ed_of !== '') ed.of = Math.max(0, Math.min(30, Math.round(+m.ed_of) || 0));
   if (m.ed_st) { const [r, n] = m.ed_st.split(',').map(Number); if (r && n) ed.st = [r, n]; }
@@ -147,6 +149,7 @@ module.exports = async (req, res) => {
       }
       if (typeof b.d === 'string') { const d = [...new Set(b.d.replace(/[^0-6]/g, ''))].sort().join(''); f.set('metadata[ed_d]', d || '123456'); }
       if (b.tw !== undefined) { f.set('metadata[ed_tw]', hrs(b.tw).join(',') || OLDH.join(',')); f.set('metadata[ed_t]', ''); }
+      if (typeof b.wh === 'string' && /^\d{1,2}-\d{1,2},\d{1,2}-\d{1,2},[0-4]$/.test(b.wh)) f.set('metadata[ed_wh]', b.wh);
       if (b.te !== undefined) f.set('metadata[ed_te]', hrs(b.te).join(',') || OLDH.join(','));
       if (Array.isArray(b.b)) { const t = today6(); f.set('metadata[ed_b]', [...new Set(b.b.map(String).filter(x => /^\d{6}-\d\d$/.test(x) && x.slice(0, 6) >= t && +x.slice(7) >= 6 && +x.slice(7) <= 20))].sort().slice(0, 45).join(',')); }
       if (Array.isArray(b.tr)) f.set('metadata[ed_tr]', b.tr.slice(0, 3).map(x => txt(x, 32)).filter(Boolean).join('|'));
