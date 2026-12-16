@@ -290,15 +290,9 @@ def build(s, root, shot=True):
     # buyer kit
     link = 'booktoppro.com/' + slug
     if have_ba:
-        ready = ('<p><b>Your first video ad and before + after are ready.</b> Save both, then post a new listing '
-                 'on your phone with them and these words.</p>'
-                 '<div class="thumbs"><video src="video.mp4" muted autoplay loop playsinline></video>'
-                 '<img src="before-after.jpg"></div>'
-                 '<div class="acts"><a class="btn" href="video.mp4" download>Save video</a>'
-                 '<a class="btn" href="before-after.jpg" download>Save before + after</a></div>')
+        ready = '<h4>First, save your photos</h4><p class="why">Your first video ad and before + after picture are ready. Tap <b>Save video</b> and <b>Save before + after</b> to put them on your phone. You\'ll add them to your listing in a minute.</p><div class="thumbs"><video src="video.mp4" muted autoplay loop playsinline></video><img src="before-after.jpg"></div><div class="acts"><a class="btn" href="video.mp4" download>Save video</a><a class="btn" href="before-after.jpg" download>Save before + after</a></div>'
     else:
-        ready = ('<p><b>Send us 2 photos of one job</b> (a before and an after) in our Messenger chat. Your video ad '
-                 'and before + after show up right here, ready to post. Then post a new listing with them and these words.</p>')
+        ready = '<h4>First, get your photos</h4><p class="why">Send us 2 photos of one job you did: one from before you started and one after you finished. Send them in the same Messenger chat you\'ve been talking to us in. We\'ll turn them into your video ad and your before + after picture and put them right here on this page. Then tap to save them to your phone.</p><div class="tip">No photos yet? You can still post the listing now with any photos you have, and add the new ones later.</div>'
     desc = '%s %s. Price before I start.\n%s from %s. %s from %s.\nServing %s.\nMessage me to book. Book online and save 5%%.' % (
         tr['tagline'], tr['trust'][0], jobs[0][0], usd(jobs[0][2]), jobs[1][0], usd(jobs[1][2]), ', '.join(towns[:3]))
     p = os.path.join(out, 'done', 'index.html')

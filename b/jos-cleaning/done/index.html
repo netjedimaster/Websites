@@ -31,22 +31,54 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.prog span{color:#C83266}.link{bac
 .mk{background:#fff;color:#1a1f36;border-radius:16px;padding:14px;margin-top:20px;box-shadow:0 2px 10px rgba(15,28,46,.08)}.mk b{font-size:17px}.mk p{font-size:14px;line-height:1.4;color:#3c4257;margin-top:6px}
 .slots{display:flex;gap:8px;margin-top:10px}.slot{flex:1;aspect-ratio:1/1;border:2px dashed #b9c0cc;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#697386;background:#f6f7fb center/cover;position:relative;overflow:hidden}.slot input{position:absolute;inset:0;opacity:0}.slot.has{border-style:solid;border-color:#1e8e3e;color:transparent}
 .mkbar{height:8px;background:#e8ebf1;border-radius:8px;margin-top:10px;overflow:hidden}.mkbar i{display:block;height:100%;width:0;background:#C83266}
+
+.spam{background:#fff8e1;border:1px solid #f0c36d;color:#5c4400;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;margin-top:12px}
+.st{padding:0}.st .h{padding:14px;cursor:pointer;user-select:none}.st .h .tx{flex:1}.st .h small{display:block;font-size:13px;color:#697386;font-weight:600;margin-top:2px}
+.st .chev{font-size:18px;color:#697386;transition:transform .2s}.st.open .chev{transform:rotate(180deg)}
+.st .bd{display:none;padding:0 14px 14px}.st.open .bd{display:block}.st.done{opacity:1}.st.done .h small{color:#1e8e3e}
+.st h4{font-size:14px;margin-top:14px;color:#173663}.st ol{margin:8px 0 0 20px;font-size:14px;line-height:1.5;color:#3c4257}.st ol li{margin-top:4px}
+.st ol b,.st .why b,.st .tip b{font-size:inherit}.st .why{font-size:14px;line-height:1.45;color:#3c4257;margin-top:2px}.st .tip{background:#eef3fb;border-radius:10px;padding:10px;font-size:13px;line-height:1.4;color:#173663;margin-top:10px}
 </style></head><body><div class="app">
 <div class="ok">✓ Paid. Your app is live.</div>
 <h1>You're in, Jo. <span>Let's get you booked.</span></h1>
 <div class="link"><code>booktoppro.com/jos-cleaning</code><button class="btn" onclick="cp('https://booktoppro.com/jos-cleaning/')">Copy</button></div>
 <div class="acts"><a class="btn w" href="../?paid=1">Open my app</a><a class="btn w" href="mailto:hello@phyllenamanagement.com?subject=Change%20my%20app%20jos-cleaning">Change a price or phone</a></div>
 
+<div class="spam">📧 Your setup email comes from <b>hello@phyllenamanagement.com</b>. If you don't see it, check your spam folder and mark it <b>Not spam</b>.</div>
 <div class="prog"><b>Start here</b><span id="cnt">0 of 4 done</span></div>
 <div class="bar"><i id="bar"></i></div>
+<p style="font-size:14px;color:#697386;margin-top:8px">Tap a step to open it. Do them in order. Each one takes a few minutes.</p>
 
-<div class="st" id="s1"><div class="h"><div class="n">1</div><b>Put your app on your phone</b></div>
-<p>Open your app. Tap Share, then "Add to Home Screen." Now it sits next to your other apps.</p>
+<div class="st" id="s1"><div class="h" onclick="tg(1)"><div class="n">1</div><div class="tx"><b>Put your app on your phone</b><small>About 1 minute</small></div><span class="chev">⌄</span></div><div class="bd">
+<p class="why">This puts your booking app on your home screen like any other app. Then you can open it, check it and share it with one tap.</p>
+<h4>On an iPhone</h4>
+<ol><li>Tap the <b>Open my app</b> button below.</li>
+<li>If it opens inside Facebook or Messenger, tap the three dots (•••) at the top and choose to open it in <b>Safari</b>.</li>
+<li>In Safari, tap the <b>Share</b> button at the bottom of the screen. It looks like a square with an arrow pointing up.</li>
+<li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+<li>Tap <b>Add</b> in the top right corner.</li></ol>
+<h4>On an Android phone</h4>
+<ol><li>Tap the <b>Open my app</b> button below.</li>
+<li>If it opens inside Facebook or Messenger, tap the three dots at the top and choose to open it in <b>Chrome</b>.</li>
+<li>In Chrome, tap the three dots in the top right corner.</li>
+<li>Tap <b>Add to Home screen</b>. On some phones it says <b>Install app</b>.</li>
+<li>Tap <b>Add</b>.</li></ol>
+<div class="tip">You'll now see your app's icon on your home screen. Tap it any time to see exactly what your customers see.</div>
 <div class="acts"><a class="btn" href="../?paid=1">Open my app</a></div>
-<button class="mark" onclick="mk(1)">Done ✓</button></div>
+<button class="mark" onclick="mk(1)">I did this ✓</button></div></div>
 
-<div class="st" id="s2"><div class="h"><div class="n">2</div><b>Post your new listing</b></div>
-<p><b>Send us 2 photos of one job</b> (a before and an after) in our Messenger chat. Your video ad and before + after show up right here, ready to post. Then post a new listing with them and these words.</p>
+<div class="st" id="s2"><div class="h" onclick="tg(2)"><div class="n">2</div><div class="tx"><b>Post your new listing</b><small>About 5 minutes</small></div><span class="chev">⌄</span></div><div class="bd">
+<p class="why">A fresh listing with real photos of your work and a clear price gets more people to message you. We wrote the words for you. You just copy and paste.</p>
+<h4>First, get your photos</h4><p class="why">Send us 2 photos of one job you did: one from before you started and one after you finished. Send them in the same Messenger chat you've been talking to us in. We'll turn them into your video ad and your before + after picture and put them right here on this page. Then tap to save them to your phone.</p><div class="tip">No photos yet? You can still post the listing now with any photos you have, and add the new ones later.</div>
+<h4>Post it from the Facebook app on your phone</h4>
+<ol><li>Open the <b>Facebook</b> app and tap <b>Marketplace</b>.</li>
+<li>Tap <b>Sell</b>, then start a new listing the same way you did your last one.</li>
+<li>Add your photos. Put your video and your before + after first, so they're the first thing people see.</li>
+<li>Tap <b>Copy title</b> below, then paste it into the <b>Title</b> box.</li>
+<li>Type your starting price into the <b>Price</b> box.</li>
+<li>Tap <b>Copy description</b> below, then paste it into the <b>Description</b> box.</li>
+<li>Before you publish, turn on the automatic answer. The steps are right below.</li>
+<li>Tap <b>Publish</b>.</li></ol>
 <div class="box" id="title">Cleaning · Jacksonville · Save 5% Online</div>
 <div class="acts"><button class="btn" onclick="cpEl('title')">Copy title</button></div>
 <div class="box" id="desc">Walk in to a clean home. Every time. Supplies included. Price before I start.
@@ -54,22 +86,40 @@ Standard clean from $150. Deep clean from $220.
 Serving Jacksonville.
 Message me to book. Book online and save 5%.</div>
 <div class="acts"><button class="btn" onclick="cpEl('desc')">Copy description</button></div>
-<p><b>Turn on auto-answer:</b> when you post, switch on the automatic reply and paste this. Everyone who asks "Is this available?" gets it in a minute.</p>
+<h4>Turn on the automatic answer</h4>
+<p class="why">Most people who see your listing tap "Is this still available?" Facebook can answer them for you in about a minute, with your price and your booking link, even while you're on a job.</p>
+<ol><li>While you're filling out the listing in the Facebook app, scroll down the form and look for the setting for automatic replies.</li>
+<li>Switch it on.</li>
+<li>Tap the message to edit it. Delete what's there.</li>
+<li>Tap <b>Copy answer</b> below, then paste it in.</li></ol>
 <div class="box" id="ar">Yes! Standard clean from $150. Pick your time here and save 5%: booktoppro.com/jos-cleaning</div>
-<div class="acts"><button class="btn" onclick="cpEl('ar')">Copy auto-answer</button></div>
-<button class="mark" onclick="mk(2)">Done ✓</button></div>
+<div class="acts"><button class="btn" onclick="cpEl('ar')">Copy answer</button></div>
+<div class="tip">This setting only shows up in the Facebook app on your phone, not on a computer. If you can't find it, post the listing anyway and paste this answer yourself when people ask.</div>
+<button class="mark" onclick="mk(2)">I did this ✓</button></div></div>
 
-<div class="st" id="s3"><div class="h"><div class="n">3</div><b>Put your app link in your bio</b></div>
-<p>Facebook profile → Edit bio. Paste your link. Anyone who checks you out can book.</p>
+<div class="st" id="s3"><div class="h" onclick="tg(3)"><div class="n">3</div><div class="tx"><b>Put your app link in your bio</b><small>About 1 minute</small></div><span class="chev">⌄</span></div><div class="bd">
+<p class="why">Your bio is the short line under your name on your Facebook profile. People who are thinking about hiring you look at your profile first. Put your booking link there so they can book you right away.</p>
+<ol><li>Tap <b>Copy bio</b> below.</li>
+<li>Open the <b>Facebook</b> app and tap your profile picture to go to your profile.</li>
+<li>Tap <b>Edit profile</b>.</li>
+<li>Next to <b>Bio</b>, tap <b>Edit</b> (or <b>Add</b> if you don't have one yet).</li>
+<li>Delete what's there, paste your new bio, and tap <b>Save</b>.</li></ol>
 <div class="box" id="bio">Cleaning, Jacksonville. Book here: booktoppro.com/jos-cleaning</div>
 <div class="acts"><button class="btn" onclick="cpEl('bio')">Copy bio</button></div>
-<button class="mark" onclick="mk(3)">Done ✓</button></div>
+<button class="mark" onclick="mk(3)">I did this ✓</button></div></div>
 
-<div class="st" id="s4"><div class="h"><div class="n">4</div><b>After every job</b></div>
-<p>Snap a before and an after. Then send this text so they leave you stars.</p>
+<div class="st" id="s4"><div class="h" onclick="tg(4)"><div class="n">4</div><div class="tx"><b>After every job</b><small>2 minutes, every job</small></div><span class="chev">⌄</span></div><div class="bd">
+<p class="why">Good ratings are what make people pick you over the next guy. Photos of your real work make your next ad. Do these two things on every job.</p>
+<h4>1. Take two photos</h4>
+<ol><li>Before you start, take a photo of the job.</li>
+<li>When you're done, stand in the same spot and take a photo from the same angle.</li>
+<li>Use the maker at the bottom of this page to turn them into your next video ad and before + after.</li></ol>
+<h4>2. Ask for stars</h4>
+<ol><li>When the job is done and you're paid, open your Messenger chat with that customer.</li>
+<li>Tap <b>Copy text</b> below, paste it into the chat, and send it.</li></ol>
 <div class="box" id="st">Thanks again! If you were happy, would you tap the stars for me on Marketplace? It really helps a small guy like me.</div>
 <div class="acts"><button class="btn" onclick="cpEl('st')">Copy text</button></div>
-<button class="mark" onclick="mk(4)">Done ✓</button></div>
+<button class="mark" onclick="mk(4)">Got it ✓</button></div></div>
 
 <div class="mk" id="mk"><b>🎬 Make your next video + before &amp; after</b>
 <p id="mkleft"></p>
@@ -84,12 +134,14 @@ Message me to book. Book online and save 5%.</div>
 var plus=/plus=1/.test(location.search),K='bk-jos-cleaning-steps';
 document.getElementById('kit').innerHTML=plus?'<b>✓ Town Domination Kit unlocked</b><p>Your 7-Day Kickstart Plan, the second free place and its word-for-word setup, unlimited video ads and before + afters, and your badges.</p><div class="acts"><a class="btn" href="#" onclick="t(\'Your 7-day plan opens here.\');return false">Open my 7-day plan</a></div>':'<b>🔒 Town Domination Kit</b><p>The second free place where neighbors ask for a good cleaner, unlimited video ads, badges, the Secret Vault and the 7-Day Kickstart Plan. $170. Your $27 counts toward the $197.</p><div class="acts"><a class="btn" href="/api/app?do=kit&a=jos-cleaning">Unlock it, $170</a></div>';
 function g(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}}
-function draw(){var d=g(),n=0;for(var i=1;i<=4;i++){var e=document.getElementById('s'+i);if(d[i]){e.classList.add('done');n++}else e.classList.remove('done')}document.getElementById('cnt').textContent=n+' of 4 done';document.getElementById('bar').style.width=(n*25)+'%'}
-function mk(i){var d=g();d[i]=!d[i];localStorage.setItem(K,JSON.stringify(d));draw()}
+function draw(){var d=g(),n=0;for(var i=1;i<=4;i++){var e=document.getElementById('s'+i);if(d[i]){e.classList.add('done');n++;e.querySelector('small').dataset.t=e.querySelector('small').dataset.t||e.querySelector('small').textContent;e.querySelector('small').textContent='✓ Done'}else{e.classList.remove('done');var s=e.querySelector('small');if(s.dataset.t)s.textContent=s.dataset.t}}document.getElementById('cnt').textContent=n+' of 4 done';document.getElementById('bar').style.width=(n*25)+'%'}
+function tg(i){var e=document.getElementById('s'+i),o=e.classList.contains('open');for(var j=1;j<=4;j++)document.getElementById('s'+j).classList.remove('open');if(!o){e.classList.add('open');setTimeout(function(){e.scrollIntoView({behavior:'smooth',block:'start'})},50)}}
+function mk(i){var d=g();d[i]=!d[i];localStorage.setItem(K,JSON.stringify(d));draw();if(d[i]){for(var j=i+1;j<=4;j++)if(!d[j]){tg(j);return}document.getElementById('s'+i).classList.remove('open')}}
+function openFirst(){var d=g();for(var j=1;j<=4;j++)if(!d[j]){document.getElementById('s'+j).classList.add('open');return}}
 function t(m){var e=document.getElementById('toast');e.textContent=m;e.style.display='block';clearTimeout(window._t);window._t=setTimeout(function(){e.style.display='none'},2200)}
 function cp(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){t('Copied')},function(){prompt('Copy this:',s)})}
 function cpEl(id){cp(document.getElementById(id).innerText)}
-draw();
+draw();openFirst();
 // The maker: his own photos, on his phone. $27 = 2 more of each (the first ones we made). The kit = unlimited.
 var MK={"slug": "jos-cleaning", "biz": "Jo's Cleaning", "town": "Jacksonville", "price": "From $150", "kicker": "CLEANING \u00b7 JACKSONVILLE", "dark": "#0b4f6c", "accent": "#3dd6c4"},mkImg={b:null,a:null},MKK='bk-'+MK.slug+'-made';
 function mkGet(){try{return JSON.parse(localStorage.getItem(MKK)||'{"ba":0,"v":0}')}catch(e){return{ba:0,v:0}}}
