@@ -65,8 +65,8 @@ var HTML=`<div class="w"><div>
 <div class="t"><i>4</i>Answers &ldquo;Is this still available?&rdquo; for you<small>automatically, with your booking link</small></div>
 </div>
 <div class="price"><b>$27 one time</b><s>A developer charges $3,000+</s></div>
-<a class="btn" href="mailto:hello@phyllenamanagement.com?subject=Build%20my%20booking%20app&amp;body=Here%20is%20my%20Marketplace%20ad%20link%3A%20">Build my app &rarr;</a>
-<p class="under">Send us your ad link. We build it from your ad, and you try it before you pay. No monthly fee.</p>
+<a class="btn" href="https://booktoppro.com/start/">Build my app &rarr;</a>
+<p class="under">We build it from your ad. One time, no monthly fee.</p>
 </div>
 <div class="vis" aria-hidden="true">
 <div class="photo"><video src="${B}ladder.mp4" poster="${B}ladder.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
