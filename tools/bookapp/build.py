@@ -312,7 +312,9 @@ def build(s, root, shot=True):
     th1 = '<img src="../done/poster.jpg">' if have_ba else '<div class="ic">🎬</div>'
     th2 = '<img src="../done/ba.jpg">' if have_ba else '<div class="ic">📸</div>'
     p = os.path.join(out, 'get', 'index.html')
+    plural = json.load(open(os.path.join(HERE, 'plurals.json'))).get(tk, tr['label'].lower() + ' pros')
     patch(p, {'FIRST': E(first), 'GETSTRIP': '', 'PAYS': E(pays), 'SLUG': slug, 'VTRADE': tk,
+              'PLURAL': E(plural), 'TOWN': E(town.split(' (')[0].strip()),
                                              'THUMB1': th1, 'THUMB2': th2})
     p = os.path.join(out, 'yes', 'index.html')
     patch(p, {'AGUY': E(tr['guy']), 'TOWN': E(town), 'ASKPOST': E(tr['post']),
