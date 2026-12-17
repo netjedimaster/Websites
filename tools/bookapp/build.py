@@ -312,7 +312,7 @@ def build(s, root, shot=True):
     th1 = '<img src="../done/poster.jpg">' if have_ba else '<div class="ic">🎬</div>'
     th2 = '<img src="../done/ba.jpg">' if have_ba else '<div class="ic">📸</div>'
     p = os.path.join(out, 'get', 'index.html')
-    patch(p, {'FIRST': E(first), 'GETSTRIP': '', 'PAYS': E(pays), 'SLUG': slug,
+    patch(p, {'FIRST': E(first), 'GETSTRIP': '', 'PAYS': E(pays), 'SLUG': slug, 'VTRADE': tk,
                                              'THUMB1': th1, 'THUMB2': th2})
     p = os.path.join(out, 'yes', 'index.html')
     patch(p, {'AGUY': E(tr['guy']), 'TOWN': E(town), 'ASKPOST': E(tr['post']),
