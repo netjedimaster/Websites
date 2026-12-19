@@ -7,7 +7,7 @@ Usage:
 An app is removed only when ALL hold:
   - the lead has an app (appUrl on the card, or its id in --map)
   - no reply: no repliedAt, and status is not replied / page / call / paid
-  - sentAt (or addedAt if never sent) is more than --days days ago
+  - the last send (latest of sentAt / appSentAt / videoSentAt, else addedAt) is more than --days days ago
   - nobody bought it: /api/app?do=phone returns an empty phone (a buyer's app is NEVER removed)
 Removes b/<slug>/ and its sellers.json entry, drops the id from --map, and prints
 {"<lead id>": "<slug>"} so the caller can clear appUrl on those desk cards and commit.
@@ -61,7 +61,11 @@ def main():
             continue
         if p.get('repliedAt') or p.get('status') in KEEP:
             continue
-        t = when(p.get('sentAt') or p.get('addedAt'))
+        # clock starts at the LAST thing we sent (opener, app link or video), so a fresh
+        # video push restarts the 7 days (Bo 12/19: urgency line must stay true)
+        ts = [when(p.get(k)) for k in ('sentAt', 'appSentAt', 'videoSentAt', 'addedAt') if p.get(k)]
+        ts = [x for x in ts if x]
+        t = max(ts) if ts else None
         if not t or (now - t).days < a.days:
             continue
         if bought(slug):
