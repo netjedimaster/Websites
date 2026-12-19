@@ -1,0 +1,203 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>You're in, Frank</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,Arial;background:#173663;color:#fff}
+.demo{background:#ffe066;color:#3a2e00;font:700 12px Inter,Arial;text-align:center;padding:6px}
+.app{max-width:480px;margin:0 auto;padding:18px 18px 30px}
+.ok{background:#1e8e3e;border-radius:12px;padding:10px 12px;font-weight:800;font-size:14px;text-align:center}
+h1{font-size:32px;font-weight:900;line-height:1.08;margin-top:16px}h1 span{color:#e04f80}
+.link{background:rgba(255,255,255,.08);border-radius:14px;padding:12px;margin-top:14px;display:flex;align-items:center;gap:10px}
+.link code{flex:1;font:700 15px Inter,Arial;color:#fff;word-break:break-all}
+.btn{background:#C83266;color:#fff;border:0;border-radius:10px;padding:10px 14px;font:800 14px Inter,Arial;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.w{background:#fff;color:#173663}
+.prog{margin-top:20px;display:flex;justify-content:space-between;align-items:center}.prog b{font-size:20px}.prog span{font-weight:800;color:#e04f80}
+.bar{height:8px;background:rgba(255,255,255,.12);border-radius:8px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#e04f80;transition:width .3s}
+.st{background:#fff;color:#1a1f36;border-radius:16px;padding:14px;margin-top:12px}
+.st.done{opacity:.6}.st .h{display:flex;gap:10px;align-items:center}
+.st .n{width:30px;height:30px;border-radius:50%;background:#173663;color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
+.st.done .n{background:#1e8e3e}
+.st b{font-size:17px}.st p{font-size:14px;line-height:1.4;color:#3c4257;margin-top:8px}
+.box{background:#f2f4f8;border-radius:10px;padding:10px;font-size:14px;line-height:1.4;margin-top:8px;white-space:pre-wrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mark{margin-top:10px;width:100%;background:#eef7f0;color:#1e8e3e;border:2px solid #1e8e3e;border-radius:10px;padding:10px;font:800 14px Inter,Arial;cursor:pointer}
+.st.done .mark{background:#1e8e3e;color:#fff}
+.thumbs{display:flex;gap:8px;margin-top:10px}.thumbs img,.thumbs video{width:50%;border-radius:10px;aspect-ratio:1/1;object-fit:cover;background:#000}
+.kit{border:2px solid #e04f80;background:rgba(200,50,102,.18);border-radius:16px;padding:14px;margin-top:20px}
+.kit b{font-size:18px}.kit p{font-size:14px;opacity:.9;margin-top:6px;line-height:1.4}
+.ft{text-align:center;font-size:12px;opacity:.6;margin-top:24px}.ft a{color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;display:none}
+/* light theme */
+body{background:#f6f7fb;color:#0f1c2e}h1 span,.prog span{color:#C83266}.link{background:#fff;box-shadow:0 2px 10px rgba(15,28,46,.08)}.link code{color:#0f1c2e}
+.btn.w{background:#173663;color:#fff}.bar{background:rgba(15,28,46,.1)}.st{box-shadow:0 2px 10px rgba(15,28,46,.08)}.kit{background:#fff0f5;border-color:#C83266}.ft a{color:#0f1c2e}
+.mk{background:#fff;color:#1a1f36;border-radius:16px;padding:14px;margin-top:20px;box-shadow:0 2px 10px rgba(15,28,46,.08)}.mk b{font-size:17px}.mk p{font-size:14px;line-height:1.4;color:#3c4257;margin-top:6px}
+.mktip{background:#fff7d6;border:1px solid #f1d77a;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;margin:10px 0}.mklg{display:flex;align-items:center;gap:10px;margin-top:10px}#mklgp{width:52px;height:52px;object-fit:contain;background:#fff;border:1px solid #d5dae3;border-radius:10px;padding:4px}.mklgb{position:relative;overflow:hidden;border:2px dashed #b9c0cc;border-radius:10px;padding:10px 12px;font:800 14px Inter,Arial;color:#697386}.mklgb input{position:absolute;inset:0;opacity:0}
+.mkw{margin-top:12px;font-size:14px}.mkw span{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.mkw button{border:2px solid #d5dae3;background:#fff;border-radius:999px;padding:8px 12px;font:800 14px Inter,Arial;color:#1f2937}.mkw input{flex:1 1 100%;border:2px solid #d5dae3;border-radius:12px;padding:10px 12px;font:700 16px Inter,Arial;margin-top:2px}.mkw button.on{border-color:#1e8e3e;background:#e8f5ec;color:#1e8e3e}
+.slots{display:flex;gap:8px;margin-top:10px}.slot{flex:1;aspect-ratio:1/1;border:2px dashed #b9c0cc;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#697386;background:#f6f7fb center/cover;position:relative;overflow:hidden}.slot input{position:absolute;inset:0;opacity:0}.slot.has{border-style:solid;border-color:#1e8e3e;color:transparent}
+.mkbar{height:8px;background:#e8ebf1;border-radius:8px;margin-top:10px;overflow:hidden}.mkbar i{display:block;height:100%;width:0;background:#C83266}
+
+.spam{background:#fff8e1;border:1px solid #f0c36d;color:#5c4400;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;margin-top:12px}
+.st{padding:0}.st .h{padding:14px;cursor:pointer;user-select:none}.st .h .tx{flex:1}.st .h small{display:block;font-size:13px;color:#697386;font-weight:600;margin-top:2px}
+.st .chev{font-size:18px;color:#697386;transition:transform .2s}.st.open .chev{transform:rotate(180deg)}
+.st .bd{display:none;padding:0 14px 14px}.st.open .bd{display:block}.st.done{opacity:1}.st.done .h small{color:#1e8e3e}
+.st h4{font-size:14px;margin-top:14px;color:#173663}.st ol{margin:8px 0 0 20px;font-size:14px;line-height:1.5;color:#3c4257}.st ol li{margin-top:4px}
+.st ol b,.st .why b,.st .tip b{font-size:inherit}.st .why{font-size:14px;line-height:1.45;color:#3c4257;margin-top:2px}.st .tip{background:#eef3fb;border-radius:10px;padding:10px;font-size:13px;line-height:1.4;color:#173663;margin-top:10px}
+.mksteps{margin:10px 0 12px 20px;font-size:14px;line-height:1.45}.mksteps li{margin-bottom:6px}.mksteps b{font-size:inherit}
+</style></head><body><div class="app">
+<div class="ok">✓ Paid. Your app is live.</div>
+<h1>You're in, Frank. <span>Let's get you booked.</span></h1>
+<div class="link"><code>booktoppro.com/franks-fence-deck</code><button class="btn" onclick="cp('https://booktoppro.com/franks-fence-deck/')">Copy</button></div>
+<div class="acts"><a class="btn w" href="../?paid=1">Open my app</a><a class="btn w" href="../edit/">✏️ Edit my app</a></div>
+<div class="spam">📌 <b>Every time you confirm a booking,</b> tap <b>Edit my app</b> and block out that time. Your app can't do it for you. Skip it and another customer can book the same time.</div>
+
+<div class="spam">📧 Your setup email comes from <b>hello@phyllenamanagement.com</b>. If you don't see it, check your spam folder and mark it <b>Not spam</b>.</div>
+<div class="prog"><b>Start here</b><span id="cnt">0 of 4 done</span></div>
+<div class="bar"><i id="bar"></i></div>
+<p style="font-size:14px;color:#697386;margin-top:8px">Tap a step to open it. Do them in order. Each one takes a few minutes.</p>
+
+<div class="st" id="s1"><div class="h" onclick="tg(1)"><div class="n">1</div><div class="tx"><b>Put your app on your phone</b><small>About 1 minute</small></div><span class="chev">⌄</span></div><div class="bd">
+<p class="why">This puts your booking app on your home screen like any other app. Then you can open it, check it and share it with one tap.</p>
+<h4>On an iPhone</h4>
+<ol><li>Tap the <b>Open my app</b> button below.</li>
+<li>If it opens inside Facebook or Messenger, tap the three dots (•••) at the top and choose to open it in <b>Safari</b>.</li>
+<li>In Safari, tap the <b>Share</b> button at the bottom of the screen. It looks like a square with an arrow pointing up.</li>
+<li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+<li>Tap <b>Add</b> in the top right corner.</li></ol>
+<h4>On an Android phone</h4>
+<ol><li>Tap the <b>Open my app</b> button below.</li>
+<li>If it opens inside Facebook or Messenger, tap the three dots at the top and choose to open it in <b>Chrome</b>.</li>
+<li>In Chrome, tap the three dots in the top right corner.</li>
+<li>Tap <b>Add to Home screen</b>. On some phones it says <b>Install app</b>.</li>
+<li>Tap <b>Add</b>.</li></ol>
+<div class="tip">You'll now see your app's icon on your home screen. Tap it any time to see exactly what your customers see.</div>
+<div class="acts"><a class="btn" href="../?paid=1">Open my app</a></div>
+<button class="mark" onclick="mk(1)">I did this ✓</button></div></div>
+
+<div class="st" id="s2"><div class="h" onclick="tg(2)"><div class="n">2</div><div class="tx"><b>Post your new listing</b><small>About 5 minutes</small></div><span class="chev">⌄</span></div><div class="bd">
+<p class="why">A fresh listing with real photos of your work and a clear price gets more people to message you. We wrote the words for you. You just copy and paste.</p>
+<h4>First, get your photos</h4><p class="why">Send us 2 photos of one job you did: one from before you started and one after you finished. Send them in the same Messenger chat you've been talking to us in. We'll turn them into your video ad and your before + after picture and put them right here on this page. Then tap to save them to your phone.</p><div class="tip">No photos yet? You can still post the listing now with any photos you have, and add the new ones later.</div>
+
+<h4>Post it from the Facebook app on your phone</h4>
+<ol><li>Open the <b>Facebook</b> app and tap <b>Marketplace</b>.</li>
+<li>Tap <b>Sell</b>, then start a new listing the same way you did your last one.</li>
+<li>Add your photos. Put your video and your before + after first, so they're the first thing people see.</li>
+<li>Tap <b>Copy title</b> below, then paste it into the <b>Title</b> box.</li>
+<li>Type your starting price into the <b>Price</b> box.</li>
+<li>Tap <b>Copy description</b> below, then paste it into the <b>Description</b> box.</li>
+<li>Before you publish, turn on the automatic answer. The steps are right below.</li>
+<li>Tap <b>Publish</b>.</li></ol>
+<div class="box" id="title">Fence &amp; Deck · Hialeah · Save 5% Online</div>
+<div class="acts"><button class="btn" onclick="cpEl('title')">Copy title</button></div>
+<div class="box" id="desc">Built solid. Built to last. Clean-up included. Price before I start.
+Repair from $200. Stain or seal from $350.
+Serving Hialeah.
+Message me to book. Book online and save 5%.</div>
+<div class="acts"><button class="btn" onclick="cpEl('desc')">Copy description</button></div>
+<h4>Turn on the automatic answer</h4>
+<p class="why">Most people who see your listing tap "Is this still available?" Facebook can answer them for you in about a minute, with your price and your booking link, even while you're on a job.</p>
+<ol><li>While you're filling out the listing in the Facebook app, scroll down the form and look for the setting for automatic replies.</li>
+<li>Switch it on.</li>
+<li>Tap the message to edit it. Delete what's there.</li>
+<li>Tap <b>Copy answer</b> below, then paste it in.</li></ol>
+<div class="box" id="ar">Yes! Repair from $200. Pick your time here and save 5%: booktoppro.com/franks-fence-deck</div>
+<div class="acts"><button class="btn" onclick="cpEl('ar')">Copy answer</button></div>
+<div class="tip">This setting only shows up in the Facebook app on your phone, not on a computer. If you can't find it, post the listing anyway and paste this answer yourself when people ask.</div>
+<button class="mark" onclick="mk(2)">I did this ✓</button></div></div>
+
+<div class="st" id="s3"><div class="h" onclick="tg(3)"><div class="n">3</div><div class="tx"><b>Put your app link in your bio</b><small>About 1 minute</small></div><span class="chev">⌄</span></div><div class="bd">
+<p class="why">Your bio is the short line under your name on your Facebook profile. People who are thinking about hiring you look at your profile first. Put your booking link there so they can book you right away.</p>
+<ol><li>Tap <b>Copy bio</b> below.</li>
+<li>Open the <b>Facebook</b> app and tap your profile picture to go to your profile.</li>
+<li>Tap <b>Edit profile</b>.</li>
+<li>Next to <b>Bio</b>, tap <b>Edit</b> (or <b>Add</b> if you don't have one yet).</li>
+<li>Delete what's there, paste your new bio, and tap <b>Save</b>.</li></ol>
+<div class="box" id="bio">Fence &amp; Deck, Hialeah. Book here: booktoppro.com/franks-fence-deck</div>
+<div class="acts"><button class="btn" onclick="cpEl('bio')">Copy bio</button></div>
+<button class="mark" onclick="mk(3)">I did this ✓</button></div></div>
+
+<div class="st" id="s4"><div class="h" onclick="tg(4)"><div class="n">4</div><div class="tx"><b>After every job</b><small>2 minutes, every job</small></div><span class="chev">⌄</span></div><div class="bd">
+<p class="why">Good ratings are what make people pick you over the next guy. Photos of your real work make your next ad. Do these two things on every job.</p>
+<h4>1. Take two photos</h4>
+<ol><li>Before you start, take a photo of the job.</li>
+<li>When you're done, stand in the same spot and take a photo from the same angle.</li>
+<li>Use the maker at the bottom of this page to turn them into your next video ad and before + after.</li></ol>
+<h4>2. Ask for stars</h4>
+<ol><li>When the job is done and you're paid, open your Messenger chat with that customer.</li>
+<li>Tap <b>Copy text</b> below, paste it into the chat, and send it.</li></ol>
+<div class="box" id="st">Thanks again! If you were happy, would you tap the stars for me on Marketplace? It really helps a small guy like me.</div>
+<div class="acts"><button class="btn" onclick="cpEl('st')">Copy text</button></div>
+<button class="mark" onclick="mk(4)">Got it ✓</button></div></div>
+
+<div class="mk" id="mk"><b>🎬 Make your next video + before &amp; after</b>
+<p id="mkleft"></p>
+<p class="mktip">📸 <b>Best videos:</b> take the before and the after from the same spot, at the same angle. Mark where you stood (a crack in the floor, a corner). Then the swipe makes it look like magic.</p>
+<ol class="mksteps"><li>Tap the <b>Before</b> box and pick a photo from before the job.</li><li>Tap the <b>After</b> box and pick a photo of the finished job.</li><li>For the video, tap the <b>big words</b> you want to pop up on it.</li><li>Tap <b>Make before + after</b> for a picture, or <b>Make video ad</b> for a 15-second video.</li><li>When your phone asks, tap <b>Save Image</b> or <b>Save Video</b>. It goes to your photos, ready to post.</li></ol><div class="slots"><label class="slot" id="sl-b">1. Tap to add<br>BEFORE photo<input type="file" accept="image/*" onchange="mkPick(this,'b')"></label><label class="slot" id="sl-a">2. Tap to add<br>AFTER photo<input type="file" accept="image/*" onchange="mkPick(this,'a')"></label></div>
+<div class="mklg"><img id="mklgp" alt="" style="display:none"><label class="mklgb" id="mklgb">+ Add your logo (optional)<input type="file" accept="image/*" onchange="mkLgPick(this)"></label></div>
+<div class="mkw"><b>Big words on your video:</b><span id="mkws"></span></div>
+<div class="acts"><button class="btn" onclick="mkBA()">Make before + after</button><button class="btn" onclick="mkVid()">Make video ad</button></div>
+<div class="mkbar"><i id="mkp"></i></div><p id="mkmsg">Your photos never leave your phone.</p>
+<canvas id="mkc" width="1080" height="1080" style="display:none"></canvas></div>
+<div class="kit" id="kit"></div>
+<div class="ft">Questions? hello@phyllenamanagement.com · Built by Phyllena Management · <a href="https://phyllenamanagement.com/" target="_blank" rel="noopener">Get more jobs</a></div>
+</div><div class="toast" id="toast"></div>
+<script>
+var plus=/plus=1/.test(location.search),K='bk-franks-fence-deck-steps',KS='bk-franks-fence-deck-s',KK='bk-franks-fence-deck-kit';
+(function(){var m=location.search.match(/[?&]s=(cs_[A-Za-z0-9_]+)/);try{if(m)localStorage.setItem(KS,m[1]);if(plus)localStorage.setItem(KK,'1');else if(localStorage.getItem(KK))plus=true}catch(e){}})();
+function kitDraw(){document.getElementById('kit').innerHTML=plus?'<b>✓ Town Domination Kit unlocked</b><p>Your 7-Day Kickstart Plan, the second free place and its word-for-word setup, unlimited video ads and before + afters, and your badges.</p>'+(PLAN===false?'<p style=\'margin-top:10px;font-weight:700\'>🛠 Your 7-day plan is being custom built for you right now. Check back later today. We\'ll also text and email you the link.</p>':'<div class="acts"><a class="btn" href="#" onclick="plan();return false">Open my 7-day plan</a><a class="btn" href="#" onclick="plan(\'cb\');return false">🎨 Make my banner</a></div>'):'<b>🔒 Town Domination Kit</b><p>The second free place where neighbors ask for a fence guy, unlimited video ads, badges, the Secret Vault and the 7-Day Kickstart Plan. $170. Your $27 counts toward the $197.</p><div class="acts"><a class="btn" href="/api/app?do=kit&a=franks-fence-deck">Unlock it, $170</a></div>'}
+function plan(go){var s='';try{s=localStorage.getItem(KS)||''}catch(e){}location.href='/api/app?do=plan&a=franks-fence-deck'+(s?'&s='+s:'')+(go?'&go='+go:'')}
+kitDraw();
+// Ask Stripe on every open: unlocks the kit however he got here, and says whether his 7-day plan is built yet.
+var PLAN=null;if(window.fetch)fetch('/api/app?do=has&a=franks-fence-deck').then(function(r){return r.json()}).then(function(j){if(!j)return;if(j.kit){plus=true;PLAN=!!j.plan;try{localStorage.setItem(KK,'1')}catch(e){}kitDraw();mkShow()}}).catch(function(){});
+function g(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}}
+function draw(){var d=g(),n=0;for(var i=1;i<=4;i++){var e=document.getElementById('s'+i);if(d[i]){e.classList.add('done');n++;e.querySelector('small').dataset.t=e.querySelector('small').dataset.t||e.querySelector('small').textContent;e.querySelector('small').textContent='✓ Done'}else{e.classList.remove('done');var s=e.querySelector('small');if(s.dataset.t)s.textContent=s.dataset.t}}document.getElementById('cnt').textContent=n+' of 4 done';document.getElementById('bar').style.width=(n*25)+'%'}
+function tg(i){var e=document.getElementById('s'+i),o=e.classList.contains('open');for(var j=1;j<=4;j++)document.getElementById('s'+j).classList.remove('open');if(!o){e.classList.add('open');setTimeout(function(){e.scrollIntoView({behavior:'smooth',block:'start'})},50)}}
+function mk(i){var d=g();d[i]=!d[i];localStorage.setItem(K,JSON.stringify(d));draw();if(d[i]){for(var j=i+1;j<=4;j++)if(!d[j]){tg(j);return}document.getElementById('s'+i).classList.remove('open')}}
+function openFirst(){var d=g();for(var j=1;j<=4;j++)if(!d[j]){document.getElementById('s'+j).classList.add('open');return}}
+function t(m){var e=document.getElementById('toast');e.textContent=m;e.style.display='block';clearTimeout(window._t);window._t=setTimeout(function(){e.style.display='none'},2200)}
+function cp(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){t('Copied')},function(){prompt('Copy this:',s)})}
+function cpEl(id){cp(document.getElementById(id).innerText)}
+draw();openFirst();
+// The maker: his own photos, on his phone. $27 = 2 more of each (the first ones we made). The kit = unlimited.
+var MK={"slug": "franks-fence-deck", "biz": "Frank's Fence & Deck", "town": "Hialeah", "price": "From $200", "kicker": "FENCE & DECK \u00b7 HIALEAH", "dark": "#3b2f25", "accent": "#e8b04b"},mkImg={b:null,a:null},MKK='bk-'+MK.slug+'-made';
+function mkGet(){try{return JSON.parse(localStorage.getItem(MKK)||'{"ba":0,"v":0}')}catch(e){return{ba:0,v:0}}}
+function mkLeft(k){return plus?99:Math.max(0,3-mkGet()[k])}
+function mkShow(){document.getElementById('mkleft').textContent=plus?'Unlimited with your Town Domination Kit. Every finished job = a new ad.':'Pick a before and an after from your phone. You have '+mkLeft('v')+(mkLeft('v')==1?' video':' videos')+' and '+mkLeft('ba')+(mkLeft('ba')==1?' before + after':' before + afters')+' left. Unlimited comes with the Town Domination Kit.'}
+function mkUse(k){var d=mkGet();d[k]++;localStorage.setItem(MKK,JSON.stringify(d));mkShow()}
+function mkPick(inp,k){var f=inp.files[0];if(!f)return;var u=URL.createObjectURL(f),i=new Image();i.onload=function(){mkImg[k]=i};i.src=u;var s=document.getElementById('sl-'+k);s.style.backgroundImage='url('+u+')';s.classList.add('has')}
+function mkCover(x,im,X,Y,W,H){var r=Math.max(W/im.width,H/im.height),iw=im.width*r,ih=im.height*r;x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.drawImage(im,X+(W-iw)/2,Y+(H-ih)/2,iw,ih);x.restore()}
+function mkRR(x,X,Y,W,H,R){x.beginPath();if(x.roundRect)x.roundRect(X,Y,W,H,R);else x.rect(X,Y,W,H);x.fill()}
+function mkTag(x,t,X,col){x.font='900 40px Inter, Arial';var w=x.measureText(t).width+52;x.fillStyle=col;mkRR(x,X,28,w,64,8);x.fillStyle='#fff';x.fillText(t,X+26,75)}
+function mkBar(x){x.fillStyle=MK.dark;x.fillRect(0,900,1080,180);var X=44;if(mkImg.l){mkLogo(x,44,925,130);X=194}x.fillStyle='#fff';x.font='800 52px Inter, Arial';x.fillText(MK.biz,X,975);x.font='500 32px Inter, Arial';x.globalAlpha=.9;x.fillText(MK.town,X,1030);x.globalAlpha=1;x.font='900 46px Inter, Arial';var w=x.measureText(MK.price).width+52;x.fillStyle=MK.accent;mkRR(x,1080-44-w,952,w,82,12);x.fillStyle=MK.dark;x.fillText(MK.price,1080-44-w+26,1010)}
+function mkSplit(x){x.fillStyle='#e6e1d6';x.fillRect(0,0,1080,900);mkCover(x,mkImg.b,0,0,540,900);mkCover(x,mkImg.a,540,0,540,900);x.fillStyle='#fff';x.fillRect(537,0,6,900);mkTag(x,'BEFORE',28,'#c0392b');mkTag(x,'AFTER',568,'#1e8e3e');mkBar(x)}
+function mkLogo(x,X,Y,S){var im=mkImg.l,p=S*.08,k=Math.min((S-2*p)/im.width,(S-2*p)/im.height),w=im.width*k,h=im.height*k;x.fillStyle='#fff';mkRR(x,X,Y,S,S,S*.14);x.drawImage(im,X+(S-w)/2,Y+(S-h)/2,w,h)}
+function mkLgSet(u){var i=new Image();i.onload=function(){mkImg.l=i;var p=document.getElementById('mklgp');p.src=u;p.style.display='';document.getElementById('mklgb').firstChild.nodeValue='Change logo'};i.src=u}
+function mkLgPick(inp){var f=inp.files[0];if(!f)return;var im=new Image();im.onload=function(){var k=Math.min(1,300/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);var u=c.toDataURL('image/png');try{localStorage.setItem('bk-'+MK.slug+'-logo',u)}catch(e){}mkLgSet(u)};im.src=URL.createObjectURL(f)}
+function mkZoom(x,im,z){var r=Math.max(1080/im.width,900/im.height)*z,iw=im.width*r,ih=im.height*r;x.save();x.beginPath();x.rect(0,0,1080,900);x.clip();x.drawImage(im,(1080-iw)/2,(900-ih)/2,iw,ih);x.restore()}
+function mkTagR(x,t,col){x.font='900 40px Inter, Arial';var w=x.measureText(t).width+52;mkTag(x,t,1080-28-w,col)}
+function mkEase(p){p=Math.max(0,Math.min(1,p));return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2}
+function mkBack(p){p=Math.max(0,Math.min(1,p));var c=1.70158;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)}
+function mkPop(x,t,txt,X,Y,size,bg,fg,rot){if(t<=0)return;var s=mkBack(t/.35);x.save();x.translate(X,Y);x.rotate(rot||0);x.scale(s,s);x.globalAlpha=Math.min(1,t/.15);x.font='900 '+size+'px Inter, Arial';var w=x.measureText(txt).width+size*.9;if(w>1000){size=size*1000/w;x.font='900 '+size+'px Inter, Arial';w=x.measureText(txt).width+size*.9}var h=size*1.45;if(bg){x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle=bg;mkRR(x,-w/2,-h/2,w,h,size*.25);x.shadowColor='transparent'}x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,0,size*.04);x.restore()}
+function mkFrame(x,t){x.clearRect(0,0,1080,1080);x.textAlign='left';x.textBaseline='alphabetic';var big=MK.pop||MK.price;
+ if(t<2.5){mkZoom(x,mkImg.b,1+t*.02);mkTagR(x,'BEFORE','#c0392b');mkBar(x)}
+ else if(t<5){var L=mkEase((t-2.5)/2.5)*1080;mkZoom(x,mkImg.b,1.05);x.save();x.beginPath();x.rect(0,0,L,900);x.clip();mkZoom(x,mkImg.a,1);x.restore();
+  if(L<1080-260)mkTagR(x,'BEFORE','#c0392b');if(L>300){x.save();x.beginPath();x.rect(0,0,L,900);x.clip();mkTag(x,'AFTER',28,'#1e8e3e');x.restore()}
+  x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=30;x.fillStyle='#fff';x.fillRect(L-5,0,10,900);x.beginPath();x.arc(L,450,46,0,7);x.fill();x.restore();
+  x.fillStyle=MK.dark;x.beginPath();x.moveTo(L-30,450);x.lineTo(L-12,436);x.lineTo(L-12,464);x.fill();x.beginPath();x.moveTo(L+30,450);x.lineTo(L+12,436);x.lineTo(L+12,464);x.fill();mkBar(x)}
+ else if(t<9){mkZoom(x,mkImg.a,1+(t-5)*.015);mkTag(x,'AFTER',28,'#1e8e3e');mkPop(x,t-5.25,big,540,740,96,MK.accent,MK.dark,-.05);mkBar(x);if(t<5.25){x.fillStyle='rgba(255,255,255,'+(1-(t-5)/.25)*.7+')';x.fillRect(0,0,1080,900)}}
+ else if(t<11){mkSplit(x);mkPop(x,t-9.1,big,540,780,64,MK.accent,MK.dark,0)}
+ else{var e=t-11,d=mkImg.l?70:0;x.fillStyle=MK.dark;x.fillRect(0,0,1080,1080);if(mkImg.l){x.save();x.globalAlpha=Math.min(1,e/.3);mkLogo(x,440,70,200);x.restore()}mkPop(x,e,MK.kicker,540,330+d,44,null,MK.accent);mkPop(x,e-.25,MK.biz,540,450+d,84,null,'#fff');mkPop(x,e-.5,big,540,610+d,big.length>12?90:120,null,MK.accent);mkPop(x,e-.8,'Message me to book',540,770+d,54,null,'#fff');mkPop(x,e-1.05,'Pick your time online',540,850+d,38,null,'rgba(255,255,255,.8)')}}
+function mkOwn(i){var v=i.value.replace(/[<>]/g,'').trim();var s=document.querySelectorAll('.mkw button');if(v){MK.pop=v;for(var k=0;k<s.length;k++)s[k].classList.remove('on')}else mkBig(s[0])}
+function mkBig(b){MK.pop=b.textContent;var o=document.getElementById('mkown');if(o&&b)o.value='';var s=document.querySelectorAll('.mkw button');for(var i=0;i<s.length;i++)s[i].classList.toggle('on',s[i]==b)}
+function mkReady(k){var m=document.getElementById('mkmsg');if(!mkImg.b||!mkImg.a){m.textContent='Pick a before photo and an after photo first.';return false}if(mkLeft(k)<1){var u=(document.querySelector('#kit a[href*="do=kit"]')||{}).href;m.innerHTML='You used your free ones. Unlimited comes with the Town Domination Kit.'+(u?'<a class="btn" style="display:block;margin-top:10px;text-align:center" href="'+u+'">🔓 Unlock unlimited, $170</a>':'');return false}return true}
+function mkSave(blob,name){var f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}}
+function mkBA(){if(!mkReady('ba'))return;var c=document.getElementById('mkc'),x=c.getContext('2d');mkSplit(x);c.toBlob(function(b){mkUse('ba');document.getElementById('mkmsg').textContent='✓ Done. Tap Save Image to keep it.';mkSave(b,'before-after.jpg')},'image/jpeg',.92)}
+function mkVid(){if(!mkReady('v'))return;var c=document.getElementById('mkc'),x=c.getContext('2d'),m=document.getElementById('mkmsg'),p=document.getElementById('mkp');
+ var ty=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return window.MediaRecorder&&MediaRecorder.isTypeSupported(t)})[0];
+ if(!ty||!c.captureStream){m.textContent="This phone can't make videos here. Email your 2 photos to hello@phyllenamanagement.com and we'll make it.";return}
+ var rec=new MediaRecorder(c.captureStream(30),{mimeType:ty,videoBitsPerSecond:4e6}),ch=[];rec.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};
+ rec.onstop=function(){var b=new Blob(ch,{type:ty});mkUse('v');m.textContent='✓ Done. Save it, then add it when you post your listing.';mkSave(b,'my-ad-video.'+(ty.indexOf('mp4')>=0?'mp4':'webm'))};
+ rec.start();var t0=performance.now();m.textContent='Making your video... keep this screen open (15 seconds).';
+ (function loop(){var t=(performance.now()-t0)/1000;mkFrame(x,Math.min(t,14.99));p.style.width=Math.min(100,t/15*100)+'%';if(t<15)requestAnimationFrame(loop);else rec.stop()})()}
+mkShow();
+(function(){var u='';try{u=localStorage.getItem('bk-'+MK.slug+'-logo')||''}catch(e){}if(u)return mkLgSet(u);if(window.fetch)fetch('/api/app?do=phone&a='+MK.slug).then(function(r){return r.json()}).then(function(j){if(j&&j.ed&&/^data:image\/(png|jpeg|webp);base64,/.test(j.ed.lg||''))mkLgSet(j.ed.lg)}).catch(function(){})})();
+(function(){var w=['Book online','Same day','Free estimate','Like new',MK.price],h='';MK.pop=w[0];for(var i=0;i<w.length;i++)h+='<button type="button" onclick="mkBig(this)"'+(i?'':' class="on"')+'>'+w[i].replace(/</g,'&lt;')+'</button>';document.getElementById('mkws').innerHTML=h+'<input id="mkown" maxlength="18" placeholder="✏️ Or type your own" oninput="mkOwn(this)">'})();
+
+</script></body></html>
