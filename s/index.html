@@ -156,6 +156,9 @@ footer{border-top:0;padding:4px}
     if(PAGE==='plan'&&!KQ&&!/^sample-/.test(SLUG)&&!window.BUYER){fail('This link is missing its private code. Use the link from your receipt text or email.');return;}
     if(window.PLAN_DENIED){fail('This link\'s private code doesn\'t match. Use the link from your receipt text or email.');return;}
     if(!window.BUYER){fail('The link may have a typo.');return;}
+    // Bo 12/8: tell Phyllena the moment a lead opens their score. Once per browser; our own previews add ?team=1.
+    if(PAGE==='score'&&/^fs-/.test(SLUG)&&!/[?&]team=1/.test(location.search)&&!navigator.webdriver){var sk='seen:'+SLUG,was=false;try{was=!!localStorage.getItem(sk)}catch(e){}
+      if(!was){try{localStorage.setItem(sk,'1')}catch(e){}try{fetch('/api/seen?b='+encodeURIComponent(SLUG),{method:'POST',keepalive:true}).catch(function(){})}catch(e){}}}
     if(PAGE==='plan'){start(window.BUYER,window.TRADE);return;}
     load(BASE+'trades/'+(window.BUYER.page_tpl||window.BUYER.trade)+'-'+PAGE+'.js',function(){start(window.BUYER,window.TRADE)});
   });
