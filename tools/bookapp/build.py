@@ -285,7 +285,7 @@ def build(s, root, shot=True):
     strip = sheet = css = ''
     if preview:
         strip = ('<div class="demo">👋 %s, this is YOUR app. Built from your ad. Try booking yourself.'
-                 '<a class="backbig" href="get/">See everything it does →</a></div>') % E(first)
+                 '<a class="backbig" href="get/">Make it mine, $27 →</a></div>') % E(first)
         sheet = ('<div class="ok" id="pv"><div class="ck">📲</div><h2>This is what your customers see.</h2>'
                  '<p>When they tap this, a text with the job, day, time and address goes straight to '
                  '<span class="w">your phone</span>.</p><p>No phone tag. No back and forth. Booked.</p>'
