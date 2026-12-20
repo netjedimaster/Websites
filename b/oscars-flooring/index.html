@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Book Oscar&#x27;s Flooring</title>
+<meta name="theme-color" content="#3e2c23">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Oscar&#x27;s">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+.stars{margin-top:8px;font-size:14px;font-weight:700}.stars b{color:#e0a96d;letter-spacing:1px;margin-right:4px}.tnone{grid-column:1/-1;font-size:13px;color:#5b6472;padding:6px 2px}.time:disabled{opacity:.35;text-decoration:line-through}
+.hi{position:absolute;right:18px;top:14px;font-size:84px;opacity:.9;z-index:2}.pvgo{display:block;margin-top:24px;background:#e0a96d;color:#3e2c23;font-weight:900;font-size:19px;border-radius:14px;padding:16px 22px;text-decoration:none}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,system-ui,sans-serif;background:#f4f1ea;color:#3e2c23;-webkit-font-smoothing:antialiased}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:#f4f1ea}
+.hero{position:relative;height:290px;background:#3e2c23 url(../shared/hero/flooring.jpg) center 40%/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(62,44,35,.15) 0%,rgba(62,44,35,.92) 100%)}
+#own{position:absolute;top:12px;left:12px;z-index:5;background:#3e2c23;color:#fff;font:700 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3);border:2px solid #fff}
+#lgo{display:block;width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:6px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.hero .in{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;color:#fff}
+.tag{display:inline-block;background:#e0a96d;color:#3e2c23;font-size:11px;font-weight:800;letter-spacing:.08em;padding:5px 9px;border-radius:6px;text-transform:uppercase}
+h1{font-size:30px;font-weight:900;letter-spacing:-.02em;margin-top:9px;line-height:1.05}
+.sub{font-size:14px;opacity:.9;margin-top:6px;font-weight:500}
+.trust{display:flex;gap:14px;padding:12px 20px;background:#3e2c23;color:#fff;font-size:12px;font-weight:600;flex-wrap:wrap}
+.trust span:before{content:"✓ ";color:#e0a96d}
+.wrap{padding:18px 16px 150px}
+.step{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin:6px 0 12px}
+.step b{width:26px;height:26px;border-radius:50%;background:#3e2c23;color:#e0a96d;display:grid;place-items:center;font-size:13px;flex:none}
+.step i{font-style:normal;font-weight:500;font-size:13px;color:#5b6472}
+button{font:inherit;color:inherit;cursor:pointer}
+.job{width:100%;display:flex;align-items:center;justify-content:space-between;background:#fff;border:2px solid #fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);text-align:left}
+.job .n{font-weight:700;font-size:16px}.job .d{font-size:12.5px;color:#5b6472;margin-top:2px}
+.job .p{text-align:right}.job .p small{display:block;font-size:10px;color:#8a93a0;font-weight:600}.job .p strong{font-size:20px;font-weight:800}
+.job.on{border-color:#e0a96d;background:#fffaf0}
+.job.on .n:before{content:"● ";color:#e0a96d}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:10px}
+.day{background:#fff;border-radius:12px;padding:10px 2px;text-align:center;border:2px solid #fff}
+.day small{display:block;font-size:11px;color:#5b6472;font-weight:600}.day strong{font-size:18px}
+.day.on{background:#3e2c23;color:#fff;border-color:#3e2c23}.day.on small{color:#e0a96d}
+.day.on2{border-color:#3e2c23}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.time{background:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:14px;border:2px solid #fff}
+.time.on{border-color:#3e2c23;background:#3e2c23;color:#fff}
+.hint{font-size:12.5px;color:#5b6472;margin:2px 0 18px}
+input{width:100%;font:inherit;font-size:16px;background:#fff;border:2px solid #fff;border-radius:12px;padding:14px;margin-bottom:10px;color:#3e2c23;outline:none}
+input:focus{border-color:#e0a96d}
+.how{background:#fff;border-radius:14px;padding:14px;font-size:13px;color:#3b4452;margin:8px 0 16px;line-height:1.45}
+.how b{color:#3e2c23}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(244,241,234,0),#f4f1ea 30%)}
+.bar .in{max-width:448px;margin:0 auto}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;background:#3e2c23;color:#fff;font-weight:800;font-size:17px;border-radius:14px;padding:17px;border:0;text-decoration:none}
+.btn.off{background:#b9bec7}
+.note{text-align:center;font-size:12px;color:#5b6472;margin-top:8px}
+.ok{position:fixed;inset:0;background:#3e2c23;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;z-index:9}.ok.show{display:flex}.ok .ck{width:84px;height:84px;border-radius:50%;background:#e0a96d;color:#3e2c23;font-size:46px;font-weight:900;display:grid;place-items:center;margin-bottom:22px}.ok h2{font-size:30px;font-weight:900;letter-spacing:-.02em}.ok p{font-size:16px;line-height:1.5;opacity:.92;margin-top:12px;max-width:320px}.ok .w{color:#e0a96d;font-weight:800}.ok small{display:block;margin-top:26px;font-size:13px;opacity:.7}.ok button{margin-top:22px;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:12px;padding:12px 18px;font-weight:700}
+.save{background:#e0a96d;color:#3e2c23;font-weight:800;font-size:15px;text-align:center;border-radius:12px;padding:11px;margin-bottom:16px}.save:before{content:'🏷️ '}.job .p s{color:#a0a7b2;font-weight:600}
+.demo{background:#e0a96d;color:#3e2c23;font-size:12px;font-weight:700;text-align:center;padding:7px 10px 10px}
+.backbig{display:block;margin:8px auto 0;max-width:460px;background:#3e2c23;color:#fff;font-size:18px;font-weight:900;border-radius:12px;padding:13px;text-decoration:none}.backbig{animation:bbp 1.6s ease-in-out infinite}@keyframes bbp{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(0,0,0,.35)}50%{transform:scale(1.04);box-shadow:0 0 0 12px rgba(0,0,0,0)}}@media (prefers-reduced-motion:reduce){.backbig{animation:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}.chip{background:#fff;border:2px solid #fff;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px}.chip.on{background:#3e2c23;color:#fff;border-color:#3e2c23}.q{font-size:14px;font-weight:800;margin:4px 0 8px}textarea{width:100%;font:inherit;font-size:16px;background:#fff;border:2px solid #e0a96d;border-radius:12px;padding:12px;margin:2px 0 14px;min-height:84px;outline:none;resize:vertical}.time:disabled{opacity:.35}.urgent{display:block;background:#c62828;color:#fff;text-align:center;font-size:16px;font-weight:700;border-radius:12px;padding:13px;margin-bottom:12px;text-decoration:none}.urgent b{font-weight:900}.photo{background:#fffaf0;border:2px dashed #e0a96d;border-radius:12px;padding:14px;font-size:15px;font-weight:600;line-height:1.45;margin:0 0 14px}
+</style></head><body><div class="app">
+<div class="demo">👋 Oscar, this is YOUR app. Built from your ad. Try booking yourself.<a class="backbig" href="get/">Make it mine, $27 →</a></div>
+<div class="hero"><div class="in"><span class="tag">Lake City</span><h1>Oscar&#x27;s Flooring</h1><div class="sub">New floors. Done right.</div><div class="stars" id="stars" style="display:none"></div></div></div>
+<div class="trust"><span>Old floor hauled off</span><span>Price before work</span><span>Local</span></div>
+<div class="wrap">
+ <a class="urgent" id="urgent" href="#" style="display:none">🚨 Need help today? <b>Call Oscar now</b></a>
+ <div class="save" id="savebn">Book here and save 5% on any job</div>
+ <div class="step"><b>1</b>What floor job?</div>
+ <div id="sizeq"></div>
+ <div id="jobs"></div>
+ <div id="more"><div id="oftenq"></div><div id="whatq" style="display:none"><div class="q">What do you need done?</div><textarea id="what" placeholder="Tell Oscar about the job"></textarea></div></div>
+ <div class="step" style="margin-top:18px"><b>2</b><span id="whenq">Pick a day and time</span></div>
+ <div class="days" id="days"></div>
+ <div class="times" id="times"></div>
+ <div class="hint" id="dayhint">Second day tap = your backup day (optional).</div>
+ <div class="step"><b>3</b>Where?</div>
+ <input id="addr" placeholder="Street address" autocomplete="street-address">
+ <input id="to" placeholder="Moving to (address)" style="display:none">
+ <input id="nm" placeholder="Your first name" autocomplete="given-name">
+ <div class="photo" id="photo" style="display:none">📷 <b>Optional:</b> after your text opens, tap the camera icon next to the message box and add a photo of the job. You'll get an exact price faster.</div>
+ <div class="how"><b>What happens next:</b> the button opens a text to Oscar with all of this filled in. Hit send and you're booked. If the time needs to change, Oscar will call you.</div>
+</div>
+<div class="bar"><div class="in"><a class="btn off" id="go" href="#">Text Oscar to book</a><div class="note" id="note">Pick a job, a day and a time first</div></div></div>
+<div class="ok" id="ok"><div class="ck">✓</div><h2>You're booked!</h2><p><span class="w" id="okw"></span><br>Oscar will text you when on the way.</p><p>If the time needs to change, you'll get a call.</p><small>Didn't send the text? Tap below and send it.</small><button onclick="document.getElementById('ok').classList.remove('show')">Go back</button></div>
+<div class="ok" id="pv"><div class="ck">📲</div><h2>This is what your customers see.</h2><p>When they tap this, a text with the job, day, time and address goes straight to <span class="w">your phone</span>.</p><p>No phone tag. No back and forth. Booked.</p><a class="pvgo" href="get/">Make it mine. $27 one time</a><button onclick="document.getElementById('pv').classList.remove('show')">Keep looking</button></div></div>
+<script>
+var PHONE="", NAME="Oscar", OFF=5;
+// Preview until his $27 is paid: then the phone he gave at checkout becomes the book button's number (no rebuild needed).
+var SLUG="oscars-flooring";
+// His edits (prices, days, start times, booked times, phone) come back with the phone. ?f=1 skips the cache right after he saves.
+var ED={};
+(function(){var pv=document.querySelector('.demo');if(!PHONE&&pv)pv.style.display='none';
+ fetch('/api/app?do=phone&a='+SLUG+(/paid=1|f=1/.test(location.search)?'&f='+Date.now():'')).then(function(r){return r.json()}).then(function(j){
+  if(j&&j.phone){PHONE=j.phone;if(pv)pv.remove()}else if(pv)pv.style.display='';
+  if(j&&j.ed){ED=j.ed;edApply()}draw()}).catch(function(){if(pv)pv.style.display=''})})();
+function usd(n){return '$'+n.toLocaleString('en-US')}
+var TR={"photo": true, "flags": ["", "m", "e"]};
+var JOBS=[["Repair", "Boards, tiles, transitions", 150], ["One room", "Up to 150 sq ft", 450], ["Whole floor", "Free measure first", 1800]];
+var JF=(TR.flags||[]).slice(0,JOBS.length);
+JOBS.push(['Something else','Tell '+NAME+' what you need',0]);JF[JOBS.length-1]='x';
+JOBS.forEach(function(j){j[3]=Math.round(j[2]*(100-OFF)/100)});
+var st={job:null,days:[],time:null,size:0,often:0};
+function fl(i,c){return i!==null&&(JF[i]||'').indexOf(c)>=0}
+function priced(i){return i!==null&&!fl(i,'e')&&!fl(i,'x')}
+function pr(i,k){var p=JOBS[i][k];if(TR.size&&priced(i)&&!fl(i,'n'))p=Math.round(p*TR.size.opts[st.size][1]/5)*5;return p}
+var jobsEl=document.getElementById('jobs');
+function mkJobs(){jobsEl.innerHTML='';JOBS.forEach(function(j,i){var b=document.createElement('button');b.className='job';b.onclick=function(){st.job=i;draw()};jobsEl.appendChild(b)})}
+mkJobs();
+function jobsDraw(){[].forEach.call(jobsEl.children,function(b,i){var j=JOBS[i],p=fl(i,'e')?'<small>FREE</small><strong>Estimate</strong>':fl(i,'x')?'<small>PRICE</small><strong>Quote</strong>':(OFF?'<small>FROM <s>'+usd(pr(i,2))+'</s></small><strong>'+usd(pr(i,3))+'</strong>':'<small>FROM</small><strong>'+usd(pr(i,2))+'</strong>');
+ b.innerHTML='<div><div class="n"></div><div class="d"></div></div><div class="p">'+p+'</div>';b.querySelector('.n').textContent=j[0];b.querySelector('.d').textContent=j[1];b.classList.toggle('on',st.job===i)})}
+function chips(el,q,opts,key){el.innerHTML='<div class="q">'+q+'</div><div class="chips"></div>';var c=el.lastChild;
+ opts.forEach(function(o,k){var b=document.createElement('button');b.className='chip';b.textContent=o;b.onclick=function(){st[key]=k;draw()};c.appendChild(b)})}
+var sizeEl=document.getElementById('sizeq'),oftenEl=document.getElementById('oftenq');
+if(TR.size)chips(sizeEl,TR.size.q,TR.size.opts.map(function(o){return o[0]}),'size');
+if(TR.often)chips(oftenEl,'How often?',TR.often,'often');
+if(TR.to)document.getElementById('to').style.display='';
+var DN=['SUN','MON','TUE','WED','THU','FRI','SAT'],days=[],d=new Date();
+var daysEl=document.getElementById('days');
+function mkDays(){days=[];var d=new Date(),open=ED.d||'123456',n=0;daysEl.innerHTML='';
+ while(days.length<5&&n++<60){d.setDate(d.getDate()+1);if(open.indexOf(String(d.getDay()))>=0)days.push(new Date(d))}
+ days.forEach(function(x,i){var b=document.createElement('button');b.className='day';b.innerHTML='<small>'+DN[x.getDay()]+'</small><strong>'+x.getDate()+'</strong>';
+ b.onclick=function(){var k=st.days.indexOf(i);if(k>=0)st.days.splice(k,1);else{st.days.push(i);if(st.days.length>2)st.days.shift()}draw()};daysEl.appendChild(b)})}
+mkDays();
+// Start times are hours (6 = 6 AM ... 20 = 8 PM). He sets his own for weekdays and for weekends on his edit page.
+var HR=[8,10,12,14,16],timesEl=document.getElementById('times');
+function hl(h){return (h%12||12)+':00 '+(h<12?'AM':'PM')}
+function hh(h){return ('0'+h).slice(-2)}
+function dayHrs(x){var we=x.getDay()===0||x.getDay()===6;return (we?ED.te:ED.tw)||HR}
+['addr','nm','to','what'].forEach(function(id){document.getElementById(id).oninput=draw});
+function dk(x){return String(x.getFullYear()).slice(2)+('0'+(x.getMonth()+1)).slice(-2)+('0'+x.getDate()).slice(-2)}
+function tOpen(h){return !(st.days.length&&(ED.b||[]).indexOf(dk(days[st.days[0]])+'-'+hh(h))>=0)}
+function edApply(){
+ // Top of the app: his own photo (o) or a plain color (p); nothing set = our trade photo.
+ var hb=document.querySelector('.hero');if(hb&&ED.hm&&!hb.getAttribute('data-hm')){var dk=getComputedStyle(hb).backgroundColor,tg=document.querySelector('.tag');hb.setAttribute('data-hm',ED.hm);
+  if(ED.hm==='o'&&ED.hv)hb.style.background=(ED.hu?'url("'+ED.hu+'") center/cover,':'')+'url("/api/app?do=hero&a='+SLUG+'&v='+ED.hv+'") center/cover '+dk;
+  else if(ED.hm==='p')hb.style.background='linear-gradient(135deg,'+dk+' 0%,'+(tg?getComputedStyle(tg).backgroundColor:dk)+' 140%)'}
+ if(ED.lg&&/^data:image\/(png|jpeg|webp);base64,/.test(ED.lg)){var li=document.getElementById('lgo');if(!li){li=document.createElement('img');li.id='lgo';li.alt='';var hin=document.querySelector('.hero .in');hin.insertBefore(li,hin.firstChild)}li.src=ED.lg}
+ if(ED.of!==undefined){OFF=ED.of;var sb=document.getElementById('savebn');sb.textContent='Book here and save '+OFF+'% on any job';sb.style.display=OFF?'':'none'}
+ if(ED.j&&ED.j.length){JOBS=ED.j.map(function(x){return [x[0],x[1]||'',x[2]||0]});JF=ED.j.map(function(x){return x[3]||''});JOBS.push(['Something else','Tell '+NAME+' what you need',0]);JF.push('x');JOBS.forEach(function(j){j[3]=Math.round(j[2]*(100-OFF)/100)});st.job=null;mkJobs()}
+ if(ED.tr&&ED.tr.length){var tb=document.querySelector('.trust');tb.innerHTML='';ED.tr.forEach(function(t){var s=document.createElement('span');s.textContent=t;tb.appendChild(s)})}
+ if(ED.st){var se=document.getElementById('stars'),r=ED.st[0];se.innerHTML='<b>'+'★★★★★'.slice(0,Math.round(r))+'☆☆☆☆☆'.slice(0,5-Math.round(r))+'</b>'+r.toFixed(1)+' · '+ED.st[1]+' rating'+(ED.st[1]==1?'':'s');se.style.display=''}
+ if(!ED.j&&ED.p)ED.p.forEach(function(p,i){if(JOBS[i]&&JF[i]!=='x'&&p>0){JOBS[i][2]=p;JOBS[i][3]=Math.round(p*(100-OFF)/100)}});JOBS.forEach(function(j){j[3]=Math.round(j[2]*(100-OFF)/100)});if(ED.d){st.days=[];mkDays()}}
+function lbl(x){return DN[x.getDay()].charAt(0)+DN[x.getDay()].slice(1).toLowerCase()+' '+(x.getMonth()+1)+'/'+x.getDate()}
+function draw(){
+ jobsDraw();var J=st.job;
+ sizeEl.style.display=TR.size?'':'none';[].forEach.call(sizeEl.querySelectorAll('.chip'),function(b,k){b.classList.toggle('on',st.size===k)});
+ oftenEl.style.display=TR.often&&fl(J,'r')?'':'none';[].forEach.call(oftenEl.querySelectorAll('.chip'),function(b,k){b.classList.toggle('on',st.often===k)});
+ document.getElementById('whatq').style.display=fl(J,'x')?'':'none';
+ document.getElementById('photo').style.display=J!==null?'':'none';
+ document.getElementById('whenq').textContent=fl(J,'e')?'Pick a day for your free estimate':fl(J,'m')?'Pick a day and a morning start':'Pick a day and time';
+ // Big morning-only jobs keep to morning starts, unless he only takes later ones that day.
+ var tl=st.days.length?dayHrs(days[st.days[0]]):[],lim=fl(J,'m')?11:fl(J,'h')?12:20,tl2=tl.filter(function(h){return h<=lim});if(!tl2.length)tl2=tl;
+ if(st.time&&(tl2.indexOf(st.time)<0||!tOpen(st.time)))st.time=null;
+ timesEl.innerHTML=st.days.length?'':'<div class="tnone">Pick a day to see open times</div>';
+ tl2.forEach(function(h){var b=document.createElement('button');b.className='time'+(st.time===h?' on':'');b.textContent=hl(h);b.disabled=!tOpen(h);b.onclick=function(){st.time=h;draw()};timesEl.appendChild(b)});
+ [].forEach.call(daysEl.children,function(b,i){b.classList.toggle('on',st.days[0]===i);b.classList.toggle('on2',st.days[1]===i)});
+ var what=document.getElementById('what').value.trim();
+ var ready=J!==null&&st.days.length>0&&st.time&&(!fl(J,'x')||what),go=document.getElementById('go'),note=document.getElementById('note');
+ go.classList.toggle('off',!ready);
+ if(!ready){go.href='#';note.textContent=fl(J,'x')&&!what?'Tell '+NAME+' what you need first':'Pick a job, a day and a time first';return}
+ var j=JOBS[J],when=lbl(days[st.days[0]])+(st.time?' at '+hl(st.time):'');
+ if(st.days[1]!==undefined)when+=' (or '+lbl(days[st.days[1]])+')';
+ lastWhen=when;
+ var a=document.getElementById('addr').value.trim(),n=document.getElementById('nm').value.trim(),to=document.getElementById('to').value.trim();
+ var ask;
+ if(fl(J,'e'))ask="I'd like a free estimate: "+j[0]+'.';
+ else if(fl(J,'x'))ask='I need: '+what+(/[.!?]$/.test(what)?'':'.');
+ else ask="I'd like to book: "+j[0]+(TR.size&&!fl(J,'n')?' ('+TR.size.say.replace('{}',TR.size.opts[st.size][0])+')':'')+(TR.often&&fl(J,'r')&&st.often>0?', '+TR.often[st.often].toLowerCase():'')+' (from '+usd(pr(J,3))+(OFF?' with the '+OFF+'% online discount':'')+').';
+ var msg='Hi '+NAME+', '+(n?'this is '+n+'. ':'')+ask+' '+when+'.'+(a?' Address: '+a+'.':'')+(to?' Moving to: '+to+'.':'');
+ var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
+ go.href='sms:'+PHONE+(ios?'&':'?')+'body='+encodeURIComponent(msg);
+ go.textContent='Text '+NAME+' to book →';note.textContent='No app. No signup. Just a text.';
+}
+var lastWhen='';
+var urg=document.getElementById('urgent');if(TR.urgent){urg.style.display='';urg.onclick=function(e){if(!PHONE){e.preventDefault();document.getElementById('pv').classList.add('show');return}this.href='tel:'+PHONE}}
+draw();
+document.getElementById('go').onclick=function(e){if(this.classList.contains('off')){e.preventDefault();return}if(!PHONE){e.preventDefault();document.getElementById('pv').classList.add('show');return}var J=st.job,j=JOBS[J];document.getElementById('okw').textContent=(fl(J,'e')?'Free estimate':fl(J,'x')?'Your request':j[0])+', '+lastWhen+'.'+(priced(J)&&OFF?' Your '+OFF+'% online discount is locked in.':'');setTimeout(function(){document.getElementById('ok').classList.add('show');window.scrollTo(0,0)},700)};
+// Owner-only "Edit my app": shows on the seller's own phone (edit key or setup receipt saved here, or opened from the home-screen icon).
+(function(){var p=location.pathname.split('/').filter(Boolean),s=p[p.length-1]||'',g=function(k){try{return localStorage.getItem(k)||''}catch(e){return ''}};
+ var home=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+ if(!(g('bk-'+s+'-ek')||g('bk-'+s+'-s')||home))return;
+ var a=document.createElement('a');a.id='own';a.href=location.pathname.replace(/\/?$/,'/')+'edit/';a.textContent='\u270f\ufe0f Edit my app';var hb=document.querySelector('.hero');(hb||document.body).appendChild(a)})();
+</script>
+</body></html>
