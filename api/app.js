@@ -272,7 +272,7 @@ module.exports = async (req, res) => {
       for (const k of ['metadata', 'payment_intent_data[metadata]']) { f.set(`${k}[slug]`, slug); f.set(`${k}[offer]`, 'app'); }
       f.set('customer_creation', 'always');
       f.set('phone_number_collection[enabled]', 'true');
-      f.set('custom_text[submit][message]', `You get your booking app, edit link, first video ad, before + after, and listing words. Yours to keep. One time, $${FRONT / 100}. No subscription, no cut of your jobs. No job from it in 30 days? Text us and get your $${FRONT / 100} back. The phone number above gets your booking texts. ` + TERMS);
+      f.set('custom_text[submit][message]', `You get your booking app, edit link, first video ad, before + after, and listing words. Yours to keep. One time, $${FRONT / 100}. No subscription, no cut of your jobs. No job from it in 30 days? Text 704-741-3167 and get your $${FRONT / 100} back. The phone number above gets your booking texts. ` + TERMS);
       f.set('success_url', `${b}/yes/?s={CHECKOUT_SESSION_ID}`);
       f.set('cancel_url', `${b}/get/`);
       const s = await stripe('POST', '/v1/checkout/sessions', f);
