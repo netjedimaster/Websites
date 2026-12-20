@@ -266,7 +266,7 @@ module.exports = async (req, res) => {
       f.set('line_items[0][price_data][unit_amount]', String(FRONT));
       f.set('line_items[0][price_data][product_data][name]', `${name} booking app`);
       f.set('line_items[0][price_data][product_data][images][0]', `${b}/get/app.jpg`);
-      f.set('line_items[0][price_data][product_data][description]', 'Beat your competition to every job. You answer first, they book in seconds.');
+      f.set('line_items[0][price_data][product_data][description]', `Beat your competition to every job. No job in 30 days? Get your $${FRONT / 100} back.`);
       f.set('line_items[0][quantity]', '1');
       f.set('client_reference_id', slug);
       for (const k of ['metadata', 'payment_intent_data[metadata]']) { f.set(`${k}[slug]`, slug); f.set(`${k}[offer]`, 'app'); }
