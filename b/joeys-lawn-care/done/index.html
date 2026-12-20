@@ -73,7 +73,7 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.prog span{color:#C83266}.link{bac
 
 <div class="st" id="s2"><div class="h" onclick="tg(2)"><div class="n">2</div><div class="tx"><b>Post your new listing</b><small>About 5 minutes</small></div><span class="chev">⌄</span></div><div class="bd">
 <p class="why">A fresh listing with real photos of your work and a clear price gets more people to message you. We wrote the words for you. You just copy and paste.</p>
-<h4>First, get your photos</h4><p class="why">Send us 2 photos of one job you did: one from before you started and one after you finished. Send them in the same Messenger chat you've been talking to us in. We'll turn them into your video ad and your before + after picture and put them right here on this page. Then tap to save them to your phone.</p><div class="tip">No photos yet? You can still post the listing now with any photos you have, and add the new ones later.</div>
+<h4>First, save your photos</h4><p class="why">Your first video ad and before + after picture are ready. Tap <b>Save video</b> and <b>Save before + after</b> to put them on your phone. You'll add them to your listing in a minute.</p><div class="thumbs"><video src="video.mp4" muted autoplay loop playsinline></video><img src="before-after.jpg"></div><div class="acts"><a class="btn" href="video.mp4" download>Save video</a><a class="btn" href="before-after.jpg" download>Save before + after</a></div>
 
 <h4>Post it from the Facebook app on your phone</h4>
 <ol><li>Open the <b>Facebook</b> app and tap <b>Marketplace</b>.</li>
@@ -86,8 +86,8 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.prog span{color:#C83266}.link{bac
 <li>Tap <b>Publish</b>.</li></ol>
 <div class="box" id="title">Lawn Care · Albuquerque · Save 5% Online</div>
 <div class="acts"><button class="btn" onclick="cpEl('title')">Copy title</button></div>
-<div class="box" id="desc">Cut, edged and blown clean. Clippings cleaned up. Price before I start.
-Mow + edge from $45. Leaf cleanup from $150.
+<div class="box" id="desc">Overgrown yards cleared and cleaned up. Clippings cleaned up. Price before I start.
+Yard cleanup from $0. Lawn mowing and edging from $0.
 Serving Albuquerque.
 Message me to book. Book online and save 5%.</div>
 <div class="acts"><button class="btn" onclick="cpEl('desc')">Copy description</button></div>
@@ -97,7 +97,7 @@ Message me to book. Book online and save 5%.</div>
 <li>Switch it on.</li>
 <li>Tap the message to edit it. Delete what's there.</li>
 <li>Tap <b>Copy answer</b> below, then paste it in.</li></ol>
-<div class="box" id="ar">Yes! Mow + edge from $45. Pick your time here and save 5%: booktoppro.com/joeys-lawn-care</div>
+<div class="box" id="ar">Yes! Yard cleanup from $0. Pick your time here and save 5%: booktoppro.com/joeys-lawn-care</div>
 <div class="acts"><button class="btn" onclick="cpEl('ar')">Copy answer</button></div>
 <div class="tip">This setting only shows up in the Facebook app on your phone, not on a computer. If you can't find it, post the listing anyway and paste this answer yourself when people ask.</div>
 <button class="mark" onclick="mk(2)">I did this ✓</button></div></div>
@@ -156,7 +156,7 @@ function cp(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.rej
 function cpEl(id){cp(document.getElementById(id).innerText)}
 draw();openFirst();
 // The maker: his own photos, on his phone. $27 = 2 more of each (the first ones we made). The kit = unlimited.
-var MK={"slug": "joeys-lawn-care", "biz": "Joey's Lawn Care", "town": "Albuquerque", "price": "From $45", "kicker": "LAWN CARE \u00b7 ALBUQUERQUE", "dark": "#1f4d2b", "accent": "#9be15d"},mkImg={b:null,a:null},MKK='bk-'+MK.slug+'-made';
+var MK={"slug": "joeys-lawn-care", "biz": "Joey's Lawn Care", "town": "Albuquerque", "price": "From $0", "kicker": "LAWN CARE \u00b7 ALBUQUERQUE", "dark": "#2f4a1e", "accent": "#c98a3c"},mkImg={b:null,a:null},MKK='bk-'+MK.slug+'-made';
 function mkGet(){try{return JSON.parse(localStorage.getItem(MKK)||'{"ba":0,"v":0}')}catch(e){return{ba:0,v:0}}}
 function mkLeft(k){return plus?99:Math.max(0,3-mkGet()[k])}
 function mkShow(){document.getElementById('mkleft').textContent=plus?'Unlimited with your Town Domination Kit. Every finished job = a new ad.':'Pick a before and an after from your phone. You have '+mkLeft('v')+(mkLeft('v')==1?' video':' videos')+' and '+mkLeft('ba')+(mkLeft('ba')==1?' before + after':' before + afters')+' left. Unlimited comes with the Town Domination Kit.'}
