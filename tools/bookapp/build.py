@@ -15,6 +15,8 @@ seller.json fields:
   photos    optional {"before": path, "after": path} or [path, ...] (ad photos)
   slug      optional (default first-name + 6 hex)
   dark, accent  optional brand colors (default = trade colors)
+  hero      optional path: his own photo for the app banner (else photos 'after', else trade stock)
+  logo      optional path: his logo/flyer crop, shown on a white card at the top of the banner
 
 Writes b/<slug>/ : app, get/, pay/, yes/, done/ (video + before/after if 2 photos).
 """
@@ -248,7 +250,7 @@ def build(s, root, shot=True):
     c = {'dark': dark, 'accent': accent, 'biz': biz, 'town': ' · '.join(towns[:2]),
          'from': 'From ' + usd(p0), 'kicker': ('%s · %s' % (tr['label'], town)).upper()}
     have_ba = 'before' in ph and 'after' in ph
-    hero_photo = ph.get('after') or ph.get('before')
+    hero_photo = s.get('hero') or ph.get('after') or ph.get('before')
     if hero_photo:
         cover(Image.open(hero_photo), 960, 500).save(os.path.join(out, 'work.jpg'), quality=82)
     if have_ba:
@@ -282,6 +284,11 @@ def build(s, root, shot=True):
     else:
         herobg = 'linear-gradient(135deg,%s 0%%,%s 140%%)' % (dark, accent)
         heroicon = '<div class="hi">%s</div>' % tr['emoji']
+    if s.get('logo'):  # his own brand on the banner (Bo 12/20: they must see it's really theirs)
+        lg = Image.open(s['logo']).convert('RGB')
+        lg.thumbnail((640, 280), Image.LANCZOS)
+        lg.save(os.path.join(out, 'logo.jpg'), quality=90)
+        heroicon = '<div class="lg"><img src="logo.jpg" alt=""></div>'
     strip = sheet = css = ''
     if preview:
         strip = ('<div class="demo">👋 %s, this is YOUR app. Built from your ad. Try booking yourself.'
@@ -292,6 +299,8 @@ def build(s, root, shot=True):
                  '<a class="pvgo" href="get/">Make it mine. $27 one time</a>'
                  '<button onclick="document.getElementById(\'pv\').classList.remove(\'show\')">Keep looking</button></div>')
     css = ('.hi{position:absolute;right:18px;top:14px;font-size:84px;opacity:.9;z-index:2}'
+           '.lg{position:absolute;left:14px;top:14px;z-index:2;background:#fff;border-radius:14px;padding:8px 10px;'
+           'box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:62%%}.lg img{display:block;width:100%%;max-height:96px;object-fit:contain}'
            '.pvgo{display:block;margin-top:24px;background:%s;color:%s;font-weight:900;font-size:19px;'
            'border-radius:14px;padding:16px 22px;text-decoration:none}' % (accent, dark))
     app = open(os.path.join(out, 'index.html')).read()
