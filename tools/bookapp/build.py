@@ -343,6 +343,8 @@ def build(s, root, shot=True):
               "await p.waitForTimeout(600);await p.screenshot({path:'%s/get/app.jpg',type:'jpeg',quality:80});"
               "await b.close()})()") % (os.path.abspath(out), os.path.abspath(out))
         subprocess.run(['node', '-e', js], check=True)
+        from card import make_card
+        make_card(os.path.join(out, 'get', 'app.jpg'), biz, os.path.join(out, 'get', 'card.jpg'))
     return slug, tk
 
 
