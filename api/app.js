@@ -265,6 +265,7 @@ module.exports = async (req, res) => {
       f.set('line_items[0][price_data][currency]', 'usd');
       f.set('line_items[0][price_data][unit_amount]', String(FRONT));
       f.set('line_items[0][price_data][product_data][name]', `${name} booking app`);
+      f.set('line_items[0][price_data][product_data][images][0]', `${b}/get/app.jpg`);
       f.set('line_items[0][price_data][product_data][description]', 'Get booked before the others answer. Your booking app, edit link, first video ad, before + after, and listing words. Yours to keep.');
       f.set('line_items[0][quantity]', '1');
       f.set('client_reference_id', slug);
