@@ -86,8 +86,8 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.prog span{color:#C83266}.link{bac
 <li>Tap <b>Publish</b>.</li></ol>
 <div class="box" id="title">Junk Removal · Colorado Springs · Save 5% Online</div>
 <div class="acts"><button class="btn" onclick="cpEl('title')">Copy title</button></div>
-<div class="box" id="desc">Gone today. We load it, haul it, sweep up. We do the lifting. Price before I start.
-Single item from $99. Pickup load from $299.
+<div class="box" id="desc">Less clutter, more room. Single items and small loads welcome. We do the lifting. Price before I start.
+Mattress and box spring removal from $0. Old furniture removal from $0.
 Serving Colorado Springs.
 Message me to book. Book online and save 5%.</div>
 <div class="acts"><button class="btn" onclick="cpEl('desc')">Copy description</button></div>
@@ -97,7 +97,7 @@ Message me to book. Book online and save 5%.</div>
 <li>Switch it on.</li>
 <li>Tap the message to edit it. Delete what's there.</li>
 <li>Tap <b>Copy answer</b> below, then paste it in.</li></ol>
-<div class="box" id="ar">Yes! Single item from $99. Pick your time here and save 5%: booktoppro.com/troys-junk-removal</div>
+<div class="box" id="ar">Yes! Mattress and box spring removal from $0. Pick your time here and save 5%: booktoppro.com/troys-junk-removal</div>
 <div class="acts"><button class="btn" onclick="cpEl('ar')">Copy answer</button></div>
 <div class="tip">This setting only shows up in the Facebook app on your phone, not on a computer. If you can't find it, post the listing anyway and paste this answer yourself when people ask.</div>
 <button class="mark" onclick="mk(2)">I did this ✓</button></div></div>
@@ -156,7 +156,7 @@ function cp(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.rej
 function cpEl(id){cp(document.getElementById(id).innerText)}
 draw();openFirst();
 // The maker: his own photos, on his phone. $27 = 2 more of each (the first ones we made). The kit = unlimited.
-var MK={"slug": "troys-junk-removal", "biz": "Troy's Junk Removal", "town": "Colorado Springs", "price": "From $99", "kicker": "JUNK REMOVAL \u00b7 COLORADO SPRINGS", "dark": "#1d2228", "accent": "#ff7a1a"},mkImg={b:null,a:null},MKK='bk-'+MK.slug+'-made';
+var MK={"slug": "troys-junk-removal", "biz": "Troy's Junk Removal", "town": "Colorado Springs", "price": "From $0", "kicker": "JUNK REMOVAL \u00b7 COLORADO SPRINGS", "dark": "#1f2d3d", "accent": "#f2a541"},mkImg={b:null,a:null},MKK='bk-'+MK.slug+'-made';
 function mkGet(){try{return JSON.parse(localStorage.getItem(MKK)||'{"ba":0,"v":0}')}catch(e){return{ba:0,v:0}}}
 function mkLeft(k){return plus?99:Math.max(0,3-mkGet()[k])}
 function mkShow(){document.getElementById('mkleft').textContent=plus?'Unlimited with your Town Domination Kit. Every finished job = a new ad.':'Pick a before and an after from your phone. You have '+mkLeft('v')+(mkLeft('v')==1?' video':' videos')+' and '+mkLeft('ba')+(mkLeft('ba')==1?' before + after':' before + afters')+' left. Unlimited comes with the Town Domination Kit.'}
