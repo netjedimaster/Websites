@@ -156,7 +156,7 @@ function cp(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.rej
 function cpEl(id){cp(document.getElementById(id).innerText)}
 draw();openFirst();
 // The maker: his own photos, on his phone. $27 = 2 more of each (the first ones we made). The kit = unlimited.
-var MK={"slug": "carloss-painting", "biz": "Carlos's Painting", "town": "Colton", "price": "From $150", "kicker": "PAINTING \u00b7 COLTON", "dark": "#3b2a5a", "accent": "#f4a259"},mkImg={b:null,a:null},MKK='bk-'+MK.slug+'-made';
+var MK={"slug": "carloss-painting", "biz": "Carlos Perez Painting", "town": "Colton", "price": "From $150", "kicker": "PAINTING \u00b7 COLTON", "dark": "#0d1a33", "accent": "#e0b84a"},mkImg={b:null,a:null},MKK='bk-'+MK.slug+'-made';
 function mkGet(){try{return JSON.parse(localStorage.getItem(MKK)||'{"ba":0,"v":0}')}catch(e){return{ba:0,v:0}}}
 function mkLeft(k){return plus?99:Math.max(0,3-mkGet()[k])}
 function mkShow(){document.getElementById('mkleft').textContent=plus?'Unlimited with your Town Domination Kit. Every finished job = a new ad.':'Pick a before and an after from your phone. You have '+mkLeft('v')+(mkLeft('v')==1?' video':' videos')+' and '+mkLeft('ba')+(mkLeft('ba')==1?' before + after':' before + afters')+' left. Unlimited comes with the Town Domination Kit.'}
