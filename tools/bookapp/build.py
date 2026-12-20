@@ -227,7 +227,7 @@ def build(s, root, shot=True):
     local_rates(jobs, s.get('local_prices') or [])
     price = s.get('price')
     if s.get('jobs'):  # his real menu off his ad (Bo 12/20: make it unmistakably his)
-        jobs = [[j[0], j[1], int(j[2]), 'priced'] for j in s['jobs']]
+        jobs = [[j[0], j[1], int(j[2] or 0)] + (['priced'] if j[2] else []) for j in s['jobs']]
         price = None
     if price:  # his ad's price goes on the job it fits best, and that job leads
         import math
@@ -319,6 +319,8 @@ def build(s, root, shot=True):
         bk.pop('size', None)  # his own package prices already set the size
     flag = {j[0]: f for j, f in zip(tr['jobs'], bk.get('flags', []))}
     bk['flags'] = [flag.get(j[0], '').replace('e', '') if 'priced' in j[3:] else flag.get(j[0], '') for j in jobs]
+    if s.get('jobs'):  # his own menu: a job with no price on his ad = free estimate
+        bk['flags'] = ['e' if not j[2] else '' for j in jobs]
     app = fill(app, {
         'BIZ': E(biz), 'SHORT': E(short), 'DARK': dark, 'CSSVARS': css, 'HEROBG': herobg, 'STRIP': strip,
         'HEROICON': heroicon, 'TOWNS': E(' · '.join(towns[:3])), 'TAGLINE': E(tr['tagline']),
