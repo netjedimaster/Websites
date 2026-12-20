@@ -11,11 +11,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 .stars{margin-top:8px;font-size:14px;font-weight:700}.stars b{color:#9be15d;letter-spacing:1px;margin-right:4px}.tnone{grid-column:1/-1;font-size:13px;color:#5b6472;padding:6px 2px}.time:disabled{opacity:.35;text-decoration:line-through}
-.hi{position:absolute;right:18px;top:14px;font-size:84px;opacity:.9;z-index:2}.pvgo{display:block;margin-top:24px;background:#9be15d;color:#1f4d2b;font-weight:900;font-size:19px;border-radius:14px;padding:16px 22px;text-decoration:none}
+.hi{position:absolute;right:18px;top:14px;font-size:84px;opacity:.9;z-index:2}.lg{position:absolute;left:14px;top:14px;z-index:2;background:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:62%}.lg img{display:block;width:100%;max-height:96px;object-fit:contain}.pvgo{display:block;margin-top:24px;background:#9be15d;color:#1f4d2b;font-weight:900;font-size:19px;border-radius:14px;padding:16px 22px;text-decoration:none}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:Inter,system-ui,sans-serif;background:#f4f1ea;color:#1f4d2b;-webkit-font-smoothing:antialiased}
 .app{max-width:480px;margin:0 auto;min-height:100vh;background:#f4f1ea}
-.hero{position:relative;height:290px;background:#1f4d2b url(../shared/hero/lawn.jpg) center 40%/cover}
+.hero{position:relative;height:290px;background:url(work.jpg) center/cover}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,77,43,.15) 0%,rgba(31,77,43,.92) 100%)}
 #own{position:absolute;top:12px;left:12px;z-index:5;background:#1f4d2b;color:#fff;font:700 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3);border:2px solid #fff}
 #lgo{display:block;width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:6px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
@@ -94,8 +94,8 @@ var ED={};
   if(j&&j.phone){PHONE=j.phone;if(pv)pv.remove()}else if(pv)pv.style.display='';
   if(j&&j.ed){ED=j.ed;edApply()}draw()}).catch(function(){if(pv)pv.style.display=''})})();
 function usd(n){return '$'+n.toLocaleString('en-US')}
-var TR={"size": {"q": "How big is the yard?", "say": "{} yard", "opts": [["Small", 1], ["Medium", 1.5], ["Large", 2.2]]}, "often": ["One time", "Every week", "Every 2 weeks"], "photo": true, "flags": ["r", "", "m"]};
-var JOBS=[["Mow + edge", "Front and back, blown clean", 45], ["Leaf cleanup", "Leaves bagged or hauled", 150], ["Yard makeover", "Trim, weed, mulch, clean", 300]];
+var TR={"often": ["One time", "Every week", "Every 2 weeks"], "photo": true, "flags": ["", "e", "e"]};
+var JOBS=[["Lawn mowing", "Mow, edge and blow. Price by yard size", 45], ["Leaf cleanup", "Leaves raked and hauled off", 0], ["Flower bed cleanup + mulch", "Weeds out, fresh mulch down", 0]];
 var JF=(TR.flags||[]).slice(0,JOBS.length);
 JOBS.push(['Something else','Tell '+NAME+' what you need',0]);JF[JOBS.length-1]='x';
 JOBS.forEach(function(j){j[3]=Math.round(j[2]*(100-OFF)/100)});

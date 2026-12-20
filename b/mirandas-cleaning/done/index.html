@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>You're in, Miranda</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>You're in, Maria</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,Arial;background:#173663;color:#fff}
 .demo{background:#ffe066;color:#3a2e00;font:700 12px Inter,Arial;text-align:center;padding:6px}
@@ -43,7 +43,7 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.prog span{color:#C83266}.link{bac
 .mksteps{margin:10px 0 12px 20px;font-size:14px;line-height:1.45}.mksteps li{margin-bottom:6px}.mksteps b{font-size:inherit}
 </style></head><body><div class="app">
 <div class="ok">✓ Paid. Your app is live.</div>
-<h1>You're in, Miranda. <span>Let's get you booked.</span></h1>
+<h1>You're in, Maria. <span>Let's get you booked.</span></h1>
 <div class="link"><code>booktoppro.com/mirandas-cleaning</code><button class="btn" onclick="cp('https://booktoppro.com/mirandas-cleaning/')">Copy</button></div>
 <div class="acts"><a class="btn w" href="../?paid=1">Open my app</a><a class="btn w" href="../edit/">✏️ Edit my app</a></div>
 <div class="spam">📌 <b>Every time you confirm a booking,</b> tap <b>Edit my app</b> and block out that time. Your app can't do it for you. Skip it and another customer can book the same time.</div>
@@ -86,8 +86,8 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.prog span{color:#C83266}.link{bac
 <li>Tap <b>Publish</b>.</li></ol>
 <div class="box" id="title">Cleaning · Rancho Cucamonga · Save 5% Online</div>
 <div class="acts"><button class="btn" onclick="cpEl('title')">Copy title</button></div>
-<div class="box" id="desc">Walk in to a clean home. Every time. Supplies included. Price before I start.
-Standard clean from $130. Deep clean from $200.
+<div class="box" id="desc">Let us do the cleaning, so you can enjoy the holidays! Supplies included. Price before I start.
+Basic cleaning from $120. Basic cleaning, bigger home from $180.
 Serving Rancho Cucamonga.
 Message me to book. Book online and save 5%.</div>
 <div class="acts"><button class="btn" onclick="cpEl('desc')">Copy description</button></div>
@@ -97,7 +97,7 @@ Message me to book. Book online and save 5%.</div>
 <li>Switch it on.</li>
 <li>Tap the message to edit it. Delete what's there.</li>
 <li>Tap <b>Copy answer</b> below, then paste it in.</li></ol>
-<div class="box" id="ar">Yes! Standard clean from $130. Pick your time here and save 5%: booktoppro.com/mirandas-cleaning</div>
+<div class="box" id="ar">Yes! Basic cleaning from $120. Pick your time here and save 5%: booktoppro.com/mirandas-cleaning</div>
 <div class="acts"><button class="btn" onclick="cpEl('ar')">Copy answer</button></div>
 <div class="tip">This setting only shows up in the Facebook app on your phone, not on a computer. If you can't find it, post the listing anyway and paste this answer yourself when people ask.</div>
 <button class="mark" onclick="mk(2)">I did this ✓</button></div></div>
@@ -156,7 +156,7 @@ function cp(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.rej
 function cpEl(id){cp(document.getElementById(id).innerText)}
 draw();openFirst();
 // The maker: his own photos, on his phone. $27 = 2 more of each (the first ones we made). The kit = unlimited.
-var MK={"slug": "mirandas-cleaning", "biz": "Miranda's Cleaning", "town": "Rancho Cucamonga", "price": "From $130", "kicker": "CLEANING \u00b7 RANCHO CUCAMONGA", "dark": "#0b4f6c", "accent": "#3dd6c4"},mkImg={b:null,a:null},MKK='bk-'+MK.slug+'-made';
+var MK={"slug": "mirandas-cleaning", "biz": "Mom & Daughter Cleaning", "town": "Rancho Cucamonga", "price": "From $120", "kicker": "CLEANING \u00b7 RANCHO CUCAMONGA", "dark": "#8b1426", "accent": "#f6c1c7"},mkImg={b:null,a:null},MKK='bk-'+MK.slug+'-made';
 function mkGet(){try{return JSON.parse(localStorage.getItem(MKK)||'{"ba":0,"v":0}')}catch(e){return{ba:0,v:0}}}
 function mkLeft(k){return plus?99:Math.max(0,3-mkGet()[k])}
 function mkShow(){document.getElementById('mkleft').textContent=plus?'Unlimited with your Town Domination Kit. Every finished job = a new ad.':'Pick a before and an after from your phone. You have '+mkLeft('v')+(mkLeft('v')==1?' video':' videos')+' and '+mkLeft('ba')+(mkLeft('ba')==1?' before + after':' before + afters')+' left. Unlimited comes with the Town Domination Kit.'}
