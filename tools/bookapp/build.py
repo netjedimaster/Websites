@@ -16,6 +16,8 @@ seller.json fields:
   slug      optional (default first-name + 6 hex)
   dark, accent  optional brand colors (default = trade colors)
   hero      optional path: his own photo for the app banner (else photos 'after', else trade stock)
+  jobs      optional [[name, desc, price], ...]: his own menu from his ad (replaces trade jobs + local rates)
+  tagline   optional: his own slogan from his ad
   logo      optional path: his logo/flyer crop, shown on a white card at the top of the banner
 
 Writes b/<slug>/ : app, get/, pay/, yes/, done/ (video + before/after if 2 photos).
@@ -219,9 +221,14 @@ def build(s, root, shot=True):
     town = towns[0]
     slug = s.get('slug') or pick_slug(root, biz, town, s.get('listingUrl') or s['name'])
     dark, accent = s.get('dark') or tr['dark'], s.get('accent') or tr['accent']
+    if s.get('tagline'):
+        tr = dict(tr, tagline=s['tagline'])
     jobs = [list(j) for j in tr['jobs']]
     local_rates(jobs, s.get('local_prices') or [])
     price = s.get('price')
+    if s.get('jobs'):  # his real menu off his ad (Bo 12/20: make it unmistakably his)
+        jobs = [[j[0], j[1], int(j[2]), 'priced'] for j in s['jobs']]
+        price = None
     if price:  # his ad's price goes on the job it fits best, and that job leads
         import math
         best = min(range(len(jobs)), key=lambda i: abs(math.log(price / jobs[i][2])))
@@ -252,7 +259,8 @@ def build(s, root, shot=True):
     have_ba = 'before' in ph and 'after' in ph
     hero_photo = s.get('hero') or ph.get('after') or ph.get('before')
     if hero_photo:
-        cover(Image.open(hero_photo), 960, 500).save(os.path.join(out, 'work.jpg'), quality=82)
+        hw, hh = (780, 580) if s.get('hero') else (960, 500)  # his own banner: phone-shaped so nothing important is cut
+        cover(Image.open(hero_photo), hw, hh).save(os.path.join(out, 'work.jpg'), quality=85)
     if have_ba:
         b, a = Image.open(ph['before']), Image.open(ph['after'])
         ba = split_img(b, a, c)
@@ -307,6 +315,8 @@ def build(s, root, shot=True):
     app = app.replace('#0f1c2e', dark).replace('#f5b301', accent).replace('rgba(15,28,46,', 'rgba(%d,%d,%d,' % (r, g, bl))
     jobsjs = json.dumps([[j[0], j[1], j[2]] for j in jobs])
     bk = dict(tr.get('booking', {}))  # size question, how often, photo tip, 2nd address, per-job flags
+    if s.get('jobs'):
+        bk.pop('size', None)  # his own package prices already set the size
     flag = {j[0]: f for j, f in zip(tr['jobs'], bk.get('flags', []))}
     bk['flags'] = [flag.get(j[0], '').replace('e', '') if 'priced' in j[3:] else flag.get(j[0], '') for j in jobs]
     app = fill(app, {
