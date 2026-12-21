@@ -300,11 +300,11 @@ def build(s, root, shot=True):
     strip = sheet = css = ''
     if preview:
         strip = ('<div class="demo">👋 This is your business phone app, %s. Built from your ad, nothing to download. Try booking yourself.'
-                 '<a class="backbig" href="get/">Make it mine, $27 →</a></div>') % E(first)
+                 '<a class="backbig" href="get/">Make it mine today, $27 →</a></div>') % E(first)
         sheet = ('<div class="ok" id="pv"><div class="ck">📲</div><h2>This is what your customers see.</h2>'
                  '<p>When they tap this, a text with the job, day, time and address goes straight to '
                  '<span class="w">your phone</span>.</p><p>No phone tag. No back and forth. Booked.</p>'
-                 '<a class="pvgo" href="get/">Make it mine. $27 one time</a>'
+                 '<a class="pvgo" href="get/">Make it mine today. $27 one time</a>'
                  '<button onclick="document.getElementById(\'pv\').classList.remove(\'show\')">Keep looking</button></div>')
     css = ('.hi{position:absolute;right:18px;top:14px;font-size:84px;opacity:.9;z-index:2}'
            '.lg{position:absolute;left:14px;top:14px;z-index:2;background:#fff;border-radius:14px;padding:8px 10px;'
