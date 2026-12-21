@@ -299,7 +299,7 @@ def build(s, root, shot=True):
         heroicon = '<div class="lg"><img src="logo.jpg" alt=""></div>'
     strip = sheet = css = ''
     if preview:
-        strip = ('<div class="demo">👋 %s, this is YOUR app. Built from your ad. Try booking yourself.'
+        strip = ('<div class="demo">👋 This is your business phone app, %s. Built from your ad, nothing to download. Try booking yourself.'
                  '<a class="backbig" href="get/">Make it mine, $27 →</a></div>') % E(first)
         sheet = ('<div class="ok" id="pv"><div class="ck">📲</div><h2>This is what your customers see.</h2>'
                  '<p>When they tap this, a text with the job, day, time and address goes straight to '
