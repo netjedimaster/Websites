@@ -86,8 +86,8 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.prog span{color:#C83266}.link{bac
 <li>Tap <b>Publish</b>.</li></ol>
 <div class="box" id="title">Junk Removal · Tallahassee · Save 5% Online</div>
 <div class="acts"><button class="btn" onclick="cpEl('title')">Copy title</button></div>
-<div class="box" id="desc">Gone today. We load it, haul it, sweep up. We do the lifting. Price before I start.
-Pickup load from $350. Single item from $75.
+<div class="box" id="desc">16-foot dump trailer. Garage, rental and whole-house cleanouts around Tallahassee. We do the lifting. Price before I start.
+Half trailer load from $350. Full trailer load from $670.
 Serving Tallahassee.
 Message me to book. Book online and save 5%.</div>
 <div class="acts"><button class="btn" onclick="cpEl('desc')">Copy description</button></div>
@@ -97,7 +97,7 @@ Message me to book. Book online and save 5%.</div>
 <li>Switch it on.</li>
 <li>Tap the message to edit it. Delete what's there.</li>
 <li>Tap <b>Copy answer</b> below, then paste it in.</li></ol>
-<div class="box" id="ar">Yes! Pickup load from $350. Pick your time here and save 5%: booktoppro.com/antowans-junk-removal</div>
+<div class="box" id="ar">Yes! Half trailer load from $350. Pick your time here and save 5%: booktoppro.com/antowans-junk-removal</div>
 <div class="acts"><button class="btn" onclick="cpEl('ar')">Copy answer</button></div>
 <div class="tip">This setting only shows up in the Facebook app on your phone, not on a computer. If you can't find it, post the listing anyway and paste this answer yourself when people ask.</div>
 <button class="mark" onclick="mk(2)">I did this ✓</button></div></div>
@@ -156,7 +156,7 @@ function cp(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.rej
 function cpEl(id){cp(document.getElementById(id).innerText)}
 draw();openFirst();
 // The maker: his own photos, on his phone. $27 = 2 more of each (the first ones we made). The kit = unlimited.
-var MK={"slug": "antowans-junk-removal", "biz": "Antowan's Junk Removal", "town": "Tallahassee", "price": "From $350", "kicker": "JUNK REMOVAL \u00b7 TALLAHASSEE", "dark": "#1d2228", "accent": "#ff7a1a"},mkImg={b:null,a:null},MKK='bk-'+MK.slug+'-made';
+var MK={"slug": "antowans-junk-removal", "biz": "Redhawk Junk Removal", "town": "Tallahassee", "price": "From $350", "kicker": "JUNK REMOVAL \u00b7 TALLAHASSEE", "dark": "#1b2233", "accent": "#d7263d"},mkImg={b:null,a:null},MKK='bk-'+MK.slug+'-made';
 function mkGet(){try{return JSON.parse(localStorage.getItem(MKK)||'{"ba":0,"v":0}')}catch(e){return{ba:0,v:0}}}
 function mkLeft(k){return plus?99:Math.max(0,3-mkGet()[k])}
 function mkShow(){document.getElementById('mkleft').textContent=plus?'Unlimited with your Town Domination Kit. Every finished job = a new ad.':'Pick a before and an after from your phone. You have '+mkLeft('v')+(mkLeft('v')==1?' video':' videos')+' and '+mkLeft('ba')+(mkLeft('ba')==1?' before + after':' before + afters')+' left. Unlimited comes with the Town Domination Kit.'}
