@@ -117,6 +117,8 @@ function app(c, slug) {
     TOWNS: E(c.t), TAGLINE: E(tr0.tagline), TRUST: ((c.tr && c.tr.length) ? c.tr : tr0.trust).map(t => `<span>${E(t)}</span>`).join(''), ASK: E(tr0.ask),
     FIRST: E(c.f), SLUGJS: J(slug), PHONEJS: J(c.ph), FIRSTJS: J(c.f), JOBSJS: J(c.j), TRADEJS: J(bk), PREVIEWSHEET: '',
   });
+  // Edit page reads these to offer the same 3 premium photos (Bo 12/23); app JS swaps by ed.hm '1'-'3'.
+  html = html.replace('<div class="hero">', `<div class="hero" data-tk="${E(c.k)}" data-hb="${top ? 0 : c.hb}"${top ? ` data-top="${E(top)}"` : ''}>`);
   return html.replace('<div class="bar">', gallery(c) + '<div class="bar">');
 }
 

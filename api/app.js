@@ -149,7 +149,7 @@ function edOf(m) {
   if (m.ed_st) { const [r, n] = m.ed_st.split(',').map(Number); if (r) ed.st = [r, n || 0]; }
   const lg = Array.from({ length: LGN }, (_, i) => m['ed_l' + i] || '').join('');
   if (LGRX.test(lg)) ed.lg = lg;
-  if (m.ed_hm === 'o' || m.ed_hm === 'p') ed.hm = m.ed_hm;
+  if (['o', 'p', '1', '2', '3'].includes(m.ed_hm)) ed.hm = m.ed_hm;
   if (HURX.test(m.ed_hu || '')) ed.hu = m.ed_hu;
   if (m.ed_hv) ed.hv = String(m.ed_hv).replace(/[^a-z0-9]/g, '').slice(0, 12);
   return ed;
@@ -319,7 +319,7 @@ module.exports = async (req, res) => {
         f.set('metadata[ed_ph]', dg ? '+1' + dg : '');
       }
       if (typeof b.hm === 'string') {
-        const hm = b.hm === 'o' || b.hm === 'p' ? b.hm : '';
+        const hm = ['o', 'p', '1', '2', '3'].includes(b.hm) ? b.hm : '';
         if (typeof b.hp === 'string' && b.hp) {
           if (b.hp.length > HPN * 500 || !HPRX.test(b.hp)) { res.statusCode = 400; return res.end('{"error":"banner"}'); }
           const g = new URLSearchParams();

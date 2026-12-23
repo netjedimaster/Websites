@@ -63,7 +63,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 .addt{display:flex;gap:8px;margin-top:12px}.addt .field{font-size:15px;padding:10px 12px}.addt .btn{padding:10px 14px;font-size:15px;flex:none}
 </style></head><body>
 <div class="w">
-<div class="top"><small>Your booking app</small><h1 id="ttl">Edit my app</h1><p>Tap a section to open it. Change anything, then tap Save at the bottom. Your app updates within a minute.</p><a id="invl" href="/invoice/" style="display:block;margin-top:12px;padding:13px;border-radius:12px;background:#fff;color:#14181f;font-weight:800;text-align:center;text-decoration:none;border:2px solid #e5e7eb">🧾 Make an estimate or invoice</a></div>
+<div class="top"><small>Your booking app</small><h1 id="ttl">Edit my app</h1><p>Tap a section to open it. Change anything, then tap Save at the bottom. Your app updates within a minute.</p><a id="invl" href="/invoice/" style="display:block;margin-top:12px;padding:13px;border-radius:12px;background:#fff;color:#14181f;font-weight:800;text-align:center;text-decoration:none;border:2px solid #e5e7eb">🧾 Make an estimate or invoice</a><a id="adl" href="../done/#adpk" style="display:block;margin-top:10px;padding:13px;border-radius:12px;background:#fff;color:#14181f;font-weight:800;text-align:center;text-decoration:none;border:2px solid #e5e7eb">📣 My Marketplace ad, photos and video</a></div>
 <div id="err" class="msg" style="display:none"></div>
 <div id="gate" class="card gate" style="display:none"><h2>Open your edit page</h2>
 <div class="sub">Type the email you used when you paid for your app.</div>
@@ -146,7 +146,8 @@ function load(){Promise.all([fetch('../').then(function(r){return r.text()}),j(A
  if(ED.st){$('sr').value=ED.st[0];$('sn').value=ED.st[1]}
  LG=ED.lg||'';lgShow();
  var hm=h.match(/\.hero\{[^}]*background:(#[0-9a-fA-F]{6})/),ht=h.match(/shared\/hero\/([a-z]+)\.jpg/),ha=h.match(/\.tag\{[^}]*background:(#[0-9a-fA-F]{6})/);
- HB={dk:hm?hm[1]:'#0f1c2e',ac:ha?ha[1]:'#f5b301',tk:ht?ht[1]:''};HM=ED.hm||'';HP='';bnDraw();
+ var pk=h.match(/data-tk="([a-z]+)" data-hb="(\d)"(?: data-top="([^"]*)")?/);x.innerHTML=pk&&pk[3]||'';
+ HB={dk:hm?hm[1]:'#0f1c2e',ac:ha?ha[1]:'#f5b301',tk:ht?ht[1]:'',pk:pk?pk[1]:'',hb:pk?pk[2]:'',top:x.value};HM=ED.hm||(HB.pk&&/^[123]$/.test(HB.hb)?HB.hb:HB.pk&&HB.hb==='9'?'p':'');HP='';bnDraw();
  OF=ED.of!==undefined?ED.of:5;
  draw();fold();$('ed').style.display='';$('bar').style.display=''}).catch(function(){err('Could not load your app. Check your signal and reload.')})}
 // Folded sections: each card is one line with what's set now; tap to open.
@@ -154,7 +155,7 @@ var DNF=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function dsum(d){if(d==='0123456')return 'Every day';if(d==='12345')return 'Mon-Fri';if(d==='123456')return 'Mon-Sat';return d.split('').map(function(k){return DNF[+k]}).join(', ')||'No days'}
 var SUM={'💵':function(){return S.length+' service'+(S.length==1?'':'s')},'🏷':function(){return OF?OF+'% off when they book online':'No discount'},
  '⭐':function(){var r=$('sr').value.trim(),n=$('sn').value.trim();return r&&n?r+' stars · '+n+' ratings':'Not shown'},'✅':function(){return TR.length?TR.join(' · '):'None picked'},
- '🖼':function(){return LG?'Logo added':'No logo yet'},'🌄':function(){return HM==='o'?'Your photo':HM==='p'?'Plain color':'Our photo'},'📱':function(){return $('ph').value||'Not set'},'📅':function(){return dsum(onDays())},
+ '🖼':function(){return LG?'Logo added':'No logo yet'},'🌄':function(){return /^[123]$/.test(HM)?'Photo '+HM:HM==='o'?'Your photo':HM==='p'?'Plain color':HB.pk?'Your photo':'Our photo'},'📱':function(){return $('ph').value||'Not set'},'📅':function(){return dsum(onDays())},
  '⏰':function(){return hl(WH[0])+' to '+hl(WH[1])+' · '+(WH[4]?WH[4]+'-hour jobs':'all-day jobs')},'📌':function(){return (BD.length||RB.length)?(BD.length+RB.length)+' time'+((BD.length+RB.length)==1?'':'s')+' blocked out'+(RB.length?' ('+RB.length+' repeating)':''):'Block out every booking you confirm'}};
 function oc(k){var e=document.querySelector('#ed .fs[data-k="'+k+'"]');if(e){var c=e.closest('.card');c.classList.add('open');c.scrollIntoView({behavior:'smooth',block:'start'})}}
 function sums(){[].forEach.call(document.querySelectorAll('#ed .fs'),function(e){var f=SUM[e.getAttribute('data-k')];if(f)try{e.textContent=f()}catch(x){}})}
@@ -223,8 +224,8 @@ function lgEnc(im){var Z=[200,160,128,96,72];for(var i=0;i<Z.length;i++){var k=M
  x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);u=c.toDataURL('image/jpeg',.82);if(u.length<=7900)return u}return ''}
 function lgPick(inp){var f=inp.files[0];if(!f)return;var im=new Image();im.onload=function(){var u=lgEnc(im);URL.revokeObjectURL(im.src);inp.value='';if(!u)return t("That picture didn't work. Try another.");LG=u;lgShow();t('Looks good. Tap Save.')};im.onerror=function(){t("That picture didn't work. Try another.")};im.src=URL.createObjectURL(f)}
 // Top of his app (Bo 12/16): our trade photo, his own photo, or a plain color. His photo is shrunk on his phone (max 20,000 chars).
-function bnSrc(k){if(k==='o')return HP||ED.hu||(ED.hv?API+'&do=hero&v='+ED.hv:'');return k===''&&HB.tk?'../../shared/hero/'+HB.tk+'.jpg':''}
-function bnDraw(){var box=$('bns');box.innerHTML='';[['','Our photo'],['o','My photo'],['p','Plain color']].forEach(function(o){var k=o[0],b=el('button','bn'+(HM===k?' on':'')),p=el('div','bp'),u=bnSrc(k);b.type='button';
+function bnSrc(k){if(k==='o')return HP||ED.hu||(ED.hv?API+'&do=hero&v='+ED.hv:'');if(/^[123]$/.test(k))return '/shared/prem/'+HB.pk+(k>1?'-'+k:'')+'.jpg';if(k===''&&HB.pk)return HB.top;return k===''&&HB.tk?'../../shared/hero/'+HB.tk+'.jpg':''}
+function bnDraw(){var box=$('bns');box.innerHTML='';(HB.pk?(HB.hb==='0'?[['','Your photo']]:[]).concat([['1','Photo 1'],['2','Photo 2'],['3','Photo 3'],['o',HB.hb==='0'?'New photo':'My photo'],['p','Plain color']]):[['','Our photo'],['o','My photo'],['p','Plain color']]).forEach(function(o){var k=o[0],b=el('button','bn'+(HM===k?' on':'')),p=el('div','bp'),u=bnSrc(k);b.type='button';
   if(k==='p'||(k===''&&!u))p.style.background='linear-gradient(135deg,'+HB.dk+' 0%,'+HB.ac+' 140%)';else if(u)p.style.backgroundImage='url("'+u+'")';else{p.style.background=HB.dk;p.textContent='📷 Add'}
   b.appendChild(p);b.appendChild(document.createTextNode(o[1]));b.onclick=function(){if(k==='o'&&!bnSrc('o')){$('hpi').click();return}HM=k;bnDraw()};box.appendChild(b)});
  $('hpb').style.display=HM==='o'&&bnSrc('o')?'':'none'}
