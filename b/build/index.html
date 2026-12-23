@@ -183,7 +183,9 @@ h1 span{color:#C83266;background:none}
 .how small.plink{background:#fde4ec;color:#C83266;border-color:#f8c9d8}
 .bon .bv{display:block;margin:4px 0 8px;font-weight:900;font-size:17px;color:#16a34a}.bon .bv s{color:#6b7280;font-weight:700;margin-right:6px}
 .bon .bh{display:block;font-weight:800;font-size:17px;color:#0f1c2e;margin:0 0 10px}
-</style><script src="/shared/adpic.js"></script></head><body>
+</style><script src="/shared/adpic.js"></script><!-- Meta Pixel: Book Top Pro (Phyllena Management LLC) -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2275742486323937');fbq('track','PageView');</script>
+</head><body>
 
 <div class="w" id="s1">
 <p class="eyb">📱 Build your own business app</p>
@@ -437,7 +439,7 @@ window.__bf={fromForm,render};
 $('build').addEventListener('click',()=>{
   const tr=$('trade').value,fi=$('first').value.trim(),to=twn(),ph=$('phone').value.replace(/\D/g,'');
   if(!tr||!fi||!to||ph.length<10){$('e').textContent='Fill in what you do, your first name, your town and a mobile number.';return}
-  $('e').textContent='';show('s2');
+  $('e').textContent='';show('s2');try{fbq('track','Lead')}catch(_){}
   const steps=['Adding your name','Adding your jobs and prices','Adding your photos','Matching your colors','Setting your booking times'];let k=0;
   const tick=setInterval(()=>{k++;$('bi').style.width=(k/steps.length*100)+'%';if(k<steps.length)$('bl').textContent=steps[k];else{clearInterval(tick);S.app={job:0,day:-1,time:-1};render(fromForm(),'app');show('s3')}},450);
 });
@@ -466,6 +468,7 @@ render(sampleFor('Junk removal'),'sapp');
 const openForm=()=>{const t=$('trade');if(!t.value){t.value=$('pick').value;t.dispatchEvent(new Event('change',{bubbles:true}))}$('fw').hidden=false;$('fw').scrollIntoView({behavior:'smooth'})};
 $('mine').addEventListener('click',openForm);$('mine2').addEventListener('click',openForm);
 $('buy').addEventListener('click',async()=>{
+  try{fbq('track','InitiateCheckout',{value:27,currency:'USD'})}catch(_){}
   const c=fromForm(),k=HK[c.tr]||'handyman',ph=$('phone').value.replace(/\D/g,'');
   if(!/,\s*[A-Za-z]{2}\s*$/.test(c.to)){modal('Pick your state','Pick your state next to your town. Then tap Make it mine again.');$('tst').focus();return}
   const btn=$('buy');if(btn.disabled)return;btn.disabled=true;const old=btn.innerHTML;btn.innerHTML='Getting your checkout ready…';
