@@ -5,6 +5,9 @@ window.adPic = function (o) {
   return Promise.all([ld(o.src), ld(o.logo), document.fonts ? document.fonts.ready : 0]).then(([im, lg]) => {
     const S = 1080, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), F = 'Inter, Arial, sans-serif', A = o.accent || '#ffd60a';
     x.fillStyle = o.dark || '#14181f'; x.fillRect(0, 0, S, S);
+    if (!im) { const g1 = x.createLinearGradient(0, 0, S, S); g1.addColorStop(0, o.dark || '#14181f'); g1.addColorStop(1, '#000'); x.fillStyle = g1; x.fillRect(0, 0, S, S);
+      const g2 = x.createRadialGradient(S, 0, 0, S, 0, S * .9); g2.addColorStop(0, A + 'cc'); g2.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g2; x.fillRect(0, 0, S, S); const g3 = x.createRadialGradient(0, S, 0, 0, S, S * .7); g3.addColorStop(0, A + '55'); g3.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g3; x.fillRect(0, 0, S, S);
+      x.strokeStyle = 'rgba(255,255,255,.07)'; x.lineWidth = 3; for (let i = -S; i < S * 2; i += 28) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + S, S); x.stroke(); } }
     if (im) { const r = Math.max(S / im.width, S / im.height), w = im.width * r, h = im.height * r; x.drawImage(im, (S - w) / 2, (S - h) / 2.6, w, h); }
     let g = x.createLinearGradient(0, 0, 0, S); g.addColorStop(0, 'rgba(0,0,0,.35)'); g.addColorStop(.28, 'rgba(0,0,0,0)'); g.addColorStop(.45, 'rgba(0,0,0,.15)'); g.addColorStop(.78, 'rgba(0,0,0,.82)'); g.addColorStop(1, 'rgba(0,0,0,.92)');
     x.fillStyle = g; x.fillRect(0, 0, S, S);

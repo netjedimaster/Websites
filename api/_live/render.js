@@ -65,7 +65,7 @@ function clean(b) {
     h: img(b.h), l: img(b.l), bf: img(b.bf), af: img(b.af), g: (Array.isArray(b.g) ? b.g : []).map(img).filter(Boolean).slice(0, 3),
     wh: `${wf}-${Math.max(wt, wf + 1)},${ef}-${Math.max(et, ef + 1)},${len}`,
     // Extra options from the builder's "More options" (same as the edit page): work days, online discount, rating, trust lines.
-    hb: [0, 1, 2, 3].includes(Number(b.hb)) ? Number(b.hb) : 1,
+    hb: [0, 1, 2, 3, 4, 5, 9].includes(Number(b.hb)) ? Number(b.hb) : 1,
     dy: [...new Set(String(b.dy == null ? '0123456' : b.dy).replace(/[^0-6]/g, ''))].sort().join('') || '0123456',
     of: [0, 5, 10, 15, 20].includes(Number(b.of)) ? Number(b.of) : 5,
     st: Array.isArray(b.st) && +b.st[0] >= 1 && +b.st[0] <= 5 ? [Math.round(+b.st[0] * 10) / 10, Math.max(0, Math.min(99999, Math.round(+b.st[1]) || 0))] : null,
@@ -101,6 +101,7 @@ function app(c, slug) {
   const own = (c.h && c.h !== c.af && c.h !== c.bf) ? c.h : (c.g && c.g[0]) || '';
   const top = (c.hb === undefined || c.hb === 0) ? own : '';
   if (top) herobg = `url(${top}) center/cover`;
+  else if (c.hb === 9) herobg = `radial-gradient(90% 80% at 100% 0%,${accent}b3 0%,transparent 60%),radial-gradient(70% 60% at 0% 100%,${accent}4d 0%,transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 2px,transparent 2px 16px),linear-gradient(160deg,color-mix(in srgb,${dark} 75%,#fff) 0%,${dark} 45%,#000 120%)`;
   else herobg = `${dark} url(../shared/prem/${c.k}${c.hb > 1 ? '-' + c.hb : ''}.jpg) center 40%/cover`;
   if (c.l) heroicon = `<div class="lg"><img src="${E(c.l)}" alt=""></div>`;
   const css = '.hi{position:absolute;right:18px;top:14px;font-size:84px;opacity:.9;z-index:2}'
@@ -130,7 +131,7 @@ function done(c, slug) {
   const price = (x) => x[2] ? usd(x[2]) : 'a free estimate';
   const ready = c.bf && c.af
     ? `<h4>First, save your photos</h4><p class="why">These are the photos for your Marketplace ad. Tap and hold each one below to save it to your phone, then add them to your listing in a minute.</p><div class="thumbs"><img src="${E(c.bf)}"><img src="${E(c.af)}"></div>`
-    : `<h4>First, save your ad photo</h4><p class="why">We made your Marketplace ad photo from your app. Tap and hold it to save it to your phone, then add it to your listing in a minute.</p><img id="adimg" alt="Your ad photo" style="width:100%;aspect-ratio:1;border-radius:12px;display:block;background:#e5e7eb;margin:10px 0"><script src="/shared/adpic.js"></script><script>adPic(${J({src: `/shared/prem/${c.k}${c.hb > 1 ? '-' + c.hb : ''}.jpg`, logo: '', biz: name, kick: `${tr0.label} · ${c.t.split(',')[0]}`, price: (() => { const ps = j.map(x => x[2]).filter(Boolean); return ps.length ? usd(Math.min(...ps)) : ''; })(), trust: (c.tr && c.tr.length) ? c.tr : tr0.trust, stars: c.st || null, of: c.of === undefined ? 5 : c.of, dark: c.d, accent: c.a})}).then(function(u){document.getElementById('adimg').src=u});</script><p class="why">Later, take 2 photos of a job, one before and one after. Add them to your listing too.</p>`;
+    : `<h4>First, save your ad photo</h4><p class="why">We made your Marketplace ad photo from your app. Tap and hold it to save it to your phone, then add it to your listing in a minute.</p><img id="adimg" alt="Your ad photo" style="width:100%;aspect-ratio:1;border-radius:12px;display:block;background:#e5e7eb;margin:10px 0"><script src="/shared/adpic.js"></script><script>adPic(${J({src: c.hb === 9 ? '' : `/shared/prem/${c.k}${c.hb > 1 ? '-' + c.hb : ''}.jpg`, logo: '', biz: name, kick: `${tr0.label} · ${c.t.split(',')[0]}`, price: (() => { const ps = j.map(x => x[2]).filter(Boolean); return ps.length ? usd(Math.min(...ps)) : ''; })(), trust: (c.tr && c.tr.length) ? c.tr : tr0.trust, stars: c.st || null, of: c.of === undefined ? 5 : c.of, dark: c.d, accent: c.a})}).then(function(u){document.getElementById('adimg').src=u});</script><p class="why">Later, take 2 photos of a job, one before and one after. Add them to your listing too.</p>`;
   const of = c.of === undefined ? 5 : c.of;
   const desc = `${tr0.tagline} ${(c.tr && c.tr[0]) || tr0.trust[0]}. Price before I start.\n${j[0][0]} from ${price(j[0])}.${j[1] ? ` ${j[1][0]} from ${price(j[1])}.` : ''}\nServing ${c.t}.\nMessage me to book.${of ? ` Book online and save ${of}%.` : ' Book online in 20 seconds.'}`;
   const maker = { slug, biz: name, town: c.t, price: p0 ? 'From ' + usd(p0) : 'Free estimate', kicker: `${tr0.label} · ${c.t.split(',')[0]}`.toUpperCase(), dark: c.d, accent: c.a };
