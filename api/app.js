@@ -57,7 +57,12 @@ function base(req, slug) {
 async function findPaid(slug, offer) {
   const sq = encodeURIComponent(`metadata['slug']:'${slug}' AND metadata['offer']:'${offer}' AND status:'succeeded'`);
   const r = await stripe('GET', `/v1/payment_intents/search?query=${sq}&limit=1&expand[]=data.latest_charge`);
-  const pi = r.data && r.data[0];
+  let pi = r.data && r.data[0];
+  // Search lags new payments by up to a minute or so: also check the last 2 hours' payments directly.
+  if (!pi) {
+    const L = await stripe('GET', `/v1/payment_intents?limit=100&created[gte]=${Math.floor(Date.now() / 1000) - 7200}&expand[]=data.latest_charge`).catch(() => ({}));
+    pi = (L.data || []).find(x => x.status === 'succeeded' && x.metadata && x.metadata.slug === slug && x.metadata.offer === offer);
+  }
   // Fully refunded = the app is off (and the name is free again).
   return pi && !(pi.latest_charge && typeof pi.latest_charge === 'object' && pi.latest_charge.refunded) ? pi : undefined;
 }
