@@ -81,7 +81,7 @@ function app(c, slug) {
   const tr0 = TRADES[c.k], name = biz(c), short = `${c.f}'s`, dark = c.d, accent = c.a;
   let herobg, heroicon = '';
   if (c.h || c.af) herobg = `url(${c.h || c.af}) center/cover`;
-  else herobg = `${dark} url(../shared/hero/${c.k}.jpg) center 40%/cover`;
+  else herobg = `${dark} url(../shared/prem/${c.k}.jpg) center 40%/cover`;
   if (c.l) heroicon = `<div class="lg"><img src="${E(c.l)}" alt=""></div>`;
   const css = '.hi{position:absolute;right:18px;top:14px;font-size:84px;opacity:.9;z-index:2}'
     + '.lg{position:absolute;left:14px;top:14px;z-index:2;background:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:62%}.lg img{display:block;width:100%;max-height:96px;object-fit:contain}'
