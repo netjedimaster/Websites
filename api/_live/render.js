@@ -1,0 +1,137 @@
+// Pages for apps people build themselves on booktoppro.com/build/ (no files in b/<slug>/).
+// Same templates as tools/bookapp/build.py (copied into api/_live/tpl by tools/bookapp/sync_live.sh), filled here on each request
+// from the app's settings, which live on his paid $27 (Stripe payment metadata c0..c29). See api/live.js.
+const fs = require('fs');
+const path = require('path');
+const HERE = __dirname;
+const TRADES = JSON.parse(fs.readFileSync(path.join(HERE, 'trades.json'), 'utf8'));
+const PLURALS = JSON.parse(fs.readFileSync(path.join(HERE, 'plurals.json'), 'utf8'));
+const PRICES = JSON.parse(fs.readFileSync(path.join(HERE, 'prices.json'), 'utf8'));
+const tpl = {};
+function T(p) { return tpl[p] || (tpl[p] = fs.readFileSync(path.join(HERE, 'tpl', p, 'index.html'), 'utf8')); }
+
+const E = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
+const J = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const IMG = /^https:\/\/files\.stripe\.com\/links\/[A-Za-z0-9_-]{10,300}$/;
+const COLOR = /^#[0-9a-f]{6}$/i;
+
+function fill(text, d) {
+  for (const [k, v] of Object.entries(d)) text = text.split('{{' + k + '}}').join(v);
+  const left = text.match(/\{\{[A-Z0-9]+\}\}/g);
+  if (left) throw new Error('unfilled: ' + left.join(','));
+  return text;
+}
+
+// Going rate in his state (else nationwide) from real Marketplace ads we've seen, same rule as build.py local_rates.
+function localJobs(tk, state) {
+  const tr = TRADES[tk];
+  const jobs = tr.jobs.map(j => [j[0], j[1], j[2]]);
+  const ps = (PRICES[tk + '|' + String(state || '').toUpperCase()] || []).length >= 3 ? PRICES[tk + '|' + String(state).toUpperCase()] : (PRICES[tk + '|*'] || []);
+  if (!ps.length) return jobs;
+  const base = jobs.map(j => j[2]), hits = {};
+  for (const p of ps) {
+    let i = 0;
+    for (let k = 1; k < base.length; k++) if (Math.abs(Math.log(p / base[k])) < Math.abs(Math.log(p / base[i]))) i = k;
+    if (p / base[i] >= 0.4 && p / base[i] <= 2.5) (hits[i] = hits[i] || []).push(p);
+  }
+  const med = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  const all = Object.entries(hits).flatMap(([i, vs]) => vs.map(v => v / base[i]));
+  if (!all.length) return jobs;
+  const ratio = Math.min(1.6, Math.max(0.6, med(all)));
+  const r5 = (x) => Math.max(5, Math.round(x / 5) * 5);
+  return jobs.map((j, i) => [j[0], j[1], hits[i] ? r5(med(hits[i])) : r5(base[i] * ratio)]);
+}
+
+// Clean what the builder sent. Returns the stored settings or throws a short reason.
+function clean(b) {
+  const t = (v, n) => String(v == null ? '' : v).replace(/[<>"\\\n\r\t|{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+  const tk = TRADES[b.k] ? b.k : '';
+  if (!tk) throw new Error('trade');
+  const first = t(b.f, 24).replace(/^./, c => c.toUpperCase());
+  if (!first) throw new Error('first');
+  const town = t(b.t, 40);
+  if (!/,\s*[A-Za-z]{2}$/.test(town)) throw new Error('town');
+  const dg = String(b.ph || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  if (dg.length !== 10) throw new Error('phone');
+  const jobs = (Array.isArray(b.j) ? b.j : []).slice(0, 6).map(x => Array.isArray(x) ? [t(x[0], 30), t(x[1], 50), Math.max(0, Math.min(99999, Math.round(Number(x[2]) || 0)))] : null).filter(x => x && x[0]);
+  if (!jobs.length) throw new Error('jobs');
+  const h2 = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(v)) || lo));
+  const wf = h2(b.wh && b.wh[0], 6, 20), wt = h2(b.wh && b.wh[1], 7, 21), ef = h2(b.wh && b.wh[2], 6, 20), et = h2(b.wh && b.wh[3], 7, 21), len = h2(b.wh && b.wh[4], 0, 4);
+  const img = (u) => IMG.test(String(u || '')) ? String(u) : '';
+  return {
+    v: 1, k: tk, f: first, b: t(b.b, 40), t: town, ph: '+1' + dg, j: jobs,
+    d: COLOR.test(b.d || '') ? b.d : TRADES[tk].dark, a: COLOR.test(b.a || '') ? b.a : TRADES[tk].accent,
+    h: img(b.h), l: img(b.l), bf: img(b.bf), af: img(b.af), g: (Array.isArray(b.g) ? b.g : []).map(img).filter(Boolean).slice(0, 3),
+    wh: `${wf}-${Math.max(wt, wf + 1)},${ef}-${Math.max(et, ef + 1)},${len}`,
+  };
+}
+
+function biz(c) { return c.b || `${c.f}'s ${TRADES[c.k].label}`; }
+
+function gallery(c) {
+  const ba = c.bf && c.af ? `<div class="ba"><figure><img src="${E(c.bf)}" alt="Before" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="${E(c.af)}" alt="After" loading="lazy"><figcaption class="af">After</figcaption></figure></div>` : '';
+  const g = c.g.length ? `<div class="gal">${c.g.map(u => `<img src="${E(u)}" alt="" loading="lazy">`).join('')}</div>` : '';
+  if (!ba && !g) return '';
+  return `<div class="work"><div class="step"><b>✓</b>Recent work</div>${ba}${g}</div>`;
+}
+const WORKCSS = '.work{padding:4px 18px 120px;max-width:480px;margin:0 auto}.work .ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.work figure{position:relative;margin:0}.work figure img,.work .gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block}.work figcaption{position:absolute;left:8px;top:8px;background:#c0392b;color:#fff;font:800 12px system-ui,sans-serif;padding:4px 8px;border-radius:6px}.work figcaption.af{background:#1e8e3e}.work .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.work .gal img{aspect-ratio:1}';
+
+function app(c, slug) {
+  const tr0 = TRADES[c.k], name = biz(c), short = `${c.f}'s`, dark = c.d, accent = c.a;
+  let herobg, heroicon = '';
+  if (c.h || c.af) herobg = `url(${c.h || c.af}) center/cover`;
+  else herobg = `${dark} url(../shared/hero/${c.k}.jpg) center 40%/cover`;
+  if (c.l) heroicon = `<div class="lg"><img src="${E(c.l)}" alt=""></div>`;
+  const css = '.hi{position:absolute;right:18px;top:14px;font-size:84px;opacity:.9;z-index:2}'
+    + '.lg{position:absolute;left:14px;top:14px;z-index:2;background:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:62%}.lg img{display:block;width:100%;max-height:96px;object-fit:contain}'
+    + `.pvgo{display:block;margin-top:24px;background:${accent};color:${dark};font-weight:900;font-size:19px;border-radius:14px;padding:16px 22px;text-decoration:none}` + WORKCSS;
+  const rgb = [1, 3, 5].map(i => parseInt(dark.slice(i, i + 2), 16));
+  let html = T('index').split('#0f1c2e').join(dark).split('#f5b301').join(accent).split('rgba(15,28,46,').join(`rgba(${rgb.join(',')},`);
+  const bk = Object.assign({}, tr0.booking || {});
+  delete bk.size; // his own prices, so no size multiplier
+  bk.flags = c.j.map(j => j[2] ? '' : 'e');
+  html = fill(html, {
+    BIZ: E(name), SHORT: E(short), DARK: dark, CSSVARS: css, HEROBG: herobg, STRIP: '', HEROICON: heroicon,
+    TOWNS: E(c.t), TAGLINE: E(tr0.tagline), TRUST: tr0.trust.map(t => `<span>${E(t)}</span>`).join(''), ASK: E(tr0.ask),
+    FIRST: E(c.f), SLUGJS: J(slug), PHONEJS: J(c.ph), FIRSTJS: J(c.f), JOBSJS: J(c.j), TRADEJS: J(bk), PREVIEWSHEET: '',
+  });
+  return html.replace('<div class="bar">', gallery(c) + '<div class="bar">');
+}
+
+function yes(c) {
+  const tr0 = TRADES[c.k], p0 = c.j[0][2] || 100;
+  const jobword = 'One ' + tr0.label.toLowerCase().replace('&', 'or') + ' job';
+  return fill(T('yes'), { AGUY: E(tr0.guy), TOWN: E(c.t), ASKPOST: E(tr0.post), COVERS: E(p0 >= 77 ? `${jobword} covers it.` : 'A couple of jobs cover it.') });
+}
+
+function done(c, slug) {
+  const tr0 = TRADES[c.k], name = biz(c), link = 'booktoppro.com/' + slug, j = c.j, p0 = j[0][2];
+  const price = (x) => x[2] ? usd(x[2]) : 'a free estimate';
+  const ready = c.bf && c.af
+    ? `<h4>First, save your photos</h4><p class="why">Your before and after photos are on your app. Tap and hold each one below to save it to your phone, then add them to your listing in a minute.</p><div class="thumbs"><img src="${E(c.bf)}"><img src="${E(c.af)}"></div>`
+    : '<h4>First, get your photos</h4><p class="why">Take 2 photos of your next job: one before you start and one after you finish. Add them to your listing and to your app from Edit my app.</p><div class="tip">No photos yet? You can still post the listing now with any photos you have, and add the new ones later.</div>';
+  const desc = `${tr0.tagline} ${tr0.trust[0]}. Price before I start.\n${j[0][0]} from ${price(j[0])}.${j[1] ? ` ${j[1][0]} from ${price(j[1])}.` : ''}\nServing ${c.t}.\nMessage me to book. Book online and save 5%.`;
+  const maker = { slug, biz: name, town: c.t, price: p0 ? 'From ' + usd(p0) : 'Free estimate', kicker: `${tr0.label} · ${c.t.split(',')[0]}`.toUpperCase(), dark: c.d, accent: c.a };
+  return fill(T('done'), {
+    MAKERJS: J(maker), FIRST: E(c.f), SLUG: slug, READY: ready, AGUY: E(tr0.guy),
+    LTITLE: E(`${tr0.label} · ${c.t.split(',')[0]} · Save 5% Online`), LDESC: E(desc),
+    AUTO: E(`Yes! ${j[0][0]} from ${price(j[0])}. Pick your time here and save 5%: ${link}`),
+    BIO: E(`${tr0.label}, ${c.t.split(',')[0]}. Book here: ${link}`),
+  });
+}
+
+function manifest(c) {
+  return JSON.stringify({ name: biz(c), short_name: `${c.f}'s`, start_url: './', display: 'standalone', background_color: '#f4f1ea', theme_color: c.d,
+    icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' }, { src: '../shared/app-icon-180.png', sizes: '180x180', type: 'image/png' }] });
+}
+function icon(c) {
+  const L = E((biz(c)[0] || 'B').toUpperCase());
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="${c.d}"/><text x="256" y="350" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="320" text-anchor="middle" fill="${c.a}">${L}</text></svg>`;
+}
+
+// Settings <-> Stripe metadata (30 keys of 490 chars: plenty for 6 jobs and 7 photo links).
+function toMeta(c) { const s = JSON.stringify(c), m = {}; if (s.length > 30 * 490) throw new Error('too big'); for (let i = 0; i * 490 < s.length; i++) m['c' + i] = s.slice(i * 490, (i + 1) * 490); return m; }
+function fromMeta(m) { let s = ''; for (let i = 0; i < 30 && m['c' + i]; i++) s += m['c' + i]; try { const c = JSON.parse(s); return c && c.v === 1 && TRADES[c.k] ? c : null; } catch (e) { return null; } }
+
+module.exports = { TRADES, PLURALS, localJobs, clean, biz, app, yes, done, manifest, icon, toMeta, fromMeta, E };

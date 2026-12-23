@@ -79,7 +79,7 @@
       "includeFiles": "api/_data/b/**"
     },
     "api/stripe-webhook.js": {
-      "includeFiles": "{api/_data/b/**,b/*/manifest.json}"
+      "includeFiles": "{api/_data/b/**,b/*/manifest.json,api/_live/**}"
     },
     "api/score-ready.js": {
       "includeFiles": "api/_data/b/**"
@@ -88,7 +88,10 @@
       "includeFiles": "api/_data/b/**"
     },
     "api/app.js": {
-      "includeFiles": "b/*/manifest.json"
+      "includeFiles": "{b/*/manifest.json,api/_live/**}"
+    },
+    "api/live.js": {
+      "includeFiles": "api/_live/**"
     }
   },
   "redirects": [

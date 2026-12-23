@@ -1,0 +1,1092 @@
+{
+ "carpet": {
+  "match": [
+   "carpet",
+   "upholster",
+   "rug clean"
+  ],
+  "label": "Carpet Cleaning",
+  "guy": "a carpet cleaner",
+  "ask": "What needs cleaning?",
+  "noun": "clean",
+  "tagline": "Fresh, clean carpets. Dry in hours.",
+  "trust": [
+   "Pet stains handled",
+   "Price before we start",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Carpet cleaning",
+    "Steam cleaned, spots treated",
+    120
+   ],
+   [
+    "Whole house",
+    "Every carpeted room and hall",
+    280
+   ],
+   [
+    "Couch or chairs",
+    "Upholstery cleaning",
+    99
+   ]
+  ],
+  "post": "Anyone know a good carpet cleaner? The dog had an accident and the stain won’t come out 😩",
+  "emoji": "🛋️",
+  "dark": "#33264d",
+  "accent": "#c9a7ff",
+  "booking": {
+   "flags": [
+    "r",
+    "mn",
+    "n"
+   ],
+   "often": [
+    "One time",
+    "Every 6 months"
+   ],
+   "size": {
+    "q": "How many rooms?",
+    "say": "{} rooms",
+    "opts": [
+     [
+      "1-2",
+      1
+     ],
+     [
+      "3-4",
+      1.7
+     ],
+     [
+      "5+",
+      2.4
+     ]
+    ]
+   }
+  }
+ },
+ "junk": {
+  "match": [
+   "junk",
+   "haul",
+   "debris",
+   "clean out",
+   "cleanout"
+  ],
+  "label": "Junk Removal",
+  "guy": "a junk guy",
+  "ask": "What needs to go?",
+  "noun": "haul",
+  "tagline": "Gone today. We load it, haul it, sweep up.",
+  "trust": [
+   "We do the lifting",
+   "Price before we load",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Single item",
+    "Couch, mattress, appliance",
+    99
+   ],
+   [
+    "Pickup load",
+    "Garage, shed or yard pile",
+    299
+   ],
+   [
+    "Full clean-out",
+    "Whole room or garage",
+    599
+   ]
+  ],
+  "post": "Anyone know someone who can haul away an old couch and some boxes this week? 🙏",
+  "emoji": "🚛",
+  "dark": "#1d2228",
+  "accent": "#ff7a1a",
+  "booking": {
+   "photo": true,
+   "flags": [
+    "",
+    "",
+    "m"
+   ]
+  }
+ },
+ "pool": {
+  "match": [
+   "pool"
+  ],
+  "label": "Pool Care",
+  "guy": "a pool guy",
+  "ask": "What does the pool need?",
+  "noun": "clean",
+  "tagline": "Clear water. Every week.",
+  "trust": [
+   "Chemicals included",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "One-time clean",
+    "Skim, brush, vacuum",
+    120
+   ],
+   [
+    "Green to clean",
+    "Green pool rescue",
+    299
+   ],
+   [
+    "Weekly visit",
+    "Per visit, every week",
+    45
+   ]
+  ],
+  "post": "Anyone have a pool guy they trust? Ours went green 😬",
+  "emoji": "🏊",
+  "dark": "#04506b",
+  "accent": "#4dd0e1",
+  "booking": {
+   "often": [
+    "One time",
+    "Every week",
+    "Every 2 weeks"
+   ],
+   "photo": true,
+   "flags": [
+    "r",
+    "m",
+    ""
+   ]
+  }
+ },
+ "gutters": {
+  "match": [
+   "gutter"
+  ],
+  "label": "Gutter Cleaning",
+  "guy": "a gutter guy",
+  "ask": "How tall is the house?",
+  "noun": "clean",
+  "tagline": "Clean gutters. No ladder for you.",
+  "trust": [
+   "Downspouts flushed",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "One story",
+    "Gutters and downspouts",
+    120
+   ],
+   [
+    "Two story",
+    "Gutters and downspouts",
+    180
+   ],
+   [
+    "Gutter guards",
+    "Keep leaves out for good",
+    400
+   ]
+  ],
+  "post": "Who cleans gutters around here? Ours are overflowing 🍂",
+  "emoji": "🏠",
+  "dark": "#263238",
+  "accent": "#7ec8e3",
+  "booking": {
+   "often": [
+    "One time",
+    "Twice a year"
+   ],
+   "flags": [
+    "r",
+    "r",
+    ""
+   ]
+  }
+ },
+ "plumbing": {
+  "match": [
+   "plumb",
+   "drain",
+   "water heater",
+   "clog"
+  ],
+  "label": "Plumbing",
+  "guy": "a plumber",
+  "ask": "What's going on?",
+  "noun": "service call",
+  "tagline": "Leaks, clogs and water heaters. Fixed right.",
+  "trust": [
+   "Fast response",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Service call",
+    "Leak, clog, running toilet",
+    99
+   ],
+   [
+    "Drain cleaning",
+    "Sink, tub or main line",
+    149
+   ],
+   [
+    "Water heater",
+    "Replace an old or leaking tank",
+    1200
+   ]
+  ],
+  "post": "Kitchen sink is backed up and won’t drain 😫 Anyone know a plumber?",
+  "emoji": "🚰",
+  "dark": "#123a5a",
+  "accent": "#36b3ff",
+  "booking": {
+   "flags": [
+    "",
+    "",
+    "e"
+   ],
+   "urgent": true,
+   "photo": true
+  }
+ },
+ "pressure": {
+  "match": [
+   "pressure",
+   "power wash",
+   "soft wash",
+   "powerwash"
+  ],
+  "label": "Pressure Washing",
+  "guy": "someone to pressure wash",
+  "ask": "What needs washing?",
+  "noun": "driveway",
+  "tagline": "Your driveway looks new by tonight.",
+  "trust": [
+   "Safe on siding",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Driveway",
+    "Oil, mildew, tire marks",
+    125
+   ],
+   [
+    "House wash",
+    "Siding, gentle soft wash",
+    250
+   ],
+   [
+    "Deck or patio",
+    "Wood, pavers, concrete",
+    150
+   ]
+  ],
+  "post": "Anyone recommend someone to pressure wash our driveway before the holidays?",
+  "emoji": "💦",
+  "dark": "#0b3c6e",
+  "accent": "#2fb5ff",
+  "booking": {
+   "size": {
+    "q": "How big?",
+    "say": "{}",
+    "opts": [
+     [
+      "Small",
+      1
+     ],
+     [
+      "Medium",
+      1.4
+     ],
+     [
+      "Large",
+      1.9
+     ]
+    ]
+   },
+   "photo": true,
+   "flags": [
+    "",
+    "m",
+    ""
+   ]
+  }
+ },
+ "cleaning": {
+  "match": [
+   "cleaning",
+   "maid",
+   "housekeep",
+   "cleaner"
+  ],
+  "label": "Cleaning",
+  "guy": "a good cleaner",
+  "ask": "What kind of clean?",
+  "noun": "clean",
+  "tagline": "Walk in to a clean home. Every time.",
+  "trust": [
+   "Supplies included",
+   "Price before we start",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Standard clean",
+    "Kitchen, baths, floors, dust",
+    120
+   ],
+   [
+    "Deep clean",
+    "Baseboards, inside appliances",
+    220
+   ],
+   [
+    "Move-out clean",
+    "Empty home, top to bottom",
+    280
+   ]
+  ],
+  "post": "Anyone have a house cleaner they love? Family coming for Christmas and I need help 🙏",
+  "emoji": "🧽",
+  "dark": "#0b4f6c",
+  "accent": "#3dd6c4",
+  "booking": {
+   "size": {
+    "q": "How many bedrooms?",
+    "say": "{} bedrooms",
+    "opts": [
+     [
+      "1-2",
+      1
+     ],
+     [
+      "3",
+      1.25
+     ],
+     [
+      "4",
+      1.5
+     ],
+     [
+      "5+",
+      1.8
+     ]
+    ]
+   },
+   "often": [
+    "One time",
+    "Every week",
+    "Every 2 weeks",
+    "Every month"
+   ],
+   "flags": [
+    "r",
+    "m",
+    "m"
+   ]
+  }
+ },
+ "lawn": {
+  "match": [
+   "lawn",
+   "mow",
+   "yard",
+   "landscap",
+   "grass",
+   "leaf",
+   "leaves"
+  ],
+  "label": "Lawn Care",
+  "guy": "a lawn guy",
+  "ask": "What does the yard need?",
+  "noun": "cut",
+  "tagline": "Cut, edged and blown clean.",
+  "trust": [
+   "Clippings cleaned up",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Mow + edge",
+    "Front and back, blown clean",
+    45
+   ],
+   [
+    "Leaf cleanup",
+    "Leaves bagged or hauled",
+    150
+   ],
+   [
+    "Yard makeover",
+    "Trim, weed, mulch, clean",
+    300
+   ]
+  ],
+  "post": "Who do you use for leaf cleanup? Our yard is buried 🍂",
+  "emoji": "🌿",
+  "dark": "#1f4d2b",
+  "accent": "#9be15d",
+  "booking": {
+   "size": {
+    "q": "How big is the yard?",
+    "say": "{} yard",
+    "opts": [
+     [
+      "Small",
+      1
+     ],
+     [
+      "Medium",
+      1.5
+     ],
+     [
+      "Large",
+      2.2
+     ]
+    ]
+   },
+   "often": [
+    "One time",
+    "Every week",
+    "Every 2 weeks"
+   ],
+   "photo": true,
+   "flags": [
+    "r",
+    "",
+    "m"
+   ]
+  }
+ },
+ "drywall": {
+  "match": [
+   "drywall",
+   "sheetrock"
+  ],
+  "label": "Drywall",
+  "guy": "a drywall guy",
+  "ask": "What needs fixing?",
+  "noun": "drywall job",
+  "tagline": "Holes gone. Same day. Ready to paint.",
+  "trust": [
+   "Clean-up included",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Hole patch",
+    "Fixed same visit",
+    150
+   ],
+   [
+    "Ceiling repair",
+    "Water spots, cracks",
+    450
+   ],
+   [
+    "Full room",
+    "Taped and finished. Free look first",
+    1200
+   ]
+  ],
+  "post": "Anyone know a good drywall guy? Big crack in our living room ceiling. Need it fixed before Christmas 🙏",
+  "emoji": "🧱",
+  "dark": "#0f1c2e",
+  "accent": "#f5b301",
+  "booking": {
+   "photo": true,
+   "flags": [
+    "",
+    "",
+    "e"
+   ]
+  }
+ },
+ "painting": {
+  "match": [
+   "paint"
+  ],
+  "label": "Painting",
+  "guy": "a painter",
+  "ask": "What needs painting?",
+  "noun": "room",
+  "tagline": "Clean lines. No mess left behind.",
+  "trust": [
+   "Furniture covered",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Accent wall or trim",
+    "One wall, doors or trim",
+    150
+   ],
+   [
+    "One room",
+    "Walls, two coats",
+    350
+   ],
+   [
+    "Whole inside",
+    "Free walk-through first",
+    1800
+   ]
+  ],
+  "post": "Can anyone recommend a painter? Want the living room done before family comes 🎨",
+  "emoji": "🎨",
+  "dark": "#3b2a5a",
+  "accent": "#f4a259",
+  "booking": {
+   "photo": true,
+   "flags": [
+    "",
+    "m",
+    "e"
+   ]
+  }
+ },
+ "moving": {
+  "match": [
+   "moving",
+   "mover",
+   "move "
+  ],
+  "label": "Moving",
+  "guy": "movers",
+  "ask": "How big is the move?",
+  "noun": "move",
+  "tagline": "Two guys, a truck, no stress.",
+  "trust": [
+   "Blankets and straps",
+   "Price before we load",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Small move",
+    "Studio or a few big items",
+    199
+   ],
+   [
+    "Apartment",
+    "1 to 2 bedrooms",
+    399
+   ],
+   [
+    "House",
+    "3 bedrooms or more",
+    699
+   ]
+  ],
+  "post": "Anyone know good movers for a small move this month? Just a few big pieces 🙏",
+  "emoji": "📦",
+  "dark": "#2b2d42",
+  "accent": "#ef4444",
+  "booking": {
+   "to": true,
+   "flags": [
+    "m",
+    "m",
+    "m"
+   ]
+  }
+ },
+ "pest": {
+  "match": [
+   "pest",
+   "bug",
+   "roach",
+   "termite",
+   "exterminat",
+   "mosquito",
+   "rodent"
+  ],
+  "label": "Pest Control",
+  "guy": "a pest guy",
+  "ask": "What's bugging you?",
+  "noun": "treatment",
+  "tagline": "Bugs gone. Safe for kids and pets.",
+  "trust": [
+   "Kid and pet safe",
+   "Price before we spray",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Ants or roaches",
+    "Inside and out",
+    129
+   ],
+   [
+    "Mosquito yard spray",
+    "Whole yard",
+    89
+   ],
+   [
+    "Rodent check",
+    "Find and seal entry points",
+    149
+   ]
+  ],
+  "post": "Who do you use for pest control? Seeing roaches in the kitchen 😩",
+  "emoji": "🐜",
+  "dark": "#233d2a",
+  "accent": "#d4e157",
+  "booking": {
+   "often": [
+    "One time",
+    "Every month",
+    "Every 3 months"
+   ],
+   "flags": [
+    "r",
+    "r",
+    ""
+   ]
+  }
+ },
+ "flooring": {
+  "match": [
+   "floor",
+   "tile",
+   "laminate",
+   "vinyl plank",
+   "carpet"
+  ],
+  "label": "Flooring",
+  "guy": "a flooring guy",
+  "ask": "What floor job?",
+  "noun": "room",
+  "tagline": "New floors. Done right.",
+  "trust": [
+   "Old floor hauled off",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Repair",
+    "Boards, tiles, transitions",
+    150
+   ],
+   [
+    "One room",
+    "Up to 150 sq ft",
+    450
+   ],
+   [
+    "Whole floor",
+    "Free measure first",
+    1800
+   ]
+  ],
+  "post": "Can anyone recommend someone to put in new floors? Want LVP in the den.",
+  "emoji": "🪵",
+  "dark": "#3e2c23",
+  "accent": "#e0a96d",
+  "booking": {
+   "photo": true,
+   "flags": [
+    "",
+    "m",
+    "e"
+   ]
+  }
+ },
+ "fence": {
+  "match": [
+   "fence",
+   "deck",
+   "gate"
+  ],
+  "label": "Fence & Deck",
+  "guy": "a fence guy",
+  "ask": "What do you need built or fixed?",
+  "noun": "job",
+  "tagline": "Built solid. Built to last.",
+  "trust": [
+   "Clean-up included",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Repair",
+    "Boards, posts, gates",
+    200
+   ],
+   [
+    "Stain or seal",
+    "Deck or fence",
+    350
+   ],
+   [
+    "New build",
+    "Free measure first",
+    2500
+   ]
+  ],
+  "post": "Anyone know a good fence guy? Storm knocked a section of ours down.",
+  "emoji": "🔨",
+  "dark": "#3b2f25",
+  "accent": "#e8b04b",
+  "booking": {
+   "photo": true,
+   "flags": [
+    "",
+    "m",
+    "e"
+   ]
+  }
+ },
+ "lights": {
+  "match": [
+   "light",
+   "christmas",
+   "holiday"
+  ],
+  "label": "Holiday Lights",
+  "guy": "someone to hang Christmas lights",
+  "ask": "What should we light up?",
+  "noun": "house",
+  "tagline": "Your house, the best on the street.",
+  "trust": [
+   "We bring the ladder",
+   "Price before we hang",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Roofline",
+    "Front of the house",
+    299
+   ],
+   [
+    "Trees and bushes",
+    "Wrapped and lit",
+    149
+   ],
+   [
+    "Take-down",
+    "Removed and packed",
+    99
+   ]
+  ],
+  "post": "Anyone know someone who hangs Christmas lights? Not climbing that roof this year 🎄",
+  "emoji": "🎄",
+  "dark": "#1b1f3b",
+  "accent": "#ffcf3f",
+  "booking": {
+   "photo": true,
+   "flags": [
+    "",
+    "",
+    ""
+   ]
+  }
+ },
+ "hvac": {
+  "match": [
+   "hvac",
+   "heating",
+   "air condition",
+   "furnace",
+   "heat pump",
+   " a/c",
+   " ac "
+  ],
+  "label": "Heating & Air",
+  "guy": "an HVAC guy",
+  "ask": "What's going on?",
+  "noun": "service call",
+  "tagline": "Heat and AC fixed fast. Fair price up front.",
+  "trust": [
+   "Fast response",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Service call",
+    "No heat, no cool, strange noise",
+    89
+   ],
+   [
+    "Tune-up",
+    "Heat or AC checkup",
+    129
+   ],
+   [
+    "New system",
+    "Replace heat or AC",
+    5000
+   ]
+  ],
+  "post": "Our heat just went out 🥶 Anyone know an HVAC guy who can come today?",
+  "emoji": "❄️",
+  "dark": "#12355b",
+  "accent": "#5ec8ff",
+  "booking": {
+   "flags": [
+    "",
+    "r",
+    "e"
+   ],
+   "urgent": true,
+   "often": [
+    "One time",
+    "Twice a year"
+   ]
+  }
+ },
+ "electrical": {
+  "match": [
+   "electric",
+   "wiring",
+   "outlet",
+   "breaker"
+  ],
+  "label": "Electrical",
+  "guy": "an electrician",
+  "ask": "What needs work?",
+  "noun": "service call",
+  "tagline": "Safe, clean electrical work. Done right the first time.",
+  "trust": [
+   "Safe, tidy work",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Service call",
+    "Outlets, switches, breakers",
+    99
+   ],
+   [
+    "Light or fan install",
+    "Fixtures, fans, smart switches",
+    149
+   ],
+   [
+    "Panel or rewire",
+    "Panel upgrade, old wiring",
+    1800
+   ]
+  ],
+  "post": "Half my outlets stopped working 😬 Anyone know a good electrician?",
+  "emoji": "⚡",
+  "dark": "#1c1c33",
+  "accent": "#ffd23f",
+  "booking": {
+   "flags": [
+    "",
+    "",
+    "e"
+   ],
+   "urgent": true,
+   "photo": true
+  }
+ },
+ "roofing": {
+  "match": [
+   "roof",
+   "shingle"
+  ],
+  "label": "Roofing",
+  "guy": "a roofer",
+  "ask": "What does the roof need?",
+  "noun": "roof job",
+  "tagline": "Leaks stopped. Roofs that last.",
+  "trust": [
+   "Free inspection",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Leak repair",
+    "Stop the drip",
+    350
+   ],
+   [
+    "Roof inspection",
+    "Storm damage or home sale",
+    150
+   ],
+   [
+    "New roof",
+    "Full replacement",
+    9000
+   ]
+  ],
+  "post": "We have a leak in the ceiling after the storm 😩 Anyone know a roofer?",
+  "emoji": "🏠",
+  "dark": "#3a2418",
+  "accent": "#ff8a3d",
+  "booking": {
+   "flags": [
+    "",
+    "e",
+    "e"
+   ],
+   "urgent": true,
+   "photo": true
+  }
+ },
+ "garage": {
+  "match": [
+   "garage door"
+  ],
+  "label": "Garage Doors",
+  "guy": "a garage door guy",
+  "ask": "What's wrong with the door?",
+  "noun": "service call",
+  "tagline": "Stuck door? Back up and running today.",
+  "trust": [
+   "Fast response",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Service call",
+    "Won't open, off track, noisy",
+    89
+   ],
+   [
+    "Spring replacement",
+    "Broken spring",
+    229
+   ],
+   [
+    "New door",
+    "Door and opener",
+    1200
+   ]
+  ],
+  "post": "Garage door spring just snapped and my car is stuck inside 😤 Anyone know someone?",
+  "emoji": "🚪",
+  "dark": "#263238",
+  "accent": "#ff6b4a",
+  "booking": {
+   "flags": [
+    "",
+    "",
+    "e"
+   ],
+   "urgent": true,
+   "photo": true
+  }
+ },
+ "appliance": {
+  "match": [
+   "appliance",
+   "washer repair",
+   "dryer repair",
+   "fridge",
+   "refrigerator",
+   "dishwasher"
+  ],
+  "label": "Appliance Repair",
+  "guy": "an appliance repair guy",
+  "ask": "What's broken?",
+  "noun": "repair",
+  "tagline": "Fixed at your place. No new appliance needed.",
+  "trust": [
+   "Fast response",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Service call",
+    "Any appliance, any brand",
+    89
+   ],
+   [
+    "Fridge or freezer",
+    "Not cooling, leaking",
+    149
+   ],
+   [
+    "Washer or dryer",
+    "Won't spin, no heat",
+    129
+   ]
+  ],
+  "post": "Our fridge stopped cooling 😫 Anyone know an appliance repair guy?",
+  "emoji": "🔌",
+  "dark": "#22313f",
+  "accent": "#2ee59d",
+  "booking": {
+   "flags": [
+    "",
+    "",
+    ""
+   ],
+   "urgent": true
+  }
+ },
+ "handyman": {
+  "match": [
+   "handy",
+   "repair",
+   "fix",
+   "mount",
+   "assembl"
+  ],
+  "label": "Handyman",
+  "guy": "a handyman",
+  "ask": "What needs doing?",
+  "noun": "job",
+  "tagline": "Your to-do list, done in one visit.",
+  "trust": [
+   "Clean-up included",
+   "Price before work",
+   "Local"
+  ],
+  "jobs": [
+   [
+    "Small fix",
+    "TV mount, shelves, doors",
+    95
+   ],
+   [
+    "Half day",
+    "Up to 4 hours of fixes",
+    250
+   ],
+   [
+    "Full day",
+    "Knock out the whole list",
+    450
+   ]
+  ],
+  "post": "Anyone have a handyman they trust? Need a TV mounted and a door fixed 🙏",
+  "emoji": "🛠️",
+  "dark": "#0f1c2e",
+  "accent": "#f5b301",
+  "booking": {
+   "photo": true,
+   "flags": [
+    "",
+    "h",
+    "m"
+   ]
+  }
+ }
+}

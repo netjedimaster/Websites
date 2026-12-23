@@ -32,7 +32,7 @@ async function handler(req, res) {
   if (m.offer === 'app' || m.offer === 'app-oto') {
     const slugA = s.client_reference_id || m.slug || '', cdA = s.customer_details || {};
     const payloadA = require('./app').appPayload({ slug: slugA, offer: m.offer === 'app' ? 'app' : 'app_kit', amount: (s.amount_total || 0) / 100,
-      name: cdA.name || '', first: ((cdA.name || '').trim().split(/\s+/)[0]) || 'there', email: cdA.email || '', phone: cdA.phone || '', session: s.id });
+      biz: m.biz || '', name: cdA.name || '', first: ((cdA.name || '').trim().split(/\s+/)[0]) || 'there', email: cdA.email || '', phone: cdA.phone || '', session: s.id });
     if (process.env.GHL_WEBHOOK_URL) {
       const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payloadA) });
       if (!r.ok) { console.error('GHL webhook failed', r.status); res.statusCode = 500; return res.end('ghl failed'); }

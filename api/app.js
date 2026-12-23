@@ -14,10 +14,15 @@
 // GET  /api/app?do=hero&a=<slug>&v=<version>  ->  small copy of his own banner photo, kept on his $27 payment (hp0..hp39).
 //                                       The sharp copy is a Stripe file link (ed_hu); the app shows it over the small one.
 // GET  /api/app?do=editkey&a=<slug>&s=<receipt> or &em=<checkout email>  ->  {"k": "..."}: opens the edit page from his setup page.
+// Self-built apps (booktoppro.com/build/, no files in b/<slug>/; drawn by api/live.js from the paid $27's metadata c0..):
+// GET  /api/app?do=prices&t=<trade key>&st=<ST>  ->  {"jobs": [[name, note, price], ...]} starter jobs at the going rate in his state.
+// POST /api/app?do=pic   {d: data:image/jpeg}  ->  {"u": "https://files.stripe.com/links/..."} one photo for his app (max ~600 KB).
+// POST /api/app?do=start {settings}            ->  {"url": Stripe checkout, "slug"}. Paid = live at booktoppro.com/<slug>/ right away.
 // The webhook (api/stripe-webhook.js) tells HighLevel about each sale. Card numbers never touch this server.
 const { siteUrl, readyToken, planKey, editKey } = require('./_plan');
 const { townWithState } = require('./_town');
 const crypto = require('crypto');
+const LIVE = require('./_live/render');
 const STRIPE = process.env.STRIPE_API_BASE || 'https://api.stripe.com';
 const SLUG = /^[a-z0-9-]{3,60}$/;
 const FRONT = 2700, KIT = 7000, KIT_LATER = 17000;
@@ -40,6 +45,9 @@ function appInfo(slug) {
 function appName(slug) {
   try { return JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'b', slug, 'manifest.json'), 'utf8')).name || ''; } catch (e) { return ''; }
 }
+// A self-built app: its settings off the paid $27 (null if none or not paid).
+async function liveCfg(slug) { const pi = await findPaid(slug, 'app'); return pi ? LIVE.fromMeta(pi.metadata || {}) : null; }
+async function isApp(slug) { return appExists(slug) || !!(await liveCfg(slug)); }
 // booktoppro.com/<slug> on the app domain, go.phyllenamanagement.com/b/<slug> everywhere else.
 function base(req, slug) {
   const host = String(req.headers['x-forwarded-host'] || req.headers.host || '');
@@ -88,6 +96,32 @@ async function heroUpload(slug, dataUrl) {
   if (!u) console.log('banner upload failed', slug, r.status, j && j.error && j.error.message);
   return u && HURX.test(u) ? u : '';
 }
+// A builder photo (before paying) -> Stripe file storage with a public link, like his banner above.
+async function picUpload(dataUrl) {
+  const buf = Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64');
+  if (buf.length > 600000) return '';
+  const fd = new FormData();
+  fd.append('purpose', 'business_logo');
+  fd.append('file_link_data[create]', 'true');
+  fd.append('file', new Blob([buf], { type: 'image/jpeg' }), `build-${Date.now().toString(36)}.jpg`);
+  const r = await fetch(STRIPE_FILES + '/v1/files', { method: 'POST', headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` }, body: fd });
+  const j = await r.json().catch(() => ({}));
+  const u = r.ok && j.links && j.links.data && j.links.data[0] && j.links.data[0].url;
+  if (!u) console.log('builder photo upload failed', r.status, j && j.error && j.error.message);
+  return u && HURX.test(u) ? u : '';
+}
+// booktoppro.com/<business name>, then + town, then + number: never one with files in b/ or a paid app.
+const RESERVED = /^(api|b|shared|build|pros|start|sample|p|s|u|k|m|trades|terms|kickstart|welcome|embed|media|case-studies)$/;
+async function freeSlug(name, town) {
+  const sl = (t) => String(t).toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+  const base = sl(name), tw = sl(String(town).split(',')[0]);
+  const tries = [base, `${base}-${tw}`].concat(Array.from({ length: 6 }, () => `${base}-${crypto.randomBytes(2).toString('hex')}`));
+  for (const t of tries) {
+    if (!SLUG.test(t) || RESERVED.test(t) || require('fs').existsSync(require('path').join(__dirname, '..', 'b', t))) continue;
+    if (!(await findPaid(t, 'app'))) return t;
+  }
+  return '';
+}
 const hpOf = (pm) => Array.from({ length: HPN }, (_, i) => (pm || {})['hp' + i] || '').join('');
 function hrs(v) { return [...new Set(String(v || '').split(',').map(Number).filter(h => Number.isInteger(h) && h >= 6 && h <= 20))].sort((a, b) => a - b); }
 function hh(h) { return String(h).padStart(2, '0'); }
@@ -129,15 +163,68 @@ module.exports = async (req, res) => {
   const go = (url) => { res.statusCode = 303; res.setHeader('Location', url); res.setHeader('Cache-Control', 'no-store'); res.end(); };
 
   try {
+    if (act === 'prices') {
+      const tk = String(q.t || ''), st = String(q.st || '').toUpperCase().slice(0, 2);
+      res.setHeader('Content-Type', 'application/json');
+      if (!LIVE.TRADES[tk]) { res.statusCode = 400; return res.end('{"jobs":[]}'); }
+      res.setHeader('Cache-Control', 'public, s-maxage=86400');
+      return res.end(JSON.stringify({ jobs: LIVE.localJobs(tk, st) }));
+    }
+
+    if (act === 'pic') {
+      res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store');
+      if (req.method !== 'POST') { res.statusCode = 405; return res.end('{"u":""}'); }
+      let b = req.body || {};
+      if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
+      const d = String(b.d || '');
+      if (d.length > 820000 || !HBRX.test(d)) { res.statusCode = 400; return res.end('{"u":""}'); }
+      const u = await picUpload(d);
+      if (!u) { res.statusCode = 502; return res.end('{"u":""}'); }
+      return res.end(JSON.stringify({ u }));
+    }
+
+    if (act === 'start') {
+      res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store');
+      if (req.method !== 'POST') { res.statusCode = 405; return res.end('{"error":"POST"}'); }
+      let b = req.body || {};
+      if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
+      let c;
+      try { c = LIVE.clean(b); } catch (e) { res.statusCode = 400; return res.end(JSON.stringify({ error: e.message })); }
+      const name = LIVE.biz(c);
+      const slug = await freeSlug(name, c.t);
+      if (!slug) { res.statusCode = 409; return res.end('{"error":"name"}'); }
+      const bu = `https://booktoppro.com/${slug}`, host = String(req.headers['x-forwarded-host'] || req.headers.host || '');
+      const back = /booktoppro\.com$/.test(host) ? bu : `${siteUrl(req)}/b/${slug}`;
+      const f = new URLSearchParams();
+      f.set('mode', 'payment');
+      f.set('line_items[0][price_data][currency]', 'usd');
+      f.set('line_items[0][price_data][unit_amount]', String(FRONT));
+      f.set('line_items[0][price_data][product_data][name]', `${name} booking app, live the minute you pay`);
+      f.set('line_items[0][price_data][product_data][description]', `Your link: booktoppro.com/${slug}. Beat your competition to every job. No job in 30 days? Get your $${FRONT / 100} back.`);
+      f.set('line_items[0][quantity]', '1');
+      f.set('client_reference_id', slug);
+      for (const k of ['metadata', 'payment_intent_data[metadata]']) { f.set(`${k}[slug]`, slug); f.set(`${k}[offer]`, 'app'); f.set(`${k}[built]`, 'self'); }
+      f.set('metadata[biz]', name.slice(0, 80));
+      for (const [k, v] of Object.entries(LIVE.toMeta(c))) f.set(`payment_intent_data[metadata][${k}]`, v);
+      f.set('customer_creation', 'always');
+      f.set('phone_number_collection[enabled]', 'true');
+      f.set('custom_text[submit][message]', `Your app goes live at booktoppro.com/${slug} the minute you pay, with your edit link. Yours to keep. One time, $${FRONT / 100}. No subscription, no cut of your jobs. No job from it in 30 days? Text 704-741-3167 and get your $${FRONT / 100} back. Booking texts go to ${c.ph.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3')}. ` + TERMS);
+      f.set('success_url', `${back}/yes/?s={CHECKOUT_SESSION_ID}&paid=1`);
+      f.set('cancel_url', String(b.back || '').startsWith('https://booktoppro.com/build') ? String(b.back).slice(0, 200) : 'https://booktoppro.com/build/');
+      const S = await stripe('POST', '/v1/checkout/sessions', f);
+      return res.end(JSON.stringify({ url: S.url, slug }));
+    }
+
     if (act === 'phone') {
       const slug = String(q.a || '').toLowerCase();
       res.setHeader('Content-Type', 'application/json'); res.setHeader('Access-Control-Allow-Origin', '*');
       if (!SLUG.test(slug)) { res.statusCode = 400; return res.end('{"phone":""}'); }
       const o = await owner(slug);
-      const phone = o ? (o.meta.ed_ph || o.phone) : '';
+      const phone = o ? (o.meta.ed_ph || ((LIVE.fromMeta(o.pm) || {}).ph) || o.phone) : '';
       // Paid apps are asked again every minute (so his edits show fast); unpaid previews every 2 minutes.
       res.setHeader('Cache-Control', phone ? 'public, s-maxage=60, stale-while-revalidate=600' : 'public, s-maxage=120');
-      return res.end(JSON.stringify(phone ? { phone, ed: edOf(o.meta) } : { phone }));
+      const lc = o && LIVE.fromMeta(o.pm);  // self-built app: his builder hours until he edits them
+      return res.end(JSON.stringify(phone ? { phone, ed: edOf(lc && !o.meta.ed_wh ? Object.assign({ ed_wh: lc.wh }, o.meta) : o.meta) } : { phone }));
     }
 
     if (act === 'hero') {
@@ -172,7 +259,8 @@ module.exports = async (req, res) => {
       if (!SLUG.test(slug) || !keyOk(slug, q.k)) { res.statusCode = 403; return res.end('{"error":"bad link"}'); }
       const o = await owner(slug);
       if (!o || !o.cus) { res.statusCode = 404; return res.end('{"error":"not paid"}'); }
-      if (act === 'edit') return res.end(JSON.stringify({ ed: edOf(o.meta), phone: o.meta.ed_ph || o.phone }));
+      const lph = (LIVE.fromMeta(o.pm) || {}).ph;
+      if (act === 'edit') return res.end(JSON.stringify({ ed: edOf(o.meta), phone: o.meta.ed_ph || lph || o.phone }));
       if (req.method !== 'POST') { res.statusCode = 405; return res.end('{"error":"POST"}'); }
       let b = req.body || {};
       if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
@@ -222,7 +310,7 @@ module.exports = async (req, res) => {
         f.set('metadata[ed_hm]', hm);
       }
       const C = await stripe('POST', `/v1/customers/${o.cus}`, f);
-      return res.end(JSON.stringify({ ok: true, ed: edOf(C.metadata || {}), phone: (C.metadata || {}).ed_ph || o.phone }));
+      return res.end(JSON.stringify({ ok: true, ed: edOf(C.metadata || {}), phone: (C.metadata || {}).ed_ph || lph || o.phone }));
     }
 
     if (act === 'has') {
@@ -238,7 +326,7 @@ module.exports = async (req, res) => {
 
     if (act === 'plan') {
       const slug = String(q.a || '').toLowerCase(), sid = String(q.s || ''), em = String(q.em || '').trim().toLowerCase();
-      if (!SLUG.test(slug) || !appExists(slug)) return oops('We could not find that app.', 404);
+      if (!SLUG.test(slug) || !(await isApp(slug))) return oops('We could not find that app.', 404);
       let mine = false, session = '';
       if (/^cs_[A-Za-z0-9_]{10,200}$/.test(sid)) {
         try { const S = await stripe('GET', `/v1/checkout/sessions/${sid}`); mine = S.payment_status === 'paid' && (S.metadata || {}).slug === slug; session = sid; } catch (e) { mine = false; }
@@ -281,7 +369,7 @@ module.exports = async (req, res) => {
 
     if (act === 'kit') {
       const slug = String(q.a || '').toLowerCase();
-      if (!SLUG.test(slug) || !appExists(slug)) return oops('We could not find that app.', 404);
+      if (!SLUG.test(slug) || !(await isApp(slug))) return oops('We could not find that app.', 404);
       const b = base(req, slug);
       const find = (offer) => findPaid(slug, offer);
       const paid = await find('app');
@@ -362,7 +450,7 @@ function appPayload(o) {
   return {
     event: o.offer === 'app_kit' ? 'booking_app_kit_paid' : 'booking_app_paid', offer: o.offer, offer_detail: o.offer, tier: '',
     slug: o.slug, name: o.name, first_name: o.first, email: o.email, phone: o.phone, amount: o.amount,
-    biz: appName(o.slug) || '', app_url: `${b}/`, kit_url: `https://booktoppro.com/api/app?do=kit&a=${o.slug}`, done_url: `${b}/done/?${o.offer === 'app_kit' ? 'plus=1&' : ''}s=${o.session}`, edit_url: `${b}/edit/?k=${editKey(o.slug)}`,
+    biz: o.biz || appName(o.slug) || '', app_url: `${b}/`, kit_url: `https://booktoppro.com/api/app?do=kit&a=${o.slug}`, done_url: `${b}/done/?${o.offer === 'app_kit' ? 'plus=1&' : ''}s=${o.session}`, edit_url: `${b}/edit/?k=${editKey(o.slug)}`,
     tag: o.offer === 'app_kit' ? 'booking-app-kit' : 'booking-app-buyer', stripe_session: o.session,
   };
 }
@@ -389,7 +477,8 @@ async function fireKitPlan(slug, session, cus) {
     if (!cus) { const pi = await findPaid(slug, 'app'); cus = pi && (typeof pi.customer === 'string' ? pi.customer : pi.customer && pi.customer.id); }
     if (cus) { const f = new URLSearchParams(); f.set('metadata[plan_fired]', String(Date.now())); await stripe('POST', `/v1/customers/${cus}`, f); }
   } catch (e) { console.error('plan_fired mark failed', e.message); }
-  const i = appInfo(slug);
+  let i = appInfo(slug), lbiz = '';
+  if (!i.trade) { const c = await liveCfg(slug).catch(() => null); if (c) { const P = { junk: 'junk', cleaning: 'cleaning', lawn: 'lawn', pressure: 'pressure-washing', handyman: 'handyman', moving: 'moving', flooring: 'flooring', painting: 'painting', pest: 'pest', pool: 'pool', fence: 'decks' }; i = { first: c.f, trade: P[c.k] || 'other', service: LIVE.TRADES[c.k].label, town: c.t }; lbiz = LIVE.biz(c); } }
   let town = String(i.town || '').trim();
   if (town && !/,\s*[A-Za-z]{2}$/.test(town)) {
     let addr = null;
@@ -399,7 +488,7 @@ async function fireKitPlan(slug, session, cus) {
   }
   const clean = (v, n) => String(v || '').replace(/[|\n\r]/g, ' ').trim().slice(0, n);
   const ps = planSlug(slug), trade = i.trade || 'other';
-  const text = `New Kickstart sale. slug=${ps} | first=${clean(i.first, 40)} | biz=${clean(appName(slug), 60)} | trade=${trade} | town=${clean(town, 60)} | session=${session} | ready=${readyToken(ps)}`
+  const text = `New Kickstart sale. slug=${ps} | first=${clean(i.first, 40)} | biz=${clean(appName(slug) || lbiz, 60)} | trade=${trade} | town=${clean(town, 60)} | session=${session} | ready=${readyToken(ps)}`
     + (trade === 'other' ? ` | service=${clean(i.service, 40).replace(/[^A-Za-z0-9 &'-]/g, '')}` : '');
   const url = process.env.PLAN_BUILDER_URL || 'https://api.anthropic.com/v1/claude_code/routines/trig_01UTRGeVpvjPEPx1ETb9x9NX/fire';
   try {

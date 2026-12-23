@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Build your booking app · Book Top Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--d:#0f1c2e;--a:#f5b301}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:#0f1c2e;color:#fff;font-size:16px;line-height:1.45;overflow-x:clip}
+.pv{background:#ffe066;color:#3a2e00;font-weight:800;font-size:13px;text-align:center;padding:7px 10px}
+.w{max-width:520px;margin:0 auto;padding:20px 16px 110px}
+h1{font-size:clamp(28px,7.5vw,36px);line-height:1.08;font-weight:900}
+h1 span{color:#f5b301}
+.lead{margin-top:8px;opacity:.85}
+.card{background:#fff;color:#0f1c2e;border-radius:18px;padding:18px;margin-top:16px}
+.card h2{font-size:20px;font-weight:900;display:flex;gap:10px;align-items:center}
+.card h2 span{flex:none;width:30px;height:30px;border-radius:50%;background:#0f1c2e;color:#f5b301;display:grid;place-items:center;font-size:15px}
+label{display:block;font-weight:800;font-size:15px;margin-top:12px}
+label i{font-style:normal;font-weight:600;color:#697386}
+input:not([type=file]),select{display:block;width:100%;margin-top:5px;font:600 16px Inter,Arial;padding:12px;border:1.5px solid #d5dae3;border-radius:10px;background:#fff;color:#0f1c2e;min-height:48px}
+input:focus,select:focus{outline:3px solid #f5b30199;border-color:#0f1c2e}
+.dots{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.dot{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d5dae3;cursor:pointer;padding:0;overflow:hidden;display:flex}
+.dot i{flex:1}.dot.on{box-shadow:0 0 0 3px #0f1c2e}
+.up{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;border:2px dashed #b9c1ce;border-radius:12px;padding:14px;font-weight:800;cursor:pointer;min-height:52px;text-align:center}
+.up input{display:none}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.thumbs div{position:relative;width:76px;height:76px}
+.thumbs img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.thumbs button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:#0f1c2e;color:#fff;font-weight:900;cursor:pointer}
+.hint{font-size:13px;color:#697386;margin-top:6px}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px;margin-top:8px}
+.svc input{margin-top:0}
+.go{display:block;width:100%;margin-top:18px;background:#f5b301;color:#0f1c2e;text-align:center;font:900 21px Inter,Arial;border-radius:14px;padding:17px;border:0;cursor:pointer;text-decoration:none}
+.go small{display:block;font-size:13px;font-weight:700;opacity:.75}
+.err{color:#ff8a80;font-weight:700;font-size:15px;margin-top:10px;min-height:1em;text-align:center}
+.bld{text-align:center;padding:60px 10px}
+.bld b{display:block;font-size:22px;margin-top:14px}
+.bar{height:10px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden;margin:18px auto 0;max-width:300px}
+.bar i{display:block;height:100%;width:0;background:#f5b301;transition:width .3s}
+.bl{opacity:.75;margin-top:10px;font-size:15px}
+/* preview app */
+.top{text-align:center;padding:8px 0 12px}
+.top b{font-size:20px;display:block}
+.top>span{font-size:14px;opacity:.75}
+.phone{background:#f6f4ef;color:#1a1f36;border-radius:22px;overflow:hidden;position:relative;border:6px solid #000}
+.wm{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(-30deg,transparent 0 120px,rgba(0,0,0,.05) 120px 122px);z-index:3}
+.wm span{position:absolute;top:10px;right:10px;background:#c62828;color:#fff;font-weight:900;font-size:12px;padding:4px 9px;border-radius:20px}
+.hero{position:relative;height:210px;background:var(--d);display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.7))}
+.ht{position:relative;z-index:1;padding:14px;color:#fff}
+.ht small{display:inline-block;background:var(--a);color:var(--d);font-weight:900;font-size:11px;padding:3px 8px;border-radius:6px}
+.ht b{display:block;font-size:24px;line-height:1.1;margin-top:6px}
+.ht span{font-size:14px;opacity:.9}
+.trust{display:flex;flex-wrap:wrap;gap:4px 12px;padding:8px 12px;background:#fff;font-size:12px;font-weight:700}
+.trust i{font-style:normal;color:var(--d)}
+.sec{padding:12px}
+.disc{background:var(--a);color:var(--d);text-align:center;font-weight:800;border-radius:10px;padding:9px;font-size:14px}
+.sec h3{display:flex;gap:8px;align-items:center;font-size:16px;margin:14px 0 8px}
+.sec h3 span{width:24px;height:24px;border-radius:50%;background:var(--d);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.job{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:2px solid #fff;border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;width:100%;font:inherit;color:inherit;text-align:left}
+.job.on{border-color:var(--d)}
+.job b{display:block;font-size:15px}.job small{color:#697386;font-size:13px}
+.job em{font-style:normal;font-weight:900;font-size:18px;white-space:nowrap}
+.days,.times{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.days button,.times button{flex:none;background:#fff;border:2px solid #fff;border-radius:10px;padding:8px 10px;font:700 13px Inter,Arial;color:#1a1f36;cursor:pointer;min-height:44px}
+.days button.on,.times button.on{background:var(--d);color:#fff}
+.days b{display:block;font-size:16px}
+.book{display:block;width:100%;margin-top:14px;background:var(--d);color:#fff;border:0;border-radius:12px;padding:15px;font:900 17px Inter,Arial;cursor:pointer}
+.note{background:#fff3cd;color:#3a2e00;border-radius:10px;padding:10px;font-size:14px;margin-top:10px;font-weight:600}
+.gal{display:flex;gap:6px;overflow-x:auto}
+.gal img{width:120px;height:90px;object-fit:cover;border-radius:10px;flex:none}
+.edit{display:block;text-align:center;margin-top:14px;color:#fff;font-weight:800;background:none;border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:13px;width:100%;font-size:16px;cursor:pointer;font-family:inherit}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0f1c2ef2;z-index:9}
+.sticky .go{margin:0 auto;max-width:520px;padding:13px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:10}
+.modal div{background:#fff;color:#0f1c2e;border-radius:18px;padding:22px;max-width:420px;text-align:center}
+.modal b{display:block;font-size:22px;margin-bottom:8px}
+.modal p{margin-bottom:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}.two select{margin-top:5px}.two span{font-weight:700;color:#697386;padding-top:5px}
+.ba2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{height:110px;margin-top:10px;background-size:cover;background-position:center;position:relative}
+.slot.has span{background:#0f1c2ecc;color:#fff;padding:4px 10px;border-radius:20px;font-size:13px}
+.up i{font-style:normal;font-weight:600;color:#697386}
+.days button.off{opacity:.4}
+.sl{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#000}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sl .af{clip-path:inset(0 100% 0 0);animation:rv 5s ease-in-out infinite}
+.sl .ln{position:absolute;top:0;bottom:0;width:4px;background:#fff;left:0;animation:ln 5s ease-in-out infinite;box-shadow:0 0 8px #000}
+.sl .tg{position:absolute;top:8px;font:900 12px Inter;background:#000a;color:#fff;padding:3px 8px;border-radius:6px}
+.sl .cap2{position:absolute;left:0;right:0;bottom:0;padding:10px;background:linear-gradient(transparent,#000c);color:#fff;font-weight:900;font-size:16px}
+.sl .cap2 em{font-style:normal;background:var(--a);color:var(--d);padding:2px 8px;border-radius:6px;margin-left:6px}
+@keyframes rv{0%,15%{clip-path:inset(0 100% 0 0)}50%,85%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
+@keyframes ln{0%,15%{left:0}50%,85%{left:calc(100% - 4px)}100%{left:0}}
+@media(prefers-reduced-motion:reduce){.sl .af{animation:none;clip-path:inset(0 0 0 50%)}.sl .ln{animation:none;left:50%}}
+.adc{background:#fff;color:#0f1c2e;border-radius:18px;padding:18px;margin-top:16px}
+.adc h2{font-size:20px;font-weight:900}
+.adc .t{font-weight:900;font-size:17px;margin-top:10px;background:#f1f3f6;border-radius:10px;padding:10px}
+.adc .d{white-space:pre-line;font-size:15px;margin-top:8px;background:#f1f3f6;border-radius:10px;padding:10px;position:relative;overflow:hidden;max-height:210px}
+.adc .d:after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,#f1f3f6 75%)}
+.adc .lk{display:block;width:100%;margin-top:10px;background:#0f1c2e;color:#fff;border:0;border-radius:12px;padding:13px;font:800 16px Inter,Arial;cursor:pointer}
+.lgp{position:relative;display:inline-block;margin-top:10px}.lgp img{max-width:140px;max-height:80px;display:block;background:#f1f3f6;border-radius:10px;padding:6px}.lgp button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:#0f1c2e;color:#fff;font-weight:900;cursor:pointer}
+.lg{position:absolute;top:10px;left:10px;z-index:2;background:#fff;border-radius:10px;padding:6px;box-shadow:0 2px 8px #0004}.lg img{position:static;display:block;max-width:90px;max-height:46px;width:auto;height:auto;object-fit:contain}
+.lnk{background:#f5b301;color:#0f1c2e;border-radius:18px;padding:16px;margin-top:16px}
+.lnk b{font-size:18px;font-weight:900}.lnk .url{background:#fff;border-radius:10px;padding:10px;margin:8px 0;font-weight:900;font-size:16px;overflow-wrap:anywhere}.lnk p{font-size:15px;font-weight:600}
+.nt{position:fixed;left:10px;right:10px;top:-200px;max-width:500px;margin:0 auto;background:#fffffff2;color:#111;border-radius:18px;padding:12px 14px;box-shadow:0 8px 30px #0006;z-index:11;transition:top .45s cubic-bezier(.2,1.3,.4,1);font-size:15px;font-weight:600}
+.nt.in{top:12px}.nh{display:flex;align-items:center;gap:6px;font-size:13px;color:#555;margin-bottom:4px}.nh em{margin-left:auto;font-style:normal}.ni{background:#34c759;border-radius:6px;padding:1px 4px}
+@media(prefers-reduced-motion:reduce){.nt{transition:none}}
+.vs{background:#fff;color:#0f1c2e;border-radius:18px;padding:18px;margin-top:16px}.vs h2{font-size:20px;font-weight:900;margin-bottom:10px}
+.vr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vr div{border-radius:12px;padding:10px;background:#f1f3f6;font-size:13px}.vr .me{background:#0f1c2e;color:#fff}
+.vr b{display:block;font-size:15px;margin-bottom:6px}.vr span{display:block;margin-top:5px;line-height:1.3}.vr .me span{font-weight:700}
+.say{font-weight:700;opacity:.8;font-size:15px}
+.qs{display:grid;gap:6px;margin:4px 0 14px}.qs span{background:rgba(255,255,255,.08);border-left:4px solid #f5b301;border-radius:8px;padding:9px 12px;font-weight:800;font-size:17px;font-style:italic}
+.try2{margin:22px 0 12px;background:#f5b301;color:#0f1c2e;border-radius:14px;padding:14px}.try2 b{font-size:19px;display:block}.try2 p{font-weight:600;margin-top:4px}
+.after{background:#fff;color:#0f1c2e;border-radius:18px;padding:18px;margin-top:14px;text-align:center}.after b{font-size:21px;display:block}.after p{margin-top:4px}
+#fw{scroll-margin-top:10px}
+.how{margin-top:20px}.how h2{font-size:24px;font-weight:900;margin-bottom:10px}
+.how div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.07);border-radius:14px;padding:12px;margin-bottom:8px}
+.how span{flex:none;width:34px;height:34px;border-radius:50%;background:#f5b301;color:#0f1c2e;display:grid;place-items:center;font-weight:900;font-size:17px}
+.how b{display:block;font-size:17px}.how small{display:block;font-size:14px;font-weight:700;color:#f5b301;margin-top:2px}.how p{font-size:15px;opacity:.95}
+
+/* light theme override */
+body{background:#fff;color:#14181f;line-height:1.6}
+.pv{font-size:12px;padding:5px}
+.w{padding:28px 22px 120px}
+.qs{display:block;margin:0 0 18px}.qs span{display:block;background:none;border:0;padding:0;margin:0 0 4px;font-size:16px;font-weight:600;color:#6b7280}
+h1{font-size:clamp(34px,10vw,44px);line-height:1.1;letter-spacing:-.5px;color:#14181f;margin-bottom:26px}
+h1 span{color:#14181f;background:linear-gradient(transparent 62%,#ffd84d 62%)}
+.how{margin:0 0 30px}
+.how div{background:none;padding:0;margin:0 0 18px;gap:14px}
+.how span{background:#14181f;color:#fff;width:32px;height:32px;font-size:15px}
+.how b{font-size:18px;font-weight:800}
+.how small{color:#6b7280;font-weight:600;font-size:15px}
+.try2{background:none;padding:0;margin:8px 0 12px}.try2 b{font-size:20px}.try2 p{color:#6b7280;margin-top:0}
+.phone{border-color:#14181f;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.after{background:#f6f7f9;margin-top:18px}
+.edit{color:#14181f;border:2px solid #d5dae3;margin-top:18px}
+.card{background:#f6f7f9;margin-top:18px;padding:20px}
+.card h2 span{background:#14181f;color:#fff}
+.go{box-shadow:0 4px 14px rgba(245,179,1,.35)}
+.err{color:#c62828}
+.bld b{color:#14181f}.bar{background:#eceff3}.bl{color:#6b7280;opacity:1}
+.top{color:#14181f}
+.sticky{background:#fffffff2;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.vs{background:#f6f7f9}
+.adc{background:#f6f7f9}.adc .t,.adc .d{background:#fff}.adc .d:after{background:linear-gradient(transparent,#fff 75%)}
+.nt{border:1px solid #e5e7eb}
+h1{margin-bottom:10px}.sub1{font-size:21px;font-weight:700;color:#14181f;margin:0 0 24px}
+.pk{display:block;font-weight:700;font-size:16px;margin:10px 0 6px}.pk select{display:block;width:100%;margin-top:6px;font-size:18px;padding:14px;border:2px solid #14181f;border-radius:12px;background:#fff;font-weight:700}
+.get{margin:30px 0 10px}.get h2{font-size:24px;margin:0 0 14px}.get ul{list-style:none;padding:0;margin:0}.get li{position:relative;padding:0 0 0 34px;margin:0 0 16px}.get li:before{content:"✓";position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:#ffd84d;color:#14181f;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}.get li b{display:block;font-size:17px}.get li small{display:block;color:#6b7280;font-weight:600;font-size:15px}.gp{background:#f6f7f9;border-radius:14px;padding:14px 16px;font-weight:600;color:#14181f}
+.sub1{margin-bottom:12px}.fast{display:inline-block;background:#14181f;color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:8px 14px;margin:0 0 24px}
+.how div{align-items:flex-start}.how span{flex:none;margin-top:2px}
+.gp .beat{display:block;font-size:20px;margin-bottom:6px}
+.how small.plink{display:inline-block;margin-top:6px;background:#eef4ff;color:#1a56db;border:1px solid #c9dafc;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;white-space:nowrap}.plink i{font-style:normal}
+.how div{gap:16px}.how span{width:48px!important;height:48px!important;font-size:24px!important;font-weight:900;border-radius:16px!important;border:3px solid #14181f;box-shadow:3px 3px 0 #14181f;display:flex;align-items:center;justify-content:center;margin-top:0}.how div:nth-child(1) span{background:#ffd84d;color:#14181f;transform:rotate(-6deg)}.how div:nth-child(2) span{background:#5ab0ff;color:#14181f;transform:rotate(5deg)}.how div:nth-child(3) span{background:#4ade80;color:#14181f;transform:rotate(-4deg)}.how div:nth-child(4) span{background:#ff8fb1;color:#14181f;transform:rotate(6deg)}
+@media(max-width:350px){.how small.plink{font-size:12.5px;padding:4px 9px}.how div{gap:12px}}
+.eyb{display:inline-block;background:#14181f;color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:7px 14px;margin:0 0 14px}.sub1{font-size:20px;line-height:1.45;margin-bottom:26px}
+.toast{position:fixed;left:10px;right:10px;bottom:84px;z-index:20;max-width:420px;margin:0 auto;background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 34px 12px 12px;display:flex;gap:10px;align-items:center}.toast.in{animation:tin .35s ease-out}@keyframes tin{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}.toast .ti{width:40px;height:40px;flex:none;border-radius:12px;background:#ffd84d;border:3px solid #14181f;display:flex;align-items:center;justify-content:center;font-size:18px}.toast b{display:block;font-size:15px;line-height:1.3;color:#14181f}.toast small{display:block;font-size:13px;color:#6b7280;font-weight:700}.toast em{display:block;font-style:normal;font-size:11px;color:#16a34a;font-weight:700;margin-top:2px}.toast .tx{position:absolute;top:4px;right:6px;border:0;background:none;font-size:20px;color:#9aa0aa;padding:4px 8px}
+.qs2{margin:0 0 28px}.ql{font-size:14px;font-weight:700;color:#6b7280;margin:0 0 10px}.bub{display:flex;gap:8px;align-items:flex-end;margin:0 0 10px}.bub.r{margin-left:22px}.bub .av{width:32px;height:32px;flex:none;border-radius:50%;background:#14181f;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}.bub>div{background:#eef0f3;border-radius:18px 18px 18px 4px;padding:9px 14px}.bub p{margin:0;font-size:16px;font-weight:700;color:#14181f;line-height:1.35}.bub small{display:block;font-size:12px;color:#6b7280;font-weight:600}
+[hidden]{display:none!important}
+</style></head><body>
+
+<div class="w" id="s1">
+<p class="eyb">📱 Build your own business app</p>
+<h1>Dominate your <span>Marketplace today.</span></h1>
+<p class="sub1">Better than a website.<br>Built in 5 minutes.<br>Get booked while you work.</p>
+<div class="qs"><span>"I miss calls on the job."</span><span>"They call the next guy."</span></div>
+<div class="how">
+<div><span>1</span><b>Add your app to your phone.<small>No app store. Takes seconds and almost no space.</small></b></div>
+<div><span>2</span><b>Paste the ad your app writes you on Marketplace.<small>Your link answers every message in about a minute.</small></b></div>
+<div><span>3</span><b>Customer taps your professional link<small class="plink">🔗 booktoppro.com/<i>your-name</i></small></b></div>
+<div><span>4</span><b>They book. You get a text.<small>While the other guys are still typing.</small></b></div>
+</div>
+<div class="try2"><b>Try it 👇</b><label class="pk">What do you do?<select id="pick"></select></label><p>Now book it like a customer.</p></div>
+<div class="phone" id="sapp"></div>
+<div class="after" id="after" hidden><b>Yours works the same.</b><p>$27 one time. No monthly.</p><button class="go" id="mine">Build mine →</button></div>
+<button class="edit" id="mine2">Build mine →</button>
+<div class="get"><h2>Everything it does for you</h2><ul><li><b>Fully yours. Fully custom.</b><small>Your name, logo, colors, photos and prices. Looks like you paid a designer.</small></li><li><b>One link that books jobs</b><small>booktoppro.com/your-name. Drop it on Marketplace, in texts, on your truck.</small></li><li><b>An ad that gets messages</b><small>Your app writes it. You just paste it.</small></li><li><b>Answers while you work</b><small>Every "Is this available?" gets your prices and your link in about a minute.</small></li><li><b>No more back and forth</b><small>They pick the job, the price and the time. Only your open hours show.</small></li><li><b>Jobs land in your texts</b><small>Name, job, day and time. You just show up.</small></li><li><b>Your work sells for you</b><small>A before and after slideshow puts your best jobs up front.</small></li><li><b>Change anything, anytime</b><small>Prices, jobs, hours. Takes seconds. No tech skills.</small></li></ul><p class="gp"><b class="beat">Get it before your competition does.</b><b>All of it for $27. One time.</b><br>No monthly. No cut of your jobs.<br>No job in 30 days? Get your $27 back.</p></div>
+<div id="fw" hidden>
+
+<div class="card">
+<h2><span>1</span>Your business</h2>
+<label for="trade">What you do<select id="trade"></select></label>
+<label for="first">First name<input id="first" autocomplete="given-name"></label>
+<label for="biz">Business name <i>(optional)</i><input id="biz" autocomplete="organization"></label>
+<label for="town">Your town<input id="town" autocomplete="address-level2" placeholder="Example: Tampa, FL"></label>
+<label for="phone">Cell phone<input id="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+</div>
+
+<div class="card">
+<h2><span>2</span>Your hours</h2>
+<label>Monday to Friday</label>
+<div class="two"><select id="wdf" aria-label="Weekdays from"></select><span>to</span><select id="wdt" aria-label="Weekdays to"></select></div>
+<label>Saturday and Sunday</label>
+<div class="two"><select id="wef" aria-label="Weekends from"></select><span>to</span><select id="wet" aria-label="Weekends to"></select></div>
+<label for="len">Usual job length<select id="len"><option value="1">About 1 hour</option><option value="2" selected>About 2 hours</option><option value="3">About 3 hours</option><option value="4">About 4 hours</option><option value="9">All day</option></select></label>
+<p class="hint" id="hsum"></p>
+</div>
+
+<div class="card">
+<h2><span>3</span>Your logo and colors</h2>
+<div class="dots" id="dots"></div>
+<label class="up" for="logo">+ Upload my logo<input type="file" id="logo" accept="image/*"></label>
+<div class="lgp" id="lgp"></div>
+<p class="hint" id="logoh">Tap a color or add your logo.</p>
+</div>
+
+<div class="card">
+<h2><span>4</span>Your photos</h2>
+<div class="ba2"><label class="up slot" for="bef"><span id="befl">+ Before</span><input type="file" id="bef" accept="image/*"></label><label class="up slot" for="aft"><span id="aftl">+ After</span><input type="file" id="aft" accept="image/*"></label></div>
+<label class="up" for="pics">+ More work photos <i>(up to 3)</i><input type="file" id="pics" accept="image/*" multiple></label>
+<div class="thumbs" id="thumbs"></div>
+<p class="hint">Optional.</p>
+</div>
+
+<div class="card">
+<h2><span>5</span>Your jobs and prices</h2>
+<p class="hint">Change any price.</p>
+<div id="svcs"></div>
+</div>
+
+<button class="go" id="build">Build my app →</button>
+<div class="err" id="e"></div>
+</div>
+</div>
+
+<div class="w bld" id="s2" hidden>
+<div style="font-size:46px">🛠️</div>
+<b id="bt">Building your app...</b>
+<div class="bar"><i id="bi"></i></div>
+<p class="bl" id="bl">Adding your name</p>
+</div>
+
+<div class="w" id="s3" hidden>
+<div class="top"><b>Here's your app, <span id="pn"></span>.</b><span>Book a test job 👇</span></div>
+<div class="phone" id="app"></div>
+<div class="vs"><h2>Better than a website</h2>
+<div class="vr"><div><b>A website</b><span>✗ $1,000s</span><span>✗ They read, then call 5 pros</span><span>✗ Monthly fees</span></div>
+<div class="me"><b>Your booking app</b><span>✓ $27 one time</span><span>✓ They book in 20 seconds</span><span>✓ Texts your phone</span></div></div></div>
+<div class="lnk" id="lnk"></div>
+<div class="adc" id="adc"></div>
+<button class="edit" id="back">✎ Change something</button>
+</div>
+
+<div class="sticky" id="st" hidden><button class="go" id="buy">Make it mine, $27 →<small>Your booking site goes live for customers</small></button></div>
+<div class="nt" id="nt" role="status"><div class="nh"><span class="ni">💬</span>Maria (new customer)<em>now</em></div><div id="ntx"></div></div>
+<div class="modal" id="md" hidden><div><b id="mt"></b><p id="mp"></p><button class="go" id="mc">OK</button></div></div>
+
+<script>
+{
+const T={
+"Junk removal":[["Single item pickup","Couch, fridge, mattress",75],["Half truck load","Garage or room cleanout",225],["Full truck load","Whole house or big job",425]],
+"House cleaning":[["Standard clean","Kitchen, baths, floors",120],["Deep clean","Top to bottom",220],["Move out clean","Empty home, ready to hand back",280]],
+"Carpet cleaning":[["1 room","Steam cleaned",60],["3 rooms","Most popular",150],["Stairs","Up to 14 steps",50]],
+"Lawn care":[["Mow, edge, blow","Small to medium yard",45],["Yard cleanup","Leaves, weeds, trim",150],["Hedge trimming","Shaped and cleaned up",90]],
+"Pressure washing":[["Driveway","Up to 2 cars",120],["House wash","Siding, soft wash",250],["Deck or patio","Wood or concrete",150]],
+"Handyman":[["Small fix","1 hour of work",75],["TV mount","Wall mount, cables hidden",110],["Furniture assembly","Per item",65]],
+"Drywall":[["Hole patch","Fixed same visit",150],["Ceiling repair","Water spots, cracks",350],["Full room","Taped and finished",0]],
+"Painting":[["Accent wall","One wall",180],["One room","Walls, 2 coats",400],["Whole home","Free estimate",0]],
+"Moving":[["2 movers, 2 hours","Small move",180],["Apartment move","1 to 2 bedrooms",450],["Load or unload only","Your truck",150]],
+"Flooring":[["Repair","Boards or tiles",150],["One room install","Labor only",0],["Whole home","Free estimate",0]],
+"Fence and decks":[["Fence repair","Boards, posts, gates",175],["Deck stain","Cleaned and sealed",400],["New fence","Free estimate",0]],
+"Pest control":[["One time treatment","Inside and out",150],["Quarterly plan","Every 3 months",110],["Bed bugs or termites","Free inspection",0]],
+"Pool cleaning":[["One time clean","Skim, brush, vacuum",95],["Weekly service","Per visit",40],["Green to clean","Full recovery",300]],
+"Gutters":[["Gutter cleaning","1 story home",125],["2 story home","Cleaned and flushed",200],["Gutter guards","Free estimate",0]],
+"Holiday lights":[["Roofline lights","Up to 100 feet",350],["Trees and bushes","Wrapped",200],["Take down","After the season",150]],
+"HVAC":[["AC or heat not working","Service call",89],["Tune up","Clean and check",99],["New system","Free estimate",0]],
+"Plumbing":[["Clogged drain","Sink, tub or toilet",125],["Leak repair","Pipes and faucets",150],["Water heater","Free estimate",0]],
+"Electrical":[["Outlet or switch","Repair or replace",95],["Light or fan install","Per fixture",125],["Panel upgrade","Free estimate",0]],
+"Roofing":[["Leak repair","Small area",350],["Roof inspection","With photos",0],["New roof","Free estimate",0]],
+"Garage doors":[["Broken spring","Same day",225],["Opener repair","Any brand",150],["New door","Free estimate",0]],
+"Appliance repair":[["Diagnostic visit","Credited to repair",85],["Washer or dryer","Repair",175],["Fridge or freezer","Repair",200]],
+"Something else":[["Small job","",100],["Medium job","",250],["Big job","Free estimate",0]]};
+const C=[["#0f1c2e","#f5b301"],["#0b3d2e","#7ed957"],["#1d3557","#e63946"],["#3a0ca3","#ffd60a"],["#111111","#ff7a00"],["#0077b6","#ffffff"],["#6a040f","#ffba08"],["#d63384","#ffffff"]];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let col=C[0],pics=[],logo='';
+$('trade').innerHTML='<option value="">Pick one</option>'+Object.keys(T).map(t=>`<option>${t}</option>`).join('');
+const drawSvc=()=>{const j=T[$('trade').value];$('svcs').innerHTML=j?j.map((s,i)=>`<div class="svc"><input id="sn${i}" value="${esc(s[0])}" aria-label="Job ${i+1}"><input id="sp${i}" inputmode="numeric" value="${s[2]?'$'+s[2]:'Free estimate'}" aria-label="Price ${i+1}"></div>`).join(''):'<p class="hint">Pick what you do first.</p>'};
+$('trade').addEventListener('change',()=>{drawSvc();lp()});drawSvc();
+// Starter jobs at the going rate in his state, from real Marketplace ads (api/app?do=prices). Only until he types his own.
+let typed=false;$('svcs').addEventListener('input',()=>typed=true);
+const lp=()=>{const tr=$('trade').value,k=HK[tr],m=$('town').value.match(/,\s*([A-Za-z]{2})\s*$/);if(!k||typed)return;
+ fetch('/api/app?do=prices&t='+k+'&st='+(m?m[1].toUpperCase():'')).then(r=>r.json()).then(j=>{if(typed||$('trade').value!==tr||!j.jobs||!j.jobs.length)return;T[tr]=j.jobs;drawSvc()}).catch(()=>{})};
+$('town').addEventListener('change',lp);document.addEventListener('input',()=>$('e').textContent='');
+const drawDots=()=>{const L=C.includes(col)?C:[col,...C];$('dots').innerHTML=L.map((c,i)=>`<button class="dot${c===col?' on':''}" data-c="${c.join(',')}" aria-label="Color ${i+1}"><i style="background:${c[0]}"></i><i style="background:${c[1]}"></i></button>`).join('')};
+drawDots();
+$('dots').addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b)return;col=C.find(c=>c.join(',')===b.dataset.c)||col;drawDots();$('logoh').textContent='Tap a color or add your logo.'});
+const shrink=(file,max)=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c)};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(file)});
+$('logo').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const lc=await shrink(f,400);logo=lc.toDataURL('image/png');$('lgp').innerHTML=`<img src="${logo}" alt="Your logo"><button id="lgx" aria-label="Remove logo">×</button>`;const c=await shrink(f,80),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,b={};
+for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],bl=d[i+2],mx=Math.max(r,g,bl),mn=Math.min(r,g,bl);if(mx>235&&mn>220)continue;const k=(r>>5)+','+(g>>5)+','+(bl>>5);b[k]=(b[k]||0)+1}
+const top=Object.entries(b).sort((x,y)=>y[1]-x[1]).map(x=>x[0].split(',').map(n=>n*32+16));
+if(!top.length)throw 0;const lum=v=>.3*v[0]+.59*v[1]+.11*v[2],hex=v=>'#'+v.map(n=>Math.min(255,n).toString(16).padStart(2,'0')).join('');
+const dk=[...top].sort((x,y)=>lum(x)-lum(y))[0];let ac=top.find(v=>Math.abs(lum(v)-lum(dk))>90)||[255,255,255];
+if(lum(dk)>140){col=[hex(dk.map(n=>n*.35|0)),hex(dk)]}else col=[hex(dk),hex(ac)];
+drawDots();$('logoh').textContent='Logo added ✓';}catch(_){$('logoh').textContent='That picture didn\'t work. Tap a color instead.'}e.target.value=''});
+const drawThumbs=()=>{$('thumbs').innerHTML=pics.map((p,i)=>`<div><img src="${p}" alt="Work photo ${i+1}"><button data-i="${i}" aria-label="Remove photo">×</button></div>`).join('')};
+$('pics').addEventListener('change',async e=>{for(const f of [...e.target.files]){if(pics.length>=3)break;try{pics.push((await shrink(f,1000)).toDataURL('image/jpeg',.82))}catch(_){}}drawThumbs();e.target.value=''});
+$('lgp').addEventListener('click',e=>{if(e.target.id==='lgx'){logo='';$('lgp').innerHTML=''}});
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pics.splice(+b.dataset.i,1);drawThumbs()}});
+
+const H=[];for(let h=6;h<=21;h++)H.push(h);
+const hl=h=>h===0?'Off':((h%12)||12)+':00 '+(h<12?'AM':'PM');
+$('wdf').innerHTML=H.map(h=>`<option value="${h}"${h===8?' selected':''}>${hl(h)}</option>`).join('');
+$('wdt').innerHTML=H.map(h=>`<option value="${h}"${h===17?' selected':''}>${hl(h)}</option>`).join('');
+$('wef').innerHTML='<option value="0">Off</option>'+H.map(h=>`<option value="${h}"${h===9?' selected':''}>${hl(h)}</option>`).join('');
+$('wet').innerHTML='<option value="0">Off</option>'+H.map(h=>`<option value="${h}"${h===14?' selected':''}>${hl(h)}</option>`).join('');
+const slots=(f,t)=>{const L=+$('len').value;f=+f;t=+t;if(!f||!t||t<=f)return[];if(L===9)return[f];const o=[];for(let h=f;h+L<=t;h+=L)o.push(h);return o.length?o:[f]};
+const hsum=()=>{const a=slots($('wdf').value,$('wdt').value),b=slots($('wef').value,$('wet').value);
+ $('hsum').textContent='Customers will see: Mon-Fri '+(a.length?a.map(hl).join(', '):'no times')+'. Sat-Sun '+(b.length?b.map(hl).join(', '):'off')+'.'};
+['wdf','wdt','wef','wet','len'].forEach(i=>$(i).addEventListener('change',hsum));hsum();
+let bef='',aft='';
+const slot=async(id,lab,set)=>{$(id).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const u=(await shrink(f,1000)).toDataURL('image/jpeg',.82);set(u);const l=$(id).parentElement;l.style.backgroundImage=`url(${u})`;l.classList.add('has');$(lab).textContent=lab==='befl'?'Before ✓':'After ✓'}catch(_){}e.target.value=''})};
+slot('bef','befl',u=>bef=u);slot('aft','aftl',u=>aft=u);
+const show=id=>{['s1','s2','s3'].forEach(s=>$(s).hidden=s!==id);$('st').hidden=id!=='s3';scrollTo(0,0)};
+const modal=(t,p)=>{$('mt').textContent=t;$('mp').textContent=p;$('md').hidden=false};
+$('mc').addEventListener('click',()=>$('md').hidden=true);
+const S={};
+const sl3=(f,t,L)=>{f=+f;t=+t;if(!f||!t||t<=f)return[];if(L===9)return[f];const o=[];for(let h=f;h+L<=t;h+=L)o.push(h);return o.length?o:[f]};
+const tc=x=>x.replace(/\b\w/g,c=>c.toUpperCase());
+const pr=p=>{const n=parseInt(String(p).replace(/\D/g,''));return n?'$'+n:'Free estimate'};
+const fromForm=()=>{const tr=$('trade').value;return{tr,fi:$('first').value.trim(),to:$('town').value.trim(),bz:$('biz').value.trim(),
+ jobs:T[tr].map((s,i)=>({n:$('sn'+i).value.trim()||s[0],d:s[1],p:$('sp'+i).value.trim()})).filter(j=>j.n),
+ pics:[...pics],bef,aft,logo,col:[...col],wd:[$('wdf').value,$('wdt').value],wk:[$('wef').value,$('wet').value],len:+$('len').value}};
+const SAMPLE={tr:'Junk removal',fi:'John',to:'Charlotte, NC',bz:"John's Hauling",sample:true,
+ jobs:[{n:'Single item pickup',d:'Couch, fridge, mattress',p:'$75'},{n:'Half truck load',d:'Garage or room cleanout',p:'$225'},{n:'Full truck load',d:'Whole house or big job',p:'$425'}],
+ pics:['/shared/hero/junk.jpg'],bef:'',aft:'',logo:'',col:['#1d3557','#ffd60a'],wd:[8,18],wk:[9,14],len:2};
+const render=(c,id)=>{
+  const el=$(id),st=S[id]||(S[id]={job:0,day:-1,time:-1});st.c=c;
+  const name=c.bz||`${c.fi}'s ${c.tr==='Something else'?'Services':tc(c.tr)}`;
+  el.style.setProperty('--d',c.col[0]);el.style.setProperty('--a',c.col[1]);
+  const dd=[];const now=new Date();for(let i=1;i<=6;i++){const x=new Date(now);x.setDate(now.getDate()+i);dd.push(x)}
+  const we=x=>x.getDay()===0||x.getDay()===6,sx=x=>we(x)?sl3(c.wk[0],c.wk[1],c.len):sl3(c.wd[0],c.wd[1],c.len);
+  if(st.day<0||!sx(dd[st.day]).length)st.day=Math.max(0,dd.findIndex(x=>sx(x).length));
+  const tt=sx(dd[st.day]).map(hl);
+  el.innerHTML=`<div class="wm"><span>${c.sample?'SAMPLE':'PREVIEW'}</span></div>
+  <div class="hero">${c.pics[0]||c.aft?`<img src="${c.pics[0]||c.aft}" alt="">`:''}${c.logo?`<div class="lg"><img src="${c.logo}" alt="Logo"></div>`:''}<div class="ht"><small>${esc(c.to.toUpperCase())}</small><b>${esc(name)}</b><span>Book online in 20 seconds.</span></div></div>
+  <div class="trust"><span><i>✓</i> Local</span><span><i>✓</i> Price before work</span><span><i>✓</i> Text to book</span></div>
+  <div class="sec"><div class="disc">Book here and save 5% on any job</div>
+  <h3><span>1</span>What do you need?</h3>
+  ${c.jobs.map((j,i)=>`<button class="job${i===st.job?' on':''}" data-j="${i}"><span><b>${esc(j.n)}</b><small>${esc(j.d)}</small></span><em>${esc(pr(j.p))}</em></button>`).join('')}
+  <h3><span>2</span>Pick a day and time</h3>
+  <div class="days">${dd.map((x,i)=>{const off=!sx(x).length;return `<button class="${i===st.day?'on':''}${off?' off':''}" data-d="${i}" ${off?'disabled':''}>${x.toLocaleDateString('en-US',{weekday:'short'})}<b>${off?'Off':x.getDate()}</b></button>`}).join('')}</div>
+  <div class="times" style="margin-top:6px">${tt.map((x,i)=>`<button class="${i===st.time?'on':''}" data-t="${i}">${x}</button>`).join('')}</div>
+  ${c.bef&&c.aft?`<h3><span>3</span>Before + after</h3><div class="sl"><img src="${c.bef}" alt="Before"><img class="af" src="${c.aft}" alt="After"><div class="ln"></div><span class="tg" style="left:8px">BEFORE</span><span class="tg" style="right:8px">AFTER</span><div class="cap2">${esc(c.jobs[0].n)}<em>${esc(pr(c.jobs[0].p))}</em></div></div>`:''}
+  ${c.pics.length>1?`<h3><span>${c.bef&&c.aft?4:3}</span>Recent work</h3><div class="gal">${c.pics.map(p=>`<img src="${p}" alt="">`).join('')}</div>`:''}
+  <button class="book" data-bk="1">Text ${esc(c.fi)} to book →</button>
+  <div class="note" hidden></div></div>`;
+  if(c.sample)return;
+  $('pn').textContent=c.fi;
+  const ps=c.jobs.map(j=>parseInt(j.p.replace(/\D/g,''))).filter(n=>n);const lo=ps.length?Math.min(...ps):0;
+  const wd=sl3(c.wd[0],c.wd[1],c.len),wk=sl3(c.wk[0],c.wk[1],c.len),town=c.to.split(',')[0];
+  const ttl=`${tc(c.tr==='Something else'?'Local services':c.tr)} in ${town}${lo?' | From $'+lo:''} | Book Online`;
+  const dsc=`Need ${c.tr==='Something else'?'help':c.tr.toLowerCase()} done right? ${name} serves ${town} and nearby.\n\n${c.jobs.map(j=>'✓ '+j.n+': '+pr(j.p)).join('\n')}\n\nOpen ${wd.length?'Mon-Fri '+hl(+c.wd[0])+' to '+hl(+c.wd[1]):''}${wk.length?', Sat-Sun '+hl(+c.wk[0])+' to '+hl(+c.wk[1]):''}.\n\nSkip the back and forth. Pick your job, day and time on my booking page and it texts me to lock it in. Book online and save 5%.\n\nMessage me "BOOK" and I'll send you the link.`;
+  const slug=name.toLowerCase().replace(/'s\b/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+  $('lnk').innerHTML=`<b>Your link</b><div class="url">booktoppro.com/${esc(slug)}</div><p>Put it on Marketplace, texts, flyers, anywhere.</p>`;
+  $('adc').innerHTML=`<h2>Your Marketplace ad, written</h2><div class="t">${esc(ttl)}</div><div class="d">${esc(dsc)}</div><button class="lk" id="cpy">🔒 Copy my full ad</button>`;
+  $('cpy').onclick=()=>modal('Unlocks with your app','Make it yours for $27 and you get the full ad with a Copy button, plus the steps to auto-answer "Is this available?"');
+};
+$('build').addEventListener('click',()=>{
+  const tr=$('trade').value,fi=$('first').value.trim(),to=$('town').value.trim(),ph=$('phone').value.replace(/\D/g,'');
+  if(!tr||!fi||!to||ph.length<10){$('e').textContent='Fill in what you do, your first name, your town and a mobile number.';return}
+  $('e').textContent='';show('s2');
+  const steps=['Adding your name','Adding your jobs and prices','Adding your photos','Matching your colors','Setting your booking times'];let k=0;
+  const tick=setInterval(()=>{k++;$('bi').style.width=(k/steps.length*100)+'%';if(k<steps.length)$('bl').textContent=steps[k];else{clearInterval(tick);S.app={job:0,day:-1,time:-1};render(fromForm(),'app');show('s3')}},450);
+});
+$('back').addEventListener('click',()=>{show('s1');$('fw').hidden=false;$('fw').scrollIntoView()});
+document.addEventListener('click',e=>{const ph=e.target.closest('.phone');if(!ph)return;const b=e.target.closest('button');if(!b)return;const st=S[ph.id];
+  if(b.dataset.j)st.job=+b.dataset.j;else if(b.dataset.d){st.day=+b.dataset.d;st.time=-1}else if(b.dataset.t)st.time=+b.dataset.t;
+  else if(b.dataset.bk){const n=ph.querySelector('.note');
+    if(st.time<0){n.hidden=false;n.textContent='Pick a time first.';return}
+    const jb=ph.querySelectorAll('.job')[st.job],dt=ph.querySelector('.days button.on'),tm=ph.querySelector('.times button.on');
+    $('ntx').textContent=`Hi ${st.c.fi}! I'd like to book ${jb.querySelector('b').textContent} (${jb.querySelector('em').textContent}) on ${dt.childNodes[0].textContent} ${dt.querySelector('b').textContent} at ${tm.textContent}. My address is 412 Oak St. - Maria`;
+    $('nt').classList.remove('in');void $('nt').offsetWidth;$('nt').classList.add('in');
+    try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(_){}
+    n.hidden=false;n.innerHTML=st.c.sample?'<b>✅ Booked in 20 seconds.</b><br>That text at the top just landed on John\'s phone.':'<b>✅ Booked in 20 seconds.</b><br>That text lands on your phone every time.';
+    if(st.c.sample)$('after').hidden=false;
+    clearTimeout(window.__nt);window.__nt=setTimeout(()=>$('nt').classList.remove('in'),7000);return}
+  else return;
+  render(st.c,ph.id)});
+const HK={"Junk removal":"junk","House cleaning":"cleaning","Carpet cleaning":"carpet","Lawn care":"lawn","Pressure washing":"pressure","Handyman":"handyman","Drywall":"drywall","Painting":"painting","Moving":"moving","Flooring":"flooring","Fence and decks":"fence","Pest control":"pest","Pool cleaning":"pool","Gutters":"gutters","Holiday lights":"lights","HVAC":"hvac","Plumbing":"plumbing","Electrical":"electrical","Roofing":"roofing","Garage doors":"garage","Appliance repair":"appliance"};
+const sampleFor=tr=>Object.assign({},SAMPLE,{tr,bz:tr==='Junk removal'?"John's Hauling":tr==='Fence and decks'?"John's Fence & Deck":`John's ${tr==='Something else'?'Services':tc(tr)}`,
+ jobs:T[tr].map(j=>({n:j[0],d:j[1],p:j[2]?'$'+j[2]:'Free estimate'})),pics:['/shared/hero/'+(HK[tr]||'handyman')+'.jpg']});
+$('pick').innerHTML=Object.keys(T).map(t=>`<option${t==='Junk removal'?' selected':''}>${t}</option>`).join('');
+$('pick').addEventListener('change',e=>{const tr=e.target.value;delete S.sapp;render(sampleFor(tr),'sapp');
+ const tsel=$('trade');if(tsel){tsel.value=tr;tsel.dispatchEvent(new Event('change',{bubbles:true}))}});
+render(sampleFor('Junk removal'),'sapp');
+$('mine').addEventListener('click',()=>{$('fw').hidden=false;$('fw').scrollIntoView({behavior:'smooth'})});
+$('mine2').addEventListener('click',()=>{$('fw').hidden=false;$('fw').scrollIntoView({behavior:'smooth'})});
+$('buy').addEventListener('click',async()=>{
+  const c=fromForm(),k=HK[c.tr]||'handyman',ph=$('phone').value.replace(/\D/g,'');
+  if(!/,\s*[A-Za-z]{2}\s*$/.test(c.to)){modal('Add your state','Type your town like this: Tampa, FL. Then tap Make it mine again.');return}
+  const btn=$('buy');if(btn.disabled)return;btn.disabled=true;const old=btn.innerHTML;btn.innerHTML='Getting your checkout ready…';
+  const jpg=(src,max,bg)=>new Promise(ok=>{if(!src)return ok('');const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);const x=cv.getContext('2d');if(bg){x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height)}x.drawImage(im,0,0,cv.width,cv.height);ok(cv.toDataURL('image/jpeg',.8))};im.onerror=()=>ok('');im.src=src});
+  const up=async(src,max,bg)=>{const d=await jpg(src,max,bg);if(!d)return '';try{const r=await fetch('/api/app?do=pic',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({d})});const j=await r.json();return j.u||''}catch(e){return ''}};
+  try{
+    const [l,bf,af,...g]=await Promise.all([up(c.logo,500,true),up(c.bef,1000),up(c.aft,1000),...c.pics.map(p=>up(p,1000))]);
+    const num=v=>{const n=parseInt(String(v||'').replace(/[^\d]/g,''),10);return isNaN(n)?0:n};
+    const body={k,f:c.fi,b:c.bz,t:c.to,ph,j:c.jobs.map(x=>[x.n,x.d||'',num(x.p)]),d:c.col[0],a:c.col[1],h:af||g[0]||'',l,bf,af,g,
+      wh:[+c.wd[0],+c.wd[1],+c.wk[0],+c.wk[1],c.len>4?0:c.len],back:location.href.split('#')[0]};
+    const r=await fetch('/api/app?do=start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
+    if(j.url){location.href=j.url;return}
+    const why={first:'Add your first name.',town:'Type your town like this: Tampa, FL.',phone:'Your cell needs 10 digits.',jobs:'Add at least one job.',name:'That business name is taken. Add your town to it.'}[j.error]||'Checkout hiccup. Try again in a minute.';
+    modal('One quick fix',why);
+  }catch(e){modal('One quick fix','Checkout hiccup. Check your signal and try again.')}
+  btn.disabled=false;btn.innerHTML=old});
+}
+</script>
+<div class="toast" id="toast" hidden><button class="tx" aria-label="Close">×</button><div class="ti">📱</div><div><b id="tq"></b><small id="tw"></small><em>1 of 358 apps we've built for Marketplace pros</em></div></div>
+<script>(()=>{const Q=[["flooring", "Jacksonville, FL"], ["junk removal", "Philadelphia, PA"], ["drywall", "Tampa, FL"], ["junk removal", "Norcross, GA"], ["junk removal", "Denver, CO"], ["junk removal", "Houston, TX"], ["junk removal", "Columbus, OH"], ["painting", "Homestead, FL"], ["junk removal", "Orlando, FL"], ["house cleaning", "Beaverton, OR"], ["junk removal", "Fort Myers, FL"], ["house cleaning", "Philadelphia, PA"], ["gutter cleaning", "Greer, SC"], ["moving", "Houston, TX"], ["flooring", "Hollywood, FL"], ["handyman", "Dallas, TX"], ["house cleaning", "San Diego, CA"], ["house cleaning", "Riverside, CA"], ["house cleaning", "Springfield, OR"], ["junk removal", "Oklahoma City, OK"], ["junk removal", "Birmingham, AL"], ["moving", "Delray Beach, FL"], ["lawn care", "Richmond, VA"], ["handyman", "Miami Gardens, FL"], ["gutter cleaning", "Charlotte, NC"], ["house cleaning", "Chandler, AZ"], ["junk removal", "Madera, CA"], ["house cleaning", "Deerfield Beach, FL"], ["junk removal", "Indianapolis, IN"], ["house cleaning", "Spokane, WA"], ["lawn care", "San Jose, CA"], ["junk removal", "Houston, TX"], ["house cleaning", "Riverdale, GA"], ["junk removal", "Atlanta, GA"], ["gutter cleaning", "Kirkland, WA"], ["junk removal", "Dallas, TX"], ["house cleaning", "Houston, TX"], ["pressure washing", "Orlando, FL"], ["house cleaning", "Philadelphia, PA"], ["junk removal", "Greenville, SC"], ["lawn care", "San Jose, CA"], ["lawn care", "Portland, OR"], ["house cleaning", "Hanford, CA"], ["junk removal", "San Diego, CA"], ["junk removal", "Fort Lauderdale, FL"], ["house cleaning", "Escondido, CA"], ["junk removal", "Encino, CA"], ["lawn care", "Tulsa, OK"], ["handyman", "Los Angeles, CA"], ["lawn care", "Dallas, TX"], ["house cleaning", "Minneapolis, MN"], ["gutter cleaning", "Charlotte, NC"], ["fence", "Jacksonville, FL"], ["house cleaning", "Philadelphia, PA"], ["painting", "Mesa, AZ"], ["flooring", "Detroit, MI"], ["house cleaning", "Rancho Cucamonga, CA"], ["handyman", "Spartanburg, SC"], ["junk removal", "Portland, OR"], ["junk removal", "Griffin, GA"], ["house cleaning", "Tacoma, WA"], ["junk removal", "Tampa, FL"], ["flooring", "Kent, WA"], ["junk removal", "Burien, WA"], ["flooring", "Keller, TX"], ["junk removal", "Garner, NC"], ["gutter cleaning", "Gastonia, NC"], ["house cleaning", "Dallas, TX"], ["pressure washing", "Albuquerque, NM"], ["junk removal", "Tampa, FL"], ["junk removal", "San Jose, CA"], ["pressure washing", "Phoenix, AZ"], ["house cleaning", "Atlanta, GA"], ["drywall", "Houston, TX"], ["house cleaning", "Atlanta, GA"], ["house cleaning", "Los Angeles, CA"], ["house cleaning", "Dickinson, TX"], ["lawn care", "Hialeah, FL"], ["junk removal", "Dallas, TX"], ["junk removal", "Orlando, FL"], ["junk removal", "Houston, TX"], ["house cleaning", "Sumner, WA"], ["house cleaning", "Houston, TX"], ["pressure washing", "Orange, CA"], ["junk removal", "Ontario, CA"], ["junk removal", "Missouri City, TX"], ["lawn care", "Garland, TX"], ["junk removal", "Detroit, MI"], ["holiday lights", "Mint Hill, NC"], ["handyman", "Telford, PA"], ["lawn care", "Austin, TX"], ["junk removal", "Austin, TX"], ["house cleaning", "Visalia, CA"], ["handyman", "Biscayne Park, FL"], ["flooring", "Milton, WA"], ["yard cleanup", "Orlando, FL"], ["lawn care", "Austin, TX"], ["moving", "Austin, TX"], ["fence", "Jacksonville, FL"], ["junk removal", "East Palo Alto, CA"], ["painting", "Tucson, AZ"], ["house cleaning", "Dallas, TX"], ["fence", "Miami, FL"], ["pressure washing", "Hollywood, FL"], ["gutter cleaning", "Greenville, SC"], ["house cleaning", "Goodyear, AZ"], ["junk removal", "Houston, TX"], ["lawn care", "Jacksonville, FL"], ["handyman", "Monrovia (serves Indianapolis), IN"], ["painting", "Dunedin, FL"], ["gutter cleaning", "Charlotte, NC"], ["house cleaning", "Plano, TX"], ["flooring", "Houston, TX"], ["lawn care", "Hollywood, FL"], ["junk removal", "Dallas, TX"], ["house cleaning", "Nashville, TN"], ["junk removal", "Lincoln Park, MI"], ["junk removal", "La Mesa, CA"], ["pressure washing", "Boca Raton, FL"], ["house cleaning", "Largo, FL"], ["junk removal", "Port Richey, FL"], ["painting", "Dallas, TX"], ["handyman", "Pompano Beach, FL"], ["painting", "Houston, TX"], ["junk removal", "Palmetto, GA"], ["house cleaning", "Telford, PA"], ["painting", "Coral Springs, FL"], ["handyman", "Longwood, FL"], ["junk removal", "Colorado Springs, CO"], ["house cleaning", "Bremerton, WA"], ["handyman", "Albuquerque, NM"], ["handyman", "Tempe, AZ"], ["painting", "Clarkston, GA"], ["house cleaning", "Seattle, WA"], ["house cleaning", "Humble, TX"], ["gutter cleaning", "Ellenwood, GA"], ["junk removal", "Indianapolis, IN"], ["painting", "Los Angeles, CA"], ["house cleaning", "Dallas, TX"], ["house cleaning", "Jacksonville, FL"], ["handyman", "Orlando, FL"], ["junk removal", "Haltom City, TX"], ["junk removal", "Gilroy, CA"], ["handyman", "Miami, FL"], ["lawn care", "Moreno Valley, CA"], ["junk removal", "Charlotte, NC"], ["fence", "Hialeah, FL"], ["junk removal", "Los Angeles, CA"], ["junk removal", "Orlando, FL"], ["house cleaning", "Murrieta, CA"], ["house cleaning", "Kingwood, TX"], ["house cleaning", "La Puente, CA"], ["junk removal", "Chicago, IL"], ["junk removal", "Charlotte, NC"], ["flooring", "Phoenix, AZ"], ["handyman", "Dallas, TX"], ["handyman", "Allen Park, MI"], ["handyman", "Phoenix, AZ"], ["lawn care", "Punta Gorda, FL"], ["junk removal", "Gainesville, FL"], ["handyman", "Deltona, FL"], ["carpet cleaning", "Haltom City, TX"], ["house cleaning", "Reseda, CA"], ["house cleaning", "Tacoma, WA"], ["handyman", "Detroit, MI"], ["handyman", "Santa Ana, CA"], ["flooring", "North Miami Beach, FL"], ["junk removal", "Hacienda Heights, CA"], ["gutter cleaning", "Garner, NC"], ["junk removal", "Columbus, OH"], ["junk removal", "Channelview, TX"], ["junk removal", "Mission Viejo, CA"], ["junk removal", "Houston, TX"], ["house cleaning", "Brandon, FL"], ["junk removal", "Albuquerque, NM"], ["flooring", "University Place, WA"], ["junk removal", "Oakland, CA"], ["flooring", "Houston, TX"], ["lawn care", "El Paso, TX"], ["painting", "Pinellas Park, FL"], ["painting", "Land O Lakes, FL"], ["junk removal", "Rialto, CA"], ["junk removal", "Indianapolis, IN"], ["pressure washing", "Jacksonville, FL"], ["handyman", "Lexington, SC"], ["house cleaning", "Rowland Heights, CA"], ["handyman", "North Richland Hills, TX"], ["lawn care", "Georgetown, TX"], ["handyman", "Denver, CO"], ["epoxy flooring", "Glendale, AZ"], ["painting", "Moreno Valley, CA"], ["carpet cleaning", "Fresno, CA"], ["epoxy flooring", "Davie, FL"], ["handyman", "Grove City, OH"], ["pressure washing", "Dallas, TX"], ["handyman", "Altamonte Springs, FL"], ["pressure washing", "Spring, TX"], ["handyman", "Sterling Heights, MI"], ["junk removal", "Madison, FL"], ["junk removal", "Battle Ground, WA"], ["handyman", "Phoenix, AZ"], ["painting", "Bonita Springs, FL"], ["junk removal", "Anaheim, CA"], ["junk removal", "Dallas, TX"], ["pressure washing", "Miami, FL"], ["junk removal", "Riverside, CA"], ["pressure washing", "Phoenix, AZ"], ["painting", "Columbus, OH"], ["pressure washing", "Morgan Hill, CA"], ["house cleaning", "Lebanon, OR"], ["house cleaning", "Tampa, FL"], ["junk removal", "Tucson, AZ"], ["junk removal", "Joshua, TX"], ["junk removal", "Atlanta, GA"], ["junk removal", "Mt Dora, FL"], ["drywall", "Orlando, FL"], ["painting", "Colton, CA"], ["lawn care", "Phoenix, AZ"], ["junk removal", "Indianapolis, IN"], ["junk removal", "Charlotte, NC"], ["pressure washing", "Fontana, CA"], ["painting", "Miami, FL"], ["junk removal", "Houston, TX"], ["handyman", "Raleigh, NC"], ["handyman", "Philadelphia, PA"], ["house cleaning", "Allen, TX"], ["junk removal", "Decatur, GA"], ["house cleaning", "Columbus, OH"], ["pressure washing", "Kissimmee, FL"], ["junk removal", "Largo, FL"], ["lawn care", "Fort Worth, TX"], ["fence staining", "Dallas, TX"], ["handyman", "San Jose, CA"], ["pressure washing", "Charlotte, NC"], ["junk removal", "Dallas, TX"], ["pressure washing", "Tampa, FL"], ["house cleaning", "Santa Ana, CA"], ["handyman", "Covington, GA"], ["carpet cleaning", "Lithia Springs, GA"], ["flooring", "Tampa, FL"], ["junk removal", "Lithia, FL"], ["epoxy flooring", "Fort Worth, TX"], ["house cleaning", "Rancho Cucamonga, CA"], ["house cleaning", "Kissimmee, FL"], ["lawn care", "Gilbert, AZ"], ["house cleaning", "Los Angeles, CA"], ["handyman", "Austin, TX"], ["junk removal", "San Diego, CA"], ["junk removal", "Garner, NC"], ["junk removal", "Louisville, KY"], ["junk removal", "San Diego, CA"], ["junk removal", "Dallas, TX"], ["carpet cleaning", "Raleigh, NC"], ["painting", "Tampa, FL"], ["pressure washing", "Meadows Place, TX"], ["painting", "St Petersburg, FL"], ["house cleaning", "St Petersburg, FL"], ["junk removal", "Mesa, AZ"], ["flooring", "Auburndale, FL"], ["house cleaning", "Phoenix, AZ"], ["handyman", "Marshville, NC"], ["flooring", "Miami Gardens, FL"], ["carpet cleaning", "San Dimas, CA"], ["flooring", "Newbury Park, CA"], ["lawn care", "Phoenix, AZ"], ["handyman", "Salt Lake City, UT"], ["handyman", "Phoenix, AZ"], ["house cleaning", "Philadelphia, PA"], ["pressure washing", "Tampa, FL"], ["lawn care", "Albuquerque, NM"], ["junk removal", "Cutler Bay, FL"], ["house cleaning", "Bellevue, WA"], ["junk removal", "Haines City, FL"], ["lawn care", "Phoenix, AZ"], ["house cleaning", "Centralia, IL"], ["junk removal", "Winter Haven, FL"], ["pressure washing", "Goodyear, AZ"], ["carpet cleaning", "Chino Hills, CA"], ["painting", "Fort Lauderdale, FL"], ["painting", "Denver, CO"], ["house cleaning", "Charlotte, NC"], ["house cleaning", "El Paso, TX"], ["handyman", "Bellingham, WA"], ["junk removal", "Lakeland, FL"], ["handyman", "Orlando, FL"], ["lawn care", "New Port Richey, FL"], ["junk removal", "Moreno Valley, CA"], ["house cleaning", "Houston, TX"], ["junk removal", "Menifee, CA"], ["junk removal", "Dallas, TX"], ["junk removal", "Houston, TX"], ["pressure washing", "Tampa, FL"], ["moving", "Plantation, FL"], ["carpet cleaning", "Turlock, CA"], ["drywall", "Tampa, FL"], ["house cleaning", "Lexington, SC"], ["pressure washing", "Peoria, AZ"], ["house cleaning", "Bothell, WA"], ["carpet cleaning", "Indianapolis, IN"], ["junk removal", "Tucson, AZ"], ["house cleaning", "Phoenix, AZ"], ["lawn care", "Port Orchard, WA"], ["house cleaning", "DeSoto, TX"], ["house cleaning", "Birmingham, AL"], ["handyman", "Dallas, TX"], ["flooring", "Conyers, GA"], ["junk removal", "National City, CA"], ["flooring", "San Bernardino, CA"], ["house cleaning", "Knightdale, NC"], ["moving", "Oklahoma City, OK"], ["junk removal", "Jacksonville, FL"], ["junk removal", "McDonough, GA"], ["junk removal", "Millbrae, CA"], ["flooring", "Hollywood, FL"], ["junk removal", "Tucson, AZ"], ["pressure washing", "Tampa, FL"], ["house cleaning", "Fort Lauderdale, FL"], ["house cleaning", "Orlando, FL"], ["flooring", "Winter Park, FL"], ["junk removal", "Wake Forest, NC"], ["moving", "Columbus, OH"], ["painting", "Spring, TX"], ["drywall", "Phoenix, AZ"], ["junk removal", "Raleigh, NC"], ["junk removal", "Mansfield, TX"], ["house cleaning", "Orlando, FL"], ["junk removal", "Tampa, FL"], ["flooring", "Avondale, AZ"], ["junk removal", "Tallahassee, FL"], ["flooring", "New Port Richey, FL"], ["junk removal", "Orlando, FL"], ["house cleaning", "Victorville, CA"], ["house cleaning", "Louisville, KY"], ["house cleaning", "Pendleton, OR"], ["house cleaning", "Los Angeles, CA"], ["junk removal", "Moreno Valley, CA"], ["house cleaning", "Charlotte, NC"], ["flooring", "Lake City, FL"], ["handyman", "Jersey Village, TX"], ["house cleaning", "Charlotte, NC"], ["handyman", "Garner, NC"], ["house cleaning", "Pompano Beach, FL"], ["house cleaning", "Tampa, FL"], ["handyman", "Tucson, AZ"], ["house cleaning", "Delano, CA"], ["handyman", "Fort Worth, TX"], ["carpet cleaning", "Gilbert, AZ"], ["painting", "Delray Beach, FL"], ["house cleaning", "Shakopee, MN"], ["drywall", "Dallas, TX"], ["handyman", "Phoenix, AZ"], ["house cleaning", "Phoenix, AZ"], ["house cleaning", "Decatur, GA"], ["house cleaning", "Las Vegas, NV"], ["lawn care", "Chesterfield, VA"], ["lawn care", "Sunbury, OH"], ["gutter cleaning", "Vancouver, WA"], ["junk removal", "Wesley Chapel, FL"]];let i=0,off=false;const t=document.getElementById('toast');
+t.querySelector('.tx').onclick=()=>{off=true;t.hidden=true};
+const show=()=>{if(off)return;const q=Q[i++%Q.length];const a=/^[aeiou]/i.test(q[0])?'an':'a';document.getElementById('tq').textContent='App built for '+a+' '+q[0]+' pro';document.getElementById('tw').textContent=q[1];t.hidden=false;t.classList.remove('in');void t.offsetWidth;t.classList.add('in');setTimeout(()=>{if(!off)t.hidden=true},5000)};
+setTimeout(()=>{show();setInterval(show,20000)},4000)})();</script>
+</body></html>
