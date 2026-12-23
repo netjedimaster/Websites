@@ -220,6 +220,7 @@ module.exports = async (req, res) => {
       f.set('line_items[0][quantity]', '1');
       f.set('client_reference_id', slug);
       for (const k of ['metadata', 'payment_intent_data[metadata]']) { f.set(`${k}[slug]`, slug); f.set(`${k}[offer]`, 'app'); f.set(`${k}[built]`, 'self'); }
+      f.set('payment_intent_data[statement_descriptor_suffix]', 'BOOK TOP PRO');
       f.set('metadata[biz]', name.slice(0, 80));
       for (const [k, v] of Object.entries(LIVE.toMeta(c))) f.set(`payment_intent_data[metadata][${k}]`, v);
       f.set('customer_creation', 'always');
@@ -375,6 +376,7 @@ module.exports = async (req, res) => {
       f.set('line_items[0][quantity]', '1');
       f.set('client_reference_id', slug);
       for (const k of ['metadata', 'payment_intent_data[metadata]']) { f.set(`${k}[slug]`, slug); f.set(`${k}[offer]`, 'app'); }
+      f.set('payment_intent_data[statement_descriptor_suffix]', 'BOOK TOP PRO');
       f.set('customer_creation', 'always');
       f.set('phone_number_collection[enabled]', 'true');
       f.set('custom_text[submit][message]', `You get your booking app, edit link, first video ad, before + after, and listing words. Yours to keep. One time, $${FRONT / 100}. No subscription, no cut of your jobs. No job from it in 30 days? Text 704-741-3167 and get your $${FRONT / 100} back. The phone number above gets your booking texts. ` + TERMS);
@@ -426,7 +428,7 @@ module.exports = async (req, res) => {
       if (pm && cust) {
         try {
           const f = new URLSearchParams({ amount: String(KIT), currency: 'usd', customer: cust, payment_method: pm, off_session: 'true', confirm: 'true',
-            description: `${appName(slug) || slug} Town Domination Kit (one-time offer)` });
+            description: `${appName(slug) || slug} Town Domination Kit (one-time offer)`, statement_descriptor_suffix: 'BOOK TOP PRO' });
           meta(f);
           const K = await stripe('POST', '/v1/payment_intents', f, 'app-oto-' + sid);
           if (K.status === 'succeeded') { await tellHL(S, slug, 'app_kit', KIT / 100); return go(done); }
@@ -442,6 +444,7 @@ module.exports = async (req, res) => {
       f.set('line_items[0][quantity]', '1');
       f.set('client_reference_id', slug);
       for (const k of ['metadata', 'payment_intent_data[metadata]']) { f.set(`${k}[slug]`, slug); f.set(`${k}[offer]`, 'app-oto'); f.set(`${k}[parent]`, sid); }
+      f.set('payment_intent_data[statement_descriptor_suffix]', 'BOOK TOP PRO');
       f.set('custom_text[submit][message]', 'One time. No subscription. ' + TERMS);
       f.set('success_url', done);
       f.set('cancel_url', `${b}/yes/?s=${sid}`);
