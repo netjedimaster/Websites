@@ -21,7 +21,7 @@ window.adPic = function (o) {
     x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 18; x.fillText(o.biz, 60, y); x.shadowBlur = 0;
     // Stars or trust line
     y += 62; x.font = '700 34px ' + F;
-    if (o.stars) { x.fillStyle = '#ffc531'; x.fillText('★★★★★'.slice(0, Math.round(o.stars[0])), 60, y); const sw = x.measureText('★★★★★').width; x.fillStyle = '#fff'; x.fillText(o.stars[0].toFixed(1) + ' · ' + o.stars[1] + ' ratings', 76 + sw, y); y += 54; }
+    if (o.stars) { x.fillStyle = '#ffc531'; x.fillText('★★★★★'.slice(0, Math.round(o.stars[0])), 60, y); const sw = x.measureText('★★★★★').width; x.fillStyle = '#fff'; x.fillText(o.stars[0].toFixed(1) + (o.stars[1] ? ' · ' + o.stars[1] + ' ratings' : ''), 76 + sw, y); y += 54; }
     x.fillStyle = 'rgba(255,255,255,.92)'; x.fillText((o.trust || []).slice(0, 3).map((t) => '✓ ' + t).join('   '), 60, y);
     // Price block
     y += 96; x.font = '800 40px ' + F; x.fillStyle = '#fff'; const pl = o.price && /\$/.test(o.price) ? 'From' : ''; x.fillText(pl, 60, y);

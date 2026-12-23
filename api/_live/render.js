@@ -68,7 +68,7 @@ function clean(b) {
     hb: [0, 1, 2, 3].includes(Number(b.hb)) ? Number(b.hb) : 1,
     dy: [...new Set(String(b.dy == null ? '0123456' : b.dy).replace(/[^0-6]/g, ''))].sort().join('') || '0123456',
     of: [0, 5, 10, 15, 20].includes(Number(b.of)) ? Number(b.of) : 5,
-    st: Array.isArray(b.st) && +b.st[0] >= 1 && +b.st[0] <= 5 && +b.st[1] >= 1 ? [Math.round(+b.st[0] * 10) / 10, Math.min(99999, Math.round(+b.st[1]))] : null,
+    st: Array.isArray(b.st) && +b.st[0] >= 1 && +b.st[0] <= 5 ? [Math.round(+b.st[0] * 10) / 10, Math.max(0, Math.min(99999, Math.round(+b.st[1]) || 0))] : null,
     tr: (Array.isArray(b.tr) ? b.tr : []).map(x => t(x, 28)).filter(Boolean).slice(0, 3),
   };
 }

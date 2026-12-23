@@ -139,7 +139,7 @@ function edOf(m) {
   if (/^\d{1,2}-\d{1,2},\d{1,2}-\d{1,2},[0-4]$/.test(m.ed_wh || '')) ed.wh = m.ed_wh;
   if (m.ed_tr) ed.tr = m.ed_tr.split('|').filter(Boolean);
   if (m.ed_of !== undefined && m.ed_of !== '') ed.of = Math.max(0, Math.min(30, Math.round(+m.ed_of) || 0));
-  if (m.ed_st) { const [r, n] = m.ed_st.split(',').map(Number); if (r && n) ed.st = [r, n]; }
+  if (m.ed_st) { const [r, n] = m.ed_st.split(',').map(Number); if (r) ed.st = [r, n || 0]; }
   const lg = Array.from({ length: LGN }, (_, i) => m['ed_l' + i] || '').join('');
   if (LGRX.test(lg)) ed.lg = lg;
   if (m.ed_hm === 'o' || m.ed_hm === 'p') ed.hm = m.ed_hm;
@@ -288,7 +288,7 @@ module.exports = async (req, res) => {
       if (b.of !== undefined) f.set('metadata[ed_of]', String(Math.max(0, Math.min(30, Math.round(Number(b.of)) || 0))));
       if (Array.isArray(b.st)) {
         const r = Math.round(Number(b.st[0]) * 10) / 10, n = Math.round(Number(b.st[1]));
-        f.set('metadata[ed_st]', r >= 1 && r <= 5 && n >= 1 && n <= 99999 ? r + ',' + n : '');
+        f.set('metadata[ed_st]', r >= 1 && r <= 5 ? r + ',' + Math.max(0, Math.min(99999, Math.round(n) || 0)) : '');
       }
       if (typeof b.lg === 'string') {
         if (b.lg && (b.lg.length > LGN * 500 || !LGRX.test(b.lg))) { res.statusCode = 400; return res.end('{"error":"logo"}'); }

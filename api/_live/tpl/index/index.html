@@ -140,7 +140,7 @@ function edApply(){
  if(ED.of!==undefined){OFF=ED.of;var sb=document.getElementById('savebn');sb.textContent='Book here and save '+OFF+'% on any job';sb.style.display=OFF?'':'none'}
  if(ED.j&&ED.j.length){JOBS=ED.j.map(function(x){return [x[0],x[1]||'',x[2]||0]});JF=ED.j.map(function(x){return x[3]||''});JOBS.push(['Something else','Tell '+NAME+' what you need',0]);JF.push('x');JOBS.forEach(function(j){j[3]=Math.round(j[2]*(100-OFF)/100)});st.job=null;mkJobs()}
  if(ED.tr&&ED.tr.length){var tb=document.querySelector('.trust');tb.innerHTML='';ED.tr.forEach(function(t){var s=document.createElement('span');s.textContent=t;tb.appendChild(s)})}
- if(ED.st){var se=document.getElementById('stars'),r=ED.st[0];se.innerHTML='<b>'+'★★★★★'.slice(0,Math.round(r))+'☆☆☆☆☆'.slice(0,5-Math.round(r))+'</b>'+r.toFixed(1)+' · '+ED.st[1]+' rating'+(ED.st[1]==1?'':'s');se.style.display=''}
+ if(ED.st){var se=document.getElementById('stars'),r=ED.st[0];se.innerHTML='<b>'+'★★★★★'.slice(0,Math.round(r))+'☆☆☆☆☆'.slice(0,5-Math.round(r))+'</b>'+r.toFixed(1)+(ED.st[1]?' · '+ED.st[1]+' rating'+(ED.st[1]==1?'':'s'):'');se.style.display=''}
  if(!ED.j&&ED.p)ED.p.forEach(function(p,i){if(JOBS[i]&&JF[i]!=='x'&&p>0){JOBS[i][2]=p;JOBS[i][3]=Math.round(p*(100-OFF)/100)}});JOBS.forEach(function(j){j[3]=Math.round(j[2]*(100-OFF)/100)});if(ED.d){st.days=[];mkDays()}}
 function lbl(x){return DN[x.getDay()].charAt(0)+DN[x.getDay()].slice(1).toLowerCase()+' '+(x.getMonth()+1)+'/'+x.getDate()}
 function draw(){
