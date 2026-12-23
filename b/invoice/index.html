@@ -14,31 +14,43 @@ label{display:block;font-weight:700;font-size:14px;margin-top:10px}input,textare
 .pv{margin-top:16px}.pv img{width:100%;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.12);display:block}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;padding:10px 16px}.bar div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .go{border:0;border-radius:12px;padding:14px;font:800 16px Inter,Arial;cursor:pointer;background:#ffd60a;color:#14181f}.go.k{background:#14181f;color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#e5e7eb;border-radius:12px;padding:4px;margin:6px 0 4px}.seg button{border:0;background:none;border-radius:9px;padding:10px;font:800 15px Inter,Arial;color:#4b5563;cursor:pointer}.seg button.on{background:#fff;color:#14181f;box-shadow:0 1px 3px rgba(0,0,0,.15)}select{display:block;width:100%;margin-top:4px;border:1.5px solid #d5dae2;border-radius:10px;padding:11px 12px;font:600 16px Inter,Arial;background:#fff}#sig{width:100%;height:150px;border:2px dashed #b9c1ce;border-radius:12px;background:#fff;touch-action:none;display:block}.ths{display:flex;gap:8px;margin-top:8px}.ths div{position:relative;width:96px;height:96px}.ths img{width:100%;height:100%;object-fit:cover;border-radius:10px}.ths button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;border:0;background:#14181f;color:#fff}
 .hint{font-size:13px;color:#6b7280;margin:6px 0 0}a.bk{color:#14181f;font-weight:700;font-size:14px}
 </style></head><body>
 <div class="w">
 <a class="bk" id="bk" href="../">← Back to my app</a>
-<h1>🧾 Make an invoice</h1>
+<h1 id="ttl">🧾 Make an invoice</h1>
 <p class="sub">Fill it in, then text or save it. Takes a minute.</p>
+<div class="seg" id="seg"><button data-m="inv" class="on">Invoice</button><button data-m="est">Estimate</button></div>
 
 <div class="card"><h2>You</h2>
 <label>Business name<input id="bz"></label>
 <label>Logo <i style="font-weight:500">(optional)</i><input id="lgf" type="file" accept="image/*"></label>
-<div class="two"><label>Phone<input id="bp" type="tel"></label><label>Invoice #<input id="no" inputmode="numeric"></label></div>
+<div class="two"><label>Phone<input id="bp" type="tel"></label><label id="nol">Invoice #<input id="no" inputmode="numeric"></label></div>
 <label>How they can pay you <i style="font-weight:500">(optional)</i><input id="pay" placeholder="Example: Cash App $JohnHauls, Zelle, cash"></label>
 <p class="hint">We save these on this phone, so next time they're already filled in.</p></div>
 
 <div class="card"><h2>Customer</h2>
 <label>Name<input id="cn" autocomplete="off"></label>
 <label>Address or phone <i style="font-weight:500">(optional)</i><input id="ca" autocomplete="off"></label>
-<label>Job date<input id="dt" type="date"></label></div>
+<div class="two"><label>Date<input id="dt" type="date"></label><label id="dul">Due<select id="du"><option value="0">On receipt</option><option value="7">In 7 days</option><option value="15">In 15 days</option><option value="30">In 30 days</option></select></label></div></div>
 
 <div class="card"><h2>What you did</h2>
 <div class="chips" id="qk"></div>
 <div id="rows"></div>
 <button class="add" id="addr">+ Add a line</button>
+<div class="two"><label>Discount <i style="font-weight:500">($ or %)</i><input id="dc" placeholder="Example: 10%"></label><label>Tax %<input id="tx" inputmode="decimal" placeholder="0"></label></div>
 <label>Note <i style="font-weight:500">(optional)</i><textarea id="nt" placeholder="Example: Thanks for your business! 30-day guarantee on my work."></textarea></label>
-<label><input type="checkbox" id="pd" style="display:inline;width:auto;margin:0 6px 0 0">Mark it PAID</label></div>
+<label id="pdl"><input type="checkbox" id="pd" style="display:inline;width:auto;margin:0 6px 0 0">Mark it PAID</label></div>
+
+<div class="card"><h2>📸 Job photos <i style="font-weight:500;font-size:14px">(optional)</i></h2>
+<p class="hint" style="margin-top:0">Up to 2, like a before and an after. They go right on it.</p>
+<label class="add" style="display:block;text-align:center">+ Add photos<input id="phf" type="file" accept="image/*" multiple hidden></label><div class="ths" id="ths"></div></div>
+
+<div class="card"><h2>✍️ Customer signs <i style="font-weight:500;font-size:14px">(optional)</i></h2>
+<p class="hint" style="margin-top:0" id="sgh">Hand them your phone. They sign with a finger to approve.</p>
+<canvas id="sig" width="900" height="300"></canvas><button class="add" id="sgc" style="margin-top:8px">Clear</button></div>
+<button class="add" id="conv" hidden style="background:#14181f;color:#fff;border:0">✅ Approved? Turn it into an invoice →</button>
 
 <div class="pv"><img id="img" alt="Your invoice"></div>
 </div>
@@ -65,32 +77,53 @@ if(slug){fetch('/'+slug+'/manifest.json').then(r=>r.json()).then(m=>{if(!$('bz')
  fetch('/'+slug+'/').then(r=>r.text()).then(h=>{const m=h.match(/var JOBS=(\[.*?\]);/);if(m){try{JOBS=JSON.parse(m[1])}catch(e){}}
   return fetch('/api/app?do=phone&a='+slug).then(r=>r.json()).then(p=>{if(p.ed&&p.ed.j)JOBS=p.ed.j;if(!$('bp').value&&p.phone)$('bp').value=p.phone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/,'($1) $2-$3')}).catch(()=>{})})
  .then(()=>{$('qk').innerHTML=JOBS.slice(0,6).map((j,i)=>`<button data-j="${i}">+ ${j[0]}</button>`).join('');draw()}).catch(()=>{})}
+let MODE='inv',PH=[],SIG=false;
+const setMode=m=>{MODE=m;document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));const e=m==='est';
+ $('ttl').textContent=e?'📝 Make an estimate':'🧾 Make an invoice';$('nol').firstChild.textContent=e?'Estimate #':'Invoice #';$('dul').firstChild.textContent=e?'Good for':'Due';
+ $('du').innerHTML=e?'<option value="30">30 days</option><option value="15">15 days</option><option value="7">7 days</option>':'<option value="0">On receipt</option><option value="7">In 7 days</option><option value="15">In 15 days</option><option value="30">In 30 days</option>';
+ $('pdl').hidden=e;if(e)$('pd').checked=false;$('conv').hidden=!e;$('sgh').textContent=e?'Hand them your phone. They sign with a finger to approve the price.':'Hand them your phone. They sign with a finger when the job is done.';draw()};
+$('seg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m)});
+$('conv').onclick=()=>{keep();$('no').value=(+$('no').value||1000)+1;setMode('inv');scrollTo({top:0,behavior:'smooth'})};
+const drawTh=()=>{$('ths').innerHTML=PH.map((p,i)=>`<div><img src="${p.src}" alt=""><button data-p="${i}" aria-label="Remove">×</button></div>`).join('')};
+$('ths').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;PH.splice(+b.dataset.p,1);drawTh();draw()});
+$('phf').addEventListener('change',e=>{[...e.target.files].slice(0,2-PH.length).forEach(f=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{PH.push(i);drawTh();draw()};i.src=r.result};r.readAsDataURL(f)});e.target.value=''});
+(()=>{const c=$('sig'),x=c.getContext('2d');let d=false;x.lineWidth=6;x.lineCap='round';x.strokeStyle='#14181f';
+ const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.addEventListener('pointerdown',e=>{d=true;c.setPointerCapture(e.pointerId);const[a,b]=pt(e);x.beginPath();x.moveTo(a,b)});
+ c.addEventListener('pointermove',e=>{if(!d)return;const[a,b]=pt(e);x.lineTo(a,b);x.stroke();SIG=true});
+ c.addEventListener('pointerup',()=>{d=false;draw()});$('sgc').onclick=()=>{x.clearRect(0,0,c.width,c.height);SIG=false;draw()}})();
 const wrap=(x,t,w)=>{const o=[];let l='';String(t).split(/\s+/).forEach(s=>{const n=l?l+' '+s:s;if(x.measureText(n).width>w&&l){o.push(l);l=s}else l=n});if(l)o.push(l);return o};
 let tm=0;const draw=()=>{clearTimeout(tm);tm=setTimeout(paint,80)};
-const paint=()=>{const c=$('cv'),x=c.getContext('2d'),W=1080,F='Inter, Arial, sans-serif',L=rows.filter(r=>r[0]||num(r[1]));
- const notes=$('nt').value?wrap((x.font='500 30px '+F,x),$('nt').value,W-160):[];
- const H=820+Math.max(1,L.length)*74+notes.length*42+($('pay').value?90:0);c.height=H;
- x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle=COL;x.fillRect(0,0,W,210);
+const paint=()=>{const W=1080,F='Inter, Arial, sans-serif',T=document.createElement('canvas');T.width=W;T.height=3600;const x=T.getContext('2d'),L=rows.filter(r=>r[0]||num(r[1])),E=MODE==='est';
+ x.fillStyle='#fff';x.fillRect(0,0,W,3600);x.fillStyle=COL;x.fillRect(0,0,W,210);
  let lx=80;if(LOGO){x.fillStyle='#fff';x.fillRect(70,35,140,140);const k=Math.min(120/LOGO.width,120/LOGO.height);x.drawImage(LOGO,140-LOGO.width*k/2,105-LOGO.height*k/2,LOGO.width*k,LOGO.height*k);lx=240}
- x.fillStyle='#fff';let fz=56;x.font='900 '+fz+'px '+F;const bn=($('bz').value||'Your business').slice(0,30);while(x.measureText(bn).width>W-lx-330&&fz>34){fz-=2;x.font='900 '+fz+'px '+F}x.fillText(bn,lx,110);x.font='600 30px '+F;x.globalAlpha=.85;x.fillText($('bp').value||'',lx,160);x.globalAlpha=1;
- x.textAlign='right';x.font='900 40px '+F;x.fillText('INVOICE',W-80,110);x.font='600 28px '+F;x.fillText('#'+($('no').value||''),W-80,155);x.textAlign='left';
- let y=290;x.fillStyle='#6b7280';x.font='800 24px '+F;x.fillText('BILL TO',80,y);x.textAlign='right';x.fillText('DATE',W-80,y);x.textAlign='left';
- y+=44;x.fillStyle='#14181f';x.font='800 34px '+F;x.fillText(($('cn').value||'Customer name').slice(0,32),80,y);x.textAlign='right';
- const d=$('dt').value?new Date($('dt').value+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';x.fillText(d,W-80,y);x.textAlign='left';
- if($('ca').value){y+=40;x.font='500 28px '+F;x.fillStyle='#4b5563';x.fillText($('ca').value.slice(0,48),80,y)}
- y+=70;x.fillStyle='#f1f3f6';x.fillRect(60,y-44,W-120,64);x.fillStyle='#6b7280';x.font='800 24px '+F;x.fillText('DESCRIPTION',80,y);x.textAlign='right';x.fillText('AMOUNT',W-80,y);x.textAlign='left';
- y+=30;let tot=0;(L.length?L:[['Your job','']]).forEach(r=>{y+=60;const a=num(r[1]);tot+=a;x.fillStyle='#14181f';x.font='600 32px '+F;x.fillText(String(r[0]||'').slice(0,36),80,y);x.textAlign='right';x.font='700 32px '+F;x.fillText(a?usd(a):'',W-80,y);x.textAlign='left';
-  x.fillStyle='#e5e7eb';x.fillRect(80,y+24,W-160,2)});
- y+=100;x.fillStyle=COL;x.fillRect(W-480,y-58,400,84);x.fillStyle='#fff';x.font='800 28px '+F;x.fillText('TOTAL',W-450,y-4);x.textAlign='right';x.font='900 40px '+F;x.fillText(usd(tot),W-110,y);x.textAlign='left';
- if($('pd').checked){x.save();x.translate(250,y-20);x.rotate(-.18);x.strokeStyle='#16a34a';x.lineWidth=8;x.strokeRect(-130,-60,260,96);x.fillStyle='#16a34a';x.font='900 64px '+F;x.textAlign='center';x.fillText('PAID',0,10);x.restore()}
- y+=80;if($('pay').value){x.fillStyle='#14181f';x.font='800 28px '+F;x.fillText('How to pay',80,y);y+=42;x.font='600 30px '+F;x.fillText($('pay').value.slice(0,56),80,y);y+=48}
- if(notes.length){x.fillStyle='#4b5563';x.font='500 30px '+F;notes.forEach(l=>{x.fillText(l,80,y);y+=42})}
- x.fillStyle=COL;x.fillRect(0,H-90,W,90);x.fillStyle='#fff';x.font='800 28px '+F;x.textAlign='center';x.fillText(slug?'Book your next job: booktoppro.com/'+slug:'Thank you for your business!',W/2,H-34);x.textAlign='left';
+ x.fillStyle='#fff';let fz=56;x.font='900 '+fz+'px '+F;const bn=($('bz').value||'Your business').slice(0,30);while(x.measureText(bn).width>W-lx-340&&fz>34){fz-=2;x.font='900 '+fz+'px '+F}x.fillText(bn,lx,110);x.font='600 30px '+F;x.globalAlpha=.85;x.fillText($('bp').value||'',lx,160);x.globalAlpha=1;
+ x.textAlign='right';x.font='900 40px '+F;x.fillText(E?'ESTIMATE':'INVOICE',W-80,110);x.font='600 28px '+F;x.fillText('#'+($('no').value||''),W-80,155);x.textAlign='left';
+ const fd=v=>v.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),d0=$('dt').value?new Date($('dt').value+'T12:00'):new Date(),dd=+$('du').value||0,d1=new Date(d0.getTime()+dd*864e5);
+ let y=290;x.fillStyle='#6b7280';x.font='800 24px '+F;x.fillText(E?'PREPARED FOR':'BILL TO',80,y);x.textAlign='right';x.fillText('DATE',W-80,y);x.textAlign='left';
+ y+=44;x.fillStyle='#14181f';x.font='800 34px '+F;x.fillText(($('cn').value||'Customer name').slice(0,30),80,y);x.textAlign='right';x.fillText(fd(d0),W-80,y);x.textAlign='left';
+ y+=40;x.font='500 28px '+F;x.fillStyle='#4b5563';if($('ca').value)x.fillText($('ca').value.slice(0,40),80,y);x.textAlign='right';x.font='700 26px '+F;x.fillStyle=E?'#6b7280':'#b91c1c';x.fillText(E?'Good until '+fd(d1):(dd?'Due '+fd(d1):'Due on receipt'),W-80,y);x.textAlign='left';
+ y+=60;x.fillStyle='#f1f3f6';x.fillRect(60,y-44,W-120,64);x.fillStyle='#6b7280';x.font='800 24px '+F;x.fillText('DESCRIPTION',80,y);x.textAlign='right';x.fillText('AMOUNT',W-80,y);x.textAlign='left';
+ y+=30;let sub=0;(L.length?L:[['Your job','']]).forEach(r=>{y+=60;const a=num(r[1]);sub+=a;x.fillStyle='#14181f';x.font='600 32px '+F;x.fillText(String(r[0]||'').slice(0,36),80,y);x.textAlign='right';x.font='700 32px '+F;x.fillText(a?usd(a):'',W-80,y);x.textAlign='left';x.fillStyle='#e5e7eb';x.fillRect(80,y+24,W-160,2)});
+ const dv=$('dc').value.trim(),disc=/%/.test(dv)?sub*Math.min(100,num(dv))/100:Math.min(sub,num(dv)),tr=Math.min(30,num($('tx').value)),tax=(sub-disc)*tr/100,tot=sub-disc+tax;
+ const line=(a,b,c)=>{y+=48;x.font='600 28px '+F;x.fillStyle=c||'#4b5563';x.textAlign='right';x.fillText(a,W-300,y);x.fillText(b,W-80,y);x.textAlign='left'};
+ if(disc||tax){y+=20;line('Subtotal',usd(sub));if(disc)line('Discount','−'+usd(disc),'#16a34a');if(tax)line('Tax '+tr+'%',usd(tax))}
+ y+=90;x.fillStyle=COL;x.fillRect(W-480,y-58,400,84);x.fillStyle='#fff';x.font='800 28px '+F;x.fillText('TOTAL',W-450,y-4);x.textAlign='right';x.font='900 40px '+F;x.fillText(usd(tot),W-110,y);x.textAlign='left';
+ if(!E&&$('pd').checked){x.save();x.translate(250,y-20);x.rotate(-.18);x.strokeStyle='#16a34a';x.lineWidth=8;x.strokeRect(-130,-60,260,96);x.fillStyle='#16a34a';x.font='900 64px '+F;x.textAlign='center';x.fillText('PAID',0,10);x.restore()}
+ y+=70;
+ if(PH.length){const n=PH.length,gw=(W-160-(n-1)*20)/n,gh=Math.min(420,gw*.75);PH.forEach((im,i)=>{const X=80+i*(gw+20),r=Math.max(gw/im.width,gh/im.height);x.save();x.beginPath();x.rect(X,y,gw,gh);x.clip();x.drawImage(im,X+(gw-im.width*r)/2,y+(gh-im.height*r)/2,im.width*r,im.height*r);x.restore();
+  if(n===2){x.fillStyle='rgba(0,0,0,.65)';x.fillRect(X+12,y+12,i?120:140,44);x.fillStyle='#fff';x.font='800 24px '+F;x.fillText(i?'AFTER':'BEFORE',X+26,y+43)}});y+=gh+50}
+ if($('pay').value&&!E){x.fillStyle='#14181f';x.font='800 28px '+F;x.fillText('How to pay',80,y);y+=42;x.font='600 30px '+F;x.fillText($('pay').value.slice(0,56),80,y);y+=52}
+ if($('nt').value){x.fillStyle='#4b5563';x.font='500 30px '+F;wrap(x,$('nt').value,W-160).forEach(l=>{x.fillText(l,80,y);y+=42});y+=10}
+ if(SIG){y+=20;const sc=$('sig');x.drawImage(sc,80,y,450,150);y+=160;x.fillStyle='#14181f';x.fillRect(80,y,450,3);y+=36;x.font='600 24px '+F;x.fillStyle='#6b7280';x.fillText((E?'Approved by ':'Signed by ')+($('cn').value||'customer')+' · '+fd(new Date()),80,y);y+=40}
+ else if(E){y+=40;x.fillStyle='#14181f';x.fillRect(80,y,450,3);y+=36;x.font='600 24px '+F;x.fillStyle='#6b7280';x.fillText('Customer approval',80,y);y+=40}
+ y+=40;const H=y+90;x.fillStyle=COL;x.fillRect(0,H-90,W,90);x.fillStyle='#fff';x.font='800 28px '+F;x.textAlign='center';x.fillText(slug?'Book your next job: booktoppro.com/'+slug:'Thank you for your business!',W/2,H-34);x.textAlign='left';
+ const c=$('cv');c.width=W;c.height=H;c.getContext('2d').drawImage(T,0,0);
  $('img').src=c.toDataURL('image/png')};
-['bz','bp','no','pay','cn','ca','dt','nt','pd'].forEach(id=>$(id).addEventListener('input',draw));
+['bz','bp','no','pay','cn','ca','dt','nt','pd','du','dc','tx'].forEach(id=>{$(id).addEventListener('input',draw);$(id).addEventListener('change',draw)});
 const keep=()=>{localStorage.setItem(K,JSON.stringify({bz:$('bz').value,bp:$('bp').value,pay:$('pay').value,no:Math.max(+$('no').value||1000,saved.no||0),col:saved.col,lg:saved.lg}))};
 const blob=()=>new Promise(r=>{paint();$('cv').toBlob(r,'image/png')});
-const fname=()=>'invoice-'+($('no').value||'1')+'.png';
+const fname=()=>(MODE==='est'?'estimate-':'invoice-')+($('no').value||'1')+'.png';
 $('sv').onclick=async()=>{keep();const b=await blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();a.remove()};
 $('sh').onclick=async()=>{keep();const b=await blob(),f=new File([b],fname(),{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Invoice #'+$('no').value})}catch(e){}}
