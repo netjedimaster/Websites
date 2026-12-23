@@ -28,6 +28,7 @@ input:focus,select:focus{outline:3px solid #f5b30199;border-color:#0f1c2e}
 .thumbs img{width:100%;height:100%;object-fit:cover;border-radius:10px}
 .thumbs button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:#0f1c2e;color:#fff;font-weight:900;cursor:pointer}
 .hint{font-size:13px;color:#697386;margin-top:6px}
+.hbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}.hbs button{padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;background:none;cursor:pointer;aspect-ratio:16/10;position:relative}.hbs button img{width:100%;height:100%;object-fit:cover;display:block}.hbs button.on{border-color:#14181f}.hbs button.on:after{content:'✓';position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:#14181f;color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center}.hbs small{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:800;padding:2px}
 .svc{display:grid;grid-template-columns:minmax(0,1fr) 96px auto;gap:8px;margin-top:8px;align-items:center}.svc .sx{width:34px;height:34px;border:0;border-radius:50%;background:#eceff3;color:#6b7280;font-size:20px;line-height:1;cursor:pointer}.sadd{margin-top:10px;width:100%;border:2px dashed #b9c1ce;background:none;border-radius:12px;padding:12px;font:800 15px Inter,Arial;color:#14181f;cursor:pointer}.more{padding:0}.more summary{list-style:none;cursor:pointer;padding:18px 20px;font-size:18px;font-weight:900;display:flex;justify-content:space-between;align-items:center}.more summary::-webkit-details-marker{display:none}.more summary:after{content:'+';font-size:24px}.more[open] summary:after{content:'–'}.more summary small{display:block;font-size:13px;color:#6b7280;font-weight:600}.more .mi{padding:0 20px 20px}.more h3{font-size:16px;margin:16px 0 4px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{border:2px solid #d5dae2;background:#fff;border-radius:999px;padding:8px 12px;font:700 14px Inter,Arial;color:#14181f;cursor:pointer}.chips button.on{background:#14181f;border-color:#14181f;color:#fff}.chips button:disabled{opacity:.35}.st2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ta{display:flex;gap:8px;margin-top:8px}.ta input{margin-top:0}.ta button{border:0;background:#14181f;color:#fff;border-radius:10px;padding:0 14px;font:800 14px Inter,Arial}.stars2{font-size:13px;font-weight:700;margin-top:4px;color:#fff}.stars2 b{color:#f5b301;letter-spacing:1px;margin-right:4px}
 .svc input{margin-top:0}
 .go{display:block;width:100%;margin-top:18px;background:#f5b301;color:#0f1c2e;text-align:center;font:900 21px Inter,Arial;border-radius:14px;padding:17px;border:0;cursor:pointer;text-decoration:none}
@@ -152,7 +153,7 @@ h1{margin-bottom:10px}.sub1{font-size:21px;font-weight:700;color:#14181f;margin:
 .how div{align-items:flex-start}.how span{flex:none;margin-top:2px}
 .gp .beat{display:block;font-size:20px;margin-bottom:6px}
 .how small.plink{display:inline-block;margin-top:6px;background:#eef4ff;color:#1a56db;border:1px solid #c9dafc;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;white-space:nowrap}.plink i{font-style:normal}
-.how div{gap:16px}.how span{width:48px!important;height:48px!important;font-size:24px!important;font-weight:900;border-radius:16px!important;border:3px solid #14181f;box-shadow:3px 3px 0 #14181f;display:flex;align-items:center;justify-content:center;margin-top:0}.how div:nth-child(1) span{background:#ffd84d;color:#14181f;transform:rotate(-6deg)}.how div:nth-child(2) span{background:#5ab0ff;color:#14181f;transform:rotate(5deg)}.how div:nth-child(3) span{background:#4ade80;color:#14181f;transform:rotate(-4deg)}.how div:nth-child(4) span{background:#ff8fb1;color:#14181f;transform:rotate(6deg)}
+.how div{gap:16px}.how span{width:48px!important;height:48px!important;font-size:24px!important;font-weight:900;border-radius:16px!important;border:3px solid #14181f;box-shadow:3px 3px 0 #14181f;display:flex;align-items:center;justify-content:center;margin-top:0}.how div:nth-child(1) span{background:#ffd84d;color:#14181f;transform:none}.how div:nth-child(2) span{background:#5ab0ff;color:#14181f;transform:none}.how div:nth-child(3) span{background:#4ade80;color:#14181f;transform:none}.how div:nth-child(4) span{background:#ff8fb1;color:#14181f;transform:none}
 @media(max-width:350px){.how small.plink{font-size:12.5px;padding:4px 9px}.how div{gap:12px}}
 .eyb{display:inline-block;background:#14181f;color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:7px 14px;margin:0 0 14px}.sub1{font-size:20px;line-height:1.45;margin-bottom:26px}
 .toast{position:fixed;left:10px;right:auto;bottom:84px;z-index:20;max-width:270px;margin:0 auto;background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px 28px 8px 8px;display:flex;gap:8px;align-items:center}.toast.in{animation:tin .35s ease-out}@keyframes tin{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}.toast .ti{width:30px;height:30px;flex:none;border-radius:9px;background:#ffd84d;border:2px solid #14181f;display:flex;align-items:center;justify-content:center;font-size:14px}.toast b{display:block;font-size:13px;line-height:1.3;color:#14181f}.toast small{display:block;font-size:12px;color:#6b7280;font-weight:700}.toast em{display:block;font-style:normal;font-size:11px;color:#16a34a;font-weight:700;margin-top:2px}.toast .tx{position:absolute;top:2px;right:4px;border:0;background:none;font-size:17px;color:#9aa0aa;padding:4px 8px}
@@ -198,7 +199,8 @@ h1{margin-bottom:10px}.sub1{font-size:21px;font-weight:700;color:#14181f;margin:
 </div>
 
 <div class="card">
-<h2><span>3</span>Your logo and colors</h2>
+<h2><span>3</span>Your banner, logo and colors</h2>
+<p class="hint" style="margin-top:6px">Tap the photo for the top of your app.</p><div class="hbs" id="hbs"></div>
 <div class="dots" id="dots"></div>
 <label class="up" for="logo">+ Upload my logo<input type="file" id="logo" accept="image/*"></label>
 <div class="lgp" id="lgp"></div>
@@ -283,12 +285,16 @@ const T={
 const C=[["#0f1c2e","#f5b301"],["#0b3d2e","#7ed957"],["#1d3557","#e63946"],["#3a0ca3","#ffd60a"],["#111111","#ff7a00"],["#0077b6","#ffffff"],["#6a040f","#ffba08"],["#d63384","#ffffff"]];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let col=C[0],pics=[],logo='';
+let col=C[0],pics=[],logo='',HB=1,HBset=false;
+const prem=(tr,n)=>'/shared/prem/'+(HK[tr]||'handyman')+(n>1?'-'+n:'')+'.jpg';
+const drawHB=()=>{const tr=$('trade').value;if(!tr){$('hbs').innerHTML='';return}if(!HBset)HB=pics.length?'o':1;if(HB==='o'&&!pics.length)HB=1;
+ $('hbs').innerHTML=[1,2,3].map(n=>`<button class="${HB===n?'on':''}" data-hb="${n}" aria-label="Banner photo ${n}"><img src="${prem(tr,n)}" alt=""></button>`).join('')+(pics.length?`<button class="${HB==='o'?'on':''}" data-hb="o" aria-label="My work photo"><img src="${pics[0]}" alt=""><small>My photo</small></button>`:'')};
+setTimeout(()=>{$('hbs').addEventListener('click',e=>{const b=e.target.closest('[data-hb]');if(!b)return;e.preventDefault();HB=b.dataset.hb==='o'?'o':+b.dataset.hb;HBset=true;drawHB()});$('trade').addEventListener('change',drawHB);drawHB()},0);
 $('trade').innerHTML='<option value="">Pick one</option>'+Object.keys(T).map(t=>`<option>${t}</option>`).join('');
 let SV=[];
 const readSvc=()=>SV=SV.map((s,i)=>$('sn'+i)?[$('sn'+i).value,s[1],$('sp'+i).value]:s);
 const drawSvc=(keep)=>{const j=T[$('trade').value];if(!keep)SV=j?j.map(s=>[s[0],s[1],s[2]?'$'+s[2]:'Free estimate']):[];
- $('svcs').innerHTML=j?SV.map((s,i)=>`<div class="svc"><input id="sn${i}" value="${esc(s[0])}" aria-label="Job ${i+1}" placeholder="Job name"><input id="sp${i}" inputmode="numeric" value="${esc(s[2])}" aria-label="Price ${i+1}" placeholder="$">${SV.length>1?`<button class="sx" data-x="${i}" aria-label="Delete job ${i+1}">×</button>`:''}</div>`).join('')+(SV.length<6?'<button class="sadd" id="sadd">+ Add a job</button>':''):'<p class="hint">Pick what you do first.</p>'};
+ $('svcs').innerHTML=j?SV.map((s,i)=>`<div class="svc"><input id="sn${i}" value="${esc(s[0])}" aria-label="Job ${i+1}" placeholder="Job name"><input id="sp${i}" inputmode="numeric" value="${esc(s[2])}" aria-label="Price ${i+1}" placeholder="$">${SV.length>1?`<button class="sx" data-x="${i}" aria-label="Delete job ${i+1}">×</button>`:''}</div>`).join('')+(SV.length<6?'<button class="sadd" id="sadd">+ Add a job</button>':''):'<p class="hint">Pick what you do in step 1 and your jobs show up here.</p>'};
 $('svcs').addEventListener('click',e=>{const x=e.target.closest('[data-x]'),a=e.target.closest('#sadd');if(!x&&!a)return;e.preventDefault();readSvc();typed=true;
  if(x)SV.splice(+x.dataset.x,1);else{SV.push(['','','']);}drawSvc(true);if(a)$('sn'+(SV.length-1)).focus()});
 $('trade').addEventListener('change',()=>{drawSvc();lp()});drawSvc();
@@ -308,7 +314,7 @@ if(!top.length)throw 0;const lum=v=>.3*v[0]+.59*v[1]+.11*v[2],hex=v=>'#'+v.map(n
 const dk=[...top].sort((x,y)=>lum(x)-lum(y))[0];let ac=top.find(v=>Math.abs(lum(v)-lum(dk))>90)||[255,255,255];
 if(lum(dk)>140){col=[hex(dk.map(n=>n*.35|0)),hex(dk)]}else col=[hex(dk),hex(ac)];
 drawDots();$('logoh').textContent='Logo added ✓';}catch(_){$('logoh').textContent='That picture didn\'t work. Tap a color instead.'}e.target.value=''});
-const drawThumbs=()=>{$('thumbs').innerHTML=pics.map((p,i)=>`<div><img src="${p}" alt="Work photo ${i+1}"><button data-i="${i}" aria-label="Remove photo">×</button></div>`).join('')};
+const drawThumbs=()=>{setTimeout(drawHB,0);$('thumbs').innerHTML=pics.map((p,i)=>`<div><img src="${p}" alt="Work photo ${i+1}"><button data-i="${i}" aria-label="Remove photo">×</button></div>`).join('')};
 $('pics').addEventListener('change',async e=>{for(const f of [...e.target.files]){if(pics.length>=3)break;try{pics.push((await shrink(f,1000)).toDataURL('image/jpeg',.82))}catch(_){}}drawThumbs();e.target.value=''});
 $('lgp').addEventListener('click',e=>{if(e.target.id==='lgx'){logo='';$('lgp').innerHTML=''}});
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pics.splice(+b.dataset.i,1);drawThumbs()}});
@@ -350,7 +356,7 @@ const sl3=(f,t,L)=>{f=+f;t=+t;if(!f||!t||t<=f)return[];if(L===9)return[f];const 
 const tc=x=>x.replace(/\b\w/g,c=>c.toUpperCase());
 const pr=p=>{const n=parseInt(String(p).replace(/\D/g,''));return n?'$'+n:'Free estimate'};
 const fromForm=()=>{const tr=$('trade').value;return{tr,fi:$('first').value.trim(),to:$('town').value.trim(),bz:$('biz').value.trim(),
- jobs:(readSvc(),SV).map(s=>({n:String(s[0]).trim(),d:s[1]||'',p:String(s[2]).trim()})).filter(j=>j.n),dy:DY.join(''),of:OF,st:stOf(),trs:[...TRS],
+ jobs:(readSvc(),SV).map(s=>({n:String(s[0]).trim(),d:s[1]||'',p:String(s[2]).trim()})).filter(j=>j.n),dy:DY.join(''),of:OF,hb:HB,st:stOf(),trs:[...TRS],
  pics:[...pics],bef,aft,logo,col:[...col],wd:[$('wdf').value,$('wdt').value],wk:[$('wef').value,$('wet').value],len:+$('len').value}};
 const SAMPLE={tr:'Junk removal',fi:'John',to:'Charlotte, NC',bz:"John's Hauling",sample:true,
  jobs:[{n:'Single item pickup',d:'Couch, fridge, mattress',p:'$75'},{n:'Half truck load',d:'Garage or room cleanout',p:'$225'},{n:'Full truck load',d:'Whole house or big job',p:'$425'}],
@@ -364,7 +370,7 @@ const render=(c,id)=>{
   if(st.day<0||!sx(dd[st.day]).length)st.day=Math.max(0,dd.findIndex(x=>sx(x).length));
   const tt=sx(dd[st.day]).map(hl);
   el.innerHTML=`<div class="wm"><span>${c.sample?'SAMPLE':'PREVIEW'}</span></div>
-  <div class="hero"><img src="${c.pics[0]||'/shared/prem/'+(HK[c.tr]||'handyman')+'.jpg'}" alt="">${c.logo?`<div class="lg"><img src="${c.logo}" alt="Logo"></div>`:''}<div class="ht"><small>${esc(c.to.toUpperCase())}</small><b>${esc(name)}</b><span>${esc((TG[HK[c.tr]]||TG.handyman)[0])}</span>${c.st?`<div class="stars2"><b>${'★★★★★'.slice(0,Math.round(c.st[0]))}${'☆☆☆☆☆'.slice(0,5-Math.round(c.st[0]))}</b>${c.st[0].toFixed(1)} · ${c.st[1]} rating${c.st[1]==1?'':'s'}</div>`:''}</div></div>
+  <div class="hero"><img src="${(c.hb===undefined||c.hb==='o')&&c.pics[0]?c.pics[0]:prem(c.tr,c.hb||1)}" alt="">${c.logo?`<div class="lg"><img src="${c.logo}" alt="Logo"></div>`:''}<div class="ht"><small>${esc(c.to.toUpperCase())}</small><b>${esc(name)}</b><span>${esc((TG[HK[c.tr]]||TG.handyman)[0])}</span>${c.st?`<div class="stars2"><b>${'★★★★★'.slice(0,Math.round(c.st[0]))}${'☆☆☆☆☆'.slice(0,5-Math.round(c.st[0]))}</b>${c.st[0].toFixed(1)} · ${c.st[1]} rating${c.st[1]==1?'':'s'}</div>`:''}</div></div>
   <div class="trust">${((c.trs&&c.trs.length)?c.trs:(TG[HK[c.tr]]||TG.handyman)[1]).map(t=>`<span><i>✓</i> ${esc(t)}</span>`).join('')}</div>
   <div class="sec">${(c.of===undefined?5:c.of)?`<div class="disc">Book here and save ${c.of===undefined?5:c.of}% on any job</div>`:''}
   <h3><span>1</span>What do you need?</h3>
@@ -373,7 +379,7 @@ const render=(c,id)=>{
   <div class="days">${dd.map((x,i)=>{const off=!sx(x).length;return `<button class="${i===st.day?'on':''}${off?' off':''}" data-d="${i}" ${off?'disabled':''}>${x.toLocaleDateString('en-US',{weekday:'short'})}<b>${off?'Off':x.getDate()}</b></button>`}).join('')}</div>
   <div class="times" style="margin-top:6px">${tt.map((x,i)=>`<button class="${i===st.time?'on':''}" data-t="${i}">${x}</button>`).join('')}</div>
   ${c.bef&&c.aft?`<h3><span>3</span>Before + after</h3><div class="sl"><img src="${c.bef}" alt="Before"><img class="af" src="${c.aft}" alt="After"><div class="ln"></div><span class="tg" style="left:8px">BEFORE</span><span class="tg" style="right:8px">AFTER</span><div class="cap2">${esc(c.jobs[0].n)}<em>${esc(pr(c.jobs[0].p))}</em></div></div>`:''}
-  ${c.pics.length>1?`<h3><span>${c.bef&&c.aft?4:3}</span>Recent work</h3><div class="gal">${c.pics.map(p=>`<img src="${p}" alt="">`).join('')}</div>`:''}
+  ${c.pics.length>((c.hb===undefined||c.hb==='o')?1:0)?`<h3><span>${c.bef&&c.aft?4:3}</span>Recent work</h3><div class="gal">${c.pics.map(p=>`<img src="${p}" alt="">`).join('')}</div>`:''}
   <button class="book" data-bk="1">Text ${esc(c.fi)} to book →</button>
   <div class="note" hidden></div></div>`;
   if(c.sample)return;
@@ -415,8 +421,8 @@ $('pick').innerHTML=Object.keys(T).map(t=>`<option${t==='Junk removal'?' selecte
 $('pick').addEventListener('change',e=>{const tr=e.target.value;delete S.sapp;render(sampleFor(tr),'sapp');
  const tsel=$('trade');if(tsel){tsel.value=tr;tsel.dispatchEvent(new Event('change',{bubbles:true}))}});
 render(sampleFor('Junk removal'),'sapp');
-$('mine').addEventListener('click',()=>{$('fw').hidden=false;$('fw').scrollIntoView({behavior:'smooth'})});
-$('mine2').addEventListener('click',()=>{$('fw').hidden=false;$('fw').scrollIntoView({behavior:'smooth'})});
+const openForm=()=>{const t=$('trade');if(!t.value){t.value=$('pick').value;t.dispatchEvent(new Event('change',{bubbles:true}))}$('fw').hidden=false;$('fw').scrollIntoView({behavior:'smooth'})};
+$('mine').addEventListener('click',openForm);$('mine2').addEventListener('click',openForm);
 $('buy').addEventListener('click',async()=>{
   const c=fromForm(),k=HK[c.tr]||'handyman',ph=$('phone').value.replace(/\D/g,'');
   if(!/,\s*[A-Za-z]{2}\s*$/.test(c.to)){modal('Add your state','Type your town like this: Tampa, FL. Then tap Make it mine again.');return}
@@ -426,7 +432,7 @@ $('buy').addEventListener('click',async()=>{
   try{
     const [l,bf,af,...g]=await Promise.all([up(c.logo,500,true),up(c.bef,1000),up(c.aft,1000),...c.pics.map(p=>up(p,1000))]);
     const num=v=>{const n=parseInt(String(v||'').replace(/[^\d]/g,''),10);return isNaN(n)?0:n};
-    const body={k,f:c.fi,b:c.bz,t:c.to,ph,j:c.jobs.map(x=>[x.n,x.d||'',num(x.p)]),d:c.col[0],a:c.col[1],h:g[0]||'',l,bf,af,g,
+    const body={k,f:c.fi,b:c.bz,t:c.to,ph,j:c.jobs.map(x=>[x.n,x.d||'',num(x.p)]),d:c.col[0],a:c.col[1],h:c.hb==='o'?(g[0]||''):'',hb:c.hb==='o'?0:c.hb,l,bf,af,g,
       wh:[+c.wd[0],+c.wd[1],+c.wk[0],+c.wk[1],c.len>4?0:c.len],dy:c.dy,of:c.of,st:c.st,tr:c.trs,back:location.href.split('#')[0]};
     const r=await fetch('/api/app?do=start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
     if(j.url){location.href=j.url;return}

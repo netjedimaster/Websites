@@ -65,6 +65,7 @@ function clean(b) {
     h: img(b.h), l: img(b.l), bf: img(b.bf), af: img(b.af), g: (Array.isArray(b.g) ? b.g : []).map(img).filter(Boolean).slice(0, 3),
     wh: `${wf}-${Math.max(wt, wf + 1)},${ef}-${Math.max(et, ef + 1)},${len}`,
     // Extra options from the builder's "More options" (same as the edit page): work days, online discount, rating, trust lines.
+    hb: [0, 1, 2, 3].includes(Number(b.hb)) ? Number(b.hb) : 1,
     dy: [...new Set(String(b.dy == null ? '0123456' : b.dy).replace(/[^0-6]/g, ''))].sort().join('') || '0123456',
     of: [0, 5, 10, 15, 20].includes(Number(b.of)) ? Number(b.of) : 5,
     st: Array.isArray(b.st) && +b.st[0] >= 1 && +b.st[0] <= 5 && +b.st[1] >= 1 ? [Math.round(+b.st[0] * 10) / 10, Math.min(99999, Math.round(+b.st[1]))] : null,
@@ -96,9 +97,11 @@ const WORKCSS = '.work{padding:4px 18px 120px;max-width:480px;margin:0 auto}.wor
 function app(c, slug) {
   const tr0 = TRADES[c.k], name = biz(c), short = `${c.f}'s`, dark = c.d, accent = c.a;
   let herobg, heroicon = '';
-  const top = (c.h && c.h !== c.af && c.h !== c.bf) ? c.h : (c.g && c.g[0]) || '';
+  // hb = his banner pick in the builder: 1-3 our premium trade photos, 0 his own work photo. Older saves: own photo if any.
+  const own = (c.h && c.h !== c.af && c.h !== c.bf) ? c.h : (c.g && c.g[0]) || '';
+  const top = (c.hb === undefined || c.hb === 0) ? own : '';
   if (top) herobg = `url(${top}) center/cover`;
-  else herobg = `${dark} url(../shared/prem/${c.k}.jpg) center 40%/cover`;
+  else herobg = `${dark} url(../shared/prem/${c.k}${c.hb > 1 ? '-' + c.hb : ''}.jpg) center 40%/cover`;
   if (c.l) heroicon = `<div class="lg"><img src="${E(c.l)}" alt=""></div>`;
   const css = '.hi{position:absolute;right:18px;top:14px;font-size:84px;opacity:.9;z-index:2}'
     + '.lg{position:absolute;left:14px;top:14px;z-index:2;background:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:62%}.lg img{display:block;width:100%;max-height:96px;object-fit:contain}'
