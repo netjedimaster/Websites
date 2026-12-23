@@ -7,6 +7,7 @@ const PAGES = /^(|yes|done|edit|get|manifest\.json|icon\.svg|icon-180\.png|icon-
 const NOT_APPS = /^(api|b|shared|build|pros|start|sample|p|s|u|k|m|trades|terms|kickstart|welcome|embed|media|case-studies|_vercel)$/;
 
 export default async function middleware(request) {
+  if (request.headers.get('x-bk-check')) return;  // our own file check below: let it through to the file
   const url = new URL(request.url);
   const host = url.hostname;
   let parts = url.pathname.split('/').filter(Boolean);
