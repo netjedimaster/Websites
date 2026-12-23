@@ -23,6 +23,7 @@ label{display:block;font-weight:700;font-size:14px;margin-top:10px}input,textare
 
 <div class="card"><h2>You</h2>
 <label>Business name<input id="bz"></label>
+<label>Logo <i style="font-weight:500">(optional)</i><input id="lgf" type="file" accept="image/*"></label>
 <div class="two"><label>Phone<input id="bp" type="tel"></label><label>Invoice #<input id="no" inputmode="numeric"></label></div>
 <label>How they can pay you <i style="font-weight:500">(optional)</i><input id="pay" placeholder="Example: Cash App $JohnHauls, Zelle, cash"></label>
 <p class="hint">We save these on this phone, so next time they're already filled in.</p></div>
@@ -46,7 +47,9 @@ label{display:block;font-weight:700;font-size:14px;margin-top:10px}input,textare
 <canvas id="cv" width="1080" height="1400" hidden></canvas>
 <script>
 const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),slug=(q.get('a')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
-const K='bkinv:'+slug,saved=JSON.parse(localStorage.getItem(K)||'{}');let COL=saved.col||'#14181f',JOBS=[],rows=[['','']];
+const K='bkinv:'+slug,saved=JSON.parse(localStorage.getItem(K)||'{}');let COL=saved.col||'#14181f',JOBS=[],rows=[['','']],LOGO=null;
+const setLogo=u=>{if(!u)return;const i=new Image();i.onload=()=>{LOGO=i;draw()};i.src=u};setLogo(saved.lg);
+document.getElementById('lgf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,240/Math.max(i.width,i.height));c.width=i.width*k;c.height=i.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.85);saved.lg=u;setLogo(u)};i.src=r.result};r.readAsDataURL(f)});
 if(slug)$('bk').href='/'+slug+'/';
 $('bz').value=saved.bz||'';$('bp').value=saved.bp||'';$('pay').value=saved.pay||'';$('no').value=(saved.no||1000)+1;
 $('dt').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -66,9 +69,10 @@ const wrap=(x,t,w)=>{const o=[];let l='';String(t).split(/\s+/).forEach(s=>{cons
 let tm=0;const draw=()=>{clearTimeout(tm);tm=setTimeout(paint,80)};
 const paint=()=>{const c=$('cv'),x=c.getContext('2d'),W=1080,F='Inter, Arial, sans-serif',L=rows.filter(r=>r[0]||num(r[1]));
  const notes=$('nt').value?wrap((x.font='500 30px '+F,x),$('nt').value,W-160):[];
- const H=760+Math.max(1,L.length)*74+notes.length*42+($('pay').value?90:0);c.height=H;
+ const H=820+Math.max(1,L.length)*74+notes.length*42+($('pay').value?90:0);c.height=H;
  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle=COL;x.fillRect(0,0,W,210);
- x.fillStyle='#fff';x.font='900 56px '+F;x.fillText(($('bz').value||'Your business').slice(0,30),80,110);x.font='600 30px '+F;x.globalAlpha=.85;x.fillText($('bp').value||'',80,160);x.globalAlpha=1;
+ let lx=80;if(LOGO){x.fillStyle='#fff';x.fillRect(70,35,140,140);const k=Math.min(120/LOGO.width,120/LOGO.height);x.drawImage(LOGO,140-LOGO.width*k/2,105-LOGO.height*k/2,LOGO.width*k,LOGO.height*k);lx=240}
+ x.fillStyle='#fff';let fz=56;x.font='900 '+fz+'px '+F;const bn=($('bz').value||'Your business').slice(0,30);while(x.measureText(bn).width>W-lx-330&&fz>34){fz-=2;x.font='900 '+fz+'px '+F}x.fillText(bn,lx,110);x.font='600 30px '+F;x.globalAlpha=.85;x.fillText($('bp').value||'',lx,160);x.globalAlpha=1;
  x.textAlign='right';x.font='900 40px '+F;x.fillText('INVOICE',W-80,110);x.font='600 28px '+F;x.fillText('#'+($('no').value||''),W-80,155);x.textAlign='left';
  let y=290;x.fillStyle='#6b7280';x.font='800 24px '+F;x.fillText('BILL TO',80,y);x.textAlign='right';x.fillText('DATE',W-80,y);x.textAlign='left';
  y+=44;x.fillStyle='#14181f';x.font='800 34px '+F;x.fillText(($('cn').value||'Customer name').slice(0,32),80,y);x.textAlign='right';
@@ -81,10 +85,10 @@ const paint=()=>{const c=$('cv'),x=c.getContext('2d'),W=1080,F='Inter, Arial, sa
  if($('pd').checked){x.save();x.translate(250,y-20);x.rotate(-.18);x.strokeStyle='#16a34a';x.lineWidth=8;x.strokeRect(-130,-60,260,96);x.fillStyle='#16a34a';x.font='900 64px '+F;x.textAlign='center';x.fillText('PAID',0,10);x.restore()}
  y+=80;if($('pay').value){x.fillStyle='#14181f';x.font='800 28px '+F;x.fillText('How to pay',80,y);y+=42;x.font='600 30px '+F;x.fillText($('pay').value.slice(0,56),80,y);y+=48}
  if(notes.length){x.fillStyle='#4b5563';x.font='500 30px '+F;notes.forEach(l=>{x.fillText(l,80,y);y+=42})}
- x.fillStyle='#9ca3af';x.font='600 22px '+F;x.textAlign='center';x.fillText('Thank you for your business!',W/2,H-40);x.textAlign='left';
+ x.fillStyle=COL;x.fillRect(0,H-90,W,90);x.fillStyle='#fff';x.font='800 28px '+F;x.textAlign='center';x.fillText(slug?'Book your next job: booktoppro.com/'+slug:'Thank you for your business!',W/2,H-34);x.textAlign='left';
  $('img').src=c.toDataURL('image/png')};
 ['bz','bp','no','pay','cn','ca','dt','nt','pd'].forEach(id=>$(id).addEventListener('input',draw));
-const keep=()=>{localStorage.setItem(K,JSON.stringify({bz:$('bz').value,bp:$('bp').value,pay:$('pay').value,no:Math.max(+$('no').value||1000,saved.no||0),col:saved.col}))};
+const keep=()=>{localStorage.setItem(K,JSON.stringify({bz:$('bz').value,bp:$('bp').value,pay:$('pay').value,no:Math.max(+$('no').value||1000,saved.no||0),col:saved.col,lg:saved.lg}))};
 const blob=()=>new Promise(r=>{paint();$('cv').toBlob(r,'image/png')});
 const fname=()=>'invoice-'+($('no').value||'1')+'.png';
 $('sv').onclick=async()=>{keep();const b=await blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();a.remove()};
