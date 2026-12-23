@@ -53,6 +53,7 @@ label{display:block;font-weight:700;font-size:14px;margin-top:10px}input,textare
 <button class="add" id="conv" hidden style="background:#14181f;color:#fff;border:0">✅ Approved? Turn it into an invoice →</button>
 
 <div class="pv"><img id="img" alt="Your invoice"></div>
+<div class="card" id="lkc"><h2>🔁 Get them to book again</h2><p class="hint" style="margin-top:0">A link in a picture can't be tapped. After you send the picture, send this text too so they can tap your link.</p><div class="d" id="lkt" style="background:#f1f3f6;border-radius:10px;padding:10px;margin-top:8px;font-weight:600"></div><button class="add" id="lkb">📋 Copy this text</button><a class="add" id="lks" style="display:block;text-align:center;text-decoration:none">💬 Text it</a></div>
 </div>
 <div class="bar"><div><button class="go k" id="sv">Save image</button><button class="go" id="sh">Text it →</button></div></div>
 
@@ -123,11 +124,15 @@ const paint=()=>{const W=1080,F='Inter, Arial, sans-serif',T=document.createElem
 ['bz','bp','no','pay','cn','ca','dt','nt','pd','du','dc','tx'].forEach(id=>{$(id).addEventListener('input',draw);$(id).addEventListener('change',draw)});
 const keep=()=>{localStorage.setItem(K,JSON.stringify({bz:$('bz').value,bp:$('bp').value,pay:$('pay').value,no:Math.max(+$('no').value||1000,saved.no||0),col:saved.col,lg:saved.lg}))};
 const blob=()=>new Promise(r=>{paint();$('cv').toBlob(r,'image/png')});
+const msg=()=>{const n=($('cn').value||'').split(' ')[0],bz=$('bz').value||'me';return (n?'Hi '+n+', ':'')+(MODE==='est'?'here is your estimate from ':'here is your invoice from ')+bz+'.'+(slug?' Book your next job here: https://booktoppro.com/'+slug:'')};
 const fname=()=>(MODE==='est'?'estimate-':'invoice-')+($('no').value||'1')+'.png';
 $('sv').onclick=async()=>{keep();const b=await blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();a.remove()};
 $('sh').onclick=async()=>{keep();const b=await blob(),f=new File([b],fname(),{type:'image/png'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Invoice #'+$('no').value})}catch(e){}}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:(MODE==='est'?'Estimate #':'Invoice #')+$('no').value,text:msg()})}catch(e){}}
  else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();a.remove();$('sh').textContent='Saved. Text the picture ✓'}};
-drawRows();draw();
+const lk=()=>{const t=msg();$('lkt').textContent=t;$('lks').href='sms:?&body='+encodeURIComponent(t);$('lkc').hidden=!slug};
+['cn','bz'].forEach(id=>$(id).addEventListener('input',lk));document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>setTimeout(lk,0)));
+$('lkb').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(msg()).then(()=>{$('lkb').textContent='✓ Copied'})};
+drawRows();draw();setTimeout(lk,400);
 </script>
 </body></html>
