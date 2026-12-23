@@ -214,14 +214,14 @@ h1{margin-bottom:10px}.sub1{font-size:21px;font-weight:700;color:#14181f;margin:
 </div>
 
 <div class="card">
-<h2><span>4</span>Your photos</h2>
-<p class="hint" style="margin-top:6px;color:#14181f;font-weight:800">🔥 This is for your killer ad. <span style="color:#6b7280;font-weight:600">Optional. No photos yet? Tap Next to skip.</span></p>
+<h2><span>4</span>Your video ad</h2>
+<p class="hint" style="margin-top:6px;color:#14181f;font-weight:800">🔥 Your before and after turns into a video ad. <span style="color:#6b7280;font-weight:600">Optional. No photos yet? Tap Next to skip.</span></p>
 <div class="bax" id="bax"><img class="b0" id="bxb" alt=""><div class="b1" id="bx1"><img id="bxa" alt=""></div><div class="bl" id="bxl"><span>⇆</span></div><em class="tg0">BEFORE</em><em class="tg1">AFTER</em><i class="ex">EXAMPLE</i><input type="range" min="0" max="100" value="50" id="bxr" aria-label="Slide to compare"></div>
-<p class="hint" style="margin-top:6px">👆 Drag the slider. Your own before and after photos look like this in your app and your ad.</p>
+<p class="hint" id="bxcap" style="margin-top:6px">👆 This is how your ad plays. Add your own before and after below to see yours.</p>
 <div class="ba2"><label class="up slot" for="bef"><span id="befl">+ Before</span><input type="file" id="bef" accept="image/*"></label><label class="up slot" for="aft"><span id="aftl">+ After</span><input type="file" id="aft" accept="image/*"></label></div>
 <label class="up" for="pics">+ More work photos <i>(up to 3)</i><input type="file" id="pics" accept="image/*" multiple></label>
 <div class="thumbs" id="thumbs"></div>
-<p class="hint">Your before and after become the photos for your Marketplace ad. Work photos go at the top of your app. All optional.</p>
+<p class="hint">Best: take both from the same spot. Work photos go at the top of your app. All optional.</p>
 </div>
 
 <div class="card">
@@ -341,7 +341,7 @@ const hsum=()=>{const a=slots($('wdf').value,$('wdt').value),b=slots($('wef').va
 ['wdf','wdt','wef','wet','len'].forEach(i=>$(i).addEventListener('change',hsum));hsum();
 let bef='',aft='';
 const slot=async(id,lab,set)=>{$(id).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const u=(await shrink(f,1000)).toDataURL('image/jpeg',.82);set(u);const l=$(id).parentElement;l.style.backgroundImage=`url(${u})`;l.classList.add('has');$(lab).textContent=lab==='befl'?'Before ✓':'After ✓'}catch(_){}e.target.value=''})};
-slot('bef','befl',u=>bef=u);slot('aft','aftl',u=>aft=u);
+slot('bef','befl',u=>{bef=u;window.__bx&&__bx(bef,aft)});slot('aft','aftl',u=>{aft=u;window.__bx&&__bx(bef,aft)});
 const show=id=>{['s1','s2','s3'].forEach(s=>$(s).hidden=s!==id);$('st').hidden=id!=='s3';scrollTo(0,0)};
 const TG={"carpet": ["Fresh, clean carpets. Dry in hours.", ["Pet stains handled", "Price before we start", "Local"]], "junk": ["Gone today. We load it, haul it, sweep up.", ["We do the lifting", "Price before we load", "Local"]], "pool": ["Clear water. Every week.", ["Chemicals included", "Price before work", "Local"]], "gutters": ["Clean gutters. No ladder for you.", ["Downspouts flushed", "Price before work", "Local"]], "plumbing": ["Leaks, clogs and water heaters. Fixed right.", ["Fast response", "Price before work", "Local"]], "pressure": ["Your driveway looks new by tonight.", ["Safe on siding", "Price before work", "Local"]], "cleaning": ["Walk in to a clean home. Every time.", ["Supplies included", "Price before we start", "Local"]], "lawn": ["Cut, edged and blown clean.", ["Clippings cleaned up", "Price before work", "Local"]], "drywall": ["Holes gone. Same day. Ready to paint.", ["Clean-up included", "Price before work", "Local"]], "painting": ["Clean lines. No mess left behind.", ["Furniture covered", "Price before work", "Local"]], "moving": ["Two guys, a truck, no stress.", ["Blankets and straps", "Price before we load", "Local"]], "pest": ["Bugs gone. Safe for kids and pets.", ["Kid and pet safe", "Price before we spray", "Local"]], "flooring": ["New floors. Done right.", ["Old floor hauled off", "Price before work", "Local"]], "fence": ["Built solid. Built to last.", ["Clean-up included", "Price before work", "Local"]], "lights": ["Your house, the best on the street.", ["We bring the ladder", "Price before we hang", "Local"]], "hvac": ["Heat and AC fixed fast. Fair price up front.", ["Fast response", "Price before work", "Local"]], "electrical": ["Safe, clean electrical work. Done right the first time.", ["Safe, tidy work", "Price before work", "Local"]], "roofing": ["Leaks stopped. Roofs that last.", ["Free inspection", "Price before work", "Local"]], "garage": ["Stuck door? Back up and running today.", ["Fast response", "Price before work", "Local"]], "appliance": ["Fixed at your place. No new appliance needed.", ["Fast response", "Price before work", "Local"]], "handyman": ["Your to-do list, done in one visit.", ["Clean-up included", "Price before work", "Local"]]};
 let OF=5,TRS=[],DY=['0','1','2','3','4','5','6'];
@@ -479,8 +479,9 @@ new MutationObserver(()=>{if(!fw.hidden)upd()}).observe(fw,{attributes:true,attr
 })();</script>
 <script>(()=>{const r=document.getElementById('bxr'),set=v=>{document.getElementById('bx1').style.clipPath='inset(0 0 0 '+v+'%)';document.getElementById('bxl').style.left=v+'%'};r.addEventListener('input',()=>set(r.value));
 const pic=()=>{if(!window.__bf)return;const t=document.getElementById('trade').value||document.getElementById('pick').value,u='/shared/prem/'+(({"Junk removal":"junk","House cleaning":"cleaning","Carpet cleaning":"carpet","Lawn care":"lawn","Pressure washing":"pressure","Handyman":"handyman","Drywall":"drywall","Painting":"painting","Moving":"moving","Flooring":"flooring","Fence and decks":"fence","Pest control":"pest","Pool cleaning":"pool","Gutters":"gutters","Holiday lights":"lights","HVAC":"hvac","Plumbing":"plumbing","Electrical":"electrical","Roofing":"roofing","Garage doors":"garage","Appliance repair":"appliance"})[t]||'handyman')+'.jpg';
- ['bxb','bxa'].forEach(id=>{const im=document.getElementById(id);if(im.getAttribute('src')!==u)im.src=u})};
+ if(window.__own)return;const a=document.getElementById('bxa'),b=document.getElementById('bxb'),ua=u.replace('/prem/','/ba/').replace('.jpg','-after.jpg'),ub=ua.replace('-after','-before');if(a.dataset.k!==u){a.dataset.k=u;a.onerror=()=>{a.onerror=null;a.src=u};a.src=ua;b.classList.remove('b0');b.onerror=()=>{b.onerror=null;b.classList.add('b0');b.src=u};b.src=ub}};
+window.__bx=(bef,aft)=>{if(!(bef&&aft))return;window.__own=1;const b=document.getElementById('bxb');b.src=bef;b.classList.remove('b0');document.getElementById('bxa').src=aft;document.querySelector('#bax .ex').textContent='YOUR AD';clearInterval(iv);iv=setInterval(()=>{t+=dir;if(t>=95||t<=5)dir*=-1;set(t)},22);r.addEventListener('pointerdown',()=>clearInterval(iv),{once:true});document.getElementById('bxcap').textContent='🎬 That\'s your video ad playing. Grab it to slide it yourself. After you pay, it saves as a real video you can post.'};
 document.getElementById('trade').addEventListener('change',pic);setTimeout(pic,300);
-let t=50,dir=1;set(50);const iv=setInterval(()=>{t+=dir;if(t>=72||t<=28)dir*=-1;set(t)},30);r.addEventListener('pointerdown',()=>clearInterval(iv),{once:true});r.addEventListener('input',()=>clearInterval(iv),{once:true});
+let t=50,dir=1;set(50);let iv=setInterval(()=>{t+=dir;if(t>=72||t<=28)dir*=-1;set(t)},30);r.addEventListener('pointerdown',()=>clearInterval(iv),{once:true});r.addEventListener('input',()=>clearInterval(iv),{once:true});
 })();</script>
 </body></html>
