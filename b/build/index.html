@@ -28,7 +28,7 @@ input:focus,select:focus{outline:3px solid #f5b30199;border-color:#0f1c2e}
 .thumbs img{width:100%;height:100%;object-fit:cover;border-radius:10px}
 .thumbs button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:#0f1c2e;color:#fff;font-weight:900;cursor:pointer}
 .hint{font-size:13px;color:#697386;margin-top:6px}
-.svc{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px;margin-top:8px}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) 96px auto;gap:8px;margin-top:8px;align-items:center}.svc .sx{width:34px;height:34px;border:0;border-radius:50%;background:#eceff3;color:#6b7280;font-size:20px;line-height:1;cursor:pointer}.sadd{margin-top:10px;width:100%;border:2px dashed #b9c1ce;background:none;border-radius:12px;padding:12px;font:800 15px Inter,Arial;color:#14181f;cursor:pointer}.more{padding:0}.more summary{list-style:none;cursor:pointer;padding:18px 20px;font-size:18px;font-weight:900;display:flex;justify-content:space-between;align-items:center}.more summary::-webkit-details-marker{display:none}.more summary:after{content:'+';font-size:24px}.more[open] summary:after{content:'–'}.more summary small{display:block;font-size:13px;color:#6b7280;font-weight:600}.more .mi{padding:0 20px 20px}.more h3{font-size:16px;margin:16px 0 4px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{border:2px solid #d5dae2;background:#fff;border-radius:999px;padding:8px 12px;font:700 14px Inter,Arial;color:#14181f;cursor:pointer}.chips button.on{background:#14181f;border-color:#14181f;color:#fff}.chips button:disabled{opacity:.35}.st2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ta{display:flex;gap:8px;margin-top:8px}.ta input{margin-top:0}.ta button{border:0;background:#14181f;color:#fff;border-radius:10px;padding:0 14px;font:800 14px Inter,Arial}.stars2{font-size:13px;font-weight:700;margin-top:4px;color:#fff}.stars2 b{color:#f5b301;letter-spacing:1px;margin-right:4px}
 .svc input{margin-top:0}
 .go{display:block;width:100%;margin-top:18px;background:#f5b301;color:#0f1c2e;text-align:center;font:900 21px Inter,Arial;border-radius:14px;padding:17px;border:0;cursor:pointer;text-decoration:none}
 .go small{display:block;font-size:13px;font-weight:700;opacity:.75}
@@ -98,7 +98,7 @@ input:focus,select:focus{outline:3px solid #f5b30199;border-color:#0f1c2e}
 .adc .t{font-weight:900;font-size:17px;margin-top:10px;background:#f1f3f6;border-radius:10px;padding:10px}
 .adc .d{white-space:pre-line;font-size:15px;margin-top:8px;background:#f1f3f6;border-radius:10px;padding:10px;position:relative;overflow:hidden;max-height:210px}
 .adc .d:after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,#f1f3f6 75%)}
-.adc .lk{display:block;width:100%;margin-top:10px;background:#0f1c2e;color:#fff;border:0;border-radius:12px;padding:13px;font:800 16px Inter,Arial;cursor:pointer}
+.adc .adp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.adc figure{margin:0}.adc figure img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}.adc figcaption{font-size:12px;font-weight:800;color:#6b7280;margin-top:4px}.adc .adn{font-size:14px;color:#6b7280;margin:8px 0 0}.adc .lk{display:block;width:100%;margin-top:10px;background:#0f1c2e;color:#fff;border:0;border-radius:12px;padding:13px;font:800 16px Inter,Arial;cursor:pointer}
 .lgp{position:relative;display:inline-block;margin-top:10px}.lgp img{max-width:140px;max-height:80px;display:block;background:#f1f3f6;border-radius:10px;padding:6px}.lgp button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:#0f1c2e;color:#fff;font-weight:900;cursor:pointer}
 .lg{position:absolute;top:10px;left:10px;z-index:2;background:#fff;border-radius:10px;padding:6px;box-shadow:0 2px 8px #0004}.lg img{position:static;display:block;max-width:90px;max-height:46px;width:auto;height:auto;object-fit:contain}
 .lnk{background:#f5b301;color:#0f1c2e;border-radius:18px;padding:16px;margin-top:16px}
@@ -210,7 +210,7 @@ h1{margin-bottom:10px}.sub1{font-size:21px;font-weight:700;color:#14181f;margin:
 <div class="ba2"><label class="up slot" for="bef"><span id="befl">+ Before</span><input type="file" id="bef" accept="image/*"></label><label class="up slot" for="aft"><span id="aftl">+ After</span><input type="file" id="aft" accept="image/*"></label></div>
 <label class="up" for="pics">+ More work photos <i>(up to 3)</i><input type="file" id="pics" accept="image/*" multiple></label>
 <div class="thumbs" id="thumbs"></div>
-<p class="hint">Optional.</p>
+<p class="hint">Your before and after become the photos for your Marketplace ad. Work photos go at the top of your app. All optional.</p>
 </div>
 
 <div class="card">
@@ -218,6 +218,15 @@ h1{margin-bottom:10px}.sub1{font-size:21px;font-weight:700;color:#14181f;margin:
 <p class="hint">Change any price.</p>
 <div id="svcs"></div>
 </div>
+
+<details class="card more" id="more"><summary><span>More options<small>Discount, rating, trust badges, days off</small></span></summary><div class="mi">
+<h3>🏷️ Online booking discount</h3><p class="hint">Customers who book in your app save this much.</p><div class="chips" id="ofc"></div>
+<h3>⭐ Your rating</h3><p class="hint">From your Marketplace profile. Only put what's true. Customers can check. Leave blank to hide it.</p>
+<div class="st2"><label>Stars<select id="str"><option value="">None</option><option>5.0</option><option>4.9</option><option>4.8</option><option>4.7</option><option>4.6</option><option>4.5</option><option>4.0</option></select></label><label>Number of ratings<input id="stn" inputmode="numeric" placeholder="Example: 23"></label></div>
+<h3>✅ Why people trust you</h3><p class="hint">Pick up to 3. Only pick what's true.</p><div class="chips" id="trc"></div>
+<div class="ta"><input id="trin" placeholder="Type your own" maxlength="28"><button id="tradd">Add</button></div>
+<h3>📅 Days you work</h3><p class="hint">Tap a day to turn it off.</p><div class="chips" id="dyc"></div>
+</div></details>
 
 <button class="go" id="build">Build my app →</button>
 <div class="err" id="e"></div>
@@ -276,7 +285,12 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let col=C[0],pics=[],logo='';
 $('trade').innerHTML='<option value="">Pick one</option>'+Object.keys(T).map(t=>`<option>${t}</option>`).join('');
-const drawSvc=()=>{const j=T[$('trade').value];$('svcs').innerHTML=j?j.map((s,i)=>`<div class="svc"><input id="sn${i}" value="${esc(s[0])}" aria-label="Job ${i+1}"><input id="sp${i}" inputmode="numeric" value="${s[2]?'$'+s[2]:'Free estimate'}" aria-label="Price ${i+1}"></div>`).join(''):'<p class="hint">Pick what you do first.</p>'};
+let SV=[];
+const readSvc=()=>SV=SV.map((s,i)=>$('sn'+i)?[$('sn'+i).value,s[1],$('sp'+i).value]:s);
+const drawSvc=(keep)=>{const j=T[$('trade').value];if(!keep)SV=j?j.map(s=>[s[0],s[1],s[2]?'$'+s[2]:'Free estimate']):[];
+ $('svcs').innerHTML=j?SV.map((s,i)=>`<div class="svc"><input id="sn${i}" value="${esc(s[0])}" aria-label="Job ${i+1}" placeholder="Job name"><input id="sp${i}" inputmode="numeric" value="${esc(s[2])}" aria-label="Price ${i+1}" placeholder="$">${SV.length>1?`<button class="sx" data-x="${i}" aria-label="Delete job ${i+1}">×</button>`:''}</div>`).join('')+(SV.length<6?'<button class="sadd" id="sadd">+ Add a job</button>':''):'<p class="hint">Pick what you do first.</p>'};
+$('svcs').addEventListener('click',e=>{const x=e.target.closest('[data-x]'),a=e.target.closest('#sadd');if(!x&&!a)return;e.preventDefault();readSvc();typed=true;
+ if(x)SV.splice(+x.dataset.x,1);else{SV.push(['','','']);}drawSvc(true);if(a)$('sn'+(SV.length-1)).focus()});
 $('trade').addEventListener('change',()=>{drawSvc();lp()});drawSvc();
 // Starter jobs at the going rate in his state, from real Marketplace ads (api/app?do=prices). Only until he types his own.
 let typed=false;$('svcs').addEventListener('input',()=>typed=true);
@@ -313,6 +327,22 @@ let bef='',aft='';
 const slot=async(id,lab,set)=>{$(id).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const u=(await shrink(f,1000)).toDataURL('image/jpeg',.82);set(u);const l=$(id).parentElement;l.style.backgroundImage=`url(${u})`;l.classList.add('has');$(lab).textContent=lab==='befl'?'Before ✓':'After ✓'}catch(_){}e.target.value=''})};
 slot('bef','befl',u=>bef=u);slot('aft','aftl',u=>aft=u);
 const show=id=>{['s1','s2','s3'].forEach(s=>$(s).hidden=s!==id);$('st').hidden=id!=='s3';scrollTo(0,0)};
+const TG={"carpet": ["Fresh, clean carpets. Dry in hours.", ["Pet stains handled", "Price before we start", "Local"]], "junk": ["Gone today. We load it, haul it, sweep up.", ["We do the lifting", "Price before we load", "Local"]], "pool": ["Clear water. Every week.", ["Chemicals included", "Price before work", "Local"]], "gutters": ["Clean gutters. No ladder for you.", ["Downspouts flushed", "Price before work", "Local"]], "plumbing": ["Leaks, clogs and water heaters. Fixed right.", ["Fast response", "Price before work", "Local"]], "pressure": ["Your driveway looks new by tonight.", ["Safe on siding", "Price before work", "Local"]], "cleaning": ["Walk in to a clean home. Every time.", ["Supplies included", "Price before we start", "Local"]], "lawn": ["Cut, edged and blown clean.", ["Clippings cleaned up", "Price before work", "Local"]], "drywall": ["Holes gone. Same day. Ready to paint.", ["Clean-up included", "Price before work", "Local"]], "painting": ["Clean lines. No mess left behind.", ["Furniture covered", "Price before work", "Local"]], "moving": ["Two guys, a truck, no stress.", ["Blankets and straps", "Price before we load", "Local"]], "pest": ["Bugs gone. Safe for kids and pets.", ["Kid and pet safe", "Price before we spray", "Local"]], "flooring": ["New floors. Done right.", ["Old floor hauled off", "Price before work", "Local"]], "fence": ["Built solid. Built to last.", ["Clean-up included", "Price before work", "Local"]], "lights": ["Your house, the best on the street.", ["We bring the ladder", "Price before we hang", "Local"]], "hvac": ["Heat and AC fixed fast. Fair price up front.", ["Fast response", "Price before work", "Local"]], "electrical": ["Safe, clean electrical work. Done right the first time.", ["Safe, tidy work", "Price before work", "Local"]], "roofing": ["Leaks stopped. Roofs that last.", ["Free inspection", "Price before work", "Local"]], "garage": ["Stuck door? Back up and running today.", ["Fast response", "Price before work", "Local"]], "appliance": ["Fixed at your place. No new appliance needed.", ["Fast response", "Price before work", "Local"]], "handyman": ["Your to-do list, done in one visit.", ["Clean-up included", "Price before work", "Local"]]};
+let OF=5,TRS=[],DY=['0','1','2','3','4','5','6'];
+const PRE=['Insured','Licensed','Background checked','10+ years experience','Same-day service','Free estimates','Price before we start','Family owned','Local','Satisfaction guaranteed','Clean and on time','Pet friendly'];
+const stOf=()=>{const r=parseFloat($('str').value),n=parseInt(($('stn').value||'').replace(/\D/g,''));return r&&n?[r,n]:null};
+const drawMore=()=>{
+ $('ofc').innerHTML=[0,5,10,15,20].map(v=>`<button class="${v===OF?'on':''}" data-of="${v}">${v?v+'%':'Off'}</button>`).join('');
+ const all=[...PRE,...TRS.filter(t=>!PRE.includes(t))];
+ $('trc').innerHTML=all.map(t=>`<button class="${TRS.includes(t)?'on':''}" data-tr="${esc(t)}" ${!TRS.includes(t)&&TRS.length>=3?'disabled':''}>${esc(t)}</button>`).join('');
+ $('dyc').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((d,i)=>`<button class="${DY.includes(''+i)?'on':''}" data-dy="${i}">${d}</button>`).join('')};
+setTimeout(()=>{drawMore();
+ $('more').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id==='tradd')return;e.preventDefault();
+  if(b.dataset.of!==undefined)OF=+b.dataset.of;
+  else if(b.dataset.tr!==undefined){const t=b.dataset.tr;TRS=TRS.includes(t)?TRS.filter(x=>x!==t):TRS.length<3?[...TRS,t]:TRS}
+  else if(b.dataset.dy!==undefined){const d=b.dataset.dy;if(DY.includes(d)){if(DY.length>1)DY=DY.filter(x=>x!==d)}else DY=[...DY,d].sort()}
+  drawMore()});
+ $('tradd').addEventListener('click',e=>{e.preventDefault();const v=$('trin').value.replace(/[<>"|]/g,'').trim().slice(0,28);if(v&&TRS.length<3&&!TRS.includes(v)){TRS.push(v);$('trin').value='';drawMore()}})},0);
 const modal=(t,p)=>{$('mt').textContent=t;$('mp').textContent=p;$('md').hidden=false};
 $('mc').addEventListener('click',()=>$('md').hidden=true);
 const S={};
@@ -320,7 +350,7 @@ const sl3=(f,t,L)=>{f=+f;t=+t;if(!f||!t||t<=f)return[];if(L===9)return[f];const 
 const tc=x=>x.replace(/\b\w/g,c=>c.toUpperCase());
 const pr=p=>{const n=parseInt(String(p).replace(/\D/g,''));return n?'$'+n:'Free estimate'};
 const fromForm=()=>{const tr=$('trade').value;return{tr,fi:$('first').value.trim(),to:$('town').value.trim(),bz:$('biz').value.trim(),
- jobs:T[tr].map((s,i)=>({n:$('sn'+i).value.trim()||s[0],d:s[1],p:$('sp'+i).value.trim()})).filter(j=>j.n),
+ jobs:(readSvc(),SV).map(s=>({n:String(s[0]).trim(),d:s[1]||'',p:String(s[2]).trim()})).filter(j=>j.n),dy:DY.join(''),of:OF,st:stOf(),trs:[...TRS],
  pics:[...pics],bef,aft,logo,col:[...col],wd:[$('wdf').value,$('wdt').value],wk:[$('wef').value,$('wet').value],len:+$('len').value}};
 const SAMPLE={tr:'Junk removal',fi:'John',to:'Charlotte, NC',bz:"John's Hauling",sample:true,
  jobs:[{n:'Single item pickup',d:'Couch, fridge, mattress',p:'$75'},{n:'Half truck load',d:'Garage or room cleanout',p:'$225'},{n:'Full truck load',d:'Whole house or big job',p:'$425'}],
@@ -330,15 +360,15 @@ const render=(c,id)=>{
   const name=c.bz||`${c.fi}'s ${c.tr==='Something else'?'Services':tc(c.tr)}`;
   el.style.setProperty('--d',c.col[0]);el.style.setProperty('--a',c.col[1]);
   const dd=[];const now=new Date();for(let i=1;i<=6;i++){const x=new Date(now);x.setDate(now.getDate()+i);dd.push(x)}
-  const we=x=>x.getDay()===0||x.getDay()===6,sx=x=>we(x)?sl3(c.wk[0],c.wk[1],c.len):sl3(c.wd[0],c.wd[1],c.len);
+  const we=x=>x.getDay()===0||x.getDay()===6,sx=x=>(c.dy&&!c.dy.includes(''+x.getDay()))?[]:we(x)?sl3(c.wk[0],c.wk[1],c.len):sl3(c.wd[0],c.wd[1],c.len);
   if(st.day<0||!sx(dd[st.day]).length)st.day=Math.max(0,dd.findIndex(x=>sx(x).length));
   const tt=sx(dd[st.day]).map(hl);
   el.innerHTML=`<div class="wm"><span>${c.sample?'SAMPLE':'PREVIEW'}</span></div>
-  <div class="hero">${c.pics[0]||c.aft?`<img src="${c.pics[0]||c.aft}" alt="">`:''}${c.logo?`<div class="lg"><img src="${c.logo}" alt="Logo"></div>`:''}<div class="ht"><small>${esc(c.to.toUpperCase())}</small><b>${esc(name)}</b><span>Book online in 20 seconds.</span></div></div>
-  <div class="trust"><span><i>✓</i> Local</span><span><i>✓</i> Price before work</span><span><i>✓</i> Text to book</span></div>
-  <div class="sec"><div class="disc">Book here and save 5% on any job</div>
+  <div class="hero"><img src="${c.pics[0]||'/shared/prem/'+(HK[c.tr]||'handyman')+'.jpg'}" alt="">${c.logo?`<div class="lg"><img src="${c.logo}" alt="Logo"></div>`:''}<div class="ht"><small>${esc(c.to.toUpperCase())}</small><b>${esc(name)}</b><span>${esc((TG[HK[c.tr]]||TG.handyman)[0])}</span>${c.st?`<div class="stars2"><b>${'★★★★★'.slice(0,Math.round(c.st[0]))}${'☆☆☆☆☆'.slice(0,5-Math.round(c.st[0]))}</b>${c.st[0].toFixed(1)} · ${c.st[1]} rating${c.st[1]==1?'':'s'}</div>`:''}</div></div>
+  <div class="trust">${((c.trs&&c.trs.length)?c.trs:(TG[HK[c.tr]]||TG.handyman)[1]).map(t=>`<span><i>✓</i> ${esc(t)}</span>`).join('')}</div>
+  <div class="sec">${(c.of===undefined?5:c.of)?`<div class="disc">Book here and save ${c.of===undefined?5:c.of}% on any job</div>`:''}
   <h3><span>1</span>What do you need?</h3>
-  ${c.jobs.map((j,i)=>`<button class="job${i===st.job?' on':''}" data-j="${i}"><span><b>${esc(j.n)}</b><small>${esc(j.d)}</small></span><em>${esc(pr(j.p))}</em></button>`).join('')}
+  ${c.jobs.map((j,i)=>`<button class="job${i===st.job?' on':''}" data-j="${i}"><span><b>${esc(j.n)}</b><small>${esc(j.d)}</small></span><em>${(()=>{const n=parseInt(String(j.p).replace(/\D/g,'')),o=c.of===undefined?5:c.of;return n&&o?`<s style="opacity:.5;font-weight:600;font-size:.8em">$${n}</s> $${Math.round(n*(100-o)/100)}`:esc(pr(j.p))})()}</em></button>`).join('')}
   <h3><span>2</span>Pick a day and time</h3>
   <div class="days">${dd.map((x,i)=>{const off=!sx(x).length;return `<button class="${i===st.day?'on':''}${off?' off':''}" data-d="${i}" ${off?'disabled':''}>${x.toLocaleDateString('en-US',{weekday:'short'})}<b>${off?'Off':x.getDate()}</b></button>`}).join('')}</div>
   <div class="times" style="margin-top:6px">${tt.map((x,i)=>`<button class="${i===st.time?'on':''}" data-t="${i}">${x}</button>`).join('')}</div>
@@ -351,10 +381,10 @@ const render=(c,id)=>{
   const ps=c.jobs.map(j=>parseInt(j.p.replace(/\D/g,''))).filter(n=>n);const lo=ps.length?Math.min(...ps):0;
   const wd=sl3(c.wd[0],c.wd[1],c.len),wk=sl3(c.wk[0],c.wk[1],c.len),town=c.to.split(',')[0];
   const ttl=`${tc(c.tr==='Something else'?'Local services':c.tr)} in ${town}${lo?' | From $'+lo:''} | Book Online`;
-  const dsc=`Need ${c.tr==='Something else'?'help':c.tr.toLowerCase()} done right? ${name} serves ${town} and nearby.\n\n${c.jobs.map(j=>'✓ '+j.n+': '+pr(j.p)).join('\n')}\n\nOpen ${wd.length?'Mon-Fri '+hl(+c.wd[0])+' to '+hl(+c.wd[1]):''}${wk.length?', Sat-Sun '+hl(+c.wk[0])+' to '+hl(+c.wk[1]):''}.\n\nSkip the back and forth. Pick your job, day and time on my booking page and it texts me to lock it in. Book online and save 5%.\n\nMessage me "BOOK" and I'll send you the link.`;
+  const dsc=`Need ${c.tr==='Something else'?'help':c.tr.toLowerCase()} done right? ${name} serves ${town} and nearby.\n\n${c.jobs.map(j=>'✓ '+j.n+': '+pr(j.p)).join('\n')}\n\nOpen ${wd.length?'Mon-Fri '+hl(+c.wd[0])+' to '+hl(+c.wd[1]):''}${wk.length?', Sat-Sun '+hl(+c.wk[0])+' to '+hl(+c.wk[1]):''}.\n\nSkip the back and forth. Pick your job, day and time on my booking page and it texts me to lock it in.${(c.of===undefined?5:c.of)?` Book online and save ${c.of===undefined?5:c.of}%.`:''}\n\nMessage me "BOOK" and I'll send you the link.`;
   const slug=name.toLowerCase().replace(/'s\b/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
   $('lnk').innerHTML=`<b>Your link</b><div class="url">booktoppro.com/${esc(slug)}</div><p>Put it on Marketplace, texts, flyers, anywhere.</p>`;
-  $('adc').innerHTML=`<h2>Your Marketplace ad, written</h2><div class="t">${esc(ttl)}</div><div class="d">${esc(dsc)}</div><button class="lk" id="cpy">🔒 Copy my full ad</button>`;
+  $('adc').innerHTML=`<h2>Your Marketplace ad, written</h2><div class="t">${esc(ttl)}</div><div class="d">${esc(dsc)}</div>${c.bef&&c.aft?`<div class="adp"><figure><img src="${c.bef}" alt=""><figcaption>Photo 1 · Before</figcaption></figure><figure><img src="${c.aft}" alt=""><figcaption>Photo 2 · After</figcaption></figure></div><p class="adn">Your ad photos. Yours to save and post once you pay.</p>`:`<p class="adn">Add a before and after in step 4 and they become your ad photos.</p>`}<button class="lk" id="cpy">🔒 Copy my full ad</button>`;
   $('cpy').onclick=()=>modal('Unlocks with your app','Make it yours for $27 and you get the full ad with a Copy button, plus the steps to auto-answer "Is this available?"');
 };
 $('build').addEventListener('click',()=>{
@@ -396,8 +426,8 @@ $('buy').addEventListener('click',async()=>{
   try{
     const [l,bf,af,...g]=await Promise.all([up(c.logo,500,true),up(c.bef,1000),up(c.aft,1000),...c.pics.map(p=>up(p,1000))]);
     const num=v=>{const n=parseInt(String(v||'').replace(/[^\d]/g,''),10);return isNaN(n)?0:n};
-    const body={k,f:c.fi,b:c.bz,t:c.to,ph,j:c.jobs.map(x=>[x.n,x.d||'',num(x.p)]),d:c.col[0],a:c.col[1],h:af||g[0]||'',l,bf,af,g,
-      wh:[+c.wd[0],+c.wd[1],+c.wk[0],+c.wk[1],c.len>4?0:c.len],back:location.href.split('#')[0]};
+    const body={k,f:c.fi,b:c.bz,t:c.to,ph,j:c.jobs.map(x=>[x.n,x.d||'',num(x.p)]),d:c.col[0],a:c.col[1],h:g[0]||'',l,bf,af,g,
+      wh:[+c.wd[0],+c.wd[1],+c.wk[0],+c.wk[1],c.len>4?0:c.len],dy:c.dy,of:c.of,st:c.st,tr:c.trs,back:location.href.split('#')[0]};
     const r=await fetch('/api/app?do=start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
     if(j.url){location.href=j.url;return}
     const why={first:'Add your first name.',town:'Type your town like this: Tampa, FL.',phone:'Your cell needs 10 digits.',jobs:'Add at least one job.',name:'That business name is taken. Add your town to it.'}[j.error]||'Checkout hiccup. Try again in a minute.';

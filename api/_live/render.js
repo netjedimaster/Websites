@@ -64,7 +64,23 @@ function clean(b) {
     d: COLOR.test(b.d || '') ? b.d : TRADES[tk].dark, a: COLOR.test(b.a || '') ? b.a : TRADES[tk].accent,
     h: img(b.h), l: img(b.l), bf: img(b.bf), af: img(b.af), g: (Array.isArray(b.g) ? b.g : []).map(img).filter(Boolean).slice(0, 3),
     wh: `${wf}-${Math.max(wt, wf + 1)},${ef}-${Math.max(et, ef + 1)},${len}`,
+    // Extra options from the builder's "More options" (same as the edit page): work days, online discount, rating, trust lines.
+    dy: [...new Set(String(b.dy == null ? '0123456' : b.dy).replace(/[^0-6]/g, ''))].sort().join('') || '0123456',
+    of: [0, 5, 10, 15, 20].includes(Number(b.of)) ? Number(b.of) : 5,
+    st: Array.isArray(b.st) && +b.st[0] >= 1 && +b.st[0] <= 5 && +b.st[1] >= 1 ? [Math.round(+b.st[0] * 10) / 10, Math.min(99999, Math.round(+b.st[1]))] : null,
+    tr: (Array.isArray(b.tr) ? b.tr : []).map(x => t(x, 28)).filter(Boolean).slice(0, 3),
   };
+}
+
+// The builder's choices as edit-page settings, used until he saves his own on the edit page.
+function edDefaults(c) {
+  if (!c) return {};
+  const d = { ed_wh: c.wh };
+  if (c.dy) d.ed_d = c.dy;
+  if (c.of !== undefined) d.ed_of = String(c.of);
+  if (c.st) d.ed_st = c.st.join(',');
+  if (c.tr && c.tr.length) d.ed_tr = c.tr.join('|');
+  return d;
 }
 
 function biz(c) { return c.b || `${c.f}'s ${TRADES[c.k].label}`; }
@@ -80,7 +96,8 @@ const WORKCSS = '.work{padding:4px 18px 120px;max-width:480px;margin:0 auto}.wor
 function app(c, slug) {
   const tr0 = TRADES[c.k], name = biz(c), short = `${c.f}'s`, dark = c.d, accent = c.a;
   let herobg, heroicon = '';
-  if (c.h || c.af) herobg = `url(${c.h || c.af}) center/cover`;
+  const top = (c.h && c.h !== c.af && c.h !== c.bf) ? c.h : (c.g && c.g[0]) || '';
+  if (top) herobg = `url(${top}) center/cover`;
   else herobg = `${dark} url(../shared/prem/${c.k}.jpg) center 40%/cover`;
   if (c.l) heroicon = `<div class="lg"><img src="${E(c.l)}" alt=""></div>`;
   const css = '.hi{position:absolute;right:18px;top:14px;font-size:84px;opacity:.9;z-index:2}'
@@ -93,7 +110,7 @@ function app(c, slug) {
   bk.flags = c.j.map(j => j[2] ? '' : 'e');
   html = fill(html, {
     BIZ: E(name), SHORT: E(short), DARK: dark, CSSVARS: css, HEROBG: herobg, STRIP: '', HEROICON: heroicon,
-    TOWNS: E(c.t), TAGLINE: E(tr0.tagline), TRUST: tr0.trust.map(t => `<span>${E(t)}</span>`).join(''), ASK: E(tr0.ask),
+    TOWNS: E(c.t), TAGLINE: E(tr0.tagline), TRUST: ((c.tr && c.tr.length) ? c.tr : tr0.trust).map(t => `<span>${E(t)}</span>`).join(''), ASK: E(tr0.ask),
     FIRST: E(c.f), SLUGJS: J(slug), PHONEJS: J(c.ph), FIRSTJS: J(c.f), JOBSJS: J(c.j), TRADEJS: J(bk), PREVIEWSHEET: '',
   });
   return html.replace('<div class="bar">', gallery(c) + '<div class="bar">');
@@ -109,14 +126,15 @@ function done(c, slug) {
   const tr0 = TRADES[c.k], name = biz(c), link = 'booktoppro.com/' + slug, j = c.j, p0 = j[0][2];
   const price = (x) => x[2] ? usd(x[2]) : 'a free estimate';
   const ready = c.bf && c.af
-    ? `<h4>First, save your photos</h4><p class="why">Your before and after photos are on your app. Tap and hold each one below to save it to your phone, then add them to your listing in a minute.</p><div class="thumbs"><img src="${E(c.bf)}"><img src="${E(c.af)}"></div>`
+    ? `<h4>First, save your photos</h4><p class="why">These are the photos for your Marketplace ad. Tap and hold each one below to save it to your phone, then add them to your listing in a minute.</p><div class="thumbs"><img src="${E(c.bf)}"><img src="${E(c.af)}"></div>`
     : '<h4>First, get your photos</h4><p class="why">Take 2 photos of your next job: one before you start and one after you finish. Add them to your listing and to your app from Edit my app.</p><div class="tip">No photos yet? You can still post the listing now with any photos you have, and add the new ones later.</div>';
-  const desc = `${tr0.tagline} ${tr0.trust[0]}. Price before I start.\n${j[0][0]} from ${price(j[0])}.${j[1] ? ` ${j[1][0]} from ${price(j[1])}.` : ''}\nServing ${c.t}.\nMessage me to book. Book online and save 5%.`;
+  const of = c.of === undefined ? 5 : c.of;
+  const desc = `${tr0.tagline} ${(c.tr && c.tr[0]) || tr0.trust[0]}. Price before I start.\n${j[0][0]} from ${price(j[0])}.${j[1] ? ` ${j[1][0]} from ${price(j[1])}.` : ''}\nServing ${c.t}.\nMessage me to book.${of ? ` Book online and save ${of}%.` : ' Book online in 20 seconds.'}`;
   const maker = { slug, biz: name, town: c.t, price: p0 ? 'From ' + usd(p0) : 'Free estimate', kicker: `${tr0.label} · ${c.t.split(',')[0]}`.toUpperCase(), dark: c.d, accent: c.a };
   return fill(T('done'), {
     MAKERJS: J(maker), FIRST: E(c.f), SLUG: slug, READY: ready, AGUY: E(tr0.guy),
-    LTITLE: E(`${tr0.label} · ${c.t.split(',')[0]} · Save 5% Online`), LDESC: E(desc),
-    AUTO: E(`Yes! ${j[0][0]} from ${price(j[0])}. Pick your time here and save 5%: ${link}`),
+    LTITLE: E(`${tr0.label} · ${c.t.split(',')[0]} · ${of ? `Save ${of}% Online` : 'Book Online'}`), LDESC: E(desc),
+    AUTO: E(`Yes! ${j[0][0]} from ${price(j[0])}. Pick your time here${of ? ` and save ${of}%` : ''}: ${link}`),
     BIO: E(`${tr0.label}, ${c.t.split(',')[0]}. Book here: ${link}`),
   });
 }
@@ -134,4 +152,4 @@ function icon(c) {
 function toMeta(c) { const s = JSON.stringify(c), m = {}; if (s.length > 30 * 490) throw new Error('too big'); for (let i = 0; i * 490 < s.length; i++) m['c' + i] = s.slice(i * 490, (i + 1) * 490); return m; }
 function fromMeta(m) { let s = ''; for (let i = 0; i < 30 && m['c' + i]; i++) s += m['c' + i]; try { const c = JSON.parse(s); return c && c.v === 1 && TRADES[c.k] ? c : null; } catch (e) { return null; } }
 
-module.exports = { TRADES, PLURALS, localJobs, clean, biz, app, yes, done, manifest, icon, toMeta, fromMeta, E };
+module.exports = { edDefaults, TRADES, PLURALS, localJobs, clean, biz, app, yes, done, manifest, icon, toMeta, fromMeta, E };

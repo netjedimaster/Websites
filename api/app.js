@@ -226,7 +226,7 @@ module.exports = async (req, res) => {
       // Paid apps are asked again every minute (so his edits show fast); unpaid previews every 2 minutes.
       res.setHeader('Cache-Control', phone ? 'public, s-maxage=60, stale-while-revalidate=600' : 'public, s-maxage=120');
       const lc = o && LIVE.fromMeta(o.pm);  // self-built app: his builder hours until he edits them
-      return res.end(JSON.stringify(phone ? { phone, ed: edOf(lc && !o.meta.ed_wh ? Object.assign({ ed_wh: lc.wh }, o.meta) : o.meta) } : { phone }));
+      return res.end(JSON.stringify(phone ? { phone, ed: edOf(Object.assign(LIVE.edDefaults(lc), o.meta)) } : { phone }));
     }
 
     if (act === 'hero') {
@@ -262,7 +262,7 @@ module.exports = async (req, res) => {
       const o = await owner(slug);
       if (!o || !o.cus) { res.statusCode = 404; return res.end('{"error":"not paid"}'); }
       const lph = (LIVE.fromMeta(o.pm) || {}).ph;
-      if (act === 'edit') return res.end(JSON.stringify({ ed: edOf(o.meta), phone: o.meta.ed_ph || lph || o.phone }));
+      if (act === 'edit') return res.end(JSON.stringify({ ed: edOf(Object.assign(LIVE.edDefaults(LIVE.fromMeta(o.pm)), o.meta)), phone: o.meta.ed_ph || lph || o.phone }));
       if (req.method !== 'POST') { res.statusCode = 405; return res.end('{"error":"POST"}'); }
       let b = req.body || {};
       if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
@@ -312,7 +312,7 @@ module.exports = async (req, res) => {
         f.set('metadata[ed_hm]', hm);
       }
       const C = await stripe('POST', `/v1/customers/${o.cus}`, f);
-      return res.end(JSON.stringify({ ok: true, ed: edOf(C.metadata || {}), phone: (C.metadata || {}).ed_ph || lph || o.phone }));
+      return res.end(JSON.stringify({ ok: true, ed: edOf(Object.assign(LIVE.edDefaults(LIVE.fromMeta(o.pm)), C.metadata || {})), phone: (C.metadata || {}).ed_ph || lph || o.phone }));
     }
 
     if (act === 'has') {
