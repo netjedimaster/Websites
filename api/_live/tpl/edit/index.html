@@ -66,8 +66,9 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 <div class="top"><small>Your booking app</small><h1 id="ttl">Edit my app</h1><p>Tap a section to open it. Change anything, then tap Save at the bottom. Your app updates within a minute.</p><a id="invl" href="/invoice/" style="display:block;margin-top:12px;padding:13px;border-radius:12px;background:#fff;color:#14181f;font-weight:800;text-align:center;text-decoration:none;border:2px solid #e5e7eb">🧾 Make an estimate or invoice</a><a id="adl" href="../done/#adpk" style="display:block;margin-top:10px;padding:13px;border-radius:12px;background:#fff;color:#14181f;font-weight:800;text-align:center;text-decoration:none;border:2px solid #e5e7eb">📣 My Marketplace ad, photos and video</a></div>
 <div id="err" class="msg" style="display:none"></div>
 <div id="gate" class="card gate" style="display:none"><h2>Open your edit page</h2>
-<div class="sub">Type the email you used when you paid for your app.</div>
+<div class="sub">Type the email you used when you paid for your app, and the last 4 digits of the card you paid with.</div>
 <input class="field" id="em" type="email" autocomplete="email" placeholder="you@email.com">
+<input class="field" id="l4" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Last 4 digits of your card">
 <button class="btn" onclick="byEmail()">Open my edit page</button></div>
 <div id="ed" style="display:none">
 <div class="vid" id="vid" style="display:none"><button type="button" class="fh" id="vidh"><div class="fht"><div class="vt">▶️ Watch first: set up your app in 1 minute</div><span class="fs">Tap to watch</span></div><span class="chev">⌄</span></button><div class="cb"><video id="vidv" controls playsinline preload="none"></video></div></div>
@@ -130,7 +131,7 @@ function start(){var m=location.search.match(/[?&]k=([a-f0-9]{16})/);K=m?m[1]:ls
  var s=ls('bk-'+SLUG+'-s');if(s)return j(API+'&do=editkey&s='+s).then(function(b){if(b.k){K=b.k;ls(KEY,K);load()}else gate()}).catch(gate);
  gate()}
 function gate(){$('gate').style.display=''}
-function byEmail(){var em=$('em').value.trim();if(!em)return;err('');j(API+'&do=editkey&em='+encodeURIComponent(em)).then(function(b){if(b.k){K=b.k;ls(KEY,K);$('gate').style.display='none';load()}else err("That email doesn't match this app. Use the email from your receipt, or email hello@phyllenamanagement.com.")}).catch(function(){err('Something went wrong. Try again.')})}
+function byEmail(){var em=$('em').value.trim(),l4=$('l4').value.replace(/\D/g,'');if(!em)return;if(l4.length!==4){err('Type the last 4 digits of the card you paid with.');return}err('');j(API+'&do=editkey&em='+encodeURIComponent(em)+'&l4='+l4).then(function(b){if(b.k){K=b.k;ls(KEY,K);$('gate').style.display='none';load()}else if(b.why==='nocard')err("Open the link in the text or email we sent you when you paid. Can't find it? Email hello@phyllenamanagement.com.");else err("That doesn't match this app. Use the email and card from your receipt, or email hello@phyllenamanagement.com.")}).catch(function(){err('Something went wrong. Try again.')})}
 // 2. His app's built-in jobs and trust lines (read from the app page itself) + his saved edits.
 function load(){Promise.all([fetch('../').then(function(r){return r.text()}),j(API+'&do=edit&k='+K)]).then(function(r){
  var h=r[0],b=r[1];

@@ -13,7 +13,7 @@
 // POST /api/app?do=save&a=<slug>&k=<edit key>   ->  saves them. Kept on his Stripe customer (metadata), no other storage.
 // GET  /api/app?do=hero&a=<slug>&v=<version>  ->  small copy of his own banner photo, kept on his $27 payment (hp0..hp39).
 //                                       The sharp copy is a Stripe file link (ed_hu); the app shows it over the small one.
-// GET  /api/app?do=editkey&a=<slug>&s=<receipt> or &em=<checkout email>  ->  {"k": "..."}: opens the edit page from his setup page.
+// GET  /api/app?do=editkey&a=<slug>&s=<receipt> or &em=<checkout email>&l4=<card last 4>  ->  {"k": "..."}: opens the edit page from his setup page.
 // Self-built apps (booktoppro.com/build/, no files in b/<slug>/; drawn by api/_live/serve.js from the paid $27's metadata c0..):
 // GET  /api/app?do=prices&t=<trade key>&st=<ST>  ->  {"jobs": [[name, note, price], ...]} starter jobs at the going rate in his state.
 // POST /api/app?do=pic   {d: data:image/jpeg}  ->  {"u": "https://files.stripe.com/links/..."} one photo for his app (max ~600 KB).
@@ -269,7 +269,15 @@ module.exports = async (req, res) => {
       if (/^cs_[A-Za-z0-9_]{10,200}$/.test(sid)) {
         try { const S = await stripe('GET', `/v1/checkout/sessions/${sid}`); ok = S.payment_status === 'paid' && (S.metadata || {}).slug === slug; } catch (e) { ok = false; }
       } else if (/^[^\s@]+@[^\s@]+$/.test(em)) {
-        const o = await owner(slug); ok = !!(o && o.email && o.email === em);
+        // Email alone is not enough (Bo 12/23): he also types the last 4 digits of the card he paid with.
+        // A Link payment has no card digits we can see, so that buyer is sent to the link we texted and emailed him.
+        const o = await owner(slug), l4 = String(q.l4 || '').replace(/\D/g, '');
+        if (o && o.email && o.email === em) {
+          let c = null;
+          try { const P = await stripe('GET', `/v1/payment_intents/${o.pid}?expand[]=latest_charge`); c = ((P.latest_charge || {}).payment_method_details || {}).card || null; } catch (e) { c = null; }
+          if (!c || !c.last4) { res.statusCode = 403; return res.end('{"k":"","why":"nocard"}'); }
+          ok = l4.length === 4 && l4 === c.last4;
+        }
       }
       if (!ok) { res.statusCode = 403; return res.end('{"k":""}'); }
       return res.end(JSON.stringify({ k: editKey(slug) }));
