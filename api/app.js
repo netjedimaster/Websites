@@ -135,6 +135,7 @@ function edOf(m) {
   if (m.ed_tw || old) ed.tw = hrs(m.ed_tw || old);
   if (m.ed_te || old) ed.te = hrs(m.ed_te || m.ed_tw || old);
   if (m.ed_b) { const t = today6(); ed.b = m.ed_b.split(',').filter(x => x.slice(0, 6) >= t).map(x => /-\d$/.test(x) ? x.slice(0, 7) + hh(OLDH[+x.slice(7)]) : x); }
+  if (m.ed_r) ed.r = m.ed_r.split(',').filter(x => /^\d{6}-\d\d-[124]$/.test(x));
   if (/^\d{1,2}-\d{1,2},\d{1,2}-\d{1,2},[0-4]$/.test(m.ed_wh || '')) ed.wh = m.ed_wh;
   if (m.ed_tr) ed.tr = m.ed_tr.split('|').filter(Boolean);
   if (m.ed_of !== undefined && m.ed_of !== '') ed.of = Math.max(0, Math.min(30, Math.round(+m.ed_of) || 0));
@@ -281,6 +282,7 @@ module.exports = async (req, res) => {
       if (b.tw !== undefined) { f.set('metadata[ed_tw]', hrs(b.tw).join(',') || OLDH.join(',')); f.set('metadata[ed_t]', ''); }
       if (typeof b.wh === 'string' && /^\d{1,2}-\d{1,2},\d{1,2}-\d{1,2},[0-4]$/.test(b.wh)) f.set('metadata[ed_wh]', b.wh);
       if (b.te !== undefined) f.set('metadata[ed_te]', hrs(b.te).join(',') || OLDH.join(','));
+      if (Array.isArray(b.r)) f.set('metadata[ed_r]', [...new Set(b.r.map(String).filter(x => /^\d{6}-\d\d-[124]$/.test(x) && +x.slice(7, 9) >= 6 && +x.slice(7, 9) <= 20))].sort().slice(0, 30).join(','));
       if (Array.isArray(b.b)) { const t = today6(); f.set('metadata[ed_b]', [...new Set(b.b.map(String).filter(x => /^\d{6}-\d\d$/.test(x) && x.slice(0, 6) >= t && +x.slice(7) >= 6 && +x.slice(7) <= 20))].sort().slice(0, 45).join(',')); }
       if (Array.isArray(b.tr)) f.set('metadata[ed_tr]', b.tr.slice(0, 3).map(x => txt(x, 32)).filter(Boolean).join('|'));
       if (b.of !== undefined) f.set('metadata[ed_of]', String(Math.max(0, Math.min(30, Math.round(Number(b.of)) || 0))));

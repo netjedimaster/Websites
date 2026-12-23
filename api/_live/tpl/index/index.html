@@ -128,7 +128,9 @@ function hh(h){return ('0'+h).slice(-2)}
 function dayHrs(x){var we=x.getDay()===0||x.getDay()===6;return (we?ED.te:ED.tw)||HR}
 ['addr','nm','to','what'].forEach(function(id){document.getElementById(id).oninput=draw});
 function dk(x){return String(x.getFullYear()).slice(2)+('0'+(x.getMonth()+1)).slice(-2)+('0'+x.getDate()).slice(-2)}
-function tOpen(h){return !(st.days.length&&(ED.b||[]).indexOf(dk(days[st.days[0]])+'-'+hh(h))>=0)}
+var RB=[];function rbOne(r,x,h){var d0=new Date(x.getFullYear(),x.getMonth(),x.getDate()),p=r.split('-'),s=p[0];if(+p[1]!==+h)return false;var sd=new Date(2000+ +s.slice(0,2),+s.slice(2,4)-1,+s.slice(4,6)),df=Math.round((d0-sd)/864e5);return df>=0&&df%(7*(+p[2]))===0}
+function rbHit(x,h){return (RB||[]).some(function(r){return rbOne(r,x,h)})}
+function tOpen(h){if(!st.days.length)return true;var x=days[st.days[0]];RB=ED.r||[];return !((ED.b||[]).indexOf(dk(x)+'-'+hh(h))>=0||rbHit(x,h))}
 function edApply(){
  // Top of the app: his own photo (o) or a plain color (p); nothing set = our trade photo.
  var hb=document.querySelector('.hero');if(hb&&ED.hm&&!hb.getAttribute('data-hm')){var dk=getComputedStyle(hb).backgroundColor,tg=document.querySelector('.tag');hb.setAttribute('data-hm',ED.hm);
