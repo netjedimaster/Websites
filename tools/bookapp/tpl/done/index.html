@@ -41,6 +41,7 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.prog span{color:#C83266}.link{bac
 .st h4{font-size:14px;margin-top:14px;color:#173663}.st ol{margin:8px 0 0 20px;font-size:14px;line-height:1.5;color:#3c4257}.st ol li{margin-top:4px}
 .st ol b,.st .why b,.st .tip b{font-size:inherit}.st .why{font-size:14px;line-height:1.45;color:#3c4257;margin-top:2px}.st .tip{background:#eef3fb;border-radius:10px;padding:10px;font-size:13px;line-height:1.4;color:#173663;margin-top:10px}
 .mkex{display:block;width:100%;margin:10px 0 4px;padding:12px;border:2px dashed #b9c1ce;border-radius:12px;background:#fff;font:800 15px Inter,Arial;color:#14181f;cursor:pointer}.mksteps{margin:10px 0 12px 20px;font-size:14px;line-height:1.45}.mksteps li{margin-bottom:6px}.mksteps b{font-size:inherit}
+.adpk{margin:14px 0 8px}.adpk>b{display:block;margin-bottom:8px}.adb{display:flex;gap:8px;flex-wrap:wrap}.adb button{flex:1 1 30%;min-width:96px;padding:12px 8px;border-radius:12px;border:2px solid #d1d5db;background:#fff;font:inherit;font-weight:800;font-size:14px;color:#14181f;cursor:pointer}.adb button.on{border-color:#14181f;background:#14181f;color:#fff}#desc{white-space:pre-line}
 </style></head><body><div class="app">
 <div class="ok">✓ Paid. Your app is live.</div>
 <h1>You're in, {{FIRST}}. <span>Let's get you booked.</span></h1>
@@ -79,11 +80,12 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.prog span{color:#C83266}.link{bac
 <ol><li>Open the <b>Facebook</b> app and tap <b>Marketplace</b>.</li>
 <li>Tap <b>Sell</b>, then start a new listing the same way you did your last one.</li>
 <li>Add your photos. Put your video and your before + after first, so they're the first thing people see.</li>
-<li>Tap <b>Copy title</b> below, then paste it into the <b>Title</b> box.</li>
+<li>Pick the ad you like below. Tap <b>Copy title</b>, then paste it into the <b>Title</b> box.</li>
 <li>Type your starting price into the <b>Price</b> box.</li>
 <li>Tap <b>Copy description</b> below, then paste it into the <b>Description</b> box.</li>
 <li>Before you publish, turn on the automatic answer. The steps are right below.</li>
 <li>Tap <b>Publish</b>.</li></ol>
+<div class="adpk" id="adpk" data-ads="{{ADSJSON}}" hidden><b>Pick your ad. Tap one to try it.</b><div class="adb" id="adb"></div></div>
 <div class="box" id="title">{{LTITLE}}</div>
 <div class="acts"><button class="btn" onclick="cpEl('title')">Copy title</button></div>
 <div class="box" id="desc">{{LDESC}}</div>
@@ -202,4 +204,7 @@ mkShow();
 function mkExB(x){if(!MK.exOn)return;x.save();x.font='900 44px Inter, Arial';x.textAlign='left';x.textBaseline='alphabetic';var t='EXAMPLE',w=x.measureText(t).width+56;x.fillStyle='rgba(0,0,0,.62)';mkRR(x,(1080-w)/2,800,w,72,36);x.fillStyle='#fff';x.fillText(t,(1080-w)/2+28,851);x.restore()}
 (function(){var f=mkFrame,s=mkSplit,p=mkPick;mkFrame=function(x,t){f(x,t);mkExB(x)};mkSplit=function(x){s(x);mkExB(x)};mkPick=function(i,k){MK.exOn=0;document.getElementById('mkexn').style.display='none';p(i,k)};if(MK.ex)document.getElementById('mkexb').style.display=''})();
 function mkEx(){var n=0;['b','a'].forEach(function(k){var u='/shared/ba/'+MK.ex+'-'+(k=='b'?'before':'after')+'.jpg',i=new Image();i.onload=function(){mkImg[k]=i;if(++n==2){MK.exOn=1;document.getElementById('mkexn').style.display=''}};i.src=u;var s=document.getElementById('sl-'+k);s.style.backgroundImage='url('+u+')';s.classList.add('has')})}
-</script></body></html>
+</script><script>(function(){var w=document.getElementById('adpk');if(!w)return;var A;try{A=JSON.parse(w.getAttribute('data-ads'))}catch(e){return}if(!A||!A.length)return;
+var b=document.getElementById('adb');b.innerHTML=A.map(function(a,i){return '<button class="'+(i?'':'on')+'" data-i="'+i+'">'+a.n.replace(/[<>&]/g,'')+'</button>'}).join('');w.hidden=false;
+b.onclick=function(e){var x=e.target.closest('button');if(!x)return;var a=A[+x.dataset.i];document.getElementById('title').textContent=a.t;document.getElementById('desc').textContent=a.d;[].forEach.call(b.children,function(c){c.className=c===x?'on':''})}})();</script>
+</body></html>

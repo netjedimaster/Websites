@@ -134,10 +134,20 @@ function done(c, slug) {
     : `<h4>First, save your ad photo</h4><p class="why">We made your Marketplace ad photo from your app. Tap and hold it to save it to your phone, then add it to your listing in a minute.</p><img id="adimg" alt="Your ad photo" style="width:100%;aspect-ratio:1;border-radius:12px;display:block;background:#e5e7eb;margin:10px 0"><script src="/shared/adpic.js"></script><script>adPic(${J({src: c.hb === 9 ? '' : `/shared/prem/${c.k}${c.hb > 1 ? '-' + c.hb : ''}.jpg`, logo: '', biz: name, kick: `${tr0.label} · ${c.t.split(',')[0]}`, price: (() => { const ps = j.map(x => x[2]).filter(Boolean); return ps.length ? usd(Math.min(...ps)) : ''; })(), trust: (c.tr && c.tr.length) ? c.tr : tr0.trust, stars: c.st || null, of: c.of === undefined ? 5 : c.of, dark: c.d, accent: c.a})}).then(function(u){document.getElementById('adimg').src=u});</script><p class="why">Later, take 2 photos of a job, one before and one after. Add them to your listing too.</p>`;
   const of = c.of === undefined ? 5 : c.of;
   const desc = `${tr0.tagline} ${(c.tr && c.tr[0]) || tr0.trust[0]}. Price before I start.\n${j[0][0]} from ${price(j[0])}.${j[1] ? ` ${j[1][0]} from ${price(j[1])}.` : ''}\nServing ${c.t}.\nMessage me to book.${of ? ` Book online and save ${of}%.` : ' Book online in 20 seconds.'}`;
+  const town = c.t.split(',')[0], hk = tr0.hook || [tr0.tagline, '', 'Book Online'];
+  const trusts = (c.tr && c.tr.length ? c.tr : tr0.trust.slice(0, 1)).slice(0, 2).filter(x => !/price before/i.test(x));
+  const trustLine = trusts.length ? trusts.join('. ') + '.' : '';
+  const jl = j.slice(0, 3).map(x => `• ${x[0]}: ${x[2] ? 'from ' + usd(x[2]) : 'free estimate'}`).join('\n');
+  const ask = `Message me and I'll send my booking link.${of ? ` Book online and save ${of}%.` : ''}`;
+  const ads = [
+    { n: 'Fix their problem', t: `${tr0.label} · ${town} · ${hk[2]}`, d: `${hk[0]} ${hk[1]}\n\n${jl}\n\n${trustLine ? trustLine + ' ' : ''}Price before I start.\nServing ${c.t}.\n${ask}` },
+    { n: 'Price up front', t: p0 ? `${tr0.label} from ${usd(p0)} · ${town}` : `${tr0.label} · ${town} · Free Estimates`, d: `Straight prices. No surprises.\n${jl}\n\nYou get the price before I start. ${trustLine}\nServing ${c.t}.\n${ask}` },
+    { n: 'Easy booking', t: `${tr0.label} · ${town} · ${of ? `Save ${of}% Online` : 'Book Online'}`, d: desc },
+  ];
   const maker = { slug, biz: name, town: c.t, price: p0 ? 'From ' + usd(p0) : 'Free estimate', kicker: `${tr0.label} · ${c.t.split(',')[0]}`.toUpperCase(), dark: c.d, accent: c.a, ex: c.k };
   return fill(T('done'), {
     MAKERJS: J(maker), FIRST: E(c.f), SLUG: slug, READY: ready, AGUY: E(tr0.guy),
-    LTITLE: E(`${tr0.label} · ${c.t.split(',')[0]} · ${of ? `Save ${of}% Online` : 'Book Online'}`), LDESC: E(desc),
+    LTITLE: E(ads[0].t), LDESC: E(ads[0].d), ADSJSON: E(JSON.stringify(ads)),
     AUTO: E(`Yes! ${j[0][0]} from ${price(j[0])}. Pick your time here${of ? ` and save ${of}%` : ''}: ${link}`),
     BIO: E(`${tr0.label}, ${c.t.split(',')[0]}. Book here: ${link}`),
   });

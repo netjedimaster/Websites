@@ -64,7 +64,12 @@
      ]
     ]
    }
-  }
+  },
+  "hook": [
+   "Stains that just won't come out?",
+   "Deep cleaning that lifts spots and pet stains.",
+   "Stains Gone"
+  ]
  },
  "junk": {
   "match": [
@@ -112,7 +117,12 @@
     "",
     "m"
    ]
-  }
+  },
+  "hook": [
+   "Junk piling up in the garage?",
+   "I load it, haul it away and sweep up.",
+   "We Haul It All"
+  ]
  },
  "pool": {
   "match": [
@@ -161,7 +171,12 @@
     "m",
     ""
    ]
-  }
+  },
+  "hook": [
+   "Pool turning green?",
+   "Clear, balanced water you can swim in.",
+   "Clear Water"
+  ]
  },
  "gutters": {
   "match": [
@@ -208,7 +223,12 @@
     "r",
     ""
    ]
-  }
+  },
+  "hook": [
+   "Gutters spilling over when it rains?",
+   "Cleaned out by hand, downspouts flushed.",
+   "Clean Gutters"
+  ]
  },
  "plumbing": {
   "match": [
@@ -256,7 +276,12 @@
    ],
    "urgent": true,
    "photo": true
-  }
+  },
+  "hook": [
+   "Leak, clog or burst pipe?",
+   "Found and fixed right, no mess left behind.",
+   "Leaks Fixed Right"
+  ]
  },
  "pressure": {
   "match": [
@@ -321,7 +346,12 @@
     "m",
     ""
    ]
-  }
+  },
+  "hook": [
+   "Driveway turning green and black?",
+   "Pressure washed back to clean, safe on siding.",
+   "Like New Again"
+  ]
  },
  "cleaning": {
   "match": [
@@ -395,7 +425,12 @@
     "m",
     "m"
    ]
-  }
+  },
+  "hook": [
+   "Coming home to a mess after a long day?",
+   "I clean it top to bottom so you can just relax.",
+   "Spotless Homes"
+  ]
  },
  "lawn": {
   "match": [
@@ -468,7 +503,12 @@
     "",
     "m"
    ]
-  }
+  },
+  "hook": [
+   "Yard getting away from you?",
+   "Cut, edged and blown clean, so it looks sharp again.",
+   "Clean Cut Yards"
+  ]
  },
  "drywall": {
   "match": [
@@ -513,7 +553,12 @@
     "",
     "e"
    ]
-  }
+  },
+  "hook": [
+   "Hole or crack in the wall?",
+   "Patched, sanded and painted so you can't tell it was there.",
+   "Seamless Patches"
+  ]
  },
  "painting": {
   "match": [
@@ -557,7 +602,12 @@
     "m",
     "e"
    ]
-  }
+  },
+  "hook": [
+   "Cracked, peeling or tired paint?",
+   "Clean lines and a smooth, even finish.",
+   "Fresh Clean Paint"
+  ]
  },
  "moving": {
   "match": [
@@ -603,7 +653,12 @@
     "m",
     "m"
    ]
-  }
+  },
+  "hook": [
+   "Moving and dreading the heavy lifting?",
+   "We load it, move it and set it down with care.",
+   "Careful Movers"
+  ]
  },
  "pest": {
   "match": [
@@ -657,7 +712,12 @@
     "r",
     ""
    ]
-  }
+  },
+  "hook": [
+   "Seeing bugs or droppings?",
+   "I find where they get in and stop them.",
+   "Pest Free Home"
+  ]
  },
  "flooring": {
   "match": [
@@ -705,7 +765,12 @@
     "m",
     "e"
    ]
-  }
+  },
+  "hook": [
+   "Floors scratched, worn or squeaky?",
+   "New floors put in clean and level.",
+   "New Floors"
+  ]
  },
  "fence": {
   "match": [
@@ -751,7 +816,12 @@
     "m",
     "e"
    ]
-  }
+  },
+  "hook": [
+   "Fence leaning or deck looking gray?",
+   "Built, fixed or stained to last.",
+   "Fences and Decks"
+  ]
  },
  "lights": {
   "match": [
@@ -797,7 +867,12 @@
     "",
     ""
    ]
-  }
+  },
+  "hook": [
+   "Don't want to climb the ladder this year?",
+   "I hang them, take them down, you just enjoy them.",
+   "Lights Up, No Ladder"
+  ]
  },
  "hvac": {
   "match": [
@@ -851,7 +926,12 @@
     "One time",
     "Twice a year"
    ]
-  }
+  },
+  "hook": [
+   "AC or heat not keeping up?",
+   "Checked, fixed and running right again.",
+   "Comfort Back"
+  ]
  },
  "electrical": {
   "match": [
@@ -899,7 +979,12 @@
    ],
    "urgent": true,
    "photo": true
-  }
+  },
+  "hook": [
+   "Dead outlet or flickering lights?",
+   "Safe, clean electrical work done right.",
+   "Done Right"
+  ]
  },
  "roofing": {
   "match": [
@@ -945,7 +1030,12 @@
    ],
    "urgent": true,
    "photo": true
-  }
+  },
+  "hook": [
+   "Missing shingles or a leak?",
+   "Repaired right before it turns into a big job.",
+   "Roof Repair"
+  ]
  },
  "garage": {
   "match": [
@@ -990,7 +1080,12 @@
    ],
    "urgent": true,
    "photo": true
-  }
+  },
+  "hook": [
+   "Garage door stuck or loud?",
+   "Fixed so it opens smooth and quiet.",
+   "Smooth Quiet Doors"
+  ]
  },
  "appliance": {
   "match": [
@@ -1039,7 +1134,12 @@
     ""
    ],
    "urgent": true
-  }
+  },
+  "hook": [
+   "Washer, fridge or dryer acting up?",
+   "Repaired at your place so you don't have to replace it.",
+   "Fix, Don't Replace"
+  ]
  },
  "handyman": {
   "match": [
@@ -1087,6 +1187,11 @@
     "h",
     "m"
    ]
-  }
+  },
+  "hook": [
+   "Got a to-do list that keeps growing?",
+   "I knock out the fixes you keep putting off.",
+   "Fix-It List Done"
+  ]
  }
 }
