@@ -100,7 +100,7 @@
           "value": "booktoppro.com"
         }
       ],
-      "destination": "/pros/",
+      "destination": "/build/",
       "permanent": false
     },
     {
