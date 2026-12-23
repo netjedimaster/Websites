@@ -9,10 +9,11 @@ const SLUG = /^[a-z0-9-]{3,60}$/;
 
 async function paidLive(slug) {
   const sq = encodeURIComponent(`metadata['slug']:'${slug}' AND metadata['offer']:'app' AND status:'succeeded'`);
-  const r = await fetch(`${STRIPE}/v1/payment_intents/search?query=${sq}&limit=1`, { headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` } });
+  const r = await fetch(`${STRIPE}/v1/payment_intents/search?query=${sq}&limit=1&expand[]=data.latest_charge`, { headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` } });
   const j = await r.json();
   if (!r.ok) throw new Error((j.error && j.error.message) || 'stripe ' + r.status);
   const pi = j.data && j.data[0];
+  if (pi && pi.latest_charge && typeof pi.latest_charge === 'object' && pi.latest_charge.refunded) return null; // refunded = off
   return pi ? R.fromMeta(pi.metadata || {}) : null;
 }
 

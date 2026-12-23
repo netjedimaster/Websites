@@ -305,7 +305,7 @@ const NPH={"appliance": 4, "carpet": 4, "cleaning": 5, "drywall": 4, "electrical
 const prem=(tr,n)=>'/shared/prem/'+(HK[tr]||'handyman')+(n>1?'-'+n:'')+'.jpg';
 const drawHB=()=>{const tr=$('trade').value;if(!tr){$('hbs').innerHTML='';return}if(!HBset)HB=pics.length?'o':1;if(HB==='o'&&!pics.length)HB=1;if(HB==='b'&&!BAN)HB=1;
  $('hbs').innerHTML=Array.from({length:NPH[HK[tr]]||3},(_,i)=>i+1).map(n=>`<button class="${HB===n?'on':''}" data-hb="${n}" aria-label="Banner photo ${n}"><img src="${prem(tr,n)}" alt=""></button>`).join('')+`<button class="${HB==='p'?'on':''}" data-hb="p" aria-label="Color only"><span class="pl" style="position:absolute;inset:0;--d:${col[0]};--a:${col[1]}"></span><small>Color only</small></button>`+(BAN?`<button class="${HB==='b'?'on':''}" data-hb="b" aria-label="My banner"><img src="${BAN}" alt=""><small>My banner</small></button>`:'')+`<label class="hbu" for="banf"><b>+</b><small>Upload my own</small></label>`+(pics.length?`<button class="${HB==='o'?'on':''}" data-hb="o" aria-label="My work photo"><img src="${pics[0]}" alt=""><small>My photo</small></button>`:'')};
-setTimeout(()=>{$('banf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{BAN=(await shrink(f,1400)).toDataURL('image/jpeg',.85);HB='b';HBset=true;drawHB();$('fw').dispatchEvent(new Event('input'))}catch(_){}e.target.value=''});$('hbs').addEventListener('click',e=>{const b=e.target.closest('[data-hb]');if(!b)return;e.preventDefault();HB=['o','p','b'].includes(b.dataset.hb)?b.dataset.hb:+b.dataset.hb;HBset=true;drawHB()});$('trade').addEventListener('change',drawHB);drawHB()},0);
+setTimeout(()=>{$('banf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{BAN=(await shrink(f,1400)).toDataURL('image/jpeg',.85);HB='b';HBset=true;drawHB();$('fw').dispatchEvent(new Event('input'))}catch(_){modal('That photo did not load','Try a different photo. Or take a screenshot of it and use the screenshot.')}e.target.value=''});$('hbs').addEventListener('click',e=>{const b=e.target.closest('[data-hb]');if(!b)return;e.preventDefault();HB=['o','p','b'].includes(b.dataset.hb)?b.dataset.hb:+b.dataset.hb;HBset=true;drawHB()});$('trade').addEventListener('change',drawHB);drawHB()},0);
 $('trade').innerHTML='<option value="">Pick one</option>'+Object.keys(T).map(t=>`<option>${t}</option>`).join('');
 let SV=[];
 const readSvc=()=>SV=SV.map((s,i)=>$('sn'+i)?[$('sn'+i).value,s[1],$('sp'+i).value]:s);
@@ -332,7 +332,7 @@ const dk=[...top].sort((x,y)=>lum(x)-lum(y))[0];let ac=top.find(v=>Math.abs(lum(
 if(lum(dk)>140){col=[hex(dk.map(n=>n*.35|0)),hex(dk)]}else col=[hex(dk),hex(ac)];
 drawDots();$('logoh').textContent='Logo added ✓';}catch(_){$('logoh').textContent='That picture didn\'t work. Tap a color instead.'}e.target.value=''});
 const drawThumbs=()=>{setTimeout(drawHB,0);$('thumbs').innerHTML=pics.map((p,i)=>`<div><img src="${p}" alt="Work photo ${i+1}"><button data-i="${i}" aria-label="Remove photo">×</button></div>`).join('')};
-$('pics').addEventListener('change',async e=>{for(const f of [...e.target.files]){if(pics.length>=3)break;try{pics.push((await shrink(f,1000)).toDataURL('image/jpeg',.82))}catch(_){}}drawThumbs();e.target.value=''});
+$('pics').addEventListener('change',async e=>{for(const f of [...e.target.files]){if(pics.length>=3)break;try{pics.push((await shrink(f,1000)).toDataURL('image/jpeg',.82))}catch(_){modal('That photo did not load','Try a different photo. Or take a screenshot of it and use the screenshot.')}}drawThumbs();e.target.value=''});
 $('lgp').addEventListener('click',e=>{if(e.target.id==='lgx'){logo='';$('lgp').innerHTML=''}});
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pics.splice(+b.dataset.i,1);drawThumbs()}});
 
@@ -347,7 +347,7 @@ const hsum=()=>{const a=slots($('wdf').value,$('wdt').value),b=slots($('wef').va
  $('hsum').textContent='Customers will see: Mon-Fri '+(a.length?a.map(hl).join(', '):'no times')+'. Sat-Sun '+(b.length?b.map(hl).join(', '):'off')+'.'};
 ['wdf','wdt','wef','wet','len'].forEach(i=>$(i).addEventListener('change',hsum));hsum();
 let bef='',aft='';
-const slot=async(id,lab,set)=>{$(id).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const u=(await shrink(f,1000)).toDataURL('image/jpeg',.82);set(u);const l=$(id).parentElement;l.style.backgroundImage=`url(${u})`;l.classList.add('has');$(lab).textContent=lab==='befl'?'Before ✓':'After ✓'}catch(_){}e.target.value=''})};
+const slot=async(id,lab,set)=>{$(id).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const u=(await shrink(f,1000)).toDataURL('image/jpeg',.82);set(u);const l=$(id).parentElement;l.style.backgroundImage=`url(${u})`;l.classList.add('has');$(lab).textContent=lab==='befl'?'Before ✓':'After ✓'}catch(_){modal('That photo did not load','Try a different photo. Or take a screenshot of it and use the screenshot.')}e.target.value=''})};
 slot('bef','befl',u=>{bef=u;window.__bx&&__bx(bef,aft)});slot('aft','aftl',u=>{aft=u;window.__bx&&__bx(bef,aft)});
 const show=id=>{['s1','s2','s3'].forEach(s=>$(s).hidden=s!==id);$('st').hidden=id!=='s3';scrollTo(0,0)};
 const TG={"carpet": ["Fresh, clean carpets. Dry in hours.", ["Pet stains handled", "Price before we start", "Local"]], "junk": ["Gone today. We load it, haul it, sweep up.", ["We do the lifting", "Price before we load", "Local"]], "pool": ["Clear water. Every week.", ["Chemicals included", "Price before work", "Local"]], "gutters": ["Clean gutters. No ladder for you.", ["Downspouts flushed", "Price before work", "Local"]], "plumbing": ["Leaks, clogs and water heaters. Fixed right.", ["Fast response", "Price before work", "Local"]], "pressure": ["Your driveway looks new by tonight.", ["Safe on siding", "Price before work", "Local"]], "cleaning": ["Walk in to a clean home. Every time.", ["Supplies included", "Price before we start", "Local"]], "lawn": ["Cut, edged and blown clean.", ["Clippings cleaned up", "Price before work", "Local"]], "drywall": ["Holes gone. Same day. Ready to paint.", ["Clean-up included", "Price before work", "Local"]], "painting": ["Clean lines. No mess left behind.", ["Furniture covered", "Price before work", "Local"]], "moving": ["Two guys, a truck, no stress.", ["Blankets and straps", "Price before we load", "Local"]], "pest": ["Bugs gone. Safe for kids and pets.", ["Kid and pet safe", "Price before we spray", "Local"]], "flooring": ["New floors. Done right.", ["Old floor hauled off", "Price before work", "Local"]], "fence": ["Built solid. Built to last.", ["Clean-up included", "Price before work", "Local"]], "lights": ["Your house, the best on the street.", ["We bring the ladder", "Price before we hang", "Local"]], "hvac": ["Heat and AC fixed fast. Fair price up front.", ["Fast response", "Price before work", "Local"]], "electrical": ["Safe, clean electrical work. Done right the first time.", ["Safe, tidy work", "Price before work", "Local"]], "roofing": ["Leaks stopped. Roofs that last.", ["Free inspection", "Price before work", "Local"]], "garage": ["Stuck door? Back up and running today.", ["Fast response", "Price before work", "Local"]], "appliance": ["Fixed at your place. No new appliance needed.", ["Fast response", "Price before work", "Local"]], "handyman": ["Your to-do list, done in one visit.", ["Clean-up included", "Price before work", "Local"]]};
@@ -454,11 +454,28 @@ $('buy').addEventListener('click',async()=>{
     const body={k,f:c.fi,b:c.bz,t:c.to,ph,j:c.jobs.map(x=>[x.n,x.d||'',num(x.p)]),d:c.col[0],a:c.col[1],h:c.hb==='b'?hbn:c.hb==='o'?(g[0]||''):'',hb:c.hb==='o'||c.hb==='b'?0:c.hb==='p'?9:c.hb,l,bf,af,g,
       wh:[+c.wd[0],+c.wd[1],+c.wk[0],+c.wk[1],c.len>4?0:c.len],dy:c.dy,of:c.of,st:c.st,tr:c.trs,back:location.href.split('#')[0]};
     const r=await fetch('/api/app?do=start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
-    if(j.url){location.href=j.url;return}
+    if(j.url){saveDraft();location.href=j.url;return}
     const why={first:'Add your first name.',town:'Type your town like this: Tampa, FL.',phone:'Your cell needs 10 digits.',jobs:'Add at least one job.',name:'That business name is taken. Add your town to it.'}[j.error]||'Checkout hiccup. Try again in a minute.';
     modal('One quick fix',why);
   }catch(e){modal('One quick fix','Checkout hiccup. Check your signal and try again.')}
   btn.disabled=false;btn.innerHTML=old});
+const BUY0=$('buy').innerHTML;
+addEventListener('pageshow',e=>{if(e.persisted){$('buy').disabled=false;$('buy').innerHTML=BUY0}});
+function saveDraft(){try{readSvc();const v=i=>$(i).value;const d={ts:Date.now(),tr:v('trade'),fi:v('first'),bz:v('biz'),to:v('town'),st:v('tst'),ph:v('phone'),SV,typed,DY,OF,TRS,str:v('str'),stn:v('stn'),HB,HBset,col,wd:[v('wdf'),v('wdt'),v('wef'),v('wet'),v('len')]},ph={BAN,pics,bef,aft,logo};
+ try{localStorage.setItem('bk-draft',JSON.stringify({...d,...ph}))}catch(_){localStorage.setItem('bk-draft',JSON.stringify(d))}}catch(_){}}
+(()=>{let d;try{d=JSON.parse(localStorage.getItem('bk-draft')||'null')}catch(_){}
+ if(!d||Date.now()-d.ts>3*864e5||!d.tr)return;
+ const set=(i,x)=>{if(x!==undefined&&x!==null)$(i).value=x};
+ set('trade',d.tr);$('trade').dispatchEvent(new Event('change',{bubbles:true}));
+ set('first',d.fi);set('biz',d.bz);set('town',d.to);set('tst',d.st);set('phone',d.ph);set('str',d.str);set('stn',d.stn);
+ ['wdf','wdt','wef','wet','len'].forEach((i,n)=>set(i,(d.wd||[])[n]));$('wdf').dispatchEvent(new Event('change'));
+ if(d.SV&&d.SV.length){SV=d.SV;drawSvc(true)}typed=!!d.typed;
+ DY=d.DY||DY;OF=d.OF??OF;TRS=d.TRS||[];if(d.col)col=d.col;drawDots();setTimeout(drawMore,0);
+ BAN=d.BAN||'';pics=d.pics||[];drawThumbs();HB=d.HB??HB;HBset=!!d.HBset;setTimeout(drawHB,0);
+ if(d.logo){logo=d.logo;$('lgp').innerHTML=`<img src="${logo}" alt="Your logo"><button id="lgx" aria-label="Remove logo">×</button>`}
+ const ph=(id,lab,u,t)=>{if(!u)return;const l=$(id).parentElement;l.style.backgroundImage=`url(${u})`;l.classList.add('has');$(lab).textContent=t};
+ bef=d.bef||'';aft=d.aft||'';ph('bef','befl',bef,'Before ✓');ph('aft','aftl',aft,'After ✓');if(bef&&aft&&window.__bx)__bx(bef,aft);
+ setTimeout(()=>{$('fw').hidden=false;$('build').click()},300)})();
 }
 </script>
 <div class="toast" id="toast" hidden><button class="tx" aria-label="Close">×</button><div class="ti">📱</div><div><b id="tq"></b><small id="tw"></small></div></div>

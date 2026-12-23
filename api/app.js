@@ -56,8 +56,10 @@ function base(req, slug) {
 // A paid charge for this app: offer 'app' = the $27, 'app-oto' = the kit (one tap, or later).
 async function findPaid(slug, offer) {
   const sq = encodeURIComponent(`metadata['slug']:'${slug}' AND metadata['offer']:'${offer}' AND status:'succeeded'`);
-  const r = await stripe('GET', `/v1/payment_intents/search?query=${sq}&limit=1`);
-  return r.data && r.data[0];
+  const r = await stripe('GET', `/v1/payment_intents/search?query=${sq}&limit=1&expand[]=data.latest_charge`);
+  const pi = r.data && r.data[0];
+  // Fully refunded = the app is off (and the name is free again).
+  return pi && !(pi.latest_charge && typeof pi.latest_charge === 'object' && pi.latest_charge.refunded) ? pi : undefined;
 }
 // His edits live on the Stripe customer from his $27 checkout: ed_d work days "123456" (0 = Sun), ed_ph phone "+1...",
 // ed_j0..ed_j3 his services as JSON [[name, note, price, flags], ...] split into 450-char pieces (flags: e = free estimate,
@@ -113,8 +115,8 @@ async function picUpload(dataUrl) {
 // booktoppro.com/<business name>, then + town, then + number: never one with files in b/ or a paid app.
 const RESERVED = /^(api|b|shared|build|pros|start|sample|p|s|u|k|m|trades|terms|kickstart|welcome|embed|media|case-studies|invoice)$/;
 async function freeSlug(name, town) {
-  const sl = (t) => String(t).toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
-  const base = sl(name), tw = sl(String(town).split(',')[0]);
+  const sl = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48).replace(/-+$/, '');
+  const base = sl(name) || 'pro', tw = sl(String(town).split(',')[0]);
   const tries = [base, `${base}-${tw}`].concat(Array.from({ length: 6 }, () => `${base}-${crypto.randomBytes(2).toString('hex')}`));
   for (const t of tries) {
     if (!SLUG.test(t) || RESERVED.test(t) || require('fs').existsSync(require('path').join(__dirname, '..', 'b', t))) continue;
