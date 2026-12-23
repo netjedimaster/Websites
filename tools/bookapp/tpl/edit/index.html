@@ -63,7 +63,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 .addt{display:flex;gap:8px;margin-top:12px}.addt .field{font-size:15px;padding:10px 12px}.addt .btn{padding:10px 14px;font-size:15px;flex:none}
 </style></head><body>
 <div class="w">
-<div class="top"><small>Your booking app</small><h1 id="ttl">Edit my app</h1><p>Tap a section to open it. Change anything, then tap Save at the bottom. Your app updates within a minute.</p></div>
+<div class="top"><small>Your booking app</small><h1 id="ttl">Edit my app</h1><p>Tap a section to open it. Change anything, then tap Save at the bottom. Your app updates within a minute.</p><a id="invl" href="/invoice/" style="display:block;margin-top:12px;padding:13px;border-radius:12px;background:#fff;color:#14181f;font-weight:800;text-align:center;text-decoration:none;border:2px solid #e5e7eb">🧾 Make an estimate or invoice</a></div>
 <div id="err" class="msg" style="display:none"></div>
 <div id="gate" class="card gate" style="display:none"><h2>Open your edit page</h2>
 <div class="sub">Type the email you used when you paid for your app.</div>
@@ -250,4 +250,5 @@ function save(){
  j(API+'&do=save&k='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({r:RB,hm:HM,hp:HM==='o'&&HP?HP:undefined,hb:HM==='o'&&HP&&HG?HG:undefined,lg:LG,of:OF,j:S,ph:ph,d:d,tw:TW.join(','),te:TE.join(','),wh:WH[0]+'-'+WH[1]+','+WH[2]+'-'+WH[3]+','+WH[4],b:BD,tr:TR,st:st})}).then(function(r){b.disabled=false;b.textContent='Save changes';
   if(r.ok){ED=r.ed||{};PH=r.phone||PH;HP='';HG='';bnDraw();ls('bk-'+SLUG+'-logo',LG);t('✓ Saved. Your app shows it within a minute.')}else t(r.error==='phone'?'Phone needs 10 digits':r.error==='logo'?'Logo too big. Try another picture.':r.error==='banner'?(oc('🌄'),'Pick a photo for the top of your app, or tap Our photo.'):'Could not save. Try again.')}).catch(function(){b.disabled=false;b.textContent='Save changes';t('Could not save. Check your signal.')})}
 start();
+;try{document.getElementById('invl').href='/invoice/?a='+encodeURIComponent(SLUG)}catch(e){}
 </script></body></html>
