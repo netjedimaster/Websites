@@ -89,9 +89,6 @@
     },
     "api/app.js": {
       "includeFiles": "{b/*/manifest.json,api/_live/**}"
-    },
-    "api/live.js": {
-      "includeFiles": "api/_live/**"
     }
   },
   "redirects": [

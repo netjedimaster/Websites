@@ -14,7 +14,7 @@
 // GET  /api/app?do=hero&a=<slug>&v=<version>  ->  small copy of his own banner photo, kept on his $27 payment (hp0..hp39).
 //                                       The sharp copy is a Stripe file link (ed_hu); the app shows it over the small one.
 // GET  /api/app?do=editkey&a=<slug>&s=<receipt> or &em=<checkout email>  ->  {"k": "..."}: opens the edit page from his setup page.
-// Self-built apps (booktoppro.com/build/, no files in b/<slug>/; drawn by api/live.js from the paid $27's metadata c0..):
+// Self-built apps (booktoppro.com/build/, no files in b/<slug>/; drawn by api/_live/serve.js from the paid $27's metadata c0..):
 // GET  /api/app?do=prices&t=<trade key>&st=<ST>  ->  {"jobs": [[name, note, price], ...]} starter jobs at the going rate in his state.
 // POST /api/app?do=pic   {d: data:image/jpeg}  ->  {"u": "https://files.stripe.com/links/..."} one photo for his app (max ~600 KB).
 // POST /api/app?do=start {settings}            ->  {"url": Stripe checkout, "slug"}. Paid = live at booktoppro.com/<slug>/ right away.
@@ -163,6 +163,8 @@ module.exports = async (req, res) => {
   const go = (url) => { res.statusCode = 303; res.setHeader('Location', url); res.setHeader('Cache-Control', 'no-store'); res.end(); };
 
   try {
+    if (act === 'live') return require('./_live/serve')(req, res);
+
     if (act === 'prices') {
       const tk = String(q.t || ''), st = String(q.st || '').toUpperCase().slice(0, 2);
       res.setHeader('Content-Type', 'application/json');

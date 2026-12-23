@@ -1,6 +1,6 @@
-// Apps built on booktoppro.com/build/ have no files in b/<slug>/: they are drawn by api/live.js from the paid $27.
+// Apps built on booktoppro.com/build/ have no files in b/<slug>/: they are drawn by api/_live/serve.js from the paid $27.
 // For an app page, check whether the static file the vercel.json rewrite would serve exists. If it does, do nothing
-// (every app built by tools/bookapp/build.py is untouched). If not, draw it with /api/live.
+// (every app built by tools/bookapp/build.py is untouched). If not, draw it with /api/app?do=live (api/_live/serve.js).
 export const config = { matcher: ['/:slug/', '/:slug/:sub/', '/:slug/:file(manifest.json|icon.svg|icon-180.png|icon-512.png)', '/b/:slug/', '/b/:slug/:sub/', '/b/:slug/:file(manifest.json|icon.svg|icon-180.png|icon-512.png)'] };
 
 const PAGES = /^(|yes|done|edit|get|manifest\.json|icon\.svg|icon-180\.png|icon-512\.png)$/;
@@ -20,7 +20,8 @@ export default async function middleware(request) {
     const r = await fetch(new URL(file, url.origin), { method: 'HEAD', headers: { 'x-bk-check': '1' } });
     if (r.ok) return;
   } catch (e) { return; }
-  const dest = new URL('/api/live', url.origin);
+  const dest = new URL('/api/app', url.origin);
+  dest.searchParams.set('do', 'live');
   dest.searchParams.set('a', slug);
   dest.searchParams.set('p', sub);
   return new Response(null, { headers: { 'x-middleware-rewrite': dest.toString() } });

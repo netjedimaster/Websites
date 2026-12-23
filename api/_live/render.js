@@ -1,6 +1,6 @@
 // Pages for apps people build themselves on booktoppro.com/build/ (no files in b/<slug>/).
 // Same templates as tools/bookapp/build.py (copied into api/_live/tpl by tools/bookapp/sync_live.sh), filled here on each request
-// from the app's settings, which live on his paid $27 (Stripe payment metadata c0..c29). See api/live.js.
+// from the app's settings, which live on his paid $27 (Stripe payment metadata c0..c29). See api/_live/serve.js.
 const fs = require('fs');
 const path = require('path');
 const HERE = __dirname;
