@@ -162,6 +162,7 @@ h1{margin-bottom:10px}.sub1{font-size:21px;font-weight:700;color:#14181f;margin:
 .lvp{height:210px;overflow-y:auto;overflow-x:hidden;transition:height .25s;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.12)}.lv.hid .lvp{display:none}.lv.big .lvp{height:62vh}#live{width:181.8%;transform:scale(.55);transform-origin:0 0;pointer-events:none}
 #fw>.card.acc>h2{cursor:pointer;position:relative;padding-right:28px}#fw>.card.acc>h2:after{content:'⌄';position:absolute;right:0;top:-4px;font-size:24px;color:#6b7280}#fw>.card.acc.open>h2:after{content:'⌃';top:4px}
 #fw>.card.acc:not(.open)>.cb{display:none}#fw>.card.acc.done:not(.open)>h2 span{background:#16a34a}.nx{display:block;width:100%;margin-top:16px;background:#14181f;color:#fff;border:0;border-radius:12px;padding:14px;font:800 16px Inter,Arial;cursor:pointer}
+.bax{position:relative;margin-top:12px;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#ddd;user-select:none}.bax img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bax .b0{filter:grayscale(.75) brightness(.72) contrast(.85) sepia(.25) blur(.4px)}.bax .b1{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}.bax .bl{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 8px rgba(0,0,0,.4)}.bax .bl span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:900;color:#14181f;box-shadow:0 2px 8px rgba(0,0,0,.3)}.bax em{position:absolute;bottom:10px;font-style:normal;font-size:12px;font-weight:900;color:#fff;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:6px}.bax .tg0{left:10px}.bax .tg1{right:10px}.bax .ex{position:absolute;top:10px;right:10px;font-style:normal;font-size:11px;font-weight:900;background:#c1121f;color:#fff;padding:3px 8px;border-radius:999px}.bax input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 [hidden]{display:none!important}
 </style><script src="/shared/adpic.js"></script></head><body>
 
@@ -215,6 +216,8 @@ h1{margin-bottom:10px}.sub1{font-size:21px;font-weight:700;color:#14181f;margin:
 <div class="card">
 <h2><span>4</span>Your photos</h2>
 <p class="hint" style="margin-top:6px;color:#14181f;font-weight:800">🔥 This is for your killer ad. <span style="color:#6b7280;font-weight:600">Optional. No photos yet? Tap Next to skip.</span></p>
+<div class="bax" id="bax"><img class="b0" id="bxb" alt=""><div class="b1" id="bx1"><img id="bxa" alt=""></div><div class="bl" id="bxl"><span>⇆</span></div><em class="tg0">BEFORE</em><em class="tg1">AFTER</em><i class="ex">EXAMPLE</i><input type="range" min="0" max="100" value="50" id="bxr" aria-label="Slide to compare"></div>
+<p class="hint" style="margin-top:6px">👆 Drag the slider. Your own before and after photos look like this in your app and your ad.</p>
 <div class="ba2"><label class="up slot" for="bef"><span id="befl">+ Before</span><input type="file" id="bef" accept="image/*"></label><label class="up slot" for="aft"><span id="aftl">+ After</span><input type="file" id="aft" accept="image/*"></label></div>
 <label class="up" for="pics">+ More work photos <i>(up to 3)</i><input type="file" id="pics" accept="image/*" multiple></label>
 <div class="thumbs" id="thumbs"></div>
@@ -473,5 +476,11 @@ let t=0;const upd=()=>{clearTimeout(t);t=setTimeout(()=>{try{if(!window.__bf)ret
 document.getElementById('lvb').addEventListener('click',e=>{e.preventDefault();const lv=document.getElementById('lv');lv.classList.toggle('big');e.target.textContent=lv.classList.contains('big')?'Smaller':'See it all'});
 document.getElementById('lvt').addEventListener('click',e=>{e.preventDefault();const lv=document.getElementById('lv');lv.classList.toggle('hid');e.target.textContent=lv.classList.contains('hid')?'Show':'Hide'});
 new MutationObserver(()=>{if(!fw.hidden)upd()}).observe(fw,{attributes:true,attributeFilter:['hidden']});upd();
+})();</script>
+<script>(()=>{const r=document.getElementById('bxr'),set=v=>{document.getElementById('bx1').style.clipPath='inset(0 0 0 '+v+'%)';document.getElementById('bxl').style.left=v+'%'};r.addEventListener('input',()=>set(r.value));
+const pic=()=>{if(!window.__bf)return;const t=document.getElementById('trade').value||document.getElementById('pick').value,u='/shared/prem/'+(({"Junk removal":"junk","House cleaning":"cleaning","Carpet cleaning":"carpet","Lawn care":"lawn","Pressure washing":"pressure","Handyman":"handyman","Drywall":"drywall","Painting":"painting","Moving":"moving","Flooring":"flooring","Fence and decks":"fence","Pest control":"pest","Pool cleaning":"pool","Gutters":"gutters","Holiday lights":"lights","HVAC":"hvac","Plumbing":"plumbing","Electrical":"electrical","Roofing":"roofing","Garage doors":"garage","Appliance repair":"appliance"})[t]||'handyman')+'.jpg';
+ ['bxb','bxa'].forEach(id=>{const im=document.getElementById(id);if(im.getAttribute('src')!==u)im.src=u})};
+document.getElementById('trade').addEventListener('change',pic);setTimeout(pic,300);
+let t=50,dir=1;set(50);const iv=setInterval(()=>{t+=dir;if(t>=72||t<=28)dir*=-1;set(t)},30);r.addEventListener('pointerdown',()=>clearInterval(iv),{once:true});r.addEventListener('input',()=>clearInterval(iv),{once:true});
 })();</script>
 </body></html>
