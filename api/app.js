@@ -111,7 +111,7 @@ async function picUpload(dataUrl) {
   return u && HURX.test(u) ? u : '';
 }
 // booktoppro.com/<business name>, then + town, then + number: never one with files in b/ or a paid app.
-const RESERVED = /^(api|b|shared|build|pros|start|sample|p|s|u|k|m|trades|terms|kickstart|welcome|embed|media|case-studies)$/;
+const RESERVED = /^(api|b|shared|build|pros|start|sample|p|s|u|k|m|trades|terms|kickstart|welcome|embed|media|case-studies|invoice)$/;
 async function freeSlug(name, town) {
   const sl = (t) => String(t).toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
   const base = sl(name), tw = sl(String(town).split(',')[0]);

@@ -4,7 +4,7 @@
 export const config = { matcher: ['/:slug/', '/:slug/:sub/', '/:slug/:file(manifest.json|icon.svg|icon-180.png|icon-512.png)', '/b/:slug/', '/b/:slug/:sub/', '/b/:slug/:file(manifest.json|icon.svg|icon-180.png|icon-512.png)'] };
 
 const PAGES = /^(|yes|done|edit|get|manifest\.json|icon\.svg|icon-180\.png|icon-512\.png)$/;
-const NOT_APPS = /^(api|b|shared|build|pros|start|sample|p|s|u|k|m|trades|terms|kickstart|welcome|embed|media|case-studies|_vercel)$/;
+const NOT_APPS = /^(api|b|shared|build|pros|start|sample|p|s|u|k|m|trades|terms|kickstart|welcome|embed|media|case-studies|invoice|_vercel)$/;
 
 export default async function middleware(request) {
   if (request.headers.get('x-bk-check')) return;  // our own file check below: let it through to the file
