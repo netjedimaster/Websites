@@ -40,7 +40,7 @@ input:focus,select:focus{outline:3px solid #f5b30199;border-color:#0f1c2e}
 .bar i{display:block;height:100%;width:0;background:#f5b301;transition:width .3s}
 .bl{opacity:.75;margin-top:10px;font-size:15px}
 /* preview app */
-.top{text-align:center;padding:8px 0 12px}
+.top{text-align:center;padding:8px 0 12px}.cg{text-align:center;background:#fff7d1;border:2px solid #14181f;border-radius:18px;padding:18px 16px;margin:4px 0 16px;box-shadow:4px 4px 0 #14181f}.cg b{display:block;font-size:24px;line-height:1.25;margin-top:6px}.cg p{margin:10px 0 6px;font-weight:800}.cg ol{text-align:left;display:inline-block;margin:0;padding-left:22px;font-weight:600}.cg li{margin:2px 0}
 .top b{font-size:20px;display:block}
 .top>span{font-size:14px;opacity:.75}
 .phone{background:#f6f4ef;color:#1a1f36;border-radius:22px;overflow:hidden;position:relative;border:6px solid #000}
@@ -249,7 +249,7 @@ h1{margin-bottom:10px}.sub1{font-size:21px;font-weight:700;color:#14181f;margin:
 </div>
 
 <div class="w" id="s3" hidden>
-<div class="top"><b>Your app is built, <span id="pn"></span>.</b><span>Built in real time. Tap it like a customer would 👇</span></div>
+<div class="cg"><div style="font-size:44px;line-height:1">🎉</div><b>Congratulations, <span id="pn"></span>!<br>Your app is built.</b><p>Now test it like a customer:</p><ol><li><span class="tp">Tap</span> a job</li><li><span class="tp">Tap</span> a day and time</li><li><span class="tp">Tap</span> the book button at the bottom</li></ol></div>
 <div class="phone" id="app"></div>
 <div class="vs"><h2>Better than a website</h2><p style="margin:-4px 0 12px;font-size:20px;font-weight:900">A website: <s style="color:#9aa0aa;font-weight:700">$3,000</s><br><span style="color:#16a34a">Your app: $27 one time</span></p>
 <div class="vr"><div><b>A website</b><span>✗ $1,000s</span><span>✗ They read, then call 5 pros</span><span>✗ Monthly fees</span></div>
@@ -455,6 +455,7 @@ $('buy').addEventListener('click',async()=>{
 t.querySelector('.tx').onclick=()=>{off=true;t.hidden=true};
 const show=()=>{if(off)return;if(!document.getElementById('fw').hidden){t.hidden=true;return}const q=Q[i++%Q.length];const a=/^[aeiou]/i.test(q[0])?'an':'a';document.getElementById('tq').textContent='App built for '+a+' '+q[0]+' pro';document.getElementById('tw').textContent=q[1];t.hidden=false;t.classList.remove('in');void t.offsetWidth;t.classList.add('in');setTimeout(()=>{if(!off)t.hidden=true},5000)};
 setTimeout(()=>{show();setInterval(show,20000)},4000)})();</script>
+<script>if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.querySelectorAll('.tp').forEach(e=>e.textContent='Click');</script>
 <script>(()=>{
 const fw=document.getElementById('fw'),cards=[...fw.querySelectorAll(':scope > div.card')];
 cards.forEach((c,i)=>{const h=c.querySelector('h2'),cb=document.createElement('div');cb.className='cb';while(h.nextSibling)cb.appendChild(h.nextSibling);c.appendChild(cb);c.classList.add('acc');
