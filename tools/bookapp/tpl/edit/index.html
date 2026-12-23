@@ -147,7 +147,7 @@ function load(){Promise.all([fetch('../').then(function(r){return r.text()}),j(A
  LG=ED.lg||'';lgShow();
  var hm=h.match(/\.hero\{[^}]*background:(#[0-9a-fA-F]{6})/),ht=h.match(/shared\/hero\/([a-z]+)\.jpg/),ha=h.match(/\.tag\{[^}]*background:(#[0-9a-fA-F]{6})/);
  var pk=h.match(/data-tk="([a-z]+)" data-hb="(\d)"(?: data-top="([^"]*)")?/);x.innerHTML=pk&&pk[3]||'';
- HB={dk:hm?hm[1]:'#0f1c2e',ac:ha?ha[1]:'#f5b301',tk:ht?ht[1]:'',pk:pk?pk[1]:'',hb:pk?pk[2]:'',top:x.value};HM=ED.hm||(HB.pk&&/^[123]$/.test(HB.hb)?HB.hb:HB.pk&&HB.hb==='9'?'p':'');HP='';bnDraw();
+ HB={dk:hm?hm[1]:'#0f1c2e',ac:ha?ha[1]:'#f5b301',tk:ht?ht[1]:'',pk:pk?pk[1]:'',hb:pk?pk[2]:'',top:x.value};HM=ED.hm||(HB.pk&&/^[1-5]$/.test(HB.hb)?HB.hb:HB.pk&&HB.hb==='9'?'p':'');HP='';bnDraw();
  OF=ED.of!==undefined?ED.of:5;
  draw();fold();$('ed').style.display='';$('bar').style.display=''}).catch(function(){err('Could not load your app. Check your signal and reload.')})}
 // Folded sections: each card is one line with what's set now; tap to open.
@@ -155,7 +155,7 @@ var DNF=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function dsum(d){if(d==='0123456')return 'Every day';if(d==='12345')return 'Mon-Fri';if(d==='123456')return 'Mon-Sat';return d.split('').map(function(k){return DNF[+k]}).join(', ')||'No days'}
 var SUM={'💵':function(){return S.length+' service'+(S.length==1?'':'s')},'🏷':function(){return OF?OF+'% off when they book online':'No discount'},
  '⭐':function(){var r=$('sr').value.trim(),n=$('sn').value.trim();return r&&n?r+' stars · '+n+' ratings':'Not shown'},'✅':function(){return TR.length?TR.join(' · '):'None picked'},
- '🖼':function(){return LG?'Logo added':'No logo yet'},'🌄':function(){return /^[123]$/.test(HM)?'Photo '+HM:HM==='o'?'Your photo':HM==='p'?'Plain color':HB.pk?'Your photo':'Our photo'},'📱':function(){return $('ph').value||'Not set'},'📅':function(){return dsum(onDays())},
+ '🖼':function(){return LG?'Logo added':'No logo yet'},'🌄':function(){return /^[1-5]$/.test(HM)?'Photo '+HM:HM==='o'?'Your photo':HM==='p'?'Plain color':HB.pk?'Your photo':'Our photo'},'📱':function(){return $('ph').value||'Not set'},'📅':function(){return dsum(onDays())},
  '⏰':function(){return hl(WH[0])+' to '+hl(WH[1])+' · '+(WH[4]?WH[4]+'-hour jobs':'all-day jobs')},'📌':function(){return (BD.length||RB.length)?(BD.length+RB.length)+' time'+((BD.length+RB.length)==1?'':'s')+' blocked out'+(RB.length?' ('+RB.length+' repeating)':''):'Block out every booking you confirm'}};
 function oc(k){var e=document.querySelector('#ed .fs[data-k="'+k+'"]');if(e){var c=e.closest('.card');c.classList.add('open');c.scrollIntoView({behavior:'smooth',block:'start'})}}
 function sums(){[].forEach.call(document.querySelectorAll('#ed .fs'),function(e){var f=SUM[e.getAttribute('data-k')];if(f)try{e.textContent=f()}catch(x){}})}
@@ -224,8 +224,9 @@ function lgEnc(im){var Z=[200,160,128,96,72];for(var i=0;i<Z.length;i++){var k=M
  x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);u=c.toDataURL('image/jpeg',.82);if(u.length<=7900)return u}return ''}
 function lgPick(inp){var f=inp.files[0];if(!f)return;var im=new Image();im.onload=function(){var u=lgEnc(im);URL.revokeObjectURL(im.src);inp.value='';if(!u)return t("That picture didn't work. Try another.");LG=u;lgShow();t('Looks good. Tap Save.')};im.onerror=function(){t("That picture didn't work. Try another.")};im.src=URL.createObjectURL(f)}
 // Top of his app (Bo 12/16): our trade photo, his own photo, or a plain color. His photo is shrunk on his phone (max 20,000 chars).
-function bnSrc(k){if(k==='o')return HP||ED.hu||(ED.hv?API+'&do=hero&v='+ED.hv:'');if(/^[123]$/.test(k))return '/shared/prem/'+HB.pk+(k>1?'-'+k:'')+'.jpg';if(k===''&&HB.pk)return HB.top;return k===''&&HB.tk?'../../shared/hero/'+HB.tk+'.jpg':''}
-function bnDraw(){var box=$('bns');box.innerHTML='';(HB.pk?(HB.hb==='0'?[['','Your photo']]:[]).concat([['1','Photo 1'],['2','Photo 2'],['3','Photo 3'],['o',HB.hb==='0'?'New photo':'My photo'],['p','Plain color']]):[['','Our photo'],['o','My photo'],['p','Plain color']]).forEach(function(o){var k=o[0],b=el('button','bn'+(HM===k?' on':'')),p=el('div','bp'),u=bnSrc(k);b.type='button';
+var NPH={"appliance":4,"carpet":4,"cleaning":5,"drywall":4,"electrical":5,"fence":4,"flooring":5,"garage":4,"gutters":4,"handyman":4,"hvac":5,"junk":4,"lawn":5,"lights":4,"moving":4,"painting":5,"pest":5,"plumbing":5,"pool":4,"pressure":5,"roofing":5};
+function bnSrc(k){if(k==='o')return HP||ED.hu||(ED.hv?API+'&do=hero&v='+ED.hv:'');if(/^[1-5]$/.test(k))return '/shared/prem/'+HB.pk+(k>1?'-'+k:'')+'.jpg';if(k===''&&HB.pk)return HB.top;return k===''&&HB.tk?'../../shared/hero/'+HB.tk+'.jpg':''}
+function bnDraw(){var box=$('bns');box.innerHTML='';(HB.pk?(HB.hb==='0'?[['','Your photo']]:[]).concat(Array.from({length:(NPH[HB.pk]||3)},function(_,i){return [String(i+1),'Photo '+(i+1)]}).concat([['o',HB.hb==='0'?'New photo':'My photo'],['p','Plain color']])):[['','Our photo'],['o','My photo'],['p','Plain color']]).forEach(function(o){var k=o[0],b=el('button','bn'+(HM===k?' on':'')),p=el('div','bp'),u=bnSrc(k);b.type='button';
   if(k==='p'||(k===''&&!u))p.style.background='linear-gradient(135deg,'+HB.dk+' 0%,'+HB.ac+' 140%)';else if(u)p.style.backgroundImage='url("'+u+'")';else{p.style.background=HB.dk;p.textContent='📷 Add'}
   b.appendChild(p);b.appendChild(document.createTextNode(o[1]));b.onclick=function(){if(k==='o'&&!bnSrc('o')){$('hpi').click();return}HM=k;bnDraw()};box.appendChild(b)});
  $('hpb').style.display=HM==='o'&&bnSrc('o')?'':'none'}

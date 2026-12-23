@@ -135,7 +135,7 @@ function edApply(){
  // Top of the app: his own photo (o) or a plain color (p); nothing set = our trade photo.
  var hb=document.querySelector('.hero');if(hb&&ED.hm&&!hb.getAttribute('data-hm')){var dk=getComputedStyle(hb).backgroundColor,tg=document.querySelector('.tag');hb.setAttribute('data-hm',ED.hm);
   if(ED.hm==='o'&&ED.hv)hb.style.background=(ED.hu?'url("'+ED.hu+'") center/cover,':'')+'url("/api/app?do=hero&a='+SLUG+'&v='+ED.hv+'") center/cover '+dk;
-  else if(/^[123]$/.test(ED.hm)&&hb.getAttribute('data-tk'))hb.style.background=dk+' url(/shared/prem/'+hb.getAttribute('data-tk')+(ED.hm>1?'-'+ED.hm:'')+'.jpg) center 40%/cover';
+  else if(/^[1-5]$/.test(ED.hm)&&hb.getAttribute('data-tk'))hb.style.background=dk+' url(/shared/prem/'+hb.getAttribute('data-tk')+(ED.hm>1?'-'+ED.hm:'')+'.jpg) center 40%/cover';
   else if(ED.hm==='p'&&hb.getAttribute('data-hb')==='9'){}
   else if(ED.hm==='p')hb.style.background='linear-gradient(135deg,'+dk+' 0%,'+(tg?getComputedStyle(tg).backgroundColor:dk)+' 140%)'}
  if(ED.lg&&/^data:image\/(png|jpeg|webp);base64,/.test(ED.lg)){var li=document.getElementById('lgo');if(!li){li=document.createElement('img');li.id='lgo';li.alt='';var hin=document.querySelector('.hero .in');hin.insertBefore(li,hin.firstChild)}li.src=ED.lg}
