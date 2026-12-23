@@ -99,7 +99,8 @@ input:focus,select:focus{outline:3px solid #f5b30199;border-color:#0f1c2e}
 .adc .t{font-weight:900;font-size:17px;margin-top:10px;background:#f1f3f6;border-radius:10px;padding:10px}
 .adc .d{white-space:pre-line;font-size:15px;margin-top:8px;background:#f1f3f6;border-radius:10px;padding:10px;position:relative;overflow:hidden;max-height:210px}
 .adc .d:after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,#f1f3f6 75%)}
-.adc .adh{margin:12px 0 2px;font-weight:800;color:#14181f}.adl{display:block;margin-top:12px;font-size:14px;color:#14181f}.adv{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;margin-top:8px;background:#e5e7eb}.adv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.adv .av1{position:absolute;inset:0;animation:avw 4s ease-in-out infinite}.adv .avl{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4);animation:avl 4s ease-in-out infinite}.adv em{position:absolute;top:10px;left:10px;font-style:normal;font-size:12px;font-weight:900;color:#fff;background:#c0392b;padding:4px 8px;border-radius:6px}.adv em.r{left:auto;right:10px;background:#1e8e3e}.adv .avx{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:900;color:#fff;background:rgba(0,0,0,.6);padding:4px 12px;border-radius:99px}.adv .avb{position:absolute;left:0;right:0;bottom:0;padding:12px;background:rgba(17,24,39,.85);color:#fff;font-weight:800}@keyframes avw{0%,10%{clip-path:inset(0 0 0 95%)}50%,60%{clip-path:inset(0 0 0 5%)}100%{clip-path:inset(0 0 0 95%)}}@keyframes avl{0%,10%{left:95%}50%,60%{left:5%}100%{left:95%}}
+.twr{display:grid;grid-template-columns:1fr 96px;gap:10px;align-items:end}.twr label{margin:0}.twr select{width:100%}
+.adh{margin:12px 0 2px;font-weight:800;color:#14181f}.adl{display:block;margin-top:12px;font-size:14px;color:#14181f}.adv{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;margin-top:8px;background:#e5e7eb}.adv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.adv .av1{position:absolute;inset:0;animation:avw 4s ease-in-out infinite}.adv .avl{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4);animation:avl 4s ease-in-out infinite}.adv em{position:absolute;top:10px;left:10px;font-style:normal;font-size:12px;font-weight:900;color:#fff;background:#c0392b;padding:4px 8px;border-radius:6px}.adv em.r{left:auto;right:10px;background:#1e8e3e}.adv .avx{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:900;color:#fff;background:rgba(0,0,0,.6);padding:4px 12px;border-radius:99px}.adv .avb{position:absolute;left:0;right:0;bottom:0;padding:12px;background:rgba(17,24,39,.85);color:#fff;font-weight:800}@keyframes avw{0%,10%{clip-path:inset(0 0 0 95%)}50%,60%{clip-path:inset(0 0 0 5%)}100%{clip-path:inset(0 0 0 95%)}}@keyframes avl{0%,10%{left:95%}50%,60%{left:5%}100%{left:95%}}
 .adp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.adc figure{margin:0}.adc figure img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}.adc figcaption{font-size:12px;font-weight:800;color:#6b7280;margin-top:4px}.adc .adp1 img{width:100%;aspect-ratio:1;border-radius:12px;display:block;margin-top:10px;background:#e5e7eb}.adc .adn{font-size:14px;color:#6b7280;margin:8px 0 0}.adc .lk{display:block;width:100%;margin-top:10px;background:#0f1c2e;color:#fff;border:0;border-radius:12px;padding:13px;font:800 16px Inter,Arial;cursor:pointer}
 .lgp{position:relative;display:inline-block;margin-top:10px}.lgp img{max-width:140px;max-height:80px;display:block;background:#f1f3f6;border-radius:10px;padding:6px}.lgp button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:#0f1c2e;color:#fff;font-weight:900;cursor:pointer}
 .lg{position:absolute;top:10px;left:10px;z-index:2;background:#fff;border-radius:10px;padding:6px;box-shadow:0 2px 8px #0004}.lg img{position:static;display:block;max-width:90px;max-height:46px;width:auto;height:auto;object-fit:contain}
@@ -191,7 +192,7 @@ h1{margin-bottom:10px}.sub1{font-size:21px;font-weight:700;color:#14181f;margin:
 <label for="trade">What you do<select id="trade"></select></label>
 <label for="first">First name<input id="first" autocomplete="given-name"></label>
 <label for="biz">Business name <i>(optional)</i><input id="biz" autocomplete="organization"></label>
-<label for="town">Your town<input id="town" autocomplete="address-level2" placeholder="Example: Tampa, FL"></label>
+<div class="twr"><label for="town">Your town<input id="town" autocomplete="address-level2" placeholder="Example: Tampa"></label><label for="tst">State<select id="tst" autocomplete="address-level1"><option value="">State</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></label></div>
 <label for="phone">Cell phone<input id="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
 </div>
 
@@ -311,9 +312,10 @@ $('svcs').addEventListener('click',e=>{const x=e.target.closest('[data-x]'),a=e.
 $('trade').addEventListener('change',()=>{drawSvc();lp()});drawSvc();
 // Starter jobs at the going rate in his state, from real Marketplace ads (api/app?do=prices). Only until he types his own.
 let typed=false;$('svcs').addEventListener('input',()=>typed=true);
-const lp=()=>{const tr=$('trade').value,k=HK[tr],m=$('town').value.match(/,\s*([A-Za-z]{2})\s*$/);if(!k||typed)return;
+const twn=()=>{const v=$('town').value.trim(),m=v.match(/^(.*?),\s*([A-Za-z]{2})\s*$/);if(m){$('tst').value=m[2].toUpperCase();return m[1].trim()+', '+m[2].toUpperCase()}const st=$('tst').value;return v&&st?v.replace(/,\s*$/,'')+', '+st:v};
+const lp=()=>{const tr=$('trade').value,k=HK[tr],m=twn().match(/,\s*([A-Za-z]{2})\s*$/);if(!k||typed)return;
  fetch('/api/app?do=prices&t='+k+'&st='+(m?m[1].toUpperCase():'')).then(r=>r.json()).then(j=>{if(typed||$('trade').value!==tr||!j.jobs||!j.jobs.length)return;T[tr]=j.jobs;drawSvc()}).catch(()=>{})};
-$('town').addEventListener('change',lp);document.addEventListener('input',()=>$('e').textContent='');
+$('town').addEventListener('change',lp);$('tst').addEventListener('change',lp);document.addEventListener('input',()=>$('e').textContent='');
 const drawDots=()=>{const L=C.includes(col)?C:[col,...C];$('dots').innerHTML=L.map((c,i)=>`<button class="dot${c===col?' on':''}" data-c="${c.join(',')}" aria-label="Color ${i+1}"><i style="background:${c[0]}"></i><i style="background:${c[1]}"></i></button>`).join('')};
 drawDots();
 $('dots').addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b)return;col=C.find(c=>c.join(',')===b.dataset.c)||col;drawDots();$('logoh').textContent='Tap a color or add your logo.'});
@@ -366,7 +368,7 @@ const S={};
 const sl3=(f,t,L)=>{f=+f;t=+t;if(!f||!t||t<=f)return[];if(L===9)return[f];const o=[];for(let h=f;h+L<=t;h+=L)o.push(h);return o.length?o:[f]};
 const tc=x=>x.replace(/\b\w/g,c=>c.toUpperCase());
 const pr=p=>{const n=parseInt(String(p).replace(/\D/g,''));return n?'$'+n:'Free estimate'};
-const fromForm=()=>{const tr=$('trade').value;return{tr,fi:$('first').value.trim(),to:$('town').value.trim(),bz:$('biz').value.trim(),
+const fromForm=()=>{const tr=$('trade').value;return{tr,fi:$('first').value.trim(),to:twn(),bz:$('biz').value.trim(),
  jobs:(readSvc(),SV).map(s=>({n:String(s[0]).trim(),d:s[1]||'',p:String(s[2]).trim()})).filter(j=>j.n),dy:DY.join(''),of:OF,hb:HB,ban:BAN,st:stOf(),trs:[...TRS],
  pics:[...pics],bef,aft,logo,col:[...col],wd:[$('wdf').value,$('wdt').value],wk:[$('wef').value,$('wet').value],len:+$('len').value}};
 const SAMPLE={tr:'Junk removal',fi:'John',to:'Charlotte, NC',bz:"John's Hauling",sample:true,
@@ -407,7 +409,7 @@ const render=(c,id)=>{
 };
 window.__bf={fromForm,render};
 $('build').addEventListener('click',()=>{
-  const tr=$('trade').value,fi=$('first').value.trim(),to=$('town').value.trim(),ph=$('phone').value.replace(/\D/g,'');
+  const tr=$('trade').value,fi=$('first').value.trim(),to=twn(),ph=$('phone').value.replace(/\D/g,'');
   if(!tr||!fi||!to||ph.length<10){$('e').textContent='Fill in what you do, your first name, your town and a mobile number.';return}
   $('e').textContent='';show('s2');
   const steps=['Adding your name','Adding your jobs and prices','Adding your photos','Matching your colors','Setting your booking times'];let k=0;
@@ -438,7 +440,7 @@ const openForm=()=>{const t=$('trade');if(!t.value){t.value=$('pick').value;t.di
 $('mine').addEventListener('click',openForm);$('mine2').addEventListener('click',openForm);
 $('buy').addEventListener('click',async()=>{
   const c=fromForm(),k=HK[c.tr]||'handyman',ph=$('phone').value.replace(/\D/g,'');
-  if(!/,\s*[A-Za-z]{2}\s*$/.test(c.to)){modal('Add your state','Type your town like this: Tampa, FL. Then tap Make it mine again.');return}
+  if(!/,\s*[A-Za-z]{2}\s*$/.test(c.to)){modal('Pick your state','Pick your state next to your town. Then tap Make it mine again.');$('tst').focus();return}
   const btn=$('buy');if(btn.disabled)return;btn.disabled=true;const old=btn.innerHTML;btn.innerHTML='Getting your checkout ready…';
   const jpg=(src,max,bg)=>new Promise(ok=>{if(!src)return ok('');const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);const x=cv.getContext('2d');if(bg){x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height)}x.drawImage(im,0,0,cv.width,cv.height);ok(cv.toDataURL('image/jpeg',.8))};im.onerror=()=>ok('');im.src=src});
   const up=async(src,max,bg)=>{const d=await jpg(src,max,bg);if(!d)return '';try{const r=await fetch('/api/app?do=pic',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({d})});const j=await r.json();return j.u||''}catch(e){return ''}};
