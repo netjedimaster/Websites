@@ -166,6 +166,17 @@ module.exports = async (req, res) => {
   try {
     if (act === 'live') return require('./_live/serve')(req, res);
 
+    if (act === 'logo') {  // his builder logo, same-origin so the invoice maker can draw it on a canvas
+      const c = await liveCfg(String(q.a || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 80));
+      const u = c && c.l ? String(c.l) : '';
+      if (!/^https:\/\/files\.stripe\.com\//.test(u)) { res.statusCode = 404; return res.end(); }
+      const r = await fetch(u); if (!r.ok) { res.statusCode = 502; return res.end(); }
+      const ct = r.headers.get('content-type') || '';
+      if (!/^image\//.test(ct)) { res.statusCode = 415; return res.end(); }
+      res.setHeader('Content-Type', ct); res.setHeader('Cache-Control', 'public, max-age=86400');
+      return res.end(Buffer.from(await r.arrayBuffer()));
+    }
+
     if (act === 'prices') {
       const tk = String(q.t || ''), st = String(q.st || '').toUpperCase().slice(0, 2);
       res.setHeader('Content-Type', 'application/json');
