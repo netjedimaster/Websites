@@ -78,10 +78,10 @@ input:focus{border-color:#f5b301}
  <input id="to" placeholder="Moving to (address)" style="display:none">
  <input id="nm" placeholder="Your first name" autocomplete="given-name">
  <div class="photo" id="photo" style="display:none">📷 <b>Optional:</b> After your text opens, tap the camera icon next to the message box and add a photo of the job. You'll get an exact price faster.</div>
- <div class="how"><b>What happens next:</b> The button opens a text to {{FIRST}} with all of this filled in. Hit send and you're booked. {{FIRST}} only texts you back if the time needs to change.</div>
+ <div class="how"><b>What happens next:</b> The button opens a text to {{FIRST}} with all of this filled in. Hit send and you're booked.</div>
 </div>
 <div class="bar"><div class="in"><a class="btn off" id="go" href="#">Text {{FIRST}} to book</a><div class="note" id="note">Pick a job, a day and a time first</div></div></div>
-<div class="ok" id="ok"><div class="ck">✓</div><h2>You're booked!</h2><p><span class="w" id="okw"></span><br>{{FIRST}} only texts you if the time needs to change.</p><p>See you then!</p><small>Didn't send the text? Tap below and send it.</small><button onclick="document.getElementById('ok').classList.remove('show')">Go back</button></div>
+<div class="ok" id="ok"><div class="ck">✓</div><h2>You're booked!</h2><p><span class="w" id="okw"></span></p><p>See you then!</p><small>Didn't send the text? Tap below and send it.</small><button onclick="document.getElementById('ok').classList.remove('show')">Go back</button></div>
 {{PREVIEWSHEET}}</div>
 <script>
 var PHONE={{PHONEJS}}, NAME={{FIRSTJS}}, OFF=5;
@@ -188,7 +188,7 @@ function draw(){
  var msg='Hi '+NAME+', '+(n?'this is '+n+'. ':'')+ask+' '+when+'.'+(a?' Address: '+a+'.':'')+(to?' Moving to: '+to+'.':'')+' See you then!';
  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
  go.href='sms:'+PHONE+(ios?'&':'?')+'body='+encodeURIComponent(msg);
- go.textContent='Text '+NAME+' to book →';note.textContent='Opens your texts. Normal text rates apply. '+NAME+' only texts back if there\'s a problem.';
+ go.textContent='Text '+NAME+' to book →';note.textContent='Opens your texts. Normal text rates apply.';
 }
 var lastWhen='';
 var urg=document.getElementById('urgent');if(TR.urgent){urg.style.display='';urg.onclick=function(e){if(!PHONE){e.preventDefault();document.getElementById('pv').classList.add('show');return}this.href='tel:'+PHONE}}
