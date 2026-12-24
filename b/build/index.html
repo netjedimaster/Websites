@@ -440,7 +440,7 @@ window.__bf={fromForm,render};
 $('build').addEventListener('click',()=>{
   const tr=$('trade').value,fi=$('first').value.trim(),to=twn(),ph=$('phone').value.replace(/\D/g,'');
   if(!tr||!fi||!to||ph.length<10){$('e').textContent='Fill in what you do, your first name, your town and a mobile number.';return}
-  $('e').textContent='';show('s2');try{fbq('track','Lead')}catch(_){}
+  $('e').textContent='';show('s2');if(!TK)try{fbq('track','Lead')}catch(_){}
   const steps=['Adding your name','Adding your jobs and prices','Adding your photos','Matching your colors','Setting your booking times'];let k=0;
   const tick=setInterval(()=>{k++;$('bi').style.width=(k/steps.length*100)+'%';if(k<steps.length)$('bl').textContent=steps[k];else{clearInterval(tick);S.app={job:0,day:-1,time:-1};render(fromForm(),'app');show('s3')}},450);
 });
@@ -466,10 +466,12 @@ $('pick').innerHTML=Object.keys(T).map(t=>`<option${t==='Junk removal'?' selecte
 $('pick').addEventListener('change',e=>{const tr=e.target.value;delete S.sapp;render(sampleFor(tr),'sapp');
  const tsel=$('trade');if(tsel){tsel.value=tr;tsel.dispatchEvent(new Event('change',{bubbles:true}))}});
 render(sampleFor('Junk removal'),'sapp');
+const TK=(location.search.match(/[?&]test=([a-z0-9]+)/)||[])[1]||'';
+if(TK)(()=>{const d=document.createElement('div');d.style.cssText='position:sticky;top:0;z-index:9999;background:#dc2626;color:#fff;font:800 14px Inter,Arial;text-align:center;padding:10px';d.textContent='TEST MODE. The $27 button won\'t charge you.';document.body.prepend(d)})();
 const openForm=()=>{const t=$('trade');if(!t.value){t.value=$('pick').value;t.dispatchEvent(new Event('change',{bubbles:true}))}$('fw').hidden=false;$('fw').scrollIntoView({behavior:'smooth'})};
 $('mine').addEventListener('click',openForm);$('mine2').addEventListener('click',openForm);
 $('buy').addEventListener('click',async()=>{
-  try{fbq('track','InitiateCheckout',{value:27,currency:'USD'})}catch(_){}
+  if(!TK)try{fbq('track','InitiateCheckout',{value:27,currency:'USD'})}catch(_){}
   const c=fromForm(),k=HK[c.tr]||'handyman',ph=$('phone').value.replace(/\D/g,'');
   if(!/,\s*[A-Za-z]{2}\s*$/.test(c.to)){modal('Pick your state','Pick your state next to your town. Then tap Make it mine again.');$('tst').focus();return}
   const btn=$('buy');if(btn.disabled)return;btn.disabled=true;const old=btn.innerHTML;btn.innerHTML='Getting your checkout ready…';
@@ -480,6 +482,7 @@ $('buy').addEventListener('click',async()=>{
     const num=v=>{const n=parseInt(String(v||'').replace(/[^\d]/g,''),10);return isNaN(n)?0:n};
     const body={k,f:c.fi,b:c.bz,t:c.to,ph,j:c.jobs.map(x=>[x.n,x.d||'',num(x.p)]),d:c.col[0],a:c.col[1],h:c.hb==='b'?hbn:c.hb==='o'?(g[0]||''):'',hb:c.hb==='o'||c.hb==='b'?0:c.hb==='p'?9:c.hb,l,bf,af,g,
       wh:[+c.wd[0],+c.wd[1],+c.wk[0],+c.wk[1],c.len>4?0:c.len],dy:c.dy,of:c.of,st:c.st,tr:c.trs,back:location.href.split('#')[0]};
+    if(TK){try{sessionStorage.setItem('bk-test',JSON.stringify({...body,key:TK}))}catch(_){}saveDraft();location.href='/build/test/?p=yes';return}
     const r=await fetch('/api/app?do=start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
     if(j.url){saveDraft();location.href=j.url;return}
     const why={first:'Add your first name.',town:'Type your town like this: Tampa, FL.',phone:'Your cell needs 10 digits.',jobs:'Add at least one job.',name:'That business name is taken. Add your town to it.'}[j.error]||'Checkout hiccup. Try again in a minute.';

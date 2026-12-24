@@ -26,6 +26,7 @@ const LIVE = require('./_live/render');
 const STRIPE = process.env.STRIPE_API_BASE || 'https://api.stripe.com';
 const SLUG = /^[a-z0-9-]{3,60}$/;
 const FRONT = 2700, KIT = 7000, KIT_LATER = 17000;
+const TESTKEY = 'btf715fdf4';  // builder test link: booktoppro.com/build/?test=btf715fdf4
 
 async function stripe(method, path, form, idem) {
   const headers = { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` };
@@ -225,6 +226,25 @@ module.exports = async (req, res) => {
       const u = await picUpload(d);
       if (!u) { res.statusCode = 502; return res.end('{"u":""}'); }
       return res.end(JSON.stringify({ u }));
+    }
+
+    // TEST MODE (Bo 12/24): booktoppro.com/build/?test=<TESTKEY> lets someone tap the $27 button without paying, to try the
+    // upsell page and the setup page after it. Nothing is charged, nothing is saved, no app goes live. Pages carry a red TEST bar.
+    if (act === 'test') {
+      res.setHeader('Cache-Control', 'no-store');
+      let b = req.body || {};
+      if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
+      if (req.method !== 'POST' || b.key !== TESTKEY) { res.statusCode = 403; return res.end('Test link not valid.'); }
+      let c;
+      try { c = LIVE.clean(b); } catch (e) { res.statusCode = 400; return res.end('Something is missing in the builder: ' + e.message); }
+      const slug = String(LIVE.biz(c)).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'your-business';
+      const pg = b.p === 'done' ? 'done' : 'yes';
+      let h = pg === 'done' ? LIVE.done(c, slug) : LIVE.yes(c);
+      const bar = `<div style="position:sticky;top:0;z-index:9999;background:#dc2626;color:#fff;font:800 14px Inter,Arial,sans-serif;text-align:center;padding:10px 12px">TEST MODE. No charge. Nothing goes live.${pg === 'done' ? ' App and edit links won\'t open.' : ''}</div>`;
+      h = h.replace(/<body([^>]*)>/i, (m) => m + bar);
+      if (pg === 'yes') h = h.replace(/<\/body>/i, `<script>(function(){var f=document.getElementById('oto'),n=document.getElementById('nob');if(f)f.onsubmit=function(e){e.preventDefault();location.href='/build/test/?p=done&kit=1'};if(n)n.href='/build/test/?p=done'})();</script></body>`);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      return res.end(h);
     }
 
     if (act === 'start') {
