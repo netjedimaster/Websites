@@ -43,7 +43,7 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.k,.hd,.lead b,.sub b,.big span,.w
 <div class="app">
 <div class="ok">✅ Paid. Your app is live. Setup is next.</div>
 <div class="oto"><span class="w">WAIT!</span>ONE-TIME OFFER<small>Only on this screen. Leave and the $70 price is gone.</small></div>
-<div class="v"><video src="../../shared/oto.mp4?v=1" poster="../../shared/oto.jpg?v=1" controls playsinline preload="metadata"></video></div><div class="vcap">Tap play. 60 seconds, sound on.</div>
+<div class="v" style="position:relative"><video id="otov" src="../../shared/oto.mp4?v=1" poster="../../shared/oto.jpg?v=1" controls playsinline preload="auto"></video><button type="button" id="otos" hidden style="position:absolute;left:50%;bottom:18%;transform:translateX(-50%);border:0;border-radius:999px;background:#C83266;color:#fff;font:900 20px Inter,Arial,sans-serif;padding:14px 26px;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer">🔊 Tap for sound</button></div><div class="vcap">60 seconds. Sound on.</div>
 <div class="kick">Your app works now. Here's how to make it work twice as hard.</div>
 <h1>The little-known free place where neighbors <span>beg</span> for {{AGUY}}.</h1>
 <div class="lead">They're not browsing. They're asking <b>"Who do you recommend?"</b></div>
@@ -70,4 +70,8 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.k,.hd,.lead b,.sub b,.big span,.w
 <a class="no" id="nob" href="../done/">No thanks. I'll let the other guys answer Jen. (Later it's $197.)</a>
 </div><script>(function(){var s=(location.search.match(/[?&]s=(cs_[A-Za-z0-9_]+)/)||[])[1];var f=document.getElementById('oto');
 if(s){f.action='/api/app?do=oto&s='+s;document.getElementById('nob').href='../done/?s='+s;f.onsubmit=function(){var b=document.getElementById('otob');b.disabled=true;b.textContent='Adding it to your order...'}}
-else{f.onsubmit=function(e){e.preventDefault();location.href='../get/'}}})();</script><script>try{localStorage.removeItem('bk-draft')}catch(e){}</script></body></html>
+else{f.onsubmit=function(e){e.preventDefault();location.href='../get/'}}})();</script><script>/* Bo 12/24: play the offer video by itself, with sound. Phones that block sound get it muted plus a Tap for sound button. */
+(function(){var v=document.getElementById('otov'),s=document.getElementById('otos');if(!v||!v.play)return;
+function on(){v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});s.hidden=true}
+s.onclick=on;v.addEventListener('volumechange',function(){if(!v.muted)s.hidden=true});
+v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var q=v.play();s.hidden=false;if(q&&q.catch)q.catch(function(){})})})();</script><script>try{localStorage.removeItem('bk-draft')}catch(e){}</script></body></html>
