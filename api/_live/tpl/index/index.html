@@ -188,7 +188,7 @@ function draw(){
  var msg='Hi '+NAME+', '+(n?'this is '+n+'. ':'')+ask+' '+when+'.'+(a?' Address: '+a+'.':'')+(to?' Moving to: '+to+'.':'')+' Can you confirm?';
  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
  go.href='sms:'+PHONE+(ios?'&':'?')+'body='+encodeURIComponent(msg);
- go.textContent='Text '+NAME+' to book →';note.textContent='No app. No signup. '+NAME+' texts back to confirm.';
+ go.textContent='Text '+NAME+' to book →';note.textContent='Opens your texts. '+NAME+' texts back to confirm. Normal text rates apply.';
 }
 var lastWhen='';
 var urg=document.getElementById('urgent');if(TR.urgent){urg.style.display='';urg.onclick=function(e){if(!PHONE){e.preventDefault();document.getElementById('pv').classList.add('show');return}this.href='tel:'+PHONE}}
