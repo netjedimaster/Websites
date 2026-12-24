@@ -211,6 +211,7 @@ h1 span{color:#C83266;background:none}
 <label for="trade">What you do<select id="trade"></select></label>
 <label for="first">First name<input id="first" autocomplete="given-name"></label>
 <label for="biz">Business name <i>(optional)</i><input id="biz" autocomplete="off" name="bkbiz"></label>
+<label for="slg">Your slogan <i>(optional)</i><input id="slg" maxlength="60" autocomplete="off" placeholder="Walk in to a clean home. Every time."></label>
 <div class="twr"><label for="town">Service area<input id="town" autocomplete="address-level2" placeholder="Main town, like: Tampa"></label><label for="tst">State<select id="tst" autocomplete="address-level1"><option value="">State</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></label></div>
 <div id="arw1" hidden><input id="ar1" class="ar" maxlength="30" placeholder="Another town you work in, like: Waxhaw" aria-label="Another service area"></div><div id="arw2" hidden><input id="ar2" class="ar" maxlength="30" placeholder="One more town, like: Apex" aria-label="One more service area"></div>
 <button type="button" class="sadd" id="aradd">+ Add another town you work in</button>
@@ -333,7 +334,7 @@ const drawSvc=(keep)=>{const j=T[$('trade').value];if(!keep)SV=j?j.map(s=>[s[0],
  $('svcs').innerHTML=j?SV.map((s,i)=>`<div class="svc"><input id="sn${i}" value="${esc(s[0])}" aria-label="Job ${i+1}" placeholder="Job name"><input id="sp${i}" inputmode="numeric" value="${esc(s[2])}" aria-label="Price ${i+1}" placeholder="$">${SV.length>1?`<button class="sx" data-x="${i}" aria-label="Delete job ${i+1}">×</button>`:''}<input id="sd${i}" class="sd" value="${esc(s[1])}" maxlength="50" aria-label="Job ${i+1} description" placeholder="Short description, like: Kitchen, baths, floors"></div>`).join('')+(SV.length<6?'<button class="sadd" id="sadd">+ Add a job</button>':''):'<p class="hint">Pick what you do in step 1 and your jobs show up here.</p>'};
 $('svcs').addEventListener('click',e=>{const x=e.target.closest('[data-x]'),a=e.target.closest('#sadd');if(!x&&!a)return;e.preventDefault();readSvc();typed=true;
  if(x)SV.splice(+x.dataset.x,1);else{SV.push(['','','']);}drawSvc(true);if(a)$('sn'+(SV.length-1)).focus()});
-$('trade').addEventListener('change',()=>{drawSvc();lp()});drawSvc();
+$('trade').addEventListener('change',()=>{drawSvc();lp();$('slg').placeholder=(TG[HK[$('trade').value]]||TG.handyman)[0]});drawSvc();
 // Starter jobs at the going rate in his state, from real Marketplace ads (api/app?do=prices). Only until he types his own.
 let typed=false;$('svcs').addEventListener('input',()=>typed=true);
 const twn=()=>{const v=$('town').value.trim(),m=v.match(/^(.*?),\s*([A-Za-z]{2})\s*$/);if(m){$('tst').value=m[2].toUpperCase();return m[1].trim()+', '+m[2].toUpperCase()}const st=$('tst').value;return v&&st?v.replace(/,\s*$/,'')+', '+st:v};
@@ -396,7 +397,7 @@ const tc=x=>x.replace(/\b\w/g,c=>c.toUpperCase());
 const pr=p=>{const n=parseInt(String(p).replace(/\D/g,''));return n?'$'+n:'Free estimate'};
 const arOf=()=>['ar1','ar2'].map(i=>$(i).value.replace(/[,\s]+$/,'').trim()).filter(Boolean).map(x=>x.replace(/\b\w/g,m=>m.toUpperCase()));
 const areaTag=c=>c.ar&&c.ar.length?[c.to.split(',')[0],...c.ar].join(' · '):c.to;
-const fromForm=()=>{const tr=$('trade').value;return{tr,ar:arOf(),fi:$('first').value.trim().replace(/^./,x=>x.toUpperCase()),to:twn(),bz:$('biz').value.trim(),
+const fromForm=()=>{const tr=$('trade').value;return{tr,ar:arOf(),fi:$('first').value.trim().replace(/^./,x=>x.toUpperCase()),to:twn(),bz:$('biz').value.trim(),sl:$('slg').value.replace(/\s+/g,' ').trim(),
  jobs:(readSvc(),SV).map(s=>({n:String(s[0]).trim(),d:s[1]||'',p:String(s[2]).trim()})).filter(j=>j.n),dy:DY.join(''),of:OF,hb:HB,ban:BAN,st:stOf(),trs:[...TRS],
  pics:[...pics],bef,aft,logo,col:[...col],wd:[$('wdf').value,$('wdt').value],wk:[$('wef').value,$('wet').value],len:+$('len').value}};
 const SAMPLE={tr:'Junk removal',fi:'John',to:'Charlotte, NC',bz:"John's Hauling",sample:true,
@@ -411,7 +412,7 @@ const render=(c,id)=>{
   if(st.day<0||!sx(dd[st.day]).length)st.day=Math.max(0,dd.findIndex(x=>sx(x).length));
   const tt=sx(dd[st.day]).map(hl);
   el.innerHTML=`<div class="wm"><span>${c.sample?'SAMPLE':c.live?'LIVE PREVIEW':'PREVIEW'}</span></div>
-  <div class="hero${c.hb==='p'?' pl':''}">${c.hb==='p'?'':`<img src="${c.hb==='b'&&c.ban?c.ban:(c.hb===undefined||c.hb==='o')&&c.pics[0]?c.pics[0]:prem(c.tr,c.hb||1)}" alt="">`}${c.logo?`<div class="lg"><img src="${c.logo}" alt="Logo"></div>`:''}<div class="ht"><small>${esc(areaTag(c).toUpperCase())}</small><b>${esc(name)}</b><span>${esc((TG[HK[c.tr]]||TG.handyman)[0])}</span>${c.st?`<div class="stars2"><b>${'★★★★★'.slice(0,Math.round(c.st[0]))}${'☆☆☆☆☆'.slice(0,5-Math.round(c.st[0]))}</b>${c.st[0].toFixed(1)}${c.st[1]?` · ${c.st[1]} rating${c.st[1]==1?'':'s'}`:''}</div>`:''}</div></div>
+  <div class="hero${c.hb==='p'?' pl':''}">${c.hb==='p'?'':`<img src="${c.hb==='b'&&c.ban?c.ban:(c.hb===undefined||c.hb==='o')&&c.pics[0]?c.pics[0]:prem(c.tr,c.hb||1)}" alt="">`}${c.logo?`<div class="lg"><img src="${c.logo}" alt="Logo"></div>`:''}<div class="ht"><small>${esc(areaTag(c).toUpperCase())}</small><b>${esc(name)}</b><span>${esc(c.sl||(TG[HK[c.tr]]||TG.handyman)[0])}</span>${c.st?`<div class="stars2"><b>${'★★★★★'.slice(0,Math.round(c.st[0]))}${'☆☆☆☆☆'.slice(0,5-Math.round(c.st[0]))}</b>${c.st[0].toFixed(1)}${c.st[1]?` · ${c.st[1]} rating${c.st[1]==1?'':'s'}`:''}</div>`:''}</div></div>
   <div class="trust">${((c.trs&&c.trs.length)?c.trs:(TG[HK[c.tr]]||TG.handyman)[1]).map(t=>`<span><i>✓</i> ${esc(t)}</span>`).join('')}</div>
   <div class="sec">${(c.of===undefined?5:c.of)?`<div class="disc">Book here and save ${c.of===undefined?5:c.of}% on any job</div>`:''}
   <h3><span>1</span>What do you need?</h3>
@@ -435,7 +436,7 @@ const render=(c,id)=>{
   const ask="Message me and I'll send my booking link."+(ofv?` Book online and save ${ofv}%.`:'');
   const ADS=[['Fix their problem',`${lab} · ${town} · ${hk[2]}`,`${hk[0]} ${hk[1]}\n\n${jl}\n\n${trl?trl+' ':''}Price before I start.\nServing ${c.to}.\n${ask}`],
    ['Price up front',lo?`${lab} from $${lo} · ${town}`:`${lab} · ${town} · Free Estimates`,`Straight prices. No surprises.\n${jl}\n\nYou get the price before I start. ${trl}\nServing ${c.to}.\n${ask}`],
-   ['Easy booking',`${lab} · ${town} · ${ofv?`Save ${ofv}% Online`:'Book Online'}`,`${tg0[0]} ${trl?trl+' ':''}Price before I start.\n${c.jobs.slice(0,2).map(j=>j.n+' from '+pr(j.p)+'.').join(' ')}\nServing ${c.to}.\nMessage me to book.${ofv?` Book online and save ${ofv}%.`:' Book online in 20 seconds.'}`]];
+   ['Easy booking',`${lab} · ${town} · ${ofv?`Save ${ofv}% Online`:'Book Online'}`,`${c.sl||tg0[0]} ${trl?trl+' ':''}Price before I start.\n${c.jobs.slice(0,2).map(j=>j.n+' from '+pr(j.p)+'.').join(' ')}\nServing ${c.to}.\nMessage me to book.${ofv?` Book online and save ${ofv}%.`:' Book online in 20 seconds.'}`]];
   const ttl=ADS[0][1],dsc=ADS[0][2];
   const slug=name.toLowerCase().replace(/'s\b/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
   $('lnk').innerHTML=`<b>Your link</b><div class="url">booktoppro.com/${esc(slug)}</div><p>Put it on Marketplace, texts, flyers, anywhere.</p>`;
@@ -494,7 +495,7 @@ $('buy').addEventListener('click',async()=>{
     const [hbn,l,bf,af,...g]=await Promise.all([c.hb==='b'&&c.ban?up(c.ban,1400):'',up(c.logo,500,true),up(c.bef,1000),up(c.aft,1000),...c.pics.map(p=>up(p,1000))]);
     const num=v=>{const n=parseInt(String(v||'').replace(/[^\d]/g,''),10);return isNaN(n)?0:n};
     const body={k,f:c.fi,b:c.bz,t:c.to,ph,j:c.jobs.map(x=>[x.n,x.d||'',num(x.p)]),d:c.col[0],a:c.col[1],h:c.hb==='b'?hbn:c.hb==='o'?(g[0]||''):'',hb:c.hb==='o'||c.hb==='b'?0:c.hb==='p'?9:c.hb,l,bf,af,g,
-      wh:[+c.wd[0],+c.wd[1],+c.wk[0],+c.wk[1],c.len>4?0:c.len],dy:c.dy,of:c.of,st:c.st,tr:c.trs,ar:c.ar,back:location.href.split('#')[0]};
+      wh:[+c.wd[0],+c.wd[1],+c.wk[0],+c.wk[1],c.len>4?0:c.len],dy:c.dy,of:c.of,st:c.st,tr:c.trs,ar:c.ar,sl:c.sl,back:location.href.split('#')[0]};
     if(TK){try{sessionStorage.setItem('bk-test',JSON.stringify({...body,key:TK}))}catch(_){}saveDraft();location.href='/build/test/?p=yes';return}
     const r=await fetch('/api/app?do=start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
     if(j.url){saveDraft();location.href=j.url;return}
@@ -504,13 +505,13 @@ $('buy').addEventListener('click',async()=>{
   btn.disabled=false;btn.innerHTML=old});
 const BUY0=$('buy').innerHTML;
 addEventListener('pageshow',e=>{if(e.persisted){$('buy').disabled=false;$('buy').innerHTML=BUY0}});
-function saveDraft(){try{readSvc();const v=i=>$(i).value;const d={ts:Date.now(),tr:v('trade'),fi:v('first'),bz:v('biz'),to:v('town'),st:v('tst'),ar1:v('ar1'),ar2:v('ar2'),ph:v('phone'),SV,typed,DY,OF,TRS,str:v('str'),stn:v('stn'),HB,HBset,col,wd:[v('wdf'),v('wdt'),v('wef'),v('wet'),v('len')]},ph={BAN,pics,bef,aft,logo};
+function saveDraft(){try{readSvc();const v=i=>$(i).value;const d={ts:Date.now(),tr:v('trade'),fi:v('first'),bz:v('biz'),sl:v('slg'),to:v('town'),st:v('tst'),ar1:v('ar1'),ar2:v('ar2'),ph:v('phone'),SV,typed,DY,OF,TRS,str:v('str'),stn:v('stn'),HB,HBset,col,wd:[v('wdf'),v('wdt'),v('wef'),v('wet'),v('len')]},ph={BAN,pics,bef,aft,logo};
  try{localStorage.setItem('bk-draft',JSON.stringify({...d,...ph}))}catch(_){localStorage.setItem('bk-draft',JSON.stringify(d))}}catch(_){}}
 (()=>{let d;try{d=JSON.parse(localStorage.getItem('bk-draft')||'null')}catch(_){}
  if(!d||Date.now()-d.ts>3*864e5||!d.tr)return;
  const set=(i,x)=>{if(x!==undefined&&x!==null)$(i).value=x};
  set('trade',d.tr);$('trade').dispatchEvent(new Event('change',{bubbles:true}));
- set('first',d.fi);set('biz',d.bz);set('town',d.to);set('tst',d.st);set('ar1',d.ar1);set('ar2',d.ar2);showAr();set('phone',d.ph);set('str',d.str);set('stn',d.stn);
+ set('first',d.fi);set('biz',d.bz);set('slg',d.sl);set('town',d.to);set('tst',d.st);set('ar1',d.ar1);set('ar2',d.ar2);showAr();set('phone',d.ph);set('str',d.str);set('stn',d.stn);
  ['wdf','wdt','wef','wet','len'].forEach((i,n)=>set(i,(d.wd||[])[n]));$('wdf').dispatchEvent(new Event('change'));
  if(d.SV&&d.SV.length){SV=d.SV;drawSvc(true)}typed=!!d.typed;
  DY=d.DY||DY;OF=d.OF??OF;TRS=d.TRS||[];if(d.col)col=d.col;drawDots();setTimeout(drawMore,0);
