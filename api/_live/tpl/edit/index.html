@@ -84,12 +84,12 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 <input class="field" id="l4" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Last 4 digits of your card">
 <button class="btn" onclick="byEmail()">Open my edit page</button></div>
 <div id="ed" style="display:none">
-<div class="vid" id="vid" style="display:none"><button type="button" class="fh" id="vidh"><div class="fht"><div class="vt">▶️ Watch first: set up your app in 1 minute</div><span class="fs">Tap to watch</span></div><span class="chev">⌄</span></button><div class="cb"><video id="vidv" controls playsinline preload="none"></video></div></div>
+<div class="vid" id="vid" style="display:none"><button type="button" class="fh" id="vidh"><div class="fht"><div class="vt">▶️ Watch first: Set up your app in 1 minute</div><span class="fs">Tap to watch</span></div><span class="chev">⌄</span></button><div class="cb"><video id="vidv" controls playsinline preload="none"></video></div></div>
 <div class="card" id="sched"><h2>🗓️ Schedule adjuster</h2>
 <div class="msg">📌 <b>Got a booking text? Add the job here right away.</b> Customers only see the times you still have open.</div>
 <div class="chips" id="sdays"></div><div class="sday" id="sday"></div>
 <div class="tips"><b>💡 Tips</b><ul>
-<li><b>New booking:</b> tap the open time they asked for. Add their name and number. Tap <b>Save + text</b> and they get your "You're confirmed" text.</li>
+<li><b>New booking:</b> Tap the open time they asked for. Add their name and number. Tap <b>Save + text</b> and they get your "You're confirmed" text.</li>
 <li><b>Running late?</b> Tap the job, then <b>+</b> next to Start. Tap <b>Save + text</b> and they get "Can we do 8:30 instead of 8:00?"</li>
 <li><b>Done early?</b> Tap <b>−</b> next to Finish. Your next open time moves up by itself.</li>
 <li><b>Taking longer?</b> Tap <b>+</b> next to Finish. If it runs into your next job, you'll see a warning, so you can text them first.</li>
@@ -265,9 +265,9 @@ $('sh').onclick=function(e){if(e.target===this)shut()};
 function others(){var c=CUR;return dayIdx(c.x).filter(function(i){return i!==c.i}).map(function(i){return JB[i]})}
 function warn(){var c=CUR,o=others(),w=wkOf(c.x),r='',y='';o.forEach(function(k){var who=k[6]?' with '+k[6]:'';
   if(k[1]<c.e&&c.s<k[2]){if(!r)r='⚠️ This runs into your '+tm(k[1])+' job'+who+'. Text them before you save.'}
-  else if(c.e<=k[1]&&k[1]-c.e<GP){if(!y)y='Heads up: only '+(k[1]-c.e)+' min before your '+tm(k[1])+' job.'}
-  else if(k[2]<=c.s&&c.s-k[2]<GP){if(!y)y='Heads up: only '+(c.s-k[2])+' min after your '+tm(k[1])+' job ends.'}});
- if(!r&&!y&&c.e>w[1]*60)y='Heads up: this goes past your '+hl(w[1])+' finish.';return r?['r',r]:y?['y',y]:null}
+  else if(c.e<=k[1]&&k[1]-c.e<GP){if(!y)y='Heads up: Only '+(k[1]-c.e)+' min before your '+tm(k[1])+' job.'}
+  else if(k[2]<=c.s&&c.s-k[2]<GP){if(!y)y='Heads up: Only '+(c.s-k[2])+' min after your '+tm(k[1])+' job ends.'}});
+ if(!r&&!y&&c.e>w[1]*60)y='Heads up: This goes past your '+hl(w[1])+' finish.';return r?['r',r]:y?['y',y]:null}
 function dur(m){var h=Math.floor(m/60),n=m%60;return (h?h+' hr'+(h>1?'s':''):'')+(h&&n?' ':'')+(n?n+' min':'')}
 function smsTo(ph,body){var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);return 'sms:'+(ph?'+1'+ph:'')+(ios?'&':'?')+'body='+encodeURIComponent(body)}
 function msgFor(c){var nm=String(c.nm||'').trim(),hi='Hi'+(nm?' '+nm:'')+','+(NAME?" it's "+NAME+'.':'')+' ',day=dlbl(c.x);
