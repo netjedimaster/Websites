@@ -3,7 +3,7 @@
 <script>
 // Test mode pages (Bo 12/24): shows the real upsell page (?p=yes) and setup page (?p=done) for the app built in /build/?test=...
 // No charge. The builder saves what was built in this tab only (sessionStorage 'bk-test').
-(function(){var p=(location.search.match(/[?&]p=(yes|done)/)||[])[1]||'yes',b=null;try{b=JSON.parse(sessionStorage.getItem('bk-test')||'null')}catch(e){}
+(function(){var p=(location.search.match(/[?&]p=(yes|done|app)/)||[])[1]||'yes',b=null;try{b=JSON.parse(sessionStorage.getItem('bk-test')||'null')}catch(e){}
 var m=document.getElementById('m');
 if(!b){m.innerHTML='Nothing to show yet. Build an app first on your test link, then tap the $27 button.';return}
 b.p=p;fetch('/api/app?do=test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.text().then(function(t){return{ok:r.ok,t:t}})})

@@ -238,12 +238,14 @@ module.exports = async (req, res) => {
       let c;
       try { c = LIVE.clean(b); } catch (e) { res.statusCode = 400; return res.end('Something is missing in the builder: ' + e.message); }
       const slug = String(LIVE.biz(c)).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'your-business';
-      const pg = b.p === 'done' ? 'done' : 'yes';
-      let h = pg === 'done' ? LIVE.done(c, slug) : LIVE.yes(c);
-      const bar = `<div style="position:sticky;top:0;z-index:9999;background:#dc2626;color:#fff;font:800 14px Inter,Arial,sans-serif;text-align:center;padding:10px 12px">TEST MODE. No charge. Nothing goes live.${pg === 'done' ? ' App and edit links won\'t open.' : ''}</div>`;
+      const pg = b.p === 'done' ? 'done' : b.p === 'app' ? 'app' : 'yes';
+      let h = pg === 'done' ? LIVE.done(c, slug) : pg === 'app' ? LIVE.app(c, slug) : LIVE.yes(c);
+      // His app in test: same page as live; base makes ../shared/ photos load from the site root.
+      if (pg === 'app') h = h.replace(/<head([^>]*)>/i, (m) => m + '<base href="/' + slug + '/">');
+      const bar = `<div style="position:sticky;top:0;z-index:9999;background:#dc2626;color:#fff;font:800 14px Inter,Arial,sans-serif;text-align:center;padding:10px 12px">TEST MODE. No charge. Nothing goes live.${pg === 'done' ? ' The edit page opens after a real purchase.' : pg === 'app' ? ' <a href="/build/test/?p=done" style="color:#fff">Back to setup</a>' : ''}</div>`;
       h = h.replace(/<body([^>]*)>/i, (m) => m + bar);
       // Test done page: ?kit=1 shows the kit as bought; any kit buy link stays in test mode (no checkout, no real app lookup).
-      if (pg === 'done') h = h.replace(/<\/body>/i, `<script>(function(){if(/kit=1/.test(location.search)){try{plus=true;kitDraw();mkShow()}catch(e){}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="do=kit"],a[href*="do=buy"]');if(a){e.preventDefault();e.stopPropagation();location.href='/build/test/?p=done&kit=1'}},true)})();</script></body>`);
+      if (pg === 'done') h = h.replace(/<\/body>/i, `<script>(function(){if(/kit=1/.test(location.search)){try{plus=true;kitDraw();mkShow()}catch(e){}}document.addEventListener('click',function(e){var c=e.target.closest&&e.target,a=c&&c.closest('a[href*="do=kit"],a[href*="do=buy"]');if(a){e.preventDefault();e.stopPropagation();location.href='/build/test/?p=done&kit=1';return}a=c&&c.closest('a[href="../?paid=1"]');if(a){e.preventDefault();e.stopPropagation();location.href='/build/test/?p=app';return}a=c&&c.closest('a[href="../edit/"]');if(a){e.preventDefault();e.stopPropagation();var n=document.getElementById('tnote');if(!n){n=document.createElement('div');n.id='tnote';n.style.cssText='position:fixed;left:12px;right:12px;bottom:16px;z-index:9999;background:#0f1c2e;color:#fff;border-radius:14px;padding:14px 16px;font:600 15px Inter,Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35)';document.body.appendChild(n)}n.textContent='Test mode: the edit page opens after a real purchase. There is nothing saved to edit yet.';clearTimeout(n._t);n._t=setTimeout(function(){n.remove()},4500)}},true)})();</script></body>`);
       if (pg === 'yes') h = h.replace(/<\/body>/i, `<script>(function(){var f=document.getElementById('oto'),n=document.getElementById('nob');if(f)f.onsubmit=function(e){e.preventDefault();location.href='/build/test/?p=done&kit=1'};if(n)n.href='/build/test/?p=done'})();</script></body>`);
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       return res.end(h);

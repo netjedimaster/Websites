@@ -199,7 +199,9 @@ function mkVid(){if(!mkReady('v'))return;var c=document.getElementById('mkc'),x=
  (function loop(){var t=(performance.now()-t0)/1000;mkFrame(x,Math.min(t,14.99));p.style.width=Math.min(100,t/15*100)+'%';if(t<15)requestAnimationFrame(loop);else rec.stop()})()}
 mkShow();
 (function(){var u='';try{u=localStorage.getItem('bk-'+MK.slug+'-logo')||''}catch(e){}if(u)return mkLgSet(u);if(window.fetch)fetch('/api/app?do=phone&a='+MK.slug).then(function(r){return r.json()}).then(function(j){if(j&&j.ed&&/^data:image\/(png|jpeg|webp);base64,/.test(j.ed.lg||''))mkLgSet(j.ed.lg)}).catch(function(){})})();
-(function(){var w=['Book online','Same day','Free estimate','Like new',MK.price],h='';MK.pop=w[0];for(var i=0;i<w.length;i++)h+='<button type="button" onclick="mkBig(this)"'+(i?'':' class="on"')+'>'+w[i].replace(/</g,'&lt;')+'</button>';document.getElementById('mkws').innerHTML=h+'<input id="mkown" maxlength="18" placeholder="✏️ Or type your own" oninput="mkOwn(this)">'})();
+// Letter counter (Bo 12/24): so a full box reads as the limit, not a glitch.
+function mkCnt(i){var n=i.value.length,d=document.getElementById('mkcnt');if(!d)return;d.textContent=n>=18?'18 / 18 letters. That is the max, so the words fit on your video.':n+' / 18 letters';d.style.color=n>=18?'#C83266':'#6b7280';d.style.fontWeight=n>=18?'700':'400'}
+(function(){var w=['Book online','Same day','Free estimate','Like new',MK.price],h='';MK.pop=w[0];for(var i=0;i<w.length;i++)h+='<button type="button" onclick="mkBig(this)"'+(i?'':' class="on"')+'>'+w[i].replace(/</g,'&lt;')+'</button>';document.getElementById('mkws').innerHTML=h+'<input id="mkown" maxlength="18" placeholder="✏️ Or type your own" oninput="mkOwn(this);mkCnt(this)"><div id="mkcnt" style="width:100%;flex-basis:100%;font-size:12.5px;color:#6b7280;text-align:right;margin:4px 2px 0">0 / 18 letters</div>'})();
 
 
 function mkExB(x){if(!MK.exOn)return;x.save();x.font='900 44px Inter, Arial';x.textAlign='left';x.textBaseline='alphabetic';var t='EXAMPLE',w=x.measureText(t).width+56;x.fillStyle='rgba(0,0,0,.62)';mkRR(x,(1080-w)/2,800,w,72,36);x.fillStyle='#fff';x.fillText(t,(1080-w)/2+28,851);x.restore()}
