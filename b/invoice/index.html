@@ -44,7 +44,7 @@ label{display:block;font-weight:700;font-size:14px;margin-top:10px}input,textare
 <label id="pdl"><input type="checkbox" id="pd" style="display:inline;width:auto;margin:0 6px 0 0">Mark it PAID</label></div>
 
 <div class="card"><h2>📸 Job photos <i style="font-weight:500;font-size:14px">(optional)</i></h2>
-<p class="hint" style="margin-top:0">Up to 8. Add a before, then its after. Bigger job? Add more before and afters.</p>
+<p class="hint" style="margin-top:0">Up to 10. Add a before, then its after. Bigger job? Add more before and afters.</p>
 <label class="add" style="display:block;text-align:center">+ Add photos<input id="phf" type="file" accept="image/*" multiple hidden></label><div class="ths" id="ths"></div></div>
 
 <details class="card" id="sgd"><summary style="cursor:pointer;font:800 17px Inter,Arial;color:#14181f">✍️ With the customer in person? Let them sign <i style="font-weight:500;font-size:14px">(optional)</i></summary>
@@ -88,7 +88,7 @@ $('conv').onclick=()=>{keep();$('no').value=(+$('no').value||1000)+1;setMode('in
 const drawTh=()=>{$('ths').innerHTML=PH.map((p,i)=>`<div><img src="${p.src}" alt=""><button data-p="${i}" aria-label="Remove">×</button></div>`).join('')};
 $('ths').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;PH.splice(+b.dataset.p,1);drawTh();draw()});
 // Photos keep the order he picked them in (before, after, before, after...), even when one loads faster.
-$('phf').addEventListener('change',e=>{const fs=[...e.target.files].slice(0,8-PH.length);e.target.value='';Promise.all(fs.map(f=>new Promise(ok=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=r.result};r.onerror=()=>ok(null);r.readAsDataURL(f)}))).then(ims=>{ims.forEach(i=>{if(i&&PH.length<8)PH.push(i)});drawTh();draw()})});
+$('phf').addEventListener('change',e=>{const fs=[...e.target.files].slice(0,10-PH.length);e.target.value='';Promise.all(fs.map(f=>new Promise(ok=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=r.result};r.onerror=()=>ok(null);r.readAsDataURL(f)}))).then(ims=>{ims.forEach(i=>{if(i&&PH.length<10)PH.push(i)});drawTh();draw()})});
 (()=>{const c=$('sig'),x=c.getContext('2d');let d=false;x.lineWidth=6;x.lineCap='round';x.strokeStyle='#14181f';
  const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
  c.addEventListener('pointerdown',e=>{d=true;c.setPointerCapture(e.pointerId);const[a,b]=pt(e);x.beginPath();x.moveTo(a,b)});
