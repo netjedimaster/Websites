@@ -423,7 +423,7 @@ const render=(c,id)=>{
   <h3><span>3</span>Your name and address</h3>
   <input class="pin" data-in="nm" placeholder="Your first name" autocomplete="off" value="${esc(st.nm||'')}"><input class="pin" data-in="ad" placeholder="Street address" autocomplete="off" value="${esc(st.ad||'')}">
   ${c.bef&&c.aft?`<h3><span>4</span>Before + after</h3><div class="sl"><img src="${c.bef}" alt="Before"><img class="af" src="${c.aft}" alt="After"><div class="ln"></div><span class="tg" style="left:8px">BEFORE</span><span class="tg" style="right:8px">AFTER</span><div class="cap2">${esc(c.jobs[0].n)}<em>${esc(pr(c.jobs[0].p))}</em></div></div>`:''}
-  ${c.pics.length>((c.hb===undefined||c.hb==='o')?1:0)?`<h3><span>${c.bef&&c.aft?5:4}</span>Recent work</h3><div class="gal">${c.pics.map(p=>`<img src="${p}" alt="">`).join('')}</div>`:''}
+  ${c.pics.length>((c.hb===undefined||c.hb==='o')?1:0)?`<h3><span>${c.bef&&c.aft?5:4}</span>Recent work</h3><div class="gal">${c.pics.map(p=>`<img src="${p}" alt="">`).join('')}</div><p class="galh">Tap a photo to see it bigger.</p>`:''}
   <button class="book" data-bk="1">Text ${c.fi?esc(c.fi)+' ':''}to book →</button>
   <div class="note" hidden></div></div>`;
   if(c.sample||c.live)return;
@@ -552,4 +552,5 @@ window.__bx=(bef,aft)=>{if(!(bef&&aft))return;window.__own=1;const b=document.ge
 document.getElementById('trade').addEventListener('change',pic);setTimeout(pic,300);
 let t=50,dir=1;set(50);let iv=setInterval(()=>{t+=dir;if(t>=72||t<=28)dir*=-1;set(t)},30);r.addEventListener('pointerdown',()=>clearInterval(iv),{once:true});r.addEventListener('input',()=>clearInterval(iv),{once:true});
 })();</script>
+<style>.gal img{cursor:zoom-in}.lbx{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px}.lbx img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;aspect-ratio:auto!important;width:auto!important;height:auto!important}.lbx b{position:absolute;top:12px;right:16px;color:#fff;font:700 30px system-ui,sans-serif;line-height:1}.galh{font-size:12.5px;color:#6b7280;margin:6px 2px 0}</style><script>document.addEventListener('click',function(e){var t=e.target;if(!t.closest||!t.closest('.gal')||t.tagName!=='IMG')return;var o=document.createElement('div');o.className='lbx';var i=document.createElement('img');i.src=t.src;i.alt='';var x=document.createElement('b');x.textContent='\u2715';o.appendChild(i);o.appendChild(x);o.onclick=function(){o.remove()};document.body.appendChild(o)})</script>
 </body></html>
