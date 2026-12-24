@@ -242,6 +242,8 @@ module.exports = async (req, res) => {
       let h = pg === 'done' ? LIVE.done(c, slug) : LIVE.yes(c);
       const bar = `<div style="position:sticky;top:0;z-index:9999;background:#dc2626;color:#fff;font:800 14px Inter,Arial,sans-serif;text-align:center;padding:10px 12px">TEST MODE. No charge. Nothing goes live.${pg === 'done' ? ' App and edit links won\'t open.' : ''}</div>`;
       h = h.replace(/<body([^>]*)>/i, (m) => m + bar);
+      // Test done page: ?kit=1 shows the kit as bought; any kit buy link stays in test mode (no checkout, no real app lookup).
+      if (pg === 'done') h = h.replace(/<\/body>/i, `<script>(function(){if(/kit=1/.test(location.search)){try{plus=true;kitDraw();mkShow()}catch(e){}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="do=kit"],a[href*="do=buy"]');if(a){e.preventDefault();e.stopPropagation();location.href='/build/test/?p=done&kit=1'}},true)})();</script></body>`);
       if (pg === 'yes') h = h.replace(/<\/body>/i, `<script>(function(){var f=document.getElementById('oto'),n=document.getElementById('nob');if(f)f.onsubmit=function(e){e.preventDefault();location.href='/build/test/?p=done&kit=1'};if(n)n.href='/build/test/?p=done'})();</script></body>`);
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       return res.end(h);
