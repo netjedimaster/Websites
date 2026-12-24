@@ -243,7 +243,7 @@ h1 span{color:#C83266;background:none}
 <div class="ba2"><label class="up slot" for="bef"><span id="befl">+ Before</span><input type="file" id="bef" accept="image/*"></label><label class="up slot" for="aft"><span id="aftl">+ After</span><input type="file" id="aft" accept="image/*"></label></div>
 <label class="up" for="pics">+ More work photos <i>(up to 3)</i><input type="file" id="pics" accept="image/*" multiple></label>
 <div class="thumbs" id="thumbs"></div>
-<p class="hint">Best: take both from the same spot. Work photos go at the top of your app. All optional.</p>
+<p class="hint">Tip: Take your before and after photos from the same spot. Your work photos show at the top of your app. All photos are optional.</p>
 </div>
 
 <div class="card">
@@ -390,7 +390,7 @@ const S={};
 const sl3=(f,t,L)=>{f=+f;t=+t;if(!f||!t||t<=f)return[];if(L===9)return[f];const o=[];for(let h=f;h+L<=t&&h<=20;h+=L+.5)o.push(h);return o.length?o:[f]};
 const tc=x=>x.replace(/\b\w/g,c=>c.toUpperCase());
 const pr=p=>{const n=parseInt(String(p).replace(/\D/g,''));return n?'$'+n:'Free estimate'};
-const fromForm=()=>{const tr=$('trade').value;return{tr,fi:$('first').value.trim(),to:twn(),bz:$('biz').value.trim(),
+const fromForm=()=>{const tr=$('trade').value;return{tr,fi:$('first').value.trim().replace(/^./,x=>x.toUpperCase()),to:twn(),bz:$('biz').value.trim(),
  jobs:(readSvc(),SV).map(s=>({n:String(s[0]).trim(),d:s[1]||'',p:String(s[2]).trim()})).filter(j=>j.n),dy:DY.join(''),of:OF,hb:HB,ban:BAN,st:stOf(),trs:[...TRS],
  pics:[...pics],bef,aft,logo,col:[...col],wd:[$('wdf').value,$('wdt').value],wk:[$('wef').value,$('wet').value],len:+$('len').value}};
 const SAMPLE={tr:'Junk removal',fi:'John',to:'Charlotte, NC',bz:"John's Hauling",sample:true,
@@ -417,7 +417,7 @@ const render=(c,id)=>{
   <input class="pin" data-in="nm" placeholder="Your first name" autocomplete="off" value="${esc(st.nm||'')}"><input class="pin" data-in="ad" placeholder="Street address" autocomplete="off" value="${esc(st.ad||'')}">
   ${c.bef&&c.aft?`<h3><span>4</span>Before + after</h3><div class="sl"><img src="${c.bef}" alt="Before"><img class="af" src="${c.aft}" alt="After"><div class="ln"></div><span class="tg" style="left:8px">BEFORE</span><span class="tg" style="right:8px">AFTER</span><div class="cap2">${esc(c.jobs[0].n)}<em>${esc(pr(c.jobs[0].p))}</em></div></div>`:''}
   ${c.pics.length>((c.hb===undefined||c.hb==='o')?1:0)?`<h3><span>${c.bef&&c.aft?5:4}</span>Recent work</h3><div class="gal">${c.pics.map(p=>`<img src="${p}" alt="">`).join('')}</div>`:''}
-  <button class="book" data-bk="1">Text ${esc(c.fi)} to book →</button>
+  <button class="book" data-bk="1">Text ${c.fi?esc(c.fi)+' ':''}to book →</button>
   <div class="note" hidden></div></div>`;
   if(c.sample||c.live)return;
   $('pn').textContent=c.fi;
@@ -532,7 +532,7 @@ const aim=()=>{const v=document.querySelector('.lvp'),l=document.getElementById(
 const go=(i,mark)=>{cur=i;cards.forEach((c,j)=>{if(mark&&j<i)c.classList.add('done');c.classList.toggle('open',j===i)});setTimeout(aim,350);const lv=document.getElementById('lv');
  const y=cards[i].getBoundingClientRect().top+scrollY-(lv.offsetHeight||0)-8;scrollTo({top:y,behavior:'smooth'})};
 cards[0].classList.add('open');
-let t=0;const upd=()=>{clearTimeout(t);t=setTimeout(()=>{try{if(!window.__bf)return;const c=window.__bf.fromForm();if(!c.tr)return;c.live=true;if(!c.fi&&!c.bz)c.bz='Your '+(c.tr==='Something else'?'Business':c.tr.replace(/\b\w/g,m=>m.toUpperCase()));c.fi=c.fi||'You';c.to=c.to||'Your town';if(!c.jobs.length)c.jobs=[{n:'Your first job',d:'',p:''}];window.__bf.render(c,'live');const l=document.getElementById('live');l.style.marginBottom=-(l.offsetHeight*.45)+'px';aim()}catch(e){console.log('live',e)}},120)};
+let t=0;const upd=()=>{clearTimeout(t);t=setTimeout(()=>{try{if(!window.__bf)return;const c=window.__bf.fromForm();if(!c.tr)return;c.live=true;if(!c.fi&&!c.bz)c.bz='Your '+(c.tr==='Something else'?'Business':c.tr.replace(/\b\w/g,m=>m.toUpperCase()));c.fi=c.fi||'';c.to=c.to||'Your town';if(!c.jobs.length)c.jobs=[{n:'Your first job',d:'',p:''}];window.__bf.render(c,'live');const l=document.getElementById('live');l.style.marginBottom=-(l.offsetHeight*.45)+'px';aim()}catch(e){console.log('live',e)}},120)};
 ['input','change','click'].forEach(ev=>fw.addEventListener(ev,()=>setTimeout(upd,30)));
 document.getElementById('lvb').addEventListener('click',e=>{e.preventDefault();const lv=document.getElementById('lv');lv.classList.toggle('big');e.target.textContent=lv.classList.contains('big')?'Smaller':'See it all'});
 document.getElementById('lvt').addEventListener('click',e=>{e.preventDefault();const lv=document.getElementById('lv');lv.classList.toggle('hid');e.target.textContent=lv.classList.contains('hid')?'Show':'Hide'});
