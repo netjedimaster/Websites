@@ -450,7 +450,7 @@ document.addEventListener('click',e=>{const ph=e.target.closest('.phone');if(!ph
   else if(b.dataset.bk){const n=ph.querySelector('.note');
     if(st.time<0){n.hidden=false;n.textContent='Pick a time first.';return}
     const jb=ph.querySelectorAll('.job')[st.job],dt=ph.querySelector('.days button.on'),tm=ph.querySelector('.times button.on');
-    $('ntx').textContent=`Hi ${st.c.fi}! I'd like to book ${jb.querySelector('b').textContent} (${jb.querySelector('em').textContent}) on ${dt.childNodes[0].textContent} ${dt.querySelector('b').textContent} at ${tm.textContent}. My address is 412 Oak St. - Maria`;
+    $('ntx').textContent=`Hi ${String(st.c.fi||'').replace(/^./,x=>x.toUpperCase())}! I'd like to book ${jb.querySelector('b').textContent} (${jb.querySelector('em').textContent}) on ${dt.childNodes[0].textContent} ${dt.querySelector('b').textContent} at ${tm.textContent}. My address is 412 Oak St${(st.c.to||'').split(',')[0].trim()?', '+(st.c.to||'').split(',')[0].trim():''}. - Maria`;
     $('nt').classList.remove('in');void $('nt').offsetWidth;$('nt').classList.add('in');
     try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(_){}
     n.hidden=false;n.innerHTML=st.c.sample?'<b>✅ Booked in 20 seconds.</b><br>That text at the top just landed on John\'s phone.':'<b>✅ Booked in 20 seconds.</b><br>That text lands on your phone every time.';
