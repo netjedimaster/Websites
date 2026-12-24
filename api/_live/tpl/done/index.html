@@ -135,6 +135,7 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.prog span{color:#C83266}.link{bac
 <div class="mkw"><b>Big words on your video:</b><span id="mkws"></span></div>
 <div class="acts"><button class="btn" onclick="mkBA()">Make before + after</button><button class="btn" onclick="mkVid()">Make video ad</button></div>
 <div class="mkbar"><i id="mkp"></i></div><p id="mkmsg">Your photos never leave your phone.</p>
+<div id="mkpv" hidden style="margin-top:12px;background:#0f1c2e;border-radius:16px;padding:12px"><div style="color:#fff;font-weight:800;margin:2px 4px 10px">👀 Preview. Look it over before you save.</div><div id="mkpvm"></div><button type="button" class="btn" id="mkpvs" style="display:block;width:100%;margin-top:12px;text-align:center">💾 Save to my phone</button><button type="button" id="mkpvc" style="display:block;width:100%;margin-top:8px;border:0;background:none;color:#fff;font:700 16px Inter,Arial;padding:10px;text-decoration:underline;cursor:pointer">✏️ Make changes first</button></div>
 <canvas id="mkc" width="1080" height="1080" style="display:none"></canvas></div>
 <div class="kit" id="kit"></div>
 <div class="ft">Questions? hello@phyllenamanagement.com · Built by Phyllena Management · <a href="https://phyllenamanagement.com/" target="_blank" rel="noopener">Get more jobs</a></div>
@@ -189,12 +190,19 @@ function mkOwn(i){var v=i.value.replace(/[<>]/g,'').trim();var s=document.queryS
 function mkBig(b){MK.pop=b.textContent;var o=document.getElementById('mkown');if(o&&b)o.value='';var s=document.querySelectorAll('.mkw button');for(var i=0;i<s.length;i++)s[i].classList.toggle('on',s[i]==b)}
 function mkReady(k){var m=document.getElementById('mkmsg');if(!mkImg.b||!mkImg.a){m.textContent='Pick a before photo and an after photo first.';return false}if(mkLeft(k)<1){var u=(document.querySelector('#kit a[href*="do=kit"]')||{}).href;m.innerHTML='You used your free ones. Unlimited comes with the Town Domination Kit.'+(u?'<a class="btn" style="display:block;margin-top:10px;text-align:center" href="'+u+'">🔓 Unlock unlimited, $170</a>':'');return false}return true}
 function mkSave(blob,name){var f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}}
-function mkBA(){if(!mkReady('ba'))return;var c=document.getElementById('mkc'),x=c.getContext('2d');mkSplit(x);c.toBlob(function(b){mkUse('ba');document.getElementById('mkmsg').textContent='✓ Done. Tap Save Image to keep it.';mkSave(b,'before-after.jpg')},'image/jpeg',.92)}
-function mkVid(){if(!mkReady('v'))return;var c=document.getElementById('mkc'),x=c.getContext('2d'),m=document.getElementById('mkmsg'),p=document.getElementById('mkp');
+// Preview first (Bo 12/24): he sees it, then taps Save. Saving is its own tap, so iPhone's share sheet opens (it won't after a 15-second wait).
+// A free one is used up only when he saves it, not when he makes changes.
+function mkPreview(b,name,k,vid){var pv=document.getElementById('mkpv'),box=document.getElementById('mkpvm'),u=URL.createObjectURL(b),saved=false;
+ box.innerHTML=vid?'<video src="'+u+'" controls playsinline autoplay muted loop style="width:100%;border-radius:12px;display:block;background:#000"></video>':'<img src="'+u+'" alt="Your before and after" style="width:100%;border-radius:12px;display:block">';
+ pv.hidden=false;pv.scrollIntoView({behavior:'smooth',block:'center'});
+ document.getElementById('mkpvs').onclick=function(){if(!saved){mkUse(k);saved=true;mkShow()}mkSave(b,name);document.getElementById('mkmsg').textContent=vid?'✓ Saved. Add it when you post your listing.':'✓ Saved. Add it to your listing photos.'};
+ document.getElementById('mkpvc').onclick=function(){pv.hidden=true;box.innerHTML='';document.getElementById('mkmsg').textContent='Change your photos or big words, then tap Make again.';var w=document.getElementById('mkws');if(w)w.scrollIntoView({behavior:'smooth',block:'center'})}}
+function mkBA(){if(!mkReady('ba'))return;var c=document.getElementById('mkc'),x=c.getContext('2d');mkSplit(x);c.toBlob(function(b){document.getElementById('mkmsg').textContent='✓ Ready. Check the preview below.';mkPreview(b,'before-after.jpg','ba',false)},'image/jpeg',.92)}
+function mkVid(){if(!mkReady('v'))return;document.getElementById('mkpv').hidden=true;var c=document.getElementById('mkc'),x=c.getContext('2d'),m=document.getElementById('mkmsg'),p=document.getElementById('mkp');
  var ty=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return window.MediaRecorder&&MediaRecorder.isTypeSupported(t)})[0];
  if(!ty||!c.captureStream){m.textContent="This phone can't make videos here. Email your 2 photos to hello@phyllenamanagement.com and we'll make it.";return}
  var rec=new MediaRecorder(c.captureStream(30),{mimeType:ty,videoBitsPerSecond:4e6}),ch=[];rec.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};
- rec.onstop=function(){var b=new Blob(ch,{type:ty});mkUse('v');m.textContent='✓ Done. Save it, then add it when you post your listing.';mkSave(b,'my-ad-video.'+(ty.indexOf('mp4')>=0?'mp4':'webm'))};
+ rec.onstop=function(){var b=new Blob(ch,{type:ty});m.textContent='✓ Ready. Check the preview below.';mkPreview(b,'my-ad-video.'+(ty.indexOf('mp4')>=0?'mp4':'webm'),'v',true)};
  rec.start();var t0=performance.now();m.textContent='Making your video... keep this screen open (15 seconds).';
  (function loop(){var t=(performance.now()-t0)/1000;mkFrame(x,Math.min(t,14.99));p.style.width=Math.min(100,t/15*100)+'%';if(t<15)requestAnimationFrame(loop);else rec.stop()})()}
 mkShow();
