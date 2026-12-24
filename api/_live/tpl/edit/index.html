@@ -73,7 +73,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 .pm{width:52px;height:52px;border-radius:14px;border:2px solid #173663;background:#fff;color:#173663;font:900 26px Inter,sans-serif;cursor:pointer;flex:none;line-height:1}.adj .av{min-width:100px;text-align:center;font-size:20px;font-weight:900}
 .wrn{border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.4;margin:8px 0}.wrn.r{background:#fdecea;color:#b3261e}.wrn.y{background:#fff7d6;color:#7a5a00}
 .shb .field{font-size:16px;padding:11px 12px;margin-top:8px}.shb .lbl{margin:12px 0 6px}
-.sbt{display:block;width:100%;border:0;border-radius:14px;font:900 17px Inter,sans-serif;padding:15px;cursor:pointer;text-align:center;text-decoration:none;margin-top:10px}.sbt.tx{background:#C83266;color:#fff}.sbt.sv{background:#173663;color:#fff}.sbt.dl{background:none;color:#b3261e;font-size:15px;padding:10px}
+.sbt{display:block;width:100%;border:0;border-radius:14px;font:900 17px Inter,sans-serif;padding:15px;cursor:pointer;text-align:center;text-decoration:none;margin-top:10px}.sbt.ow{background:#1e8e3e;color:#fff;margin:0 0 6px}.sbt.tx{background:#C83266;color:#fff}.sbt.sv{background:#173663;color:#fff}.sbt.dl{background:none;color:#b3261e;font-size:15px;padding:10px}
 </style></head><body>
 <div class="w">
 <div class="top"><small>Your booking app</small><h1 id="ttl">Edit my app</h1><p>Tap a section to open it. Change anything, then tap Save at the bottom. Your app updates within a minute.</p><a id="invl" href="/invoice/" style="display:block;margin-top:12px;padding:13px;border-radius:12px;background:#fff;color:#14181f;font-weight:800;text-align:center;text-decoration:none;border:2px solid #e5e7eb">🧾 Make an estimate or invoice</a><a id="adl" href="../done/#adpk" style="display:block;margin-top:10px;padding:13px;border-radius:12px;background:#fff;color:#14181f;font-weight:800;text-align:center;text-decoration:none;border:2px solid #e5e7eb">📣 My Marketplace ad, photos and video</a></div>
@@ -93,6 +93,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-we
 <li><b>Running late?</b> Tap the job, then <b>+</b> next to Start. Tap <b>Save + text</b> and they get "Can we do 8:30 instead of 8:00?"</li>
 <li><b>Done early?</b> Tap <b>−</b> next to Finish. Your next open time moves up by itself.</li>
 <li><b>Taking longer?</b> Tap <b>+</b> next to Finish. If it runs into your next job, you'll see a warning, so you can text them first.</li>
+<li><b>Heading out?</b> Tap the job, then <b>🚗 On my way</b>. They get "I'm on my way."</li>
 <li><b>Already called them?</b> Just tap <b>Save</b>. No text needed.</li>
 </ul></div></div>
 <div class="card"><h2>💵 Your services</h2>
@@ -275,6 +276,7 @@ function msgFor(c){var nm=String(c.nm||'').trim(),hi='Hi'+(nm?' '+nm:'')+','+(NA
 function sheet(){var c=CUR,b=$('shb');b.innerHTML='';
  var hd=el('div','shh');hd.appendChild(el('b','',(c.isNew?'New job · ':'Job · ')+dlbl(c.x)));var xb=el('button','shx','✕');xb.onclick=shut;hd.appendChild(xb);b.appendChild(hd);
  function adj(lb,sub,val,dn,up){var r=el('div','adj'),l=el('div','al',lb);if(sub)l.appendChild(el('small','',sub));var m=el('button','pm','−'),v=el('div','av',val),p=el('button','pm','+');m.onclick=dn;p.onclick=up;r.appendChild(l);r.appendChild(m);r.appendChild(v);r.appendChild(p);b.appendChild(r)}
+ if(!c.isNew){var ow=el('a','sbt ow','🚗 On my way');ow.href='#';ow.onclick=function(){var nm=String(c.nm||'').trim();this.href=smsTo(c.ph,'Hi'+(nm?' '+nm:'')+','+(NAME?" it's "+NAME+'.':'')+" I'm on my way. See you soon!");t('Text ready. Hit send.')};b.appendChild(ow)}
  adj('Start','Moves the whole job',tm(c.s),function(){if(c.s>=15){c.s-=15;c.e-=15;sheet()}},function(){if(c.e<=1425){c.s+=15;c.e+=15;sheet()}});
  adj('Finish',dur(c.e-c.s)+' job',tm(c.e),function(){if(c.e-c.s>15){c.e-=15;sheet()}},function(){if(c.e<=1425){c.e+=15;sheet()}});
  var w=warn();if(w)b.appendChild(el('div','wrn '+w[0],w[1]));
