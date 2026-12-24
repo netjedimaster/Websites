@@ -132,7 +132,7 @@ async function freeSlug(name, town) {
 const hpOf = (pm) => Array.from({ length: HPN }, (_, i) => (pm || {})['hp' + i] || '').join('');
 function hrs(v) { return [...new Set(String(v || '').split(',').map(Number).filter(h => Number.isInteger(h) && h >= 6 && h <= 20))].sort((a, b) => a - b); }
 function hh(h) { return String(h).padStart(2, '0'); }
-function edOf(m) {
+function edOf(m, pub) {
   const ed = {};
   const js = ['ed_j0', 'ed_j1', 'ed_j2', 'ed_j3'].map(k => m[k] || '').join('');
   if (js) { try { ed.j = JSON.parse(js); } catch (e) { /* half-written: fall back to the built-in jobs */ } }
@@ -144,6 +144,9 @@ function edOf(m) {
   if (m.ed_b) { const t = today6(); ed.b = m.ed_b.split(',').filter(x => x.slice(0, 6) >= t).map(x => /-\d$/.test(x) ? x.slice(0, 7) + hh(OLDH[+x.slice(7)]) : x); }
   if (m.ed_r) ed.r = m.ed_r.split(',').filter(x => /^\d{6}-\d\d-[124]$/.test(x));
   if (/^\d{1,2}-\d{1,2},\d{1,2}-\d{1,2},[0-4]$/.test(m.ed_wh || '')) ed.wh = m.ed_wh;
+  if (['0', '30', '60', '90'].includes(m.ed_gp)) ed.gp = +m.ed_gp;
+  const ks = jobsOf(m);
+  if (ks.length) ed.k = pub ? ks.map(k => k.slice(0, 5)) : ks;  // customers never see his customers' names or numbers
   if (m.ed_tr) ed.tr = m.ed_tr.split('|').filter(Boolean);
   if (m.ed_of !== undefined && m.ed_of !== '') ed.of = Math.max(0, Math.min(30, Math.round(+m.ed_of) || 0));
   if (m.ed_st) { const [r, n] = m.ed_st.split(',').map(Number); if (r) ed.st = [r, n || 0]; }
@@ -153,6 +156,26 @@ function edOf(m) {
   if (HURX.test(m.ed_hu || '')) ed.hu = m.ed_hu;
   if (m.ed_hv) ed.hv = String(m.ed_hv).replace(/[^a-z0-9]/g, '').slice(0, 12);
   return ed;
+}
+// Schedule adjuster (Bo 12/24): his booked jobs with real start and finish, ed_k0..ed_k5 = JSON in 500-char pieces:
+// [[date "YYMMDD", start minute, finish minute, repeat weeks 0/1/2/4, skipped dates [...], customer phone, customer name], ...]
+// Open times for customers are counted from these plus ed_gp (minutes between jobs, 0/30/60/90; none saved = 30).
+const KN = 6;
+function jobsOf(m) {
+  const js = Array.from({ length: KN }, (_, i) => m['ed_k' + i] || '').join('');
+  if (!js) return [];
+  try { return cleanJobs(JSON.parse(js)); } catch (e) { return []; }
+}
+function cleanJobs(a) {
+  const t = today6(), D = /^\d{6}$/;
+  const out = (Array.isArray(a) ? a : []).slice(0, 80).map(x => Array.isArray(x) ? x : []).map(x => {
+    const s = Math.round(+x[1]), e = Math.round(+x[2]), rp = [0, 1, 2, 4].includes(+x[3]) ? +x[3] : 0;
+    const sk = [...new Set((Array.isArray(x[4]) ? x[4] : []).map(String).filter(d => D.test(d) && d >= t))].sort().slice(-10);
+    return [String(x[0]), s, e, rp, sk, String(x[5] || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '').slice(0, 10), txt(x[6], 20)];
+  }).filter(x => D.test(x[0]) && x[1] >= 0 && x[2] > x[1] && x[2] <= 1440 && (x[3] || x[0] >= t));
+  out.sort((a, b) => (a[0] + String(a[1]).padStart(4, '0')).localeCompare(b[0] + String(b[1]).padStart(4, '0')));
+  while (out.length && JSON.stringify(out).length > KN * 500) out.pop();
+  return out;
 }
 const txt = (v, n) => String(v == null ? '' : v).replace(/[<>"\\\n\r\t|]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
 function keyOk(slug, k) {
@@ -246,7 +269,7 @@ module.exports = async (req, res) => {
       // Paid apps are asked again every minute (so his edits show fast); unpaid previews every 2 minutes.
       res.setHeader('Cache-Control', phone ? 'public, s-maxage=60, stale-while-revalidate=600' : 'public, s-maxage=120');
       const lc = o && LIVE.fromMeta(o.pm);  // self-built app: his builder hours until he edits them
-      return res.end(JSON.stringify(phone ? { phone, ed: edOf(Object.assign(LIVE.edDefaults(lc), o.meta)) } : { phone }));
+      return res.end(JSON.stringify(phone ? { phone, ed: edOf(Object.assign(LIVE.edDefaults(lc), o.meta), true) } : { phone }));
     }
 
     if (act === 'hero') {
@@ -311,6 +334,8 @@ module.exports = async (req, res) => {
       if (b.te !== undefined) f.set('metadata[ed_te]', hrs(b.te).join(',') || OLDH.join(','));
       if (Array.isArray(b.r)) f.set('metadata[ed_r]', [...new Set(b.r.map(String).filter(x => /^\d{6}-\d\d-[124]$/.test(x) && +x.slice(7, 9) >= 6 && +x.slice(7, 9) <= 20))].sort().slice(0, 30).join(','));
       if (Array.isArray(b.b)) { const t = today6(); f.set('metadata[ed_b]', [...new Set(b.b.map(String).filter(x => /^\d{6}-\d\d$/.test(x) && x.slice(0, 6) >= t && +x.slice(7) >= 6 && +x.slice(7) <= 20))].sort().slice(0, 45).join(',')); }
+      if (Array.isArray(b.k)) { const js = JSON.stringify(cleanJobs(b.k)); for (let i = 0; i < KN; i++) f.set(`metadata[ed_k${i}]`, js === '[]' ? '' : js.slice(i * 500, (i + 1) * 500)); }
+      if (b.gp !== undefined && [0, 30, 60, 90].includes(Number(b.gp))) f.set('metadata[ed_gp]', String(Number(b.gp)));
       if (Array.isArray(b.tr)) f.set('metadata[ed_tr]', b.tr.slice(0, 3).map(x => txt(x, 32)).filter(Boolean).join('|'));
       if (b.of !== undefined) f.set('metadata[ed_of]', String(Math.max(0, Math.min(30, Math.round(Number(b.of)) || 0))));
       if (Array.isArray(b.st)) {

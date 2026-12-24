@@ -78,10 +78,10 @@ input:focus{border-color:#f5b301}
  <input id="to" placeholder="Moving to (address)" style="display:none">
  <input id="nm" placeholder="Your first name" autocomplete="given-name">
  <div class="photo" id="photo" style="display:none">📷 <b>Optional:</b> after your text opens, tap the camera icon next to the message box and add a photo of the job. You'll get an exact price faster.</div>
- <div class="how"><b>What happens next:</b> the button opens a text to {{FIRST}} with all of this filled in. Hit send and you're booked. If the time needs to change, {{FIRST}} will call you.</div>
+ <div class="how"><b>What happens next:</b> the button opens a text to {{FIRST}} with all of this filled in. Hit send. {{FIRST}} texts you back to confirm your time.</div>
 </div>
 <div class="bar"><div class="in"><a class="btn off" id="go" href="#">Text {{FIRST}} to book</a><div class="note" id="note">Pick a job, a day and a time first</div></div></div>
-<div class="ok" id="ok"><div class="ck">✓</div><h2>You're booked!</h2><p><span class="w" id="okw"></span><br>{{FIRST}} will text you when on the way.</p><p>If the time needs to change, you'll get a call.</p><small>Didn't send the text? Tap below and send it.</small><button onclick="document.getElementById('ok').classList.remove('show')">Go back</button></div>
+<div class="ok" id="ok"><div class="ck">✓</div><h2>Request sent!</h2><p><span class="w" id="okw"></span><br>{{FIRST}} will text you back to confirm your time.</p><p>Watch your texts.</p><small>Didn't send the text? Tap below and send it.</small><button onclick="document.getElementById('ok').classList.remove('show')">Go back</button></div>
 {{PREVIEWSHEET}}</div>
 <script>
 var PHONE={{PHONEJS}}, NAME={{FIRSTJS}}, OFF=5;
@@ -123,14 +123,29 @@ function mkDays(){days=[];var d=new Date(),open=ED.d||'123456',n=0;daysEl.innerH
 mkDays();
 // Start times are hours (6 = 6 AM ... 20 = 8 PM). He sets his own for weekdays and for weekends on his edit page.
 var HR=[8,10,12,14,16],timesEl=document.getElementById('times');
-function hl(h){return (h%12||12)+':00 '+(h<12?'AM':'PM')}
+// Times are minutes from midnight (630 = 10:30 AM).
+function hl(m){var h=Math.floor(m/60),n=m%60;return (h%12||12)+':'+('0'+n).slice(-2)+' '+(h<12?'AM':'PM')}
 function hh(h){return ('0'+h).slice(-2)}
 function dayHrs(x){var we=x.getDay()===0||x.getDay()===6;return (we?ED.te:ED.tw)||HR}
 ['addr','nm','to','what'].forEach(function(id){document.getElementById(id).oninput=draw});
 function dk(x){return String(x.getFullYear()).slice(2)+('0'+(x.getMonth()+1)).slice(-2)+('0'+x.getDate()).slice(-2)}
 var RB=[];function rbOne(r,x,h){var d0=new Date(x.getFullYear(),x.getMonth(),x.getDate()),p=r.split('-'),s=p[0];if(+p[1]!==+h)return false;var sd=new Date(2000+ +s.slice(0,2),+s.slice(2,4)-1,+s.slice(4,6)),df=Math.round((d0-sd)/864e5);return df>=0&&df%(7*(+p[2]))===0}
 function rbHit(x,h){return (RB||[]).some(function(r){return rbOne(r,x,h)})}
-function tOpen(h){if(!st.days.length)return true;var x=days[st.days[0]];RB=ED.r||[];return !((ED.b||[]).indexOf(dk(x)+'-'+hh(h))>=0||rbHit(x,h))}
+// Schedule adjuster (Bo 12/24): his booked jobs have a real start and finish (ED.k), and he needs time between jobs (ED.gp, 30 min if not set).
+// Open times = from his start of day, one job length plus the gap at a time, jumping past every booked job. Booked jobs never move.
+function jobLen(){var w=(ED.wh||'').split(/[-,]/).map(Number);return w[4]?w[4]*60:120}
+function allJobs(){var K=(ED.k||[]).slice(),L=jobLen();(ED.b||[]).forEach(function(b){var h=+b.slice(7,9);K.push([b.slice(0,6),h*60,h*60+L,0,[]])});
+ (ED.r||[]).forEach(function(r){var p=r.split('-'),h=+p[1];K.push([p[0],h*60,h*60+L,+p[2],[]])});return K}
+function dayJobs(K,x){var d=dk(x),d0=new Date(x.getFullYear(),x.getMonth(),x.getDate());return K.filter(function(k){if(k[0]===d)return true;if(!k[3]||(k[4]||[]).indexOf(d)>=0)return false;
+ var s=k[0],sd=new Date(2000+ +s.slice(0,2),+s.slice(2,4)-1,+s.slice(4,6)),df=Math.round((d0-sd)/864e5);return df>0&&df%(7*k[3])===0})}
+function openTimes(f,t,L,G,J){var F=f*60,T=t*60,D=L?L*60:T-F,r=[],x=F,n=0;if(D<=0)return r;
+ while(x+D<=T&&x<=1200&&n++<60){var hit=null;for(var i=0;i<J.length;i++)if(J[i][1]<x+D+G&&x<J[i][2]+G){hit=J[i];break}
+  if(hit){x=hit[2]+G;continue}r.push(x);x+=D+G}
+ if(!r.length&&!J.length&&F<T&&F<=1200)r.push(F);return r}
+function dayTimes(x){var J=dayJobs(allJobs(),x);
+ if(/^\d+-\d+,\d+-\d+,\d$/.test(ED.wh||'')){var w=ED.wh.split(/[-,]/).map(Number),we=x.getDay()===0||x.getDay()===6;return openTimes(we?w[2]:w[0],we?w[3]:w[1],w[4],ED.gp===undefined?30:ED.gp,J)}
+ return dayHrs(x).map(function(h){return h*60}).filter(function(m){return !J.some(function(k){return k[1]<m+60&&m<k[2]})})}
+function tOpen(m){return true}
 function edApply(){
  // Top of the app: his own photo (o) or a plain color (p); nothing set = our trade photo.
  var hb=document.querySelector('.hero');if(hb&&ED.hm&&!hb.getAttribute('data-hm')){var dk=getComputedStyle(hb).backgroundColor,tg=document.querySelector('.tag');hb.setAttribute('data-hm',ED.hm);
@@ -153,9 +168,9 @@ function draw(){
  document.getElementById('photo').style.display=J!==null?'':'none';
  document.getElementById('whenq').textContent=fl(J,'e')?'Pick a day for your free estimate':fl(J,'m')?'Pick a day and a morning start':'Pick a day and time';
  // Big morning-only jobs keep to morning starts, unless he only takes later ones that day.
- var tl=st.days.length?dayHrs(days[st.days[0]]):[],lim=fl(J,'m')?11:fl(J,'h')?12:20,tl2=tl.filter(function(h){return h<=lim});if(!tl2.length)tl2=tl;
+ var tl=st.days.length?dayTimes(days[st.days[0]]):[],lim=(fl(J,'m')?11:fl(J,'h')?12:20)*60,tl2=tl.filter(function(h){return h<=lim});if(!tl2.length)tl2=tl;
  if(st.time&&(tl2.indexOf(st.time)<0||!tOpen(st.time)))st.time=null;
- timesEl.innerHTML=st.days.length?'':'<div class="tnone">Pick a day to see open times</div>';
+ timesEl.innerHTML=st.days.length?(tl2.length?'':'<div class="tnone">That day is full. Pick another day.</div>'):'<div class="tnone">Pick a day to see open times</div>';
  tl2.forEach(function(h){var b=document.createElement('button');b.className='time'+(st.time===h?' on':'');b.textContent=hl(h);b.disabled=!tOpen(h);b.onclick=function(){st.time=h;draw()};timesEl.appendChild(b)});
  [].forEach.call(daysEl.children,function(b,i){b.classList.toggle('on',st.days[0]===i);b.classList.toggle('on2',st.days[1]===i)});
  var what=document.getElementById('what').value.trim();
@@ -170,10 +185,10 @@ function draw(){
  if(fl(J,'e'))ask="I'd like a free estimate: "+j[0]+'.';
  else if(fl(J,'x'))ask='I need: '+what+(/[.!?]$/.test(what)?'':'.');
  else ask="I'd like to book: "+j[0]+(TR.size&&!fl(J,'n')?' ('+TR.size.say.replace('{}',TR.size.opts[st.size][0])+')':'')+(TR.often&&fl(J,'r')&&st.often>0?', '+TR.often[st.often].toLowerCase():'')+' (from '+usd(pr(J,3))+(OFF?' with the '+OFF+'% online discount':'')+').';
- var msg='Hi '+NAME+', '+(n?'this is '+n+'. ':'')+ask+' '+when+'.'+(a?' Address: '+a+'.':'')+(to?' Moving to: '+to+'.':'');
+ var msg='Hi '+NAME+', '+(n?'this is '+n+'. ':'')+ask+' '+when+'.'+(a?' Address: '+a+'.':'')+(to?' Moving to: '+to+'.':'')+' Can you confirm?';
  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
  go.href='sms:'+PHONE+(ios?'&':'?')+'body='+encodeURIComponent(msg);
- go.textContent='Text '+NAME+' to book →';note.textContent='No app. No signup. Just a text.';
+ go.textContent='Text '+NAME+' to book →';note.textContent='No app. No signup. '+NAME+' texts back to confirm.';
 }
 var lastWhen='';
 var urg=document.getElementById('urgent');if(TR.urgent){urg.style.display='';urg.onclick=function(e){if(!PHONE){e.preventDefault();document.getElementById('pv').classList.add('show');return}this.href='tel:'+PHONE}}

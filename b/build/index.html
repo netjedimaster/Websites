@@ -281,7 +281,7 @@ h1 span{color:#C83266;background:none}
 <div class="lnk" id="lnk"></div>
 <div class="adc" id="adc"></div>
 <div class="bon"><b class="bt">🎁 BONUS: Pro invoice maker</b><span class="bv"><s>$120/year value</s> Included free</span><span class="bh">Look like a pro with polished invoices.</span><img src="/shared/invoice-sample.jpg" alt="Sample invoice" loading="lazy"><p>Send estimates and invoices with your logo in a minute. Customers sign right on your phone. Most invoice apps charge every month. <b>Yours is included.</b></p></div>
-<div class="faq"><h2>Questions</h2><details><summary>Is there a monthly fee?</summary><p>No. It's $27 one time. No monthly fee and no cut of your jobs. Every dollar is yours.</p></details><details><summary>What if I don't get a job from it?</summary><p>No job from your app in 30 days? Email us and get your $27 back.</p></details><details><summary>Do I need to download anything?</summary><p>No. It's a link that opens on any phone. You can add it to your home screen in seconds, like an app.</p></details><details><summary>How do customers book?</summary><p>They tap your link, pick a job and a time, and the booking comes to your phone as a text.</p></details><details><summary>Can I change my prices and hours later?</summary><p>Yes. Your edit page lets you change jobs, prices, hours and days off, and block out times you're booked, anytime.</p></details><details><summary>Do I need a Marketplace post?</summary><p>No. Share your link anywhere: Facebook, texts, flyers, your truck. Marketplace is just where it works best.</p></details><details><summary>How fast does it go live?</summary><p>Right after you pay. You get your link and your setup page on the next screen.</p></details><details><summary>Who runs Book Top Pro?</summary><p>Phyllena Management LLC, a small family business in Charlotte, NC. Questions? hello@phyllenamanagement.com</p></details></div>
+<div class="faq"><h2>Questions</h2><details><summary>Is there a monthly fee?</summary><p>No. It's $27 one time. No monthly fee and no cut of your jobs. Every dollar is yours.</p></details><details><summary>What if I don't get a job from it?</summary><p>No job from your app in 30 days? Email us and get your $27 back.</p></details><details><summary>Do I need to download anything?</summary><p>No. It's a link that opens on any phone. You can add it to your home screen in seconds, like an app.</p></details><details><summary>How do customers book?</summary><p>They tap your link, pick a job and a time, and the booking comes to your phone as a text.</p></details><details><summary>Can I change my prices and hours later?</summary><p>Yes. Your edit page lets you change jobs, prices, hours and days off anytime. Running late or done early? Move the job and your open times fix themselves.</p></details><details><summary>Do I need a Marketplace post?</summary><p>No. Share your link anywhere: Facebook, texts, flyers, your truck. Marketplace is just where it works best.</p></details><details><summary>How fast does it go live?</summary><p>Right after you pay. You get your link and your setup page on the next screen.</p></details><details><summary>Who runs Book Top Pro?</summary><p>Phyllena Management LLC, a small family business in Charlotte, NC. Questions? hello@phyllenamanagement.com</p></details></div>
 <button class="edit" id="back">✎ Change something</button>
 </div>
 
@@ -354,14 +354,14 @@ $('lgp').addEventListener('click',e=>{if(e.target.id==='lgx'){logo='';$('lgp').i
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pics.splice(+b.dataset.i,1);drawThumbs()}});
 
 const H=[];for(let h=6;h<=21;h++)H.push(h);
-const hl=h=>h===0?'Off':((h%12)||12)+':00 '+(h<12?'AM':'PM');
+const hl=h=>h===0?'Off':((Math.floor(h)%12)||12)+':'+String(Math.round(h%1*60)).padStart(2,'0')+' '+(h<12?'AM':'PM');
 $('wdf').innerHTML=H.map(h=>`<option value="${h}"${h===8?' selected':''}>${hl(h)}</option>`).join('');
 $('wdt').innerHTML=H.map(h=>`<option value="${h}"${h===17?' selected':''}>${hl(h)}</option>`).join('');
 $('wef').innerHTML='<option value="0">Off</option>'+H.map(h=>`<option value="${h}"${h===9?' selected':''}>${hl(h)}</option>`).join('');
 $('wet').innerHTML='<option value="0">Off</option>'+H.map(h=>`<option value="${h}"${h===14?' selected':''}>${hl(h)}</option>`).join('');
-const slots=(f,t)=>{const L=+$('len').value;f=+f;t=+t;if(!f||!t||t<=f)return[];if(L===9)return[f];const o=[];for(let h=f;h+L<=t;h+=L)o.push(h);return o.length?o:[f]};
+const slots=(f,t)=>{const L=+$('len').value;f=+f;t=+t;if(!f||!t||t<=f)return[];if(L===9)return[f];const o=[];for(let h=f;h+L<=t&&h<=20;h+=L+.5)o.push(h);return o.length?o:[f]};
 const hsum=()=>{const a=slots($('wdf').value,$('wdt').value),b=slots($('wef').value,$('wet').value);
- $('hsum').textContent='Customers will see: Mon-Fri '+(a.length?a.map(hl).join(', '):'no times')+'. Sat-Sun '+(b.length?b.map(hl).join(', '):'off')+'.'};
+ $('hsum').textContent='Customers will see: Mon-Fri '+(a.length?a.map(hl).join(', '):'no times')+'. Sat-Sun '+(b.length?b.map(hl).join(', '):'off')+'. (30 min between jobs. You can change it later.)'};
 ['wdf','wdt','wef','wet','len'].forEach(i=>$(i).addEventListener('change',hsum));hsum();
 let bef='',aft='';
 const slot=async(id,lab,set)=>{$(id).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const u=(await shrink(f,1000)).toDataURL('image/jpeg',.82);set(u);const l=$(id).parentElement;l.style.backgroundImage=`url(${u})`;l.classList.add('has');$(lab).textContent=lab==='befl'?'Before ✓':'After ✓'}catch(_){modal('That photo did not load','Try a different photo. Or take a screenshot of it and use the screenshot.')}e.target.value=''})};
@@ -386,7 +386,7 @@ setTimeout(()=>{drawMore();
 const modal=(t,p)=>{$('mt').textContent=t;$('mp').textContent=p;$('md').hidden=false};
 $('mc').addEventListener('click',()=>$('md').hidden=true);
 const S={};
-const sl3=(f,t,L)=>{f=+f;t=+t;if(!f||!t||t<=f)return[];if(L===9)return[f];const o=[];for(let h=f;h+L<=t;h+=L)o.push(h);return o.length?o:[f]};
+const sl3=(f,t,L)=>{f=+f;t=+t;if(!f||!t||t<=f)return[];if(L===9)return[f];const o=[];for(let h=f;h+L<=t&&h<=20;h+=L+.5)o.push(h);return o.length?o:[f]};
 const tc=x=>x.replace(/\b\w/g,c=>c.toUpperCase());
 const pr=p=>{const n=parseInt(String(p).replace(/\D/g,''));return n?'$'+n:'Free estimate'};
 const fromForm=()=>{const tr=$('trade').value;return{tr,fi:$('first').value.trim(),to:twn(),bz:$('biz').value.trim(),
