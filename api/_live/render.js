@@ -70,7 +70,17 @@ function clean(b) {
     of: [0, 5, 10, 15, 20].includes(Number(b.of)) ? Number(b.of) : 5,
     st: Array.isArray(b.st) && +b.st[0] >= 1 && +b.st[0] <= 5 ? [Math.round(+b.st[0] * 10) / 10, Math.max(0, Math.min(99999, Math.round(+b.st[1]) || 0))] : null,
     tr: (Array.isArray(b.tr) ? b.tr : []).map(x => t(x, 28)).filter(Boolean).slice(0, 3),
+    // Extra service areas (Bo 12/24): up to 2 more towns he works in, besides his main one in t.
+    ar: (Array.isArray(b.ar) ? b.ar : []).map(x => t(x, 30).replace(/,\s*$/, '').replace(/\b\w/g, m => m.toUpperCase())).filter(Boolean).slice(0, 2),
   };
+}
+
+// Service areas: 'Apex · Waxhaw · Cary' on the app, 'Apex, Waxhaw and Cary, NC' in ad words. One area = the town as typed.
+function areaTag(c) { return c.ar && c.ar.length ? [c.t.split(',')[0], ...c.ar].join(' · ') : c.t; }
+function serving(c) {
+  if (!c.ar || !c.ar.length) return c.t;
+  const a = [c.t.split(',')[0].trim(), ...c.ar], st = (c.t.match(/,\s*([A-Za-z]{2})$/) || [])[1];
+  return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] + (st ? ', ' + st.toUpperCase() : '');
 }
 
 // The builder's choices as edit-page settings, used until he saves his own on the edit page.
@@ -114,7 +124,7 @@ function app(c, slug) {
   bk.flags = c.j.map(j => j[2] ? '' : 'e');
   html = fill(html, {
     BIZ: E(name), SHORT: E(short), DARK: dark, CSSVARS: css, HEROBG: herobg, STRIP: '', HEROICON: heroicon,
-    TOWNS: E(c.t), TAGLINE: E(tr0.tagline), TRUST: ((c.tr && c.tr.length) ? c.tr : tr0.trust).map(t => `<span>${E(t)}</span>`).join(''), ASK: E(tr0.ask),
+    TOWNS: E(areaTag(c)), TAGLINE: E(tr0.tagline), TRUST: ((c.tr && c.tr.length) ? c.tr : tr0.trust).map(t => `<span>${E(t)}</span>`).join(''), ASK: E(tr0.ask),
     FIRST: E(c.f), SLUGJS: J(slug), PHONEJS: J(c.ph), FIRSTJS: J(c.f), JOBSJS: J(c.j), TRADEJS: J(bk), PREVIEWSHEET: '',
   });
   // Edit page reads these to offer the same 3 premium photos (Bo 12/23); app JS swaps by ed.hm '1'-'3'.
@@ -135,15 +145,15 @@ function done(c, slug) {
     ? `<h4>First, save your photos</h4><p class="why">These are the photos for your Marketplace ad. Tap and hold each one below to save it to your phone, then add them to your listing in a minute.</p><div class="thumbs"><img src="${E(c.bf)}"><img src="${E(c.af)}"></div>`
     : `<h4>First, save your ad photo</h4><p class="why">We made your Marketplace ad photo from your app. Tap and hold it to save it to your phone, then add it to your listing in a minute.</p><img id="adimg" alt="Your ad photo" style="width:100%;aspect-ratio:1;border-radius:12px;display:block;background:#e5e7eb;margin:10px 0"><script src="/shared/adpic.js"></script><script>adPic(${J({src: c.hb === 9 ? '' : `/shared/prem/${c.k}${c.hb > 1 ? '-' + c.hb : ''}.jpg`, logo: '', biz: name, kick: `${tr0.label} · ${c.t.split(',')[0]}`, price: (() => { const ps = j.map(x => x[2]).filter(Boolean); return ps.length ? usd(Math.min(...ps)) : ''; })(), trust: (c.tr && c.tr.length) ? c.tr : tr0.trust, stars: c.st || null, of: c.of === undefined ? 5 : c.of, dark: c.d, accent: c.a})}).then(function(u){document.getElementById('adimg').src=u});</script><p class="why">Later, take 2 photos of a job, one before and one after. Add them to your listing too.</p>`;
   const of = c.of === undefined ? 5 : c.of;
-  const desc = `${tr0.tagline} ${(c.tr && c.tr[0]) || tr0.trust[0]}. Price before I start.\n${j[0][0]} from ${price(j[0])}.${j[1] ? ` ${j[1][0]} from ${price(j[1])}.` : ''}\nServing ${c.t}.\nMessage me to book.${of ? ` Book online and save ${of}%.` : ' Book online in 20 seconds.'}`;
+  const desc = `${tr0.tagline} ${(c.tr && c.tr[0]) || tr0.trust[0]}. Price before I start.\n${j[0][0]} from ${price(j[0])}.${j[1] ? ` ${j[1][0]} from ${price(j[1])}.` : ''}\nServing ${serving(c)}.\nMessage me to book.${of ? ` Book online and save ${of}%.` : ' Book online in 20 seconds.'}`;
   const town = c.t.split(',')[0], hk = tr0.hook || [tr0.tagline, '', 'Book Online'];
   const trusts = (c.tr && c.tr.length ? c.tr : tr0.trust.slice(0, 1)).slice(0, 2).filter(x => !/price before/i.test(x));
   const trustLine = trusts.length ? trusts.join('. ') + '.' : '';
   const jl = j.slice(0, 3).map(x => `• ${x[0]}: ${x[2] ? 'from ' + usd(x[2]) : 'free estimate'}`).join('\n');
   const ask = `Message me and I'll send my booking link.${of ? ` Book online and save ${of}%.` : ''}`;
   const ads = [
-    { n: 'Fix their problem', t: `${tr0.label} · ${town} · ${hk[2]}`, d: `${hk[0]} ${hk[1]}\n\n${jl}\n\n${trustLine ? trustLine + ' ' : ''}Price before I start.\nServing ${c.t}.\n${ask}` },
-    { n: 'Price up front', t: p0 ? `${tr0.label} from ${usd(p0)} · ${town}` : `${tr0.label} · ${town} · Free Estimates`, d: `Straight prices. No surprises.\n${jl}\n\nYou get the price before I start. ${trustLine}\nServing ${c.t}.\n${ask}` },
+    { n: 'Fix their problem', t: `${tr0.label} · ${town} · ${hk[2]}`, d: `${hk[0]} ${hk[1]}\n\n${jl}\n\n${trustLine ? trustLine + ' ' : ''}Price before I start.\nServing ${serving(c)}.\n${ask}` },
+    { n: 'Price up front', t: p0 ? `${tr0.label} from ${usd(p0)} · ${town}` : `${tr0.label} · ${town} · Free Estimates`, d: `Straight prices. No surprises.\n${jl}\n\nYou get the price before I start. ${trustLine}\nServing ${serving(c)}.\n${ask}` },
     { n: 'Easy booking', t: `${tr0.label} · ${town} · ${of ? `Save ${of}% Online` : 'Book Online'}`, d: desc },
   ];
   const maker = { slug, biz: name, town: c.t, price: p0 ? 'From ' + usd(p0) : 'Free estimate', kicker: `${tr0.label} · ${c.t.split(',')[0]}`.toUpperCase(), dark: c.d, accent: c.a, ex: c.k };

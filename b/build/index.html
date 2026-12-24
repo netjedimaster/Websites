@@ -211,7 +211,9 @@ h1 span{color:#C83266;background:none}
 <label for="trade">What you do<select id="trade"></select></label>
 <label for="first">First name<input id="first" autocomplete="given-name"></label>
 <label for="biz">Business name <i>(optional)</i><input id="biz" autocomplete="off" name="bkbiz"></label>
-<div class="twr"><label for="town">Your town<input id="town" autocomplete="address-level2" placeholder="Example: Tampa"></label><label for="tst">State<select id="tst" autocomplete="address-level1"><option value="">State</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></label></div>
+<div class="twr"><label for="town">Service area<input id="town" autocomplete="address-level2" placeholder="Main town, like: Tampa"></label><label for="tst">State<select id="tst" autocomplete="address-level1"><option value="">State</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select></label></div>
+<div id="arw1" hidden><input id="ar1" class="ar" maxlength="30" placeholder="Another town you work in, like: Waxhaw" aria-label="Another service area"></div><div id="arw2" hidden><input id="ar2" class="ar" maxlength="30" placeholder="One more town, like: Apex" aria-label="One more service area"></div>
+<button type="button" class="sadd" id="aradd">+ Add another town you work in</button>
 <label for="phone">Cell phone<input id="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
 </div>
 
@@ -337,6 +339,8 @@ let typed=false;$('svcs').addEventListener('input',()=>typed=true);
 const twn=()=>{const v=$('town').value.trim(),m=v.match(/^(.*?),\s*([A-Za-z]{2})\s*$/);if(m){$('tst').value=m[2].toUpperCase();return m[1].trim()+', '+m[2].toUpperCase()}const st=$('tst').value;return v&&st?v.replace(/,\s*$/,'')+', '+st:v};
 const lp=()=>{const tr=$('trade').value,k=HK[tr],m=twn().match(/,\s*([A-Za-z]{2})\s*$/);if(!k||typed)return;
  fetch('/api/app?do=prices&t='+k+'&st='+(m?m[1].toUpperCase():'')).then(r=>r.json()).then(j=>{if(typed||$('trade').value!==tr||!j.jobs||!j.jobs.length)return;T[tr]=j.jobs;drawSvc()}).catch(()=>{})};
+const showAr=()=>{['1','2'].forEach(n=>{if($('ar'+n).value)$('arw'+n).hidden=false});$('aradd').hidden=!$('arw1').hidden&&!$('arw2').hidden};
+$('aradd').addEventListener('click',()=>{const w=$('arw1').hidden?'1':'2';$('arw'+w).hidden=false;$('ar'+w).focus();$('aradd').hidden=!$('arw1').hidden&&!$('arw2').hidden});
 $('town').addEventListener('change',lp);$('tst').addEventListener('change',lp);document.addEventListener('input',()=>$('e').textContent='');
 const drawDots=()=>{const L=C.includes(col)?C:[col,...C];$('dots').innerHTML=L.map((c,i)=>`<button class="dot${c===col?' on':''}" data-c="${c.join(',')}" aria-label="Color ${i+1}"><i style="background:${c[0]}"></i><i style="background:${c[1]}"></i></button>`).join('')};
 drawDots();
@@ -390,7 +394,9 @@ const S={};
 const sl3=(f,t,L)=>{f=+f;t=+t;if(!f||!t||t<=f)return[];if(L===9)return[f];const o=[];for(let h=f;h+L<=t&&h<=20;h+=L+.5)o.push(h);return o.length?o:[f]};
 const tc=x=>x.replace(/\b\w/g,c=>c.toUpperCase());
 const pr=p=>{const n=parseInt(String(p).replace(/\D/g,''));return n?'$'+n:'Free estimate'};
-const fromForm=()=>{const tr=$('trade').value;return{tr,fi:$('first').value.trim().replace(/^./,x=>x.toUpperCase()),to:twn(),bz:$('biz').value.trim(),
+const arOf=()=>['ar1','ar2'].map(i=>$(i).value.replace(/[,\s]+$/,'').trim()).filter(Boolean).map(x=>x.replace(/\b\w/g,m=>m.toUpperCase()));
+const areaTag=c=>c.ar&&c.ar.length?[c.to.split(',')[0],...c.ar].join(' · '):c.to;
+const fromForm=()=>{const tr=$('trade').value;return{tr,ar:arOf(),fi:$('first').value.trim().replace(/^./,x=>x.toUpperCase()),to:twn(),bz:$('biz').value.trim(),
  jobs:(readSvc(),SV).map(s=>({n:String(s[0]).trim(),d:s[1]||'',p:String(s[2]).trim()})).filter(j=>j.n),dy:DY.join(''),of:OF,hb:HB,ban:BAN,st:stOf(),trs:[...TRS],
  pics:[...pics],bef,aft,logo,col:[...col],wd:[$('wdf').value,$('wdt').value],wk:[$('wef').value,$('wet').value],len:+$('len').value}};
 const SAMPLE={tr:'Junk removal',fi:'John',to:'Charlotte, NC',bz:"John's Hauling",sample:true,
@@ -405,7 +411,7 @@ const render=(c,id)=>{
   if(st.day<0||!sx(dd[st.day]).length)st.day=Math.max(0,dd.findIndex(x=>sx(x).length));
   const tt=sx(dd[st.day]).map(hl);
   el.innerHTML=`<div class="wm"><span>${c.sample?'SAMPLE':c.live?'LIVE PREVIEW':'PREVIEW'}</span></div>
-  <div class="hero${c.hb==='p'?' pl':''}">${c.hb==='p'?'':`<img src="${c.hb==='b'&&c.ban?c.ban:(c.hb===undefined||c.hb==='o')&&c.pics[0]?c.pics[0]:prem(c.tr,c.hb||1)}" alt="">`}${c.logo?`<div class="lg"><img src="${c.logo}" alt="Logo"></div>`:''}<div class="ht"><small>${esc(c.to.toUpperCase())}</small><b>${esc(name)}</b><span>${esc((TG[HK[c.tr]]||TG.handyman)[0])}</span>${c.st?`<div class="stars2"><b>${'★★★★★'.slice(0,Math.round(c.st[0]))}${'☆☆☆☆☆'.slice(0,5-Math.round(c.st[0]))}</b>${c.st[0].toFixed(1)}${c.st[1]?` · ${c.st[1]} rating${c.st[1]==1?'':'s'}`:''}</div>`:''}</div></div>
+  <div class="hero${c.hb==='p'?' pl':''}">${c.hb==='p'?'':`<img src="${c.hb==='b'&&c.ban?c.ban:(c.hb===undefined||c.hb==='o')&&c.pics[0]?c.pics[0]:prem(c.tr,c.hb||1)}" alt="">`}${c.logo?`<div class="lg"><img src="${c.logo}" alt="Logo"></div>`:''}<div class="ht"><small>${esc(areaTag(c).toUpperCase())}</small><b>${esc(name)}</b><span>${esc((TG[HK[c.tr]]||TG.handyman)[0])}</span>${c.st?`<div class="stars2"><b>${'★★★★★'.slice(0,Math.round(c.st[0]))}${'☆☆☆☆☆'.slice(0,5-Math.round(c.st[0]))}</b>${c.st[0].toFixed(1)}${c.st[1]?` · ${c.st[1]} rating${c.st[1]==1?'':'s'}`:''}</div>`:''}</div></div>
   <div class="trust">${((c.trs&&c.trs.length)?c.trs:(TG[HK[c.tr]]||TG.handyman)[1]).map(t=>`<span><i>✓</i> ${esc(t)}</span>`).join('')}</div>
   <div class="sec">${(c.of===undefined?5:c.of)?`<div class="disc">Book here and save ${c.of===undefined?5:c.of}% on any job</div>`:''}
   <h3><span>1</span>What do you need?</h3>
@@ -480,7 +486,7 @@ $('mine').addEventListener('click',openForm);$('mine2').addEventListener('click'
 $('buy').addEventListener('click',async()=>{
   if(!TK)try{fbq('track','InitiateCheckout',{value:27,currency:'USD'})}catch(_){}
   const c=fromForm(),k=HK[c.tr]||'handyman',ph=$('phone').value.replace(/\D/g,'');
-  if(!/,\s*[A-Za-z]{2}\s*$/.test(c.to)){modal('Pick your state','Pick your state next to your town. Then tap Make it mine again.');$('tst').focus();return}
+  if(!/,\s*[A-Za-z]{2}\s*$/.test(c.to)){modal('Pick your state','Pick your state next to your service area. Then tap Make it mine again.');$('tst').focus();return}
   const btn=$('buy');if(btn.disabled)return;btn.disabled=true;const old=btn.innerHTML;btn.innerHTML='Getting your checkout ready…';
   const jpg=(src,max,bg)=>new Promise(ok=>{if(!src)return ok('');const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);const x=cv.getContext('2d');if(bg){x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height)}x.drawImage(im,0,0,cv.width,cv.height);ok(cv.toDataURL('image/jpeg',.8))};im.onerror=()=>ok('');im.src=src});
   const up=async(src,max,bg)=>{const d=await jpg(src,max,bg);if(!d)return '';try{const r=await fetch('/api/app?do=pic',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({d})});const j=await r.json();return j.u||''}catch(e){return ''}};
@@ -488,23 +494,23 @@ $('buy').addEventListener('click',async()=>{
     const [hbn,l,bf,af,...g]=await Promise.all([c.hb==='b'&&c.ban?up(c.ban,1400):'',up(c.logo,500,true),up(c.bef,1000),up(c.aft,1000),...c.pics.map(p=>up(p,1000))]);
     const num=v=>{const n=parseInt(String(v||'').replace(/[^\d]/g,''),10);return isNaN(n)?0:n};
     const body={k,f:c.fi,b:c.bz,t:c.to,ph,j:c.jobs.map(x=>[x.n,x.d||'',num(x.p)]),d:c.col[0],a:c.col[1],h:c.hb==='b'?hbn:c.hb==='o'?(g[0]||''):'',hb:c.hb==='o'||c.hb==='b'?0:c.hb==='p'?9:c.hb,l,bf,af,g,
-      wh:[+c.wd[0],+c.wd[1],+c.wk[0],+c.wk[1],c.len>4?0:c.len],dy:c.dy,of:c.of,st:c.st,tr:c.trs,back:location.href.split('#')[0]};
+      wh:[+c.wd[0],+c.wd[1],+c.wk[0],+c.wk[1],c.len>4?0:c.len],dy:c.dy,of:c.of,st:c.st,tr:c.trs,ar:c.ar,back:location.href.split('#')[0]};
     if(TK){try{sessionStorage.setItem('bk-test',JSON.stringify({...body,key:TK}))}catch(_){}saveDraft();location.href='/build/test/?p=yes';return}
     const r=await fetch('/api/app?do=start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
     if(j.url){saveDraft();location.href=j.url;return}
-    const why={first:'Add your first name.',town:'Type your town like this: Tampa, FL.',phone:'Your cell needs 10 digits.',jobs:'Add at least one job.',name:'That business name is taken. Add your town to it.'}[j.error]||'Checkout hiccup. Try again in a minute.';
+    const why={first:'Add your first name.',town:'Type your service area like this: Tampa, FL.',phone:'Your cell needs 10 digits.',jobs:'Add at least one job.',name:'That business name is taken. Add your town to it.'}[j.error]||'Checkout hiccup. Try again in a minute.';
     modal('One quick fix',why);
   }catch(e){modal('One quick fix','Checkout hiccup. Check your signal and try again.')}
   btn.disabled=false;btn.innerHTML=old});
 const BUY0=$('buy').innerHTML;
 addEventListener('pageshow',e=>{if(e.persisted){$('buy').disabled=false;$('buy').innerHTML=BUY0}});
-function saveDraft(){try{readSvc();const v=i=>$(i).value;const d={ts:Date.now(),tr:v('trade'),fi:v('first'),bz:v('biz'),to:v('town'),st:v('tst'),ph:v('phone'),SV,typed,DY,OF,TRS,str:v('str'),stn:v('stn'),HB,HBset,col,wd:[v('wdf'),v('wdt'),v('wef'),v('wet'),v('len')]},ph={BAN,pics,bef,aft,logo};
+function saveDraft(){try{readSvc();const v=i=>$(i).value;const d={ts:Date.now(),tr:v('trade'),fi:v('first'),bz:v('biz'),to:v('town'),st:v('tst'),ar1:v('ar1'),ar2:v('ar2'),ph:v('phone'),SV,typed,DY,OF,TRS,str:v('str'),stn:v('stn'),HB,HBset,col,wd:[v('wdf'),v('wdt'),v('wef'),v('wet'),v('len')]},ph={BAN,pics,bef,aft,logo};
  try{localStorage.setItem('bk-draft',JSON.stringify({...d,...ph}))}catch(_){localStorage.setItem('bk-draft',JSON.stringify(d))}}catch(_){}}
 (()=>{let d;try{d=JSON.parse(localStorage.getItem('bk-draft')||'null')}catch(_){}
  if(!d||Date.now()-d.ts>3*864e5||!d.tr)return;
  const set=(i,x)=>{if(x!==undefined&&x!==null)$(i).value=x};
  set('trade',d.tr);$('trade').dispatchEvent(new Event('change',{bubbles:true}));
- set('first',d.fi);set('biz',d.bz);set('town',d.to);set('tst',d.st);set('phone',d.ph);set('str',d.str);set('stn',d.stn);
+ set('first',d.fi);set('biz',d.bz);set('town',d.to);set('tst',d.st);set('ar1',d.ar1);set('ar2',d.ar2);showAr();set('phone',d.ph);set('str',d.str);set('stn',d.stn);
  ['wdf','wdt','wef','wet','len'].forEach((i,n)=>set(i,(d.wd||[])[n]));$('wdf').dispatchEvent(new Event('change'));
  if(d.SV&&d.SV.length){SV=d.SV;drawSvc(true)}typed=!!d.typed;
  DY=d.DY||DY;OF=d.OF??OF;TRS=d.TRS||[];if(d.col)col=d.col;drawDots();setTimeout(drawMore,0);
