@@ -262,6 +262,7 @@ footer p{max-width:820px;margin-top:12px}
 #feed{min-height:132px}
 .toast{opacity:0;animation:none}.toast.show{animation:toastIn 2.6s ease both}
 @keyframes toastIn{0%{opacity:0;transform:translateY(10px)}12%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+.split3{display:flex;gap:10px;font-size:10.5px;color:var(--mu);margin:2px 0 10px;flex-wrap:wrap}.split3 b{color:var(--tx);font-weight:600}.split3 i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px}.d1{background:#9fb0d6}.d2{background:#d9a6e6}.d3{background:#7fd6a8}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
 .reveal.on{opacity:1;transform:none}
 .stagger>*{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -293,6 +294,7 @@ footer p{max-width:820px;margin-top:12px}
 <div class="notch"></div><div class="ex">EXAMPLE</div>
 <div class="scr-k">This week</div>
 <div class="scr-v" id="tick">$0<small>▲ stacked</small></div>
+<div class="split3"><span><i class="d1"></i>App 1 <b id="s1">$0</b></span><span><i class="d2"></i>App 2 <b id="s2">$0</b></span><span><i class="d3"></i>Delivery <b id="s3">$0</b></span></div>
 <div class="bars"><i style="height:38%;animation-delay:.2s"></i><i style="height:55%;animation-delay:.3s"></i><i style="height:30%;animation-delay:.4s"></i><i style="height:62%;animation-delay:.5s"></i><i style="height:90%;animation-delay:.6s"></i><i style="height:100%;animation-delay:.7s"></i><i style="height:48%;animation-delay:.8s"></i></div>
 <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
 <div id="feed"></div>
@@ -663,13 +665,13 @@ footer p{max-width:820px;margin-top:12px}
 
 <script>
 const $=id=>document.getElementById(id),f=n=>'$'+Math.round(n).toLocaleString();
-(()=>{const el=$('tick'),feed=$('feed'),toast=$('toast');let v=0,t=1612;
+(()=>{const el=$('tick'),feed=$('feed'),toast=$('toast');let v=0,t=1612;const sp={t1:842,t2:516,t3:254};const showS=()=>{$('s1').textContent='$'+sp.t1.toLocaleString();$('s2').textContent='$'+sp.t2.toLocaleString();$('s3').textContent='$'+sp.t3.toLocaleString()};showS();
 const pool=[['t1','APP 1','Uptown → Airport',38],['t2','APP 2','SouthPark → NoDa',21],['t3','FOOD','Lunch delivery',12],['t1','APP 1','Airport → Ballantyne',46],['t2','APP 2','Stadium → South End',29],['t1','APP 1','NoDa → Uptown',17],['t3','GROCERY','Store run, 3 stops',24],['t2','APP 2','Concert → University',33],['t1','APP 1','Early flight, CLT',41],['t3','FOOD','Dinner rush x2',19],['t2','APP 2','South End → Plaza',15],['t1','APP 1','Hotel → Airport',36]];
 let i=0;const step=()=>{v+=Math.ceil((t-v)/10);el.firstChild.nodeValue='$'+v.toLocaleString();if(v<t)requestAnimationFrame(step)};
 function add(){const [c,tag,route,amt]=pool[i%pool.length];i++;
 const d=document.createElement('div');d.className='trip pop';d.innerHTML='<span><span class="tag '+c+'">'+tag+'</span>'+route+'</span><b>+$'+amt+'</b>';
 feed.prepend(d);while(feed.children.length>3)feed.lastChild.remove();
-if(t>2050){t=1612;v=1612}t+=amt;step();
+if(t>2050){t=1612;v=1612;sp.t1=842;sp.t2=516;sp.t3=254}t+=amt;sp[c]+=amt;showS();step();
 if(i%4===0){toast.classList.remove('show');void toast.offsetWidth;$('toastS').textContent='Pays $'+(1.2+Math.random()*.6).toFixed(2)+' a mile · take it';toast.classList.add('show')}}
 setTimeout(()=>{step();for(let k=0;k<3;k++)add();setInterval(add,2200)},500)})();
 (()=>{const rows=[['5-8 AM',[1,1,1,1,1,2,2]],['8-10 AM',[2,2,2,2,2,1,1]],['11-2 Lunch',['d','d','d','d','d','d','d']],['4-7 PM',[2,2,2,2,2,1,1]],['7-10 PM',[0,0,1,1,2,2,0]],['10 PM-2 AM',[0,0,0,1,2,2,0]]];
