@@ -257,6 +257,11 @@ footer p{max-width:820px;margin-top:12px}
 .hrow.win{border-color:rgba(94,211,155,.4);background:linear-gradient(90deg,rgba(94,211,155,.08),var(--bg2))}
 .hrow span:last-child{font-size:22px;letter-spacing:-.03em}.hrow.head span:last-child{font-size:11px;letter-spacing:.12em}.hrow.win span:last-child{color:var(--ok)}.hrow.bad span:last-child{color:var(--no)}
 @media(max-width:800px){.hood{padding:20px}.hrow{grid-template-columns:1.5fr .8fr .6fr .8fr;gap:6px;font-size:13.5px;padding:12px}.hrow span:nth-child(4),.hrow span:nth-child(5),.hrow span:nth-child(6){display:none}.hrow:not(.head) span:last-child{font-size:18px}}
+.trip>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:8px;min-width:0}.trip.pop{animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(-14px) scale(.96)}}
+#feed{min-height:132px}
+.toast{opacity:0;animation:none}.toast.show{animation:toastIn 2.6s ease both}
+@keyframes toastIn{0%{opacity:0;transform:translateY(10px)}12%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
 .reveal.on{opacity:1;transform:none}
 .stagger>*{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -290,11 +295,9 @@ footer p{max-width:820px;margin-top:12px}
 <div class="scr-v" id="tick">$0<small>▲ stacked</small></div>
 <div class="bars"><i style="height:38%;animation-delay:.2s"></i><i style="height:55%;animation-delay:.3s"></i><i style="height:30%;animation-delay:.4s"></i><i style="height:62%;animation-delay:.5s"></i><i style="height:90%;animation-delay:.6s"></i><i style="height:100%;animation-delay:.7s"></i><i style="height:48%;animation-delay:.8s"></i></div>
 <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
-<div class="trip" style="animation-delay:.9s"><span><span class="tag t1">APP 1</span>Uptown → Airport</span><b>+$24</b></div>
-<div class="trip" style="animation-delay:1.2s"><span><span class="tag t2">APP 2</span>SouthPark → NoDa</span><b>+$16</b></div>
-<div class="trip" style="animation-delay:1.5s"><span><span class="tag t3">FOOD</span>Lunch delivery</span><b>+$9</b></div>
+<div id="feed"></div>
 </div></div>
-<div class="toast">New ride request<small>Pays $1.40 a mile · take it</small></div>
+<div class="toast" id="toast">New ride request<small id="toastS">Pays $1.40 a mile · take it</small></div>
 </div>
 </div>
 </header>
@@ -660,7 +663,15 @@ footer p{max-width:820px;margin-top:12px}
 
 <script>
 const $=id=>document.getElementById(id),f=n=>'$'+Math.round(n).toLocaleString();
-(()=>{let v=0,t=1284;const el=$('tick');setTimeout(()=>{const s=setInterval(()=>{v+=Math.ceil((t-v)/12);el.firstChild.nodeValue='$'+v.toLocaleString();if(v>=t)clearInterval(s)},40)},500)})();
+(()=>{const el=$('tick'),feed=$('feed'),toast=$('toast');let v=0,t=1612;
+const pool=[['t1','APP 1','Uptown → Airport',38],['t2','APP 2','SouthPark → NoDa',21],['t3','FOOD','Lunch delivery',12],['t1','APP 1','Airport → Ballantyne',46],['t2','APP 2','Stadium → South End',29],['t1','APP 1','NoDa → Uptown',17],['t3','GROCERY','Store run, 3 stops',24],['t2','APP 2','Concert → University',33],['t1','APP 1','Early flight, CLT',41],['t3','FOOD','Dinner rush x2',19],['t2','APP 2','South End → Plaza',15],['t1','APP 1','Hotel → Airport',36]];
+let i=0;const step=()=>{v+=Math.ceil((t-v)/10);el.firstChild.nodeValue='$'+v.toLocaleString();if(v<t)requestAnimationFrame(step)};
+function add(){const [c,tag,route,amt]=pool[i%pool.length];i++;
+const d=document.createElement('div');d.className='trip pop';d.innerHTML='<span><span class="tag '+c+'">'+tag+'</span>'+route+'</span><b>+$'+amt+'</b>';
+feed.prepend(d);while(feed.children.length>3)feed.lastChild.remove();
+if(t>2050){t=1612;v=1612}t+=amt;step();
+if(i%4===0){toast.classList.remove('show');void toast.offsetWidth;$('toastS').textContent='Pays $'+(1.2+Math.random()*.6).toFixed(2)+' a mile · take it';toast.classList.add('show')}}
+setTimeout(()=>{step();for(let k=0;k<3;k++)add();setInterval(add,2200)},500)})();
 (()=>{const rows=[['5-8 AM',[1,1,1,1,1,2,2]],['8-10 AM',[2,2,2,2,2,1,1]],['11-2 Lunch',['d','d','d','d','d','d','d']],['4-7 PM',[2,2,2,2,2,1,1]],['7-10 PM',[0,0,1,1,2,2,0]],['10 PM-2 AM',[0,0,0,1,2,2,0]]];
 const col={0:'#22242b',1:'#6b5323',2:'#e9b44c',d:'#2f7a57'};let h='<div></div>'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<div class="h">'+d+'</div>').join('');
 rows.forEach(([n,v])=>{h+='<div class="r">'+n+'</div>'+v.map(x=>'<div class="c" style="background:'+col[x]+'"></div>').join('')});$('heat').innerHTML=h})();
