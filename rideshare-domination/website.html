@@ -295,6 +295,7 @@ footer p{max-width:820px;margin-top:12px}
 @media(max-width:900px){.rg{grid-template-columns:1fr 1fr}.record{padding:22px}}@media(max-width:560px){.rg{grid-template-columns:1fr}}
 .lessons.three{grid-template-columns:repeat(3,1fr)}@media(max-width:900px){.lessons.three{grid-template-columns:1fr}}
 .say{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.sc{padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(233,180,76,.05)}.sc.no{background:rgba(255,90,70,.05)}.k3{font-family:"Inter Tight";font-weight:700;color:var(--gold2);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}.sc.no .k3{color:#ff8a78}.sc p{font-size:14.5px;margin-top:8px}@media(max-width:900px){.say{grid-template-columns:1fr}}
+.vs{margin-top:16px;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch}.vc{padding:26px;border-radius:24px;background:var(--bg2);border:1px solid var(--line)}.vc.top{border-color:rgba(233,180,76,.5);background:linear-gradient(160deg,rgba(233,180,76,.12),var(--bg2))}.vc .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:600}.vc.top .k{color:var(--gold2)}.vc b{display:block;font-family:"Inter Tight";font-size:44px;letter-spacing:-.03em;margin:4px 0}.vc.top b{color:var(--gold2)}.vc b small{font-size:18px;color:var(--mu)}.vc span{font-size:14px;color:var(--mu)}.vc a{color:var(--gold2)}.vc ul{list-style:none;margin-top:14px;display:grid;gap:8px}.vc li{font-size:14.5px;padding-left:22px;position:relative}.vc li:before{content:"✕";position:absolute;left:0;color:#ff8a78}.vc.top li:before{content:"✓";color:#5fd39a}.varrow{align-self:center;font-size:30px;color:var(--gold2)}@media(max-width:800px){.vs{grid-template-columns:1fr}.varrow{transform:rotate(90deg);justify-self:center}}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
 .reveal.on{opacity:1;transform:none}
 .stagger>*{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -348,11 +349,14 @@ footer p{max-width:820px;margin-top:12px}
 <div class="win2"><div class="wk">Full-time · Louisiana</div><div class="amt2">~$1,500</div><div class="hr">a week kept, after expenses</div><p>5 to 6 days, 8 to 10 hours, starting around 5 AM.</p><div class="mv"><b>The move:</b> early starts beat late nights</div><a href="https://www.reddit.com/r/lyftdrivers/comments/1pl9p05/" target="_blank" rel="noopener">Driver's post →</a></div>
 <div class="win2"><div class="wk">Two apps · Denver</div><div class="amt2">$2,000+</div><div class="hr">first week running both</div><p>Two years on Lyft, then added Uber as a backup and stayed picky. Hours not shared.</p><div class="mv"><b>The move:</b> stack a second app</div><a href="https://www.reddit.com/r/lyftdrivers/comments/1ql6wco/" target="_blank" rel="noopener">Driver's post →</a></div>
 </div>
-<div class="avg reveal">
-<div><div class="k">The typical driver</div><b>$21.18</b><span>an hour before gas and insurance. Median Uber pay in 2025 from 500,000+ drivers. <a href="https://gridwise.io/blog/how-much-do-uber-drivers-make" target="_blank" rel="noopener">Gridwise</a></span></div>
-<div><div class="k">Same $2,000, different week</div><b>80-100 hours</b><span>One driver hit $2,000 stacking four apps, but other drivers counted 80 to 100 hours behind it. Hours matter as much as the total. <a href="https://www.reddit.com/r/uberdrivers/comments/1n58b8n/" target="_blank" rel="noopener">The post</a></span></div>
-<div><div class="k">What the top weeks share</div><b>3 moves</b><span>They drive the peak hours, they stack apps, and they skip bad rides. That's what the playbook teaches.</span></div>
+<div class="vs reveal">
+<div class="vc"><div class="k">The typical driver</div><b>$21.18<small>/hr</small></b><span>before gas. Median Uber pay in 2025 from 500,000+ drivers. <a href="https://gridwise.io/blog/how-much-do-uber-drivers-make" target="_blank" rel="noopener">Gridwise</a></span>
+<ul><li>Drives whenever they're free</li><li>Takes every ping</li><li>One app</li><li>Misses the mileage write-off</li></ul></div>
+<div class="varrow">→</div>
+<div class="vc top"><div class="k">Driving the top-driver way</div><b>~$30<small>/hr</small></b><span>before gas. A Bay Area driver's evenings: $150 in 5 hours. <a href="https://www.reddit.com/r/uberdrivers/comments/1e16oh3/" target="_blank" rel="noopener">Driver's post</a></span>
+<ul><li>Drives the peak blocks only</li><li>The $1-a-mile rule</li><li>Two apps plus delivery</li><li>Tracks every mile for taxes</li></ul></div>
 </div>
+<p class="small" style="margin-top:10px">The right side is what the playbook teaches. The numbers are what drivers report, not results from our customers, and not a promise.</p>
 <div class="hood reveal">
 <div class="hh"><div class="eyebrow" style="margin-bottom:10px">Under the hood</div><h3>What real drivers say they keep, per hour.</h3><p>Drivers who shared their costs, not just the big number. In their words, from the same forums.</p></div>
 <div class="htab">
@@ -377,8 +381,8 @@ footer p{max-width:820px;margin-top:12px}
 <label>Hours I can drive a week <span id="gHV"></span></label><input id="gH" type="range" min="4" max="60" value="25">
 <label>My car</label>
 <div class="seg" id="gC"><button data-v="own" class="on">My own car</button><button data-v="rent">I'd rent one</button></div>
-<label>What the apps pay per hour, before costs <span id="gPV"></span></label><input id="gP" type="range" min="15" max="45" value="22">
-<p class="small" style="margin-top:10px">Starts near the typical $21 an hour. Top drivers working peak hours report $35 to $45. Slide it to see the difference.</p>
+<label>What the apps pay per hour, before costs <span id="gPV"></span></label><input id="gP" type="range" min="15" max="45" value="25">
+<p class="small" style="margin-top:10px">The number to beat: the typical driver gets about $21 an hour. Drivers working peak hours report about $30 and up. Slide it to see the difference.</p>
 </div>
 <div class="gout">
 <div class="k">You'd need about</div>
@@ -706,6 +710,15 @@ footer p{max-width:820px;margin-top:12px}
 <div class="reveal" style="text-align:center;max-width:780px;margin:0 auto"><div class="eyebrow">The playbook</div>
 <h2>Course-level value. <span class="serif">Yours for $27.</span></h2>
 <p class="lede" style="margin:0 auto">It opens on your phone and works while you drive. Here's what's inside.</p></div>
+<div style="margin:6px 0 30px"><div class="vs reveal">
+<div class="vc"><div class="k">The typical driver</div><b>$21.18<small>/hr</small></b><span>before gas. Median Uber pay in 2025 from 500,000+ drivers. <a href="https://gridwise.io/blog/how-much-do-uber-drivers-make" target="_blank" rel="noopener">Gridwise</a></span>
+<ul><li>Drives whenever they're free</li><li>Takes every ping</li><li>One app</li><li>Misses the mileage write-off</li></ul></div>
+<div class="varrow">→</div>
+<div class="vc top"><div class="k">Driving the top-driver way</div><b>~$30<small>/hr</small></b><span>before gas. A Bay Area driver's evenings: $150 in 5 hours. <a href="https://www.reddit.com/r/uberdrivers/comments/1e16oh3/" target="_blank" rel="noopener">Driver's post</a></span>
+<ul><li>Drives the peak blocks only</li><li>The $1-a-mile rule</li><li>Two apps plus delivery</li><li>Tracks every mile for taxes</li></ul></div>
+</div>
+<p class="small" style="margin-top:10px">Why buy: the right side is exactly what the playbook teaches you to do. The numbers are what drivers report, not results from our customers, and not a promise.</p></div>
+
 <div class="shots stagger">
 <figure><img src="img/p-ride.jpg" alt="Ride check screen"><figcaption><b>Know in 5 seconds</b>Type the offer, get take it or skip it before the timer runs out.</figcaption></figure>
 <figure class="mid"><img src="img/p-week.jpg" alt="Week planner screen"><figcaption><b>A week built around you</b>Your job, your free hours, the busiest times. Planned for you.</figcaption></figure>
