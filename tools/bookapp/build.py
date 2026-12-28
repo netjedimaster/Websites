@@ -350,10 +350,23 @@ def build(s, root, shot=True):
     desc = '%s %s. Price before I start.\n%s from %s. %s from %s.\nServing %s.\nMessage me to book. Book online and save 5%%.' % (
         tr['tagline'], tr['trust'][0], jobs[0][0], usd(jobs[0][2]), jobs[1][0], usd(jobs[1][2]), ', '.join(towns[:3]))
     p = os.path.join(out, 'done', 'index.html')
+    hk = tr.get('hook') or [tr['tagline'], '', 'Book Online']
+    srv = ', '.join(towns[:3])
+    jl = '\n'.join('\u2022 %s: %s' % (j[0], 'from ' + usd(j[2]) if j[2] else 'free estimate') for j in jobs[:3])
+    tl = tr['trust'][0] + '.' if not re.search('price before', tr['trust'][0], re.I) else ''
+    ask = "Message me and I'll send my booking link. Book online and save 5%."
+    ads = [
+        {'n': 'Fix their problem', 't': '%s \u00b7 %s \u00b7 %s' % (tr['label'], town, hk[2]),
+         'd': '%s %s\n\n%s\n\n%sPrice before I start.\nServing %s.\n%s' % (hk[0], hk[1], jl, tl + ' ' if tl else '', srv, ask)},
+        {'n': 'Price up front', 't': ('%s from %s \u00b7 %s' % (tr['label'], usd(p0), town)) if p0 else '%s \u00b7 %s \u00b7 Free Estimates' % (tr['label'], town),
+         'd': 'Straight prices. No surprises.\n%s\n\nYou get the price before I start. %s\nServing %s.\n%s' % (jl, tl, srv, ask)},
+        {'n': 'Easy booking', 't': '%s \u00b7 %s \u00b7 Save 5%% Online' % (tr['label'], town), 'd': desc},
+    ]
     maker = json.dumps({'slug': slug, 'biz': biz, 'town': c['town'], 'price': c['from'], 'kicker': c['kicker'], 'dark': dark, 'accent': accent})
     patch(p, {'MAKERJS': maker,
         'FIRST': E(first), 'SLUG': slug, 'READY': ready, 'AGUY': E(tr['guy']),
         'LTITLE': E('%s · %s · Save 5%% Online' % (tr['label'], town)), 'LDESC': E(desc),
+        'ADSJSON': E(json.dumps(ads)),
         'AUTO': E('Yes! %s from %s. Pick your time here and save 5%%: %s' % (jobs[0][0], usd(p0), link)),
         'BIO': E('%s, %s. Book here: %s' % (tr['label'], town, link))})
 
