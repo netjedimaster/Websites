@@ -263,6 +263,28 @@ footer p{max-width:820px;margin-top:12px}
 .toast{opacity:0;animation:none}.toast.show{animation:toastIn 2.6s ease both}
 @keyframes toastIn{0%{opacity:0;transform:translateY(10px)}12%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
 .split3{display:flex;justify-content:space-between;gap:4px;font-size:10px;color:var(--mu);margin:2px 0 10px;white-space:nowrap}.split3 b{color:var(--tx);font-weight:600}.split3 i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px}.d1{background:#9fb0d6}.d2{background:#d9a6e6}.d3{background:#7fd6a8}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:54px auto 40px;max-width:900px;align-items:end}
+.shots figure{text-align:center}.shots img{width:100%;max-width:250px;margin:0 auto;border-radius:30px;border:6px solid #1d1e23;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.shots .mid img{max-width:280px;transform:translateY(-20px)}
+.shots figcaption{margin-top:18px;font-size:14px;color:var(--mu);max-width:250px;margin-left:auto;margin-right:auto}.shots figcaption b{display:block;color:var(--tx);font-family:"Inter Tight";font-size:17px;margin-bottom:2px}
+@media(max-width:800px){.shots{grid-template-columns:1fr;gap:34px}.shots .mid img{transform:none;max-width:250px}}
+.inc.out{grid-template-columns:1fr}.inc.out li{font-size:15px}.inc.out b{color:var(--tx);font-weight:600}
+.bonus{margin-top:24px;padding:18px 20px;border-radius:18px;border:1px dashed rgba(233,180,76,.45);background:rgba(233,180,76,.05)}
+.bk{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+.brow{display:flex;gap:12px;align-items:center;padding:6px 0;font-size:14.5px;color:#d4d1ca}.brow b{color:var(--tx);font-weight:600}
+.cost2{width:100%;margin-bottom:22px;text-align:left}
+.crow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--mu)}.crow b{color:var(--no);font-family:"Inter Tight";white-space:nowrap}
+.crow.you{border:0}.crow.you span{color:var(--tx);font-weight:600}.crow.you b{color:var(--gold2);font-size:18px}
+.guar{display:flex;gap:14px;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;background:rgba(94,211,155,.07);border:1px solid rgba(94,211,155,.3);font-size:13.5px;color:#d4d1ca;width:100%}
+.guar b{color:var(--tx)}
+.seal{flex:none;width:50px;height:50px;border-radius:50%;border:2px solid var(--ok);color:var(--ok);display:grid;place-items:center;font-family:"Inter Tight";font-weight:800;font-size:20px;line-height:.9;text-align:center;padding-top:4px}.seal small{display:block;font-size:8px;letter-spacing:.12em}
+.vstack{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.vr{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+.vr b{display:block;font-family:"Inter Tight";font-size:16px;letter-spacing:-.01em}.vr span{font-size:13px;color:var(--mu)}
+.vr em{font-style:normal;font-family:"Inter Tight";font-weight:700;color:var(--mu);text-decoration:line-through;text-decoration-color:rgba(255,122,107,.6);white-space:nowrap}
+.vr.total{border:0;background:rgba(233,180,76,.08)}.vr.total b{font-size:18px}.vr.total em{color:var(--gold2);font-size:22px;text-decoration:none}
+.bv{font-style:normal;color:var(--mu2);text-decoration:line-through;margin-left:6px;font-size:13px}
+.k2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:600;margin-bottom:4px}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
 .reveal.on{opacity:1;transform:none}
 .stagger>*{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -583,34 +605,43 @@ footer p{max-width:820px;margin-top:12px}
 </div></section>
 
 <section id="buy"><div class="wrap">
+<div class="reveal" style="text-align:center;max-width:780px;margin:0 auto"><div class="eyebrow">The playbook</div>
+<h2>Course-level value. <span class="serif">Yours for $27.</span></h2>
+<p class="lede" style="margin:0 auto">It opens on your phone and works while you drive. Here's what's inside.</p></div>
+<div class="shots stagger">
+<figure><img src="img/p-ride.jpg" alt="Ride check screen"><figcaption><b>Know in 5 seconds</b>Type the offer, get take it or skip it before the timer runs out.</figcaption></figure>
+<figure class="mid"><img src="img/p-week.jpg" alt="Week planner screen"><figcaption><b>A week built around you</b>Your job, your free hours, the busiest times. Planned for you.</figcaption></figure>
+<figure><img src="img/p-home.jpg" alt="Weekly goal screen"><figcaption><b>Watch your number climb</b>Log your week, see what you really kept, track your goal.</figcaption></figure>
+</div>
 <div class="price reveal">
 <div class="l">
-<div class="eyebrow">The playbook</div>
-<h2 style="font-size:clamp(38px,4.5vw,56px)">Rideshare <span class="serif">Domination</span></h2>
-<p style="color:var(--mu)">Free videos give you tips. This gives you a plan for your number, your hours and your car, plus the tools to run it every shift. Opens on your phone. Nothing to download.</p><div class="why"><div><b>$350</b><span>one week of a rental you didn't need</span></div><div><b>$27</b><span>the plan that tells you first</span></div></div>
-<ul class="inc">
-<li>Take-it-or-skip ride checker</li>
-<li>Take-home calculator</li>
-<li>Week planner around your job</li>
-<li>First-week plan, day by day</li>
-<li>The 8 hard-way lessons + Lacie's take</li>
-<li>Full do's and don'ts list</li>
-<li>Apply-today checklist for every app</li>
-<li>Car guide: yours, rent or buy cheap</li>
-<li>Best-times chart + Charlotte hot spots</li>
-<li>Delivery bonus: food + groceries</li>
-<li>Hidden costs + tax-day checklist</li>
-<li>How to earn 5 stars</li>
-</ul>
+<h3 style="font-size:26px;letter-spacing:-.025em;margin-bottom:14px">Everything you get</h3>
+<div class="vstack">
+<div class="vr"><div><b>Week Planner + Goal Tracker</b><span>Your number, your free hours, a week built to hit it</span></div></div>
+<div class="vr"><div><b>Stacking Plans: part-time + full-time</b><span>6, 10, 15 hour plans and the full-time week, two apps plus delivery</span></div></div>
+<div class="vr"><div><b>5-Second Ride Check</b><span>Take it or skip it before the timer runs out</span></div></div>
+<div class="vr"><div><b>Apply-Today Kit</b><span>Every app, every document, what slows approval</span></div></div>
+<div class="vr"><div><b>Account Safety Guide</b><span>The full do's and don'ts that keep you driving</span></div></div>
+<div class="vr"><div><b>Take-Home + Tax Tracker</b><span>What you really keep after gas, wear and taxes</span></div></div>
+<div class="vr"><div><b>The 8 Hard-Way Lessons</b><span>From 359 real driver posts, with Lacie's take</span></div></div>
+<div class="vr"><div><b>Car Guide</b><span>Use yours, rent, or buy cheap, with the math</span></div></div>
+<div class="vr"><div><b>5-Star Habits</b><span>What earns 5 stars most rides</span></div></div>
+
+</div>
+<div class="bonus"><div class="bk">Plus launch bonuses, free</div>
+<div class="brow"><span>🎁</span><div><b>The 1-page cheat sheet</b> to keep on your dash</div></div>
+<div class="brow"><span>🎁</span><div><b>"Find your city's best hours in 7 days"</b> plan, for any city</div></div>
+</div>
 </div>
 <div class="r">
-<div class="was">Regular $37</div>
+<div class="cost2"><div class="k2">What the alternatives cost</div><div class="crow"><span>A paid rideshare course (<a href="https://therideshareguy.com/one-year-of-maximum-ridesharing-profits-and-a-485-giveaway1/" target="_blank" rel="noopener" style="color:var(--mu)">Maximum Ridesharing Profits</a>)</span><b>$97</b></div><div class="crow"><span>One rental week you didn't need</span><b>$350</b></div><div class="crow"><span>One account flag that stops your income</span><b>Your paycheck</b></div><div class="crow you"><span>A course plus tools that run your week</span><b>$27</b></div></div>
 <div class="amt">$27</div>
-<p style="color:var(--gold2);font-weight:600;margin-top:8px">Launch price, first 50 drivers</p>
-<p style="color:var(--mu);font-size:15px;margin-top:4px">One time. No monthly. Less than one day of an Uber rental.</p>
+<p style="color:var(--gold2);font-weight:600;margin-top:6px">Launch price, first 50 drivers. Then $37.</p>
+<p style="color:var(--mu);font-size:14px;margin-top:2px">One time. No monthly. Opens on your phone.</p>
 <a class="btn" href="#buy" onclick="return false">Get the playbook →</a>
-<p class="small">Add a 20-minute call with Lacie about your situation: +$39</p>
-<p class="small" style="margin-top:6px">Not in Charlotte? Same tools, plus a 7-day plan to find your city's best hours.</p><p class="small" style="margin-top:6px"><a href="/rideshare-domination/app.html" style="color:var(--gold2)">See inside the product →</a></p>
+<div class="guar"><div class="seal">7<small>DAY</small></div><div><b>Try it for 7 days.</b> If it doesn't help, email us and get every dollar back. No questions. <span class="ph">Lacie to OK</span></div></div>
+<p class="small" style="margin-top:12px">Add a 20-minute call with Lacie about your situation: +$39</p>
+<p class="small" style="margin-top:4px"><a href="/rideshare-domination/app.html" style="color:var(--gold2)">Try the product yourself →</a></p>
 </div>
 </div>
 </div></section>
