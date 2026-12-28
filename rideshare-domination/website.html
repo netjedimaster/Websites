@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Website mock-up | Rideshare Domination</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--road:#10141b;--road2:#1b222d;--road3:#232c3a;--amber:#f5b301;--amber2:#ffd35c;--cream:#fffaf0;--ink:#121720;--muted:#5d6675;--line:#e7e2d6;--teal:#13a3ac;--green:#2ecc71}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,44px);margin-bottom:12px}
+h3{font-size:20px;margin-bottom:6px}
+p{color:var(--muted)}
+.eyebrow{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--teal);margin-bottom:10px}
+section{padding:76px 0}
+.mbar{background:#fff;color:#111A2E;border-bottom:1px solid #E4E6EE;font-size:14px;position:sticky;top:0;z-index:40}
+.mbar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.mtabs{display:flex;gap:6px;overflow-x:auto}
+.mtabs a{flex:0 0 auto;padding:7px 14px;border-radius:99px;font-weight:700;text-decoration:none;background:#EEF2FA;color:#0E1B38}
+.mtabs a.on{background:#C63F68;color:#fff}
+.ph{display:inline-block;background:#fff3c4;color:#7a5600;border:1px dashed #d9a400;border-radius:6px;padding:0 6px;font-weight:700;font-size:.92em}
+.btn{display:inline-block;background:var(--amber);color:var(--road);font-weight:800;padding:17px 28px;border-radius:99px;text-decoration:none;border:0;font-size:17px;cursor:pointer;font-family:inherit;box-shadow:0 10px 30px rgba(245,179,1,.35)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:2px solid rgba(255,255,255,.35);box-shadow:none}
+
+/* HERO */
+.hero{position:relative;color:#fff;overflow:hidden;background:#0b0e13}
+.hero .bg{position:absolute;inset:0;background:url(img/hero.jpg) center 40%/cover no-repeat;transform:scale(1.04)}
+.hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,14,.96) 0%,rgba(8,10,14,.82) 40%,rgba(8,10,14,.35) 75%,rgba(8,10,14,.55) 100%),linear-gradient(0deg,rgba(8,10,14,.9),transparent 35%)}
+nav.top{position:relative;z-index:3}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:18px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Archivo Black";font-size:19px;color:#fff;text-decoration:none;letter-spacing:.01em}
+.logo i{width:36px;height:36px;border-radius:10px;background:var(--amber);display:grid;place-items:center;font-style:normal;color:var(--road);font-size:19px}
+nav.top a.cta{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:800;text-decoration:none;padding:10px 18px;border-radius:99px;font-size:14px}
+.hgrid{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center;padding:46px 0 90px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(245,179,1,.14);border:1px solid rgba(245,179,1,.5);color:var(--amber2);font-weight:800;font-size:13px;padding:7px 14px;border-radius:99px;margin-bottom:18px}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(46,204,113,.7);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+.hero h1{font-size:clamp(42px,6.6vw,82px);text-shadow:0 4px 30px rgba(0,0,0,.4)}
+.hero h1 em{font-style:normal;color:var(--amber);display:block}
+.hero .sub{font-size:clamp(19px,2.2vw,24px);color:#fff;font-weight:700;margin:18px 0 8px}
+.hero .sub span{color:var(--amber2)}
+.hero p.lead{color:#cfd6e0;font-size:18px;max-width:600px;margin-bottom:26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.proof{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;color:#cfd6e0;font-size:14px}
+.proof span:before{content:"✓ ";color:var(--amber);font-weight:800}
+/* phone */
+.phone{width:290px;margin:0 auto;border-radius:44px;background:#06080b;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 2px #2b3442,inset 0 0 0 2px #000;transform:rotate(4deg);position:relative}
+.screen{border-radius:34px;background:linear-gradient(180deg,#141a23,#0d1117);overflow:hidden;padding:18px 16px 16px;position:relative}
+.notch{width:90px;height:22px;background:#06080b;border-radius:0 0 14px 14px;margin:-18px auto 10px}
+.ex{position:absolute;top:30px;right:14px;background:var(--amber);color:var(--road);font-weight:900;font-size:10px;letter-spacing:.12em;padding:3px 8px;border-radius:6px}
+.scr-k{color:#8b96a6;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.scr-v{font-family:"Archivo Black";font-size:40px;color:#fff;line-height:1.1}
+.scr-v small{font-size:14px;color:var(--green);font-family:Inter;font-weight:800;margin-left:6px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:70px;margin:14px 0 6px}
+.bars i{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--amber),#b88400);animation:grow 1.2s ease-out both}
+@keyframes grow{from{height:4px!important}}
+.days{display:flex;justify-content:space-between;color:#6b7585;font-size:10px;font-weight:700;margin-bottom:12px}
+.trip{display:flex;align-items:center;justify-content:space-between;background:#1b2330;border-radius:14px;padding:10px 12px;margin-top:8px;font-size:13px;color:#dfe5ee;opacity:0;transform:translateY(10px);animation:in .5s forwards}
+.trip b{color:var(--green)}
+.trip .tag{font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;margin-right:6px}
+.t1{background:#2a3446;color:#9fd8ff}.t2{background:#3a2a46;color:#e2b6ff}.t3{background:#2c3a2a;color:#b6f5c0}
+@keyframes in{to{opacity:1;transform:none}}
+.toast{position:absolute;left:-30px;bottom:-18px;background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;font-size:13px;font-weight:800;box-shadow:0 20px 40px rgba(0,0,0,.4);transform:rotate(-4deg);animation:bob 3s ease-in-out infinite}
+.toast small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+@keyframes bob{50%{transform:rotate(-4deg) translateY(-8px)}}
+.carline{position:absolute;left:0;right:0;bottom:22px;height:6px;z-index:2;background:repeating-linear-gradient(90deg,var(--amber) 0 70px,transparent 70px 130px);animation:drive 2s linear infinite;opacity:.85}
+@keyframes drive{to{background-position:-130px 0}}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr;padding-bottom:70px}.phone{transform:none;margin-top:10px}.toast{left:-6px}}
+
+.strip{background:var(--road);color:#fff;padding:26px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.strip b{display:block;font-family:"Archivo Black";font-size:30px;color:var(--amber)}
+.strip span{font-size:13px;color:#aab3c0}
+@media(max-width:760px){.strip .wrap{grid-template-columns:1fr 1fr}}
+
+.secrets{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;position:relative;overflow:hidden}
+.sec .n{position:absolute;right:16px;top:6px;font-family:"Archivo Black";font-size:58px;color:#f3ecd9}
+.sec h3{font-family:Inter;font-weight:900;font-size:19px;position:relative}
+.sec .do{margin-top:12px;background:#fff7dc;border-left:3px solid var(--amber);border-radius:8px;padding:10px 12px;font-size:14px;color:#5a4300;font-weight:600}
+.sec .do b{color:#3a2c00}
+@media(max-width:820px){.secrets{grid-template-columns:1fr}}
+
+.vs{margin-top:28px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f6f1e4;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+th.us{background:var(--road);color:var(--amber)}
+td.c{text-align:center;font-size:18px}
+td.c.no{color:#c4c9d1}
+td.c.yes{color:#0e9a55;font-weight:900}
+td.us{background:#fffaf0}
+
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.tool{background:var(--road);color:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column}
+.tool .ico{font-size:30px;margin-bottom:8px}
+.tool h3{font-family:Inter;font-weight:900;font-size:18px}
+.tool p{color:#aab3c0;font-size:14px;flex:1}
+.tool .mini{margin-top:14px;background:var(--road2);border-radius:12px;padding:10px;font-size:12px;color:#dfe5ee}
+.mini .row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed #2f3a4b}
+.mini .row:last-child{border:0}
+.ok{color:var(--green);font-weight:800}.bad{color:#ff6b6b;font-weight:800}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.grid7 i{height:14px;border-radius:3px;background:#2f3a4b}
+.grid7 i.a{background:#4aa8ff}.grid7 i.b{background:#c38cff}.grid7 i.c{background:var(--green)}
+@media(max-width:980px){.tools{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tools{grid-template-columns:1fr}}
+
+.car{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+.checker{background:var(--road);color:#fff;border-radius:26px;padding:30px}
+.checker label{display:block;font-size:14px;color:#cfd6e0;font-weight:700;margin:12px 0 6px}
+.checker select,.checker input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2f3a4b;background:var(--road2);color:#fff;font-size:16px;font-family:inherit}
+.verdict{margin-top:18px;display:grid;gap:8px}
+.vrow{display:flex;justify-content:space-between;align-items:center;background:var(--road2);border-radius:12px;padding:11px 14px;font-size:15px}
+.vrow b{font-size:14px}
+.facts{background:#fff;border:1px solid var(--line);border-radius:26px;padding:28px}
+.facts h3{font-family:Inter;font-weight:900;font-size:17px;margin-top:14px}
+.facts h3:first-child{margin-top:0}
+.facts p{font-size:15px}
+.facts a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.car{grid-template-columns:1fr}}
+
+.calc{background:var(--road);color:#fff;border-radius:28px;padding:34px;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.calc label{display:block;font-size:14px;color:#cfd6e0;margin:14px 0 6px;font-weight:600}
+.calc label span{float:right;color:var(--amber2);font-weight:800}
+.calc input[type=range]{width:100%;accent-color:var(--amber)}
+.res{display:grid;gap:14px}
+.box{background:var(--road2);border-radius:18px;padding:20px;border:1px solid rgba(255,255,255,.08)}
+.box.win{border:2px solid var(--amber)}
+.box .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9aa4b2;font-weight:800}
+.box .v{font-family:"Archivo Black";font-size:40px;color:#fff}
+.box .v small{font-size:16px;color:#9aa4b2;font-family:Inter}
+.box p{color:#c9d1dc;font-size:14px}
+.warn{background:#3a2a05;border:1px solid var(--amber);color:var(--amber2);border-radius:14px;padding:14px 16px;font-weight:700;font-size:15px}
+.small{font-size:13px;color:#9aa4b2;margin-top:12px}
+@media(max-width:820px){.calc{grid-template-columns:1fr;padding:24px}}
+
+.week{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;margin-top:20px}
+.shot{aspect-ratio:9/14;max-width:300px;border-radius:30px;background:#fff;border:2px dashed #d9a400;display:grid;place-items:center;text-align:center;padding:26px;color:var(--muted);margin:0 auto}
+@media(max-width:820px){.week{grid-template-columns:1fr}}
+.price{background:linear-gradient(135deg,#10141b,#1d2633);color:#fff;border-radius:30px;padding:42px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;border:2px solid var(--amber)}
+.price .amt{font-family:"Archivo Black";font-size:78px;color:var(--amber);line-height:1}
+.price .was{color:#8b96a6;text-decoration:line-through;font-weight:700}
+.price ul{list-style:none;margin-top:14px}
+.price li{padding:6px 0 6px 28px;position:relative;color:#dfe5ee}
+.price li:before{content:"✓";position:absolute;left:0;color:var(--amber);font-weight:800}
+@media(max-width:820px){.price{grid-template-columns:1fr;padding:26px}}
+.free{background:#fff;border:2px solid var(--amber);border-radius:24px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.free input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);font-size:16px;margin-bottom:10px;font-family:inherit}
+@media(max-width:820px){.free{grid-template-columns:1fr}}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:center}
+.ph-photo{aspect-ratio:4/5;border-radius:24px;background:#fff;border:2px dashed #d9a400;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:10px}
+summary{font-weight:800;cursor:pointer}
+details p{margin-top:8px}
+footer{background:var(--road);color:#9aa4b2;padding:36px 0;font-size:13px}
+footer p{color:#9aa4b2;margin-top:8px}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s}
+.reveal.on{opacity:1;transform:none}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
+@media(max-width:700px){.sticky{display:block}.sticky a{display:block;text-align:center}}
+</style>
+</head>
+<body>
+<div class="mbar"><div class="wrap"><span><b>Mock-up</b> · yellow boxes = Lacie's real info goes here</span><div class="mtabs"><a href="/rideshare-domination/plan.html">The Plan</a><a href="/rideshare-domination/website.html" class="on">Website mock-up</a></div></div></div>
+
+<header class="hero">
+  <div class="bg"></div>
+  <nav class="top"><div class="wrap"><a class="logo" href="#"><i>⚡</i>RIDESHARE DOMINATION</a><a class="cta" href="#car">Will my car work?</a></div></nav>
+  <div class="wrap hgrid">
+    <div>
+      <div class="pill"><b></b>From a real driver in Charlotte, NC</div>
+      <h1>Dominate rideshare. <em>Make real money.</em></h1>
+      <div class="sub">All you need is <span>a phone and a car.</span> I'll show you the rest.</div>
+      <p class="lead">I'm Lacie. I drive Charlotte every week. This is my playbook: the hours that pay, the rides I take and skip, and how I stack two ride apps and delivery so I'm never sitting still.</p>
+      <div class="ctas"><a class="btn" href="#buy">Get the playbook, $27 →</a><a class="btn ghost" href="#car">Free: will my car work?</a></div>
+      <div class="proof"><span>Uber, Lyft + delivery</span><span>Tools, not just tips</span><span>No hype, real numbers</span></div>
+    </div>
+    <div style="position:relative">
+      <div class="phone"><div class="screen">
+        <div class="notch"></div><div class="ex">EXAMPLE</div>
+        <div class="scr-k">This week</div>
+        <div class="scr-v" id="tick">$0<small>▲ stacked</small></div>
+        <div class="bars"><i style="height:38%"></i><i style="height:55%"></i><i style="height:30%"></i><i style="height:62%"></i><i style="height:90%"></i><i style="height:100%"></i><i style="height:48%"></i></div>
+        <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+        <div class="trip" style="animation-delay:.6s"><span><span class="tag t1">APP 1</span>Uptown → Airport</span><b>+$24</b></div>
+        <div class="trip" style="animation-delay:1.1s"><span><span class="tag t2">APP 2</span>SouthPark → NoDa</span><b>+$16</b></div>
+        <div class="trip" style="animation-delay:1.6s"><span><span class="tag t3">FOOD</span>Lunch delivery</span><b>+$9</b></div>
+      </div></div>
+      <div class="toast">🔔 New ride request<small>pays $1.40/mile · take it</small></div>
+    </div>
+  </div>
+  <div class="carline"></div>
+</header>
+
+<div class="strip"><div class="wrap">
+  <div><b>135K</b><span>people a month search how to become a driver</span></div>
+  <div><b>22K</b><span>ask "how much do drivers make?"</span></div>
+  <div><b>2-3</b><span>apps the top drivers run at once</span></div>
+  <div><b>1</b><span>local driver showing you her real numbers</span></div>
+</div></div>
+
+<section class="reveal"><div class="wrap">
+  <div class="eyebrow">Little-known moves</div>
+  <h2>8 things top drivers do that new drivers don't</h2>
+  <p>Every move comes with something you can do on your first day. Lacie's Charlotte version of each one is inside the playbook.</p>
+  <div class="secrets">
+    <div class="sec"><div class="n">1</div><h3>Run two ride apps, not one.</h3><p>Both apps on, take the better offer, switch the other one off while you drive. Less waiting, better picks.</p><div class="do"><b>Do today:</b> sign up for both. You can only stack with your own car, not a rental from one app.</div></div>
+    <div class="sec"><div class="n">2</div><h3>Ignore the "accept everything" pressure.</h3><p>Veterans say a high acceptance rate mostly gets you more low-paying trips. Picky drivers often keep more.</p><div class="do"><b>Do today:</b> use the Ride Pick Card. If it fails the check, let it go.</div></div>
+    <div class="sec"><div class="n">3</div><h3>The 5-second money check.</h3><p>Two quick rules drivers use: about $1 a mile counting the pickup, or add pickup + ride minutes and make sure it pays about half that in dollars.</p><div class="do"><b>Example:</b> 10 min pickup + 20 min ride = 30 min. Want ~$15 or more.</div></div>
+    <div class="sec"><div class="n">4</div><h3>Early mornings pay.</h3><p>Drivers say 4 to 8 AM airport runs are a sleeper money window. Fewer drivers, longer trips, nicer riders.</p><div class="do"><b>Inside:</b> Lacie's best Charlotte hours <span class="ph">[her real hours]</span></div></div>
+    <div class="sec"><div class="n">5</div><h3>Where it ends matters as much as what it pays.</h3><p>A great fare that drops you 30 minutes out of town costs you the drive back with nobody in the car.</p><div class="do"><b>Inside:</b> the Charlotte areas Lacie skips <span class="ph">[her list]</span></div></div>
+    <div class="sec"><div class="n">6</div><h3>Your miles can cut your taxes.</h3><p>Miles you drive while working can be deducted at tax time. Drivers who don't track them get surprised by the bill.</p><div class="do"><b>Do today:</b> turn on a mileage tracker the first time you go online.</div></div>
+    <div class="sec"><div class="n">7</div><h3>Get paid to bring friends.</h3><p>The driver apps pay a reward when someone you invite finishes a set number of trips. The amount changes by city and shows in your app.</p><div class="do"><b>Do today:</b> find "Invite" in your driver app and check your city's reward.</div></div>
+    <div class="sec"><div class="n">8</div><h3>A dashcam protects your income.</h3><p>Drivers say a false complaint can cost you your account. Video is your proof.</p><div class="do"><b>Inside:</b> the exact dashcam and setup Lacie uses <span class="ph">[her pick]</span></div></div>
+  </div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap reveal">
+  <div class="eyebrow">Why not just watch YouTube?</div>
+  <h2>Free tips vs. Rideshare Domination</h2>
+  <p>Free videos give you general tips from somebody else's city. This gives you tools, a plan, and a real driver to ask.</p>
+  <div class="vs"><table>
+    <tr><th>What you get</th><th style="text-align:center">Free videos</th><th class="us" style="text-align:center">Rideshare Domination</th></tr>
+    <tr><td>General driving tips</td><td class="c yes">✓</td><td class="c yes us">✓</td></tr>
+    <tr><td>Charlotte hours, spots and areas to skip</td><td class="c no">✕</td><td class="c yes us">✓</td></tr>
+    <tr><td>Ride Pick Card for 5-second decisions</td><td class="c no">✕</td><td class="c yes us">✓</td></tr>
+    <tr><td>App-stacking weekly schedule</td><td class="c no">✕</td><td class="c yes us">✓</td></tr>
+    <tr><td>Take-home calculator (what you really keep)</td><td class="c no">✕</td><td class="c yes us">✓</td></tr>
+    <tr><td>Day-by-day first-week plan</td><td class="c no">✕</td><td class="c yes us">✓</td></tr>
+    <tr><td>Rent vs. your car vs. a cheap used car, with real math</td><td class="c no">Scattered</td><td class="c yes us">✓</td></tr>
+    <tr><td>A real driver's actual week, shown in full</td><td class="c no">Best weeks only</td><td class="c yes us">✓</td></tr>
+    <tr><td>Ask a real driver about your situation</td><td class="c no">✕</td><td class="c yes us">$39 call</td></tr>
+  </table></div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <div class="eyebrow">The tools</div>
+  <h2>Four tools you'll use every shift</h2>
+  <div class="tools">
+    <div class="tool"><div class="ico">🎯</div><h3>Ride Pick Card</h3><p>One glance: take it or skip it.</p><div class="mini"><div class="row"><span>$1.40/mi, ends uptown</span><span class="ok">TAKE</span></div><div class="row"><span>$0.60/mi, 25 mi out</span><span class="bad">SKIP</span></div><div class="row"><span>Short, surge, busy area</span><span class="ok">TAKE</span></div></div></div>
+    <div class="tool"><div class="ico">📅</div><h3>App-Stacking Schedule</h3><p>Which app to run, which hours, all week.</p><div class="mini"><div class="grid7"><i class="a"></i><i class="a"></i><i></i><i class="a"></i><i class="b"></i><i class="b"></i><i class="c"></i><i class="c"></i><i class="b"></i><i class="a"></i><i class="c"></i><i class="a"></i><i class="b"></i><i class="b"></i></div><div style="margin-top:6px;color:#8b96a6">blue = app 1 · purple = app 2 · green = food</div></div></div>
+    <div class="tool"><div class="ico">💵</div><h3>Take-Home Calculator</h3><p>What you really keep after gas and wear.</p><div class="mini"><div class="row"><span>App paid</span><span>$620</span></div><div class="row"><span>Gas + wear</span><span class="bad">−$118</span></div><div class="row"><span>You keep</span><span class="ok">$502</span></div><div style="color:#8b96a6;margin-top:4px">example numbers</div></div></div>
+    <div class="tool"><div class="ico">🚀</div><h3>First-Week Plan</h3><p>Day 1 to day 7, hour by hour.</p><div class="mini"><div class="row"><span>Day 1</span><span>Sign up both apps</span></div><div class="row"><span>Day 2</span><span>2-hr morning test</span></div><div class="row"><span>Day 5</span><span>Friday night run</span></div></div></div>
+  </div>
+</div></section>
+
+<section id="car" style="background:#fff"><div class="wrap reveal">
+  <div class="eyebrow">Free tool</div>
+  <h2>Can I use the car I have?</h2>
+  <p>Probably. It doesn't need to be new. Check yours in 20 seconds.</p>
+  <div class="car">
+    <div class="checker">
+      <label>Model year</label><input id="yr" type="number" min="1990" max="2027" value="2014">
+      <label>Doors</label><select id="dr"><option value="4">4 doors</option><option value="2">2 doors</option></select>
+      <label>Seats (with seat belts, including yours)</label><select id="st"><option value="5">5</option><option value="4">4</option><option value="7">7 or more</option></select>
+      <label>Title</label><select id="tt"><option value="clean">Clean</option><option value="bad">Salvage, rebuilt or total loss</option></select>
+      <label>Your age</label><select id="ag"><option value="25">25 or older</option><option value="u">Under 25</option></select>
+      <div class="verdict" id="vd"></div>
+      <p class="small">Based on the apps' published rules as of Dec 2026. Rules change by city. Your driver app gives the final answer.</p>
+    </div>
+    <div class="facts">
+      <h3>Does it have to be new?</h3><p>No. Uber takes cars <b>15 years old or newer</b>. Lyft's North Carolina rule starts at <b>2010 or newer</b>. Both: 4 doors, good shape, no salvage or rebuilt title. <a href="https://www.uber.com/us/en/drive/requirements/vehicle-requirements/" target="_blank">Uber rules</a> · <a href="https://help.lyft.com/hc/en-us/articles/115012924127-North-Carolina-Driver-Information" target="_blank">Lyft NC rules</a></p>
+      <h3>Does it need to be in my name?</h3><p>Uber says the car does <b>not</b> have to be registered to you. You do need your own insurance policy that meets state rules.</p>
+      <h3>Do I need an inspection?</h3><p>In North Carolina, Lyft only asks for an extra inspection if your car has out-of-state plates. NC's normal yearly inspection covers you.</p>
+      <h3>Which rides can it do?</h3><p><b>5 seats:</b> regular rides. <b>7 seats:</b> XL rides, which pay more. <b>Roomier, newer car:</b> Comfort rides on Uber after 100 trips with a 4.85 rating.</p>
+      <h3>What else do I need?</h3><p>A smartphone, a valid license, a background and driving-record check, and in NC Lyft asks drivers to be 25+. Uber's age rule depends on your city.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="math"><div class="wrap reveal">
+  <div class="eyebrow">No car? Do this math first</div>
+  <h2>Rent or not: what you'd keep per hour</h2>
+  <p>Move the sliders. These start with <b>example numbers</b> other drivers have shared, not a promise of what you'll make.</p>
+  <div class="calc">
+    <div>
+      <label>Hours you'll drive a week <span id="hV"></span></label><input id="h" type="range" min="5" max="60" value="25">
+      <label>What the apps pay per hour, before costs <span id="gV"></span></label><input id="g" type="range" min="15" max="40" value="25">
+      <label>Weekly rental with insurance <span id="rV"></span></label><input id="r" type="range" min="250" max="450" step="10" value="350">
+      <label>Gas price per gallon <span id="pV"></span></label><input id="p" type="range" min="2.5" max="5" step="0.1" value="3.2">
+      <label>Miles per gallon <span id="mV"></span></label><input id="m" type="range" min="15" max="55" value="30">
+      <p class="small">Assumes about 20 miles an hour and 12¢ a mile for wear on your own car. A rental includes upkeep, but you can only drive for the app you rented it from.</p>
+    </div>
+    <div class="res">
+      <div class="box win"><div class="k">Your own car</div><div class="v" id="own"></div><p id="ownWk"></p></div>
+      <div class="box"><div class="k">Rented car</div><div class="v" id="rent"></div><p id="rentWk"></p></div>
+      <div class="warn" id="warn"></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap reveal">
+  <div class="eyebrow">My real week</div>
+  <h2>What I made last week, after gas</h2>
+  <div class="week">
+    <div>
+      <p>My real screenshot and my real costs. Not my best week. A normal one.</p>
+      <table style="margin-top:18px">
+        <tr><th>My week</th><th style="text-align:right">Amount</th></tr>
+        <tr><td>Hours online</td><td style="text-align:right"><span class="ph">[hrs]</span></td></tr>
+        <tr><td>App 1 + app 2 + delivery</td><td style="text-align:right"><span class="ph">[$]</span></td></tr>
+        <tr><td>Tips</td><td style="text-align:right"><span class="ph">[$]</span></td></tr>
+        <tr><td>Gas</td><td style="text-align:right"><span class="ph">−[$]</span></td></tr>
+        <tr><td><b>What I kept, per hour</b></td><td style="text-align:right"><span class="ph">[$/hr]</span></td></tr>
+      </table>
+      <p class="small" style="color:var(--muted)">My numbers, my city, my car. Yours will be different.</p>
+    </div>
+    <div class="shot"><div><b style="font-size:40px;display:block">📱</b>Lacie's real weekly earnings screenshot goes here</div></div>
+  </div>
+</div></section>
+
+<section id="buy"><div class="wrap reveal">
+  <div class="price">
+    <div>
+      <div class="eyebrow" style="color:var(--amber)">The playbook</div>
+      <h2 style="color:#fff">Rideshare Domination</h2>
+      <p style="color:#cfd6e0">Everything I wish someone handed me on day one.</p>
+      <ul>
+        <li>The 8 moves, with Lacie's Charlotte version of each</li>
+        <li>Ride Pick Card</li>
+        <li>App-Stacking Schedule</li>
+        <li>Take-Home Calculator</li>
+        <li>Day-by-day First-Week Plan</li>
+        <li>Car guide: use yours, rent, or buy cheap</li>
+        <li>Taxes, mileage and safety checklist</li>
+      </ul>
+    </div>
+    <div style="text-align:center">
+      <div class="was">Regular $37</div><div class="amt">$27</div><p style="color:var(--amber2);font-weight:800;margin-top:6px">Launch price, first 50 drivers</p>
+      <p style="color:#c9d1dc;margin:8px 0 18px">One time. Instant on your phone.</p>
+      <a class="btn" href="#buy" onclick="return false">Get the playbook →</a>
+      <p class="small">Add a 20-minute call with Lacie about your situation: +$39</p>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap reveal">
+  <div class="free">
+    <div>
+      <div class="eyebrow">Free</div>
+      <h2>The Rideshare Domination cheat sheet</h2>
+      <p>One page: the 5-second money check, the best hours to test first, and the 5 numbers to check before you rent a car.</p>
+    </div>
+    <form onsubmit="this.innerHTML='<h3>Sent! Check your email.</h3><p>(Mock-up: nothing is sent yet.)</p>';return false">
+      <input placeholder="First name" required>
+      <input placeholder="Email" type="email" required>
+      <button class="btn" style="width:100%">Send me the cheat sheet</button>
+    </form>
+  </div>
+</div></section>
+
+<section style="background:#fff"><div class="wrap about reveal">
+  <div class="ph-photo"><div><b style="font-size:44px;display:block">📸</b>Lacie's photo goes here<br>(in her car, smiling)</div></div>
+  <div>
+    <div class="eyebrow">Who I am</div>
+    <h2>A real driver, not a guru.</h2>
+    <p>I'm Lacie. I've driven in Charlotte since <span class="ph">[year]</span>, about <span class="ph">[X]</span> rides so far. People ask me all the time how to make real money doing this, so I wrote down everything that works for me, and everything that doesn't.</p>
+    <p style="margin-top:12px"><b>My promise:</b> I'll tell you the truth, even if the truth is "this isn't for you."</p>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <div class="eyebrow">Questions</div>
+  <h2>Straight answers</h2>
+  <details><summary>Is this from Uber or Lyft?</summary><p>No. I'm an independent driver. This isn't made, approved or paid for by Uber, Lyft or any delivery app.</p></details>
+  <details><summary>How much will I make?</summary><p>No one can promise that, and I won't. I show you what I made and give you the tools to work out your own number before you spend a dollar.</p></details>
+  <details><summary>Is it OK to run more than one app?</summary><p>Drivers do it every day with their own car. A car rented through one app's program can only be used on that app.</p></details>
+  <details><summary>I'm not in Charlotte. Does it still work?</summary><p>The moves and tools work anywhere. The hours and spots are Charlotte. The first-week plan shows you how to find yours.</p></details>
+  <details><summary>What if it's not for me?</summary><p>Then it did its job before you spent money on a car. <span class="ph">[Lacie's refund rule, e.g. 7 days]</span></p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <b style="color:#fff">Rideshare Domination</b> · Lacie · Charlotte, NC
+  <p>Not affiliated with, endorsed by or sponsored by Uber Technologies, Inc., Lyft, Inc. or any delivery company. Uber and Lyft are trademarks of their owners. Earnings shown are Lacie's own or examples; yours will vary. Not tax, legal or insurance advice. Car rules from the apps' public pages, Dec 2026; check your app.</p>
+</div></footer>
+
+<div class="sticky"><a class="btn" href="#buy">Get the playbook, $27</a></div>
+
+<script>
+const $=id=>document.getElementById(id),f=n=>'$'+Math.round(n).toLocaleString();
+// ticker
+(()=>{let v=0,t=1284;const el=$('tick');const s=setInterval(()=>{v+=Math.ceil((t-v)/12);el.firstChild.nodeValue='$'+v.toLocaleString();if(v>=t)clearInterval(s)},40)})();
+// car checker
+function car(){
+ const y=+$('yr').value,d=+$('dr').value,s=$('st').value,t=$('tt').value,a=$('ag').value,now=2026;
+ const base=d===4&&t==='clean'&&s!=='4';
+ const uber=base&&y>=now-15, lyft=base&&y>=2010&&a==='25', xl=uber&&s==='7';
+ const row=(k,ok,msg)=>`<div class="vrow"><span>${k}</span><b class="${ok?'ok':'bad'}">${msg}</b></div>`;
+ let why=!base?(d!==4?'Needs 4 doors':t!=='clean'?'Title not allowed':'Needs 5+ seats'):'';
+ $('vd').innerHTML=
+  row('Uber regular rides',uber,uber?'Looks good ✓':(why||'Too old (15-yr rule)'))+
+  row('Lyft (NC)',lyft,lyft?'Looks good ✓':(why||(a!=='25'?'Lyft NC: 25+':'Needs 2010+')))+
+  row('XL rides (pay more)',xl,xl?'Yes ✓':(s==='7'?'Check year':'Needs 7 seats'))+
+  row('Comfort rides',uber&&y>=2018,uber&&y>=2018?'Maybe, after 100 trips':'Usually newer cars');
+}
+['yr','dr','st','tt','ag'].forEach(i=>$(i).addEventListener('input',car));car();
+// rent calc
+function calc(){
+ const h=+$('h').value,g=+$('g').value,r=+$('r').value,p=+$('p').value,m=+$('m').value,mi=20*h,gm=p/m;
+ $('hV').textContent=h+' hrs';$('gV').textContent='$'+g;$('rV').textContent='$'+r;$('pV').textContent='$'+p.toFixed(2);$('mV').textContent=m+' mpg';
+ const gross=g*h,own=gross-mi*(gm+.12),rent=gross-r-mi*gm;
+ $('own').innerHTML=f(own/h)+'<small>/hr</small>';$('ownWk').textContent='About '+f(own)+' a week after gas and wear';
+ $('rent').innerHTML=f(rent/h)+'<small>/hr</small>';$('rentWk').textContent='About '+f(rent)+' a week after rental and gas';
+ $('warn').textContent='With a rental, your first '+Math.ceil(r/(g-gm*20))+' hours each week just pay for the car.';
+}
+['h','g','r','p','m'].forEach(i=>$(i).addEventListener('input',calc));calc();
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
