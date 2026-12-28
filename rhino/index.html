@@ -59,6 +59,7 @@ section h2{font-size:clamp(1.65rem,5.4vw,2.3rem);font-weight:900;margin-top:.35r
 .q .wrap{padding-block:2.2rem}
 .q h2{font-size:clamp(1.6rem,5.6vw,2.4rem);font-weight:900;color:#fff;margin:0}
 .q p{margin-top:.7rem;font-size:1.08rem;font-weight:500;max-width:40ch}
+.q .qnote{font-size:.78rem;opacity:.85;margin-top:.6rem}
 
 /* scoreboard */
 .big{display:flex;align-items:baseline;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap}
@@ -98,6 +99,12 @@ section h2{font-size:clamp(1.65rem,5.4vw,2.3rem);font-weight:900;margin-top:.35r
 .chip{background:#2C3036;color:var(--on-dark);border-radius:999px;padding:.3rem .7rem;font-size:.85rem;font-weight:600}
 .chip i{font-style:normal;color:var(--orange);font-weight:800;margin-left:.3rem}
 
+.feat{list-style:none;padding:0;margin:.8rem 0 0;display:grid;gap:.55rem}
+.feat li{position:relative;padding-left:1.6rem;color:var(--on-dark-muted);font-size:.96rem;line-height:1.45}
+.feat li::before{content:"✓";position:absolute;left:0;top:0;color:var(--orange);font-weight:900}
+.feat li b{color:var(--on-dark)}
+.feat li span{display:block;font-size:.76rem;font-weight:700;color:var(--orange);margin-top:.1rem}
+.step .small{font-size:.85rem;margin-top:.7rem;color:var(--on-dark-muted);font-style:italic}
 /* example phone */
 .example{position:relative;margin-top:1rem}
 .example .lbl{position:absolute;top:-10px;right:10px;z-index:3;background:var(--amber);color:#2A1E00;font-weight:900;font-size:.72rem;letter-spacing:.08em;padding:.25rem .55rem;border-radius:6px}
@@ -131,9 +138,12 @@ section h2{font-size:clamp(1.65rem,5.4vw,2.3rem);font-weight:900;margin-top:.35r
 
 /* price + cta */
 .price{background:var(--card);border:2px solid var(--orange);border-radius:20px;padding:1.4rem;margin-top:1.3rem;text-align:center}
+.price .was{color:var(--muted);font-weight:700;font-size:.95rem;margin-bottom:.4rem}
+.price .was s{color:var(--red)}
 .price .amt{font-family:var(--head);font-weight:900;font-size:3rem;line-height:1}
 .price .amt small{font-size:1.1rem;font-weight:700;color:var(--muted)}
 .price .then{font-weight:700;margin-top:.35rem}
+.price .fine.why{color:var(--ink);font-weight:600;border-top:1px solid var(--line);padding-top:.7rem;margin-top:.8rem}
 .price .fine{color:var(--muted);font-size:.9rem;margin-top:.5rem}
 .cta{display:block;text-align:center;background:var(--orange);color:#fff;text-decoration:none;font-family:var(--head);font-weight:900;font-size:1.15rem;border-radius:14px;padding:1rem;margin-top:1.1rem}
 .cta2{display:block;text-align:center;color:var(--ink);font-weight:700;margin-top:.8rem;text-decoration:none}
@@ -163,16 +173,17 @@ footer p{margin-top:.6rem}
 
 <div class="q">
   <div class="wrap">
-    <h2>What happens to Rhino if Marketplace pulls your listings tomorrow?</h2>
-    <p>You told us 90% of your jobs come from there. Right now nothing catches them if that door closes.</p>
+    <h2>Right now, someone in Rock Hill searches "junk removal." 12 companies show up on the map before Rhino.</h2>
+    <p>The 3 local crews near the top have <b>237</b>, <b>225</b> and <b>106</b> reviews. Rhino has <b>25</b>. Same 5 stars. They just have more people saying so.</p>
+    <p class="qnote">Map search "junk removal Rock Hill SC," Dec 28, 2026. Rhino came in #13.</p>
   </div>
 </div>
 
 <!-- TODAY -->
 <section>
   <div class="wrap">
-    <div class="kick">Where you stand today</div>
-    <h2>Somebody in Fort Mill searches "junk removal." Rhino isn't there.</h2>
+    <div class="kick">And in the next towns over</div>
+    <h2>In the web results, Rhino doesn't show up at all.</h2>
     <div class="big"><b>0</b><span>times Rhino showed up in 120 search spots across 6 of your towns</span></div>
     <div class="towns">
       <div class="town"><h3>Rock Hill</h3><div class="row"><span class="pill no">Rhino: not in top 20</span></div></div>
@@ -208,30 +219,36 @@ footer p{margin-top:.6rem}
 <!-- THE PLAN -->
 <section class="dark">
   <div class="wrap">
-    <div class="kick">The takeover plan</div>
-    <h2>Five moves. All inside the HighLevel you already have.</h2>
-    <p class="lead">Nothing new to learn. No new logins. Your leads keep going straight to your phone like they do now.</p>
+    <div class="kick">The Whole Town plan</div>
+    <h2>Everything it takes to own your towns. We set it up and run it.</h2>
+    <p class="lead">All inside the HighLevel you already have. No new logins. Leads keep landing on your phone like they do now.</p>
 
     <div class="steps">
+
       <div class="step">
         <div class="top"><div class="num">1</div><div><div class="when">Week 1</div><h3>Plug the leaks</h3></div></div>
-        <p>Strip the roofer and lawn data and tell Google exactly what you are: junk removal, Rock Hill, your towns, your hours. Fast Quote opens a real photo quote form on any screen. Menus go to real pages. Your Instagram and Facebook get linked right.</p>
+        <p>Roofer and lawn data out. Google told exactly what you are and where. Fast Quote works on every screen. Menus go to real pages. Your Instagram and Facebook linked right.</p>
       </div>
 
       <div class="step">
-        <div class="top"><div class="num">2</div><div><div class="when">Weeks 2 to 4</div><h3>A page for every town you work</h3></div></div>
-        <p>Each one written for that town, with your real jobs and photos from there. Not one page with town names swapped.</p>
-        <div class="chips"><span class="chip">Rock Hill</span><span class="chip">Fort Mill</span><span class="chip">Tega Cay</span><span class="chip">Lake Wylie</span><span class="chip">Clover</span><span class="chip">Indian Land</span><span class="chip">York</span><span class="chip">Steele Creek</span></div>
+        <div class="top"><div class="num">2</div><div><div class="when">Get found</div><h3>Show up in every town you work</h3></div></div>
+        <ul class="feat">
+          <li><b>A page for each town</b>, written for that town with your real jobs<span>$1,500 value</span></li>
+          <li><b>A page for each big job</b>: furniture (720 searches a month), hot tubs (480), estate cleanouts (210), rental and eviction cleanouts, garage and shed, tear-downs</li>
+          <li><b>Your Google profile worked every month</b>, built to reach the top 3 in your towns<span>$2,000 value</span></li>
+          <li><b>50+ directory listings</b>, your name, address and phone the same everywhere<span>$500 value</span></li>
+          <li><b>Local sites linking back to you</b>: area directories, the chamber, partners</li>
+        </ul>
         <div class="example">
           <span class="lbl">EXAMPLE</span>
           <div class="phone">
             <div class="url">rhinojunkremovalco.com/tega-cay</div>
-            <div class="ph"><img src="images/crew.jpg" alt="Example: Rhino crew with a loaded trailer" width="900" height="1200" loading="lazy" style="object-position:center 30%"></div>
+            <div class="ph"><img src="images/crew.jpg" alt="Example: Rhino crew with a loaded trailer" width="900" height="1200" style="object-position:center 30%"></div>
             <div class="pbody">
               <h4>Junk Removal in <span>Tega Cay</span></h4>
               <p class="pp">Jesse's crew, same or next day around the lake. Flat price before we lift a thing.</p>
-              <span class="pbtn">Text Jesse a photo, get a price</span>
-              <span class="pbtn alt">See Tega Cay jobs we've done</span>
+              <span class="pbtn">See your price now</span>
+              <span class="pbtn alt">Book a time</span>
               <p class="near">Also serving Fort Mill, Lake Wylie, Rock Hill</p>
             </div>
           </div>
@@ -239,21 +256,39 @@ footer p{margin-top:.6rem}
       </div>
 
       <div class="step">
-        <div class="top"><div class="num">3</div><div><div class="when">Weeks 2 to 4</div><h3>A page for every big-ticket job</h3></div></div>
-        <p>People search for the job, not just "junk removal." These are the ones worth the most to you.</p>
-        <div class="chips"><span class="chip">Furniture removal<i>720/mo</i></span><span class="chip">Hot tub removal<i>480/mo</i></span><span class="chip">Estate cleanouts<i>210/mo</i></span><span class="chip">Rental &amp; eviction cleanouts</span><span class="chip">Garage &amp; shed cleanouts</span><span class="chip">Shed &amp; deck tear-downs</span></div>
-        <p class="note">Monthly searches, Charlotte area, from our November check.</p>
+        <div class="top"><div class="num">3</div><div><div class="when">Get trusted</div><h3>Close the review gap: 25 vs 237</h3></div></div>
+        <p>You already ask for reviews. This makes sure no job ever gets skipped, even on your busiest day.</p>
+        <ul class="feat">
+          <li><b>The review ask goes out by itself after every job</b>. Mark a job "needs fixing" and it waits until you make it right.<span>$600 value</span></li>
+          <li><b>A tap-to-review card for every truck</b>. Customer taps it with their phone, your review page opens.<span>$400 value, with your first door hangers</span></li>
+          <li><b>We answer every Google review</b> in your voice<span>$300 value</span></li>
+        </ul>
       </div>
 
       <div class="step">
-        <div class="top"><div class="num">4</div><div><div class="when">Month 2 and on</div><h3>Get local sites pointing at you</h3></div></div>
-        <p>Your name, address and phone made the same everywhere it's listed, then real local links back to your town pages: area directories, the chamber, local groups, and partners who send you work.</p>
+        <div class="top"><div class="num">4</div><div><div class="when">Get booked</div><h3>A site that books jobs while you're on one</h3></div></div>
+        <p>We keep your web address and your look, and rebuild what's behind it.</p>
+        <ul class="feat">
+          <li><b>Your price on the page</b> in seconds, no waiting on a callback<span>$600 value</span></li>
+          <li><b>Online booking</b>, day or night<span>$600 value</span></li>
+          <li><b>Missed calls get a text back</b> in seconds<span>$600 value</span></li>
+          <li><b>"How much?" leads followed up</b> until they book or say no<span>$1,200 value</span></li>
+          <li><b>A reminder the day before</b> every job. No locked gates, no wasted trips.<span>$300 value</span></li>
+        </ul>
+        <p class="small">Rather answer every lead yourself? Any of these can stay off. You pick.</p>
       </div>
 
       <div class="step">
-        <div class="top"><div class="num">5</div><div><div class="when">Month 2 and on</div><h3>A pipeline that doesn't depend on Facebook</h3></div></div>
-        <p>A page just for realtors and property managers in your towns: "One text, house empty by Friday." Estate and eviction cleanouts are usually bigger jobs, and these people send them over and over.</p>
+        <div class="top"><div class="num">5</div><div><div class="when">Get chosen again</div><h3>Jobs that don't depend on Marketplace</h3></div></div>
+        <ul class="feat">
+          <li><b>Realtor and property manager intros</b>, up to 50 in your towns, written for you. "One text, house empty by Friday."<span>$1,500 value</span></li>
+          <li><b>Referral program</b>: your customer and their friend both get a reward<span>$750 value</span></li>
+          <li><b>Seasonal check-backs and win-back texts</b> to past customers: spring cleanouts, moves, holidays<span>$1,000 value</span></li>
+          <li><b>Calendar Fill</b>: a cancellation? One text fills the slot from your standby list<span>$750 value</span></li>
+          <li><b>Crew Playbook</b>: a short video and 2 truck cards so your guys land the next job on site<span>$750 value</span></li>
+        </ul>
       </div>
+
     </div>
   </div>
 </section>
@@ -262,11 +297,11 @@ footer p{margin-top:.6rem}
 <section>
   <div class="wrap">
     <div class="kick">Every month</div>
-    <h2>A map showing where Rhino shows up. You'll see if it's working.</h2>
+    <h2>Proof every month: where you show up, and which jobs it brought in.</h2>
     <div class="example" style="margin-top:1.3rem">
       <span class="lbl">EXAMPLE</span>
       <div class="card">
-        <div style="font-weight:800">Rhino town scoreboard</div>
+        <div style="font-weight:800">Rhino competitor map</div>
         <div class="map">
           <div class="cell g"><b>#4</b>Rock Hill</div>
           <div class="cell y"><b>#9</b>Fort Mill</div>
@@ -280,26 +315,29 @@ footer p{margin-top:.6rem}
         <div class="legend"><span class="lg">Top 5</span><span class="ly">Top 20</span><span class="lr">Not yet</span></div>
       </div>
     </div>
-    <p class="note">Made-up numbers to show the format. Nobody can promise a spot. Search changes take 60 to 90 days to show. That's why you get the scoreboard: real numbers every month, no guessing.</p>
+    <p class="note">Made-up numbers to show the format. Nobody can promise a spot. Search changes take 60 to 90 days to show. That's why you get the map plus a money report tracing every booked job to where it came from.</p>
   </div>
 </section>
 
 <!-- WHAT YOU KEEP -->
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="kick">What you don't have to do</div>
-    <h2>You keep running jobs. We do the build.</h2>
+    <div class="kick">Your end of the deal</div>
+    <h2>You keep running jobs. We do the rest.</h2>
     <div class="keep">
-      <div>No autoresponders. Leads keep coming to your cell, same as now.</div>
-      <div>Your Google posts and reviews stay yours. We just line the site up with them.</div>
-      <div>Every page we build lives in your HighLevel. It stays yours.</div>
-      <div>No contract.</div>
+      <div>A few taps in week one. Then answer your phone and mark jobs done.</div>
+      <div>Your Google posts stay yours. We build on what you've started.</div>
+      <div>Everything lives in your HighLevel. Your site, pages and customer list stay yours.</div>
+      <div>We take one junk hauler per ZIP code. Your towns are open today.</div>
+      <div>No booked job traced to what we set up within 60 days of texting going live? Your next month is free.</div>
     </div>
 
     <div class="price">
+      <div class="was">Whole Town: <s>$697 setup + $497/mo</s></div>
       <div class="amt">$197 <small>first month</small></div>
-      <div class="then">Then $297 a month</div>
-      <div class="fine">The founding rate Phyllena offered you in November. Locked for a year.</div>
+      <div class="then">Then $397 a month, locked for 12 months</div>
+      <div class="fine">Setup waived. No contract.</div>
+      <div class="fine why">In November we talked $297 for the basics. This is the full Whole Town plan, with everything above. Your first month stays $197.</div>
     </div>
 
     <a class="cta" href="sms:+17047413167?&body=Rhino%3A%20let's%20do%20it">Text Phyllena: "Let's do it"</a>
