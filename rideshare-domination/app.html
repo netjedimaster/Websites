@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#09090b">
+<title>Rideshare Domination | The Product</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--bg2:#0f1013;--card:#15161b;--card2:#1c1e24;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--tx:#f4f1ea;--mu:#9a9ca5;--mu2:#6d7079;--gold:#e9b44c;--gold2:#f6d58e;--ok:#5ed39b;--no:#ff7a6b;--warn:#f3c768}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#050506;color:var(--tx);-webkit-font-smoothing:antialiased}
+.mbar{background:#fff;color:#111A2E;border-bottom:1px solid #E4E6EE;font-size:14px}
+.mbar .w{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.mtabs{display:flex;gap:6px;flex-wrap:wrap}.mtabs a{padding:7px 14px;border-radius:99px;background:#EEF2FA;color:#111A2E;text-decoration:none;font-weight:600;font-size:13px}.mtabs a.on{background:#C63F68;color:#fff}
+.stage{display:grid;grid-template-columns:1fr auto;gap:60px;max-width:1180px;margin:0 auto;padding:50px 28px;align-items:start}
+.intro h1{font-family:"Inter Tight";font-size:54px;letter-spacing:-.04em;line-height:1.02}
+.intro h1 em{font-family:"Instrument Serif";font-weight:400;color:var(--gold2)}
+.intro p{color:var(--mu);font-size:17px;margin-top:16px;max-width:480px;line-height:1.6}
+.intro ol{margin-top:26px;padding-left:20px;color:#d4d1ca;line-height:2;font-size:15px}
+.intro .note{margin-top:24px;font-size:13px;color:var(--mu2);max-width:460px}
+.device{width:390px;height:820px;border-radius:54px;padding:12px;background:linear-gradient(160deg,#3a3b40,#111214);box-shadow:0 80px 140px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);position:sticky;top:30px}
+.app{width:100%;height:100%;border-radius:44px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;position:relative}
+@media(max-width:900px){.stage{grid-template-columns:1fr;padding:0;gap:0}.intro{display:none}.device{width:100%;height:calc(100vh - 52px);height:calc(100dvh - 52px);border-radius:0;padding:0;box-shadow:none;background:none;position:static}.app{border-radius:0}}
+.top{padding:22px 22px 12px;display:flex;justify-content:space-between;align-items:center}
+.top .b{display:flex;gap:10px;align-items:center;font-family:"Inter Tight";font-weight:800;font-size:12px;letter-spacing:.14em}
+.mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#f6d58e,#c98a1f);display:grid;place-items:center;color:#1a1306;font-weight:900;letter-spacing:0}
+.top .av{width:32px;height:32px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font-size:13px;color:var(--mu)}
+.scr{flex:1;overflow-y:auto;padding:6px 18px 110px;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.view{display:none;animation:fade .35s ease}.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+h2{font-family:"Inter Tight";font-size:28px;letter-spacing:-.035em;line-height:1.08;margin:8px 0 6px}
+h2 em{font-family:"Instrument Serif";font-weight:400;color:var(--gold2)}
+.sub{color:var(--mu);font-size:14px;margin-bottom:16px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:12px}
+.card.gold{border-color:rgba(233,180,76,.35);background:radial-gradient(120% 100% at 100% 0%,rgba(233,180,76,.16),transparent 60%),var(--card)}
+.k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:600}
+.big{font-family:"Inter Tight";font-size:48px;font-weight:700;letter-spacing:-.05em;line-height:1.05}
+.big small{font-size:14px;color:var(--mu);font-family:Inter;font-weight:500;letter-spacing:0}
+.bar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;margin:12px 0 6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#c98a1f,var(--gold2));border-radius:99px;transition:width .6s}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row span{color:var(--mu)}
+label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#d4d1ca;margin:14px 0 8px}
+label b{color:var(--gold2);font-family:"Inter Tight"}
+input[type=range]{width:100%;accent-color:var(--gold)}
+input[type=number]{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);color:var(--tx);font-size:20px;font-family:"Inter Tight";font-weight:700}
+input:focus{outline:0;border-color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.verdict{border-radius:22px;padding:22px;text-align:center;margin-top:12px;transition:background .3s,border-color .3s}
+.verdict .v{font-family:"Inter Tight";font-size:44px;font-weight:800;letter-spacing:-.04em}
+.verdict p{font-size:14px;margin-top:4px}
+.v-ok{background:rgba(94,211,155,.1);border:1px solid rgba(94,211,155,.35);color:var(--ok)}
+.v-mid{background:rgba(243,199,104,.1);border:1px solid rgba(243,199,104,.35);color:var(--warn)}
+.v-no{background:rgba(255,122,107,.1);border:1px solid rgba(255,122,107,.35);color:var(--no)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.chip{font-size:12px;padding:6px 10px;border-radius:99px;background:var(--card2);color:var(--mu);border:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg2);padding:4px;border-radius:14px;border:1px solid var(--line2);margin-bottom:12px}
+.seg button{padding:10px 4px;border:0;border-radius:10px;background:none;color:var(--mu);font-family:inherit;font-weight:600;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--card2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}
+.day{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}.day:last-child{border-bottom:0}
+.day .d{font-family:"Inter Tight";font-weight:700;font-size:13px;color:var(--mu);padding-top:2px}
+.slot{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 10px;border-radius:10px;margin:0 6px 6px 0}
+.s-r{background:rgba(233,180,76,.14);color:var(--gold2)}.s-d{background:rgba(47,122,87,.25);color:#a9e8c7}.s-a{background:rgba(120,150,255,.14);color:#c4d0ff}
+.off{font-size:12.5px;color:var(--mu2)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}.task:last-child{border-bottom:0}
+.task .bx{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line2);display:grid;place-items:center;margin-top:1px;transition:all .2s}
+.task.done .bx{background:var(--gold);border-color:var(--gold);color:#1a1306}
+.task.done .t{color:var(--mu2);text-decoration:line-through}
+.task .t{font-size:14.5px;line-height:1.4}.task small{display:block;color:var(--mu2);font-size:12px;margin-top:2px}
+.lock{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}.lock:last-child{border-bottom:0}
+.lock .ic{width:36px;height:36px;border-radius:11px;background:var(--card2);display:grid;place-items:center;font-size:16px;flex:none}
+.lock span{flex:1}.lock small{display:block;color:var(--mu2);font-size:12px}
+.lock b{font-size:11px;color:var(--gold);letter-spacing:.08em}
+.ph{background:rgba(233,180,76,.14);color:var(--gold2);border:1px dashed rgba(233,180,76,.5);padding:0 6px;border-radius:6px;font-size:.92em}
+.nav{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(21,22,27,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:24px;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px}
+.nav button{background:none;border:0;color:var(--mu2);font-family:inherit;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;cursor:pointer}
+.nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.nav button.on{color:var(--gold2)}
+.ex{display:inline-block;font-size:9.5px;letter-spacing:.12em;color:var(--gold);border:1px solid rgba(233,180,76,.45);border-radius:5px;padding:1px 5px;font-weight:700;vertical-align:2px;margin-left:6px}
+.btn{display:block;width:100%;text-align:center;background:linear-gradient(180deg,#f3c768,#e2a73b);color:#1a1306;font-weight:700;padding:14px;border-radius:16px;border:0;font-size:15px;font-family:inherit;cursor:pointer;margin-top:12px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="mbar"><div class="w"><span><b>Mock-up of the product</b> · it opens on the buyer's phone, nothing to download · tap around, it works</span><div class="mtabs"><a href="/rideshare-domination/plan.html">The Plan</a><a href="/rideshare-domination/website.html">Website</a><a href="/rideshare-domination/app.html" class="on">The Product</a></div></div></div>
+
+<div class="stage">
+<div class="intro">
+<div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:18px">What buyers get for $27</div>
+<h1>A playbook that <em>works</em> while you drive.</h1>
+<p>Not a PDF. A web app on their phone that sets their weekly goal, checks each ride in 5 seconds, plans their week around their job, and tracks what they really keep.</p>
+<ol>
+<li><b>Home:</b> their weekly goal and progress</li>
+<li><b>Ride check:</b> take it or skip it, in 5 seconds</li>
+<li><b>My week:</b> a schedule built around their job</li>
+<li><b>Take-home:</b> what they really keep after gas</li>
+<li><b>Start:</b> the first-week checklist (it saves)</li>
+</ol>
+<p class="note">Lessons, do's and don'ts, the apply checklist, car guide and Charlotte hot spots live under Home as guides. Numbers marked EXAMPLE are not anyone's real earnings.</p>
+</div>
+
+<div class="device"><div class="app">
+<div class="top"><div class="b"><span class="mark">R</span>DOMINATION</div><div class="av" id="ini">You</div></div>
+<div class="scr">
+
+<!-- HOME -->
+<section class="view on" id="v-home">
+<h2>This week's <em>goal</em></h2>
+<p class="sub">Set it once. Everything else in here is built to hit it.</p>
+<div class="card gold">
+<div class="k">Kept so far <span class="ex">EXAMPLE</span></div>
+<div class="big"><span id="hKept">$0</span><small> of <span id="hGoal">$400</span></small></div>
+<div class="bar"><i id="hBar" style="width:0"></i></div>
+<div class="row" style="border:0;padding-top:4px"><span id="hLeft"></span><span id="hHrs"></span></div>
+</div>
+<div class="card">
+<label>My goal per week <b id="gV"></b></label><input id="g" type="range" min="100" max="1500" step="25" value="400">
+<label>Hours I'm free <b id="fV"></b></label><input id="f" type="range" min="4" max="60" value="15">
+<label>I have a full-time job</label>
+<div class="seg" id="job" style="grid-template-columns:1fr 1fr"><button data-v="1" class="on">Yes</button><button data-v="0">No</button></div>
+</div>
+<div class="k" style="margin:18px 4px 6px">Guides</div>
+<div class="card" style="padding:4px 18px">
+<div class="lock"><div class="ic">🏆</div><span>What top drivers do<small>The 3 moves behind the best weeks</small></span><b>OPEN</b></div>
+<div class="lock"><div class="ic">📚</div><span>The 8 hard-way lessons<small>From 359 driver posts + Lacie's take</small></span><b>OPEN</b></div>
+<div class="lock"><div class="ic">⛔</div><span>Do's and don'ts<small>What gets accounts flagged</small></span><b>OPEN</b></div>
+<div class="lock"><div class="ic">📝</div><span>Apply today<small>Uber, Lyft, DoorDash, Uber Eats, Spark</small></span><b>OPEN</b></div>
+<div class="lock"><div class="ic">🚗</div><span>Car guide<small>Use yours, rent or buy cheap</small></span><b>OPEN</b></div>
+<div class="lock"><div class="ic">📍</div><span>Charlotte hot spots<small><span class="ph">Lacie's list</span></small></span><b>OPEN</b></div>
+<div class="lock"><div class="ic">⭐</div><span>How to earn 5 stars<small>5 habits that work most of the time</small></span><b>OPEN</b></div>
+<div class="lock"><div class="ic">🧾</div><span>Hidden costs + tax day<small>Set-aside calculator</small></span><b>OPEN</b></div>
+</div>
+</section>
+
+<!-- RIDE CHECK -->
+<section class="view" id="v-ride">
+<h2>Take it or <em>skip it?</em></h2>
+<p class="sub">Type what the ride offer shows. Get an answer before the timer runs out.</p>
+<div class="card">
+<div class="grid2">
+<div><label>Pays ($)</label><input id="rp" type="number" value="14" inputmode="decimal"></div>
+<div><label>Total miles</label><input id="rm" type="number" value="11" inputmode="decimal"></div>
+<div><label>Total minutes</label><input id="rt" type="number" value="24" inputmode="decimal"></div>
+<div><label>Ends in a busy area?</label><div class="seg" id="rz" style="grid-template-columns:1fr 1fr;margin:0"><button data-v="1" class="on">Yes</button><button data-v="0">No</button></div></div>
+</div>
+<p style="font-size:12px;color:var(--mu2);margin-top:10px">Count the pickup in miles and minutes, not just the trip.</p>
+</div>
+<div class="verdict" id="rv"><div class="v">TAKE IT</div><p></p></div>
+<div class="chips" id="rc"></div>
+<div class="card" style="margin-top:14px"><div class="k" style="margin-bottom:6px">The rule</div><p style="font-size:14px;color:var(--mu);line-height:1.55">About $1 a mile and $0.50 a minute, counting the pickup. A drop-off far from busy areas needs more, because the drive back is unpaid. Set your own minimums in settings.</p></div>
+</section>
+
+<!-- WEEK -->
+<section class="view" id="v-week">
+<h2>My week, <em>planned</em></h2>
+<p class="sub" id="wSub">Built from your goal and free hours. Peak hours first, so every hour pays more.</p>
+<div class="card" id="wList"></div>
+<div class="chips"><span class="chip"><span class="slot s-r" style="margin:0;padding:2px 6px">Rides</span> two apps on</span><span class="chip"><span class="slot s-a" style="margin:0;padding:2px 6px">Airport</span> early flights</span><span class="chip"><span class="slot s-d" style="margin:0;padding:2px 6px">Delivery</span> lunch</span></div>
+<div class="card" style="margin-top:12px"><div class="row"><span>Hours planned</span><b id="wH"></b></div><div class="row"><span>Estimated kept <span class="ex">EXAMPLE</span></span><b id="wK"></b></div></div>
+</section>
+
+<!-- TAKE HOME -->
+<section class="view" id="v-take">
+<h2>What you really <em>keep</em></h2>
+<p class="sub">Enter what the apps paid you this week. We take out gas, wear and a tax set-aside.</p>
+<div class="card">
+<label>Apps paid this week <b id="tpV"></b></label><input id="tp" type="range" min="0" max="2500" step="10" value="620">
+<label>Tips <b id="ttV"></b></label><input id="tt" type="range" min="0" max="400" step="5" value="60">
+<label>Miles driven <b id="tmV"></b></label><input id="tm" type="range" min="0" max="1500" step="10" value="420">
+<label>Car's miles per gallon <b id="tgV"></b></label><input id="tg" type="range" min="15" max="55" value="30">
+</div>
+<div class="card gold">
+<div class="row"><span>Paid + tips</span><b id="t1"></b></div>
+<div class="row"><span>Gas</span><b id="t2" style="color:var(--no)"></b></div>
+<div class="row"><span>Wear on the car</span><b id="t3" style="color:var(--no)"></b></div>
+<div class="row"><span>Set aside for taxes</span><b id="t4" style="color:var(--warn)"></b></div>
+<div class="k" style="margin-top:14px">You keep</div>
+<div class="big" id="t5">$0</div>
+<p style="font-size:12px;color:var(--mu2);margin-top:6px">Gas at $3.20, wear at 12¢ a mile, tax set-aside at 20% of profit. Estimates; ask a tax pro about yours.</p>
+</div>
+<button class="btn" id="logBtn">Add to this week's goal</button>
+</section>
+
+<!-- START -->
+<section class="view" id="v-start">
+<h2>Your first <em>week</em></h2>
+<p class="sub">Tap each one when it's done. It saves on your phone.</p>
+<div class="card gold" style="padding:14px 18px"><div class="row" style="border:0"><span>Done</span><b id="sC">0 of 0</b></div><div class="bar" style="margin:4px 0 2px"><i id="sB" style="width:0"></i></div></div>
+<div class="card" id="sList" style="padding:4px 18px"></div>
+</section>
+
+</div>
+<div class="nav">
+<button data-v="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+<button data-v="ride"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Ride check</button>
+<button data-v="week"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>My week</button>
+<button data-v="take"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg>Take-home</button>
+<button data-v="start"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg>Start</button>
+</div>
+</div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),m=n=>'$'+Math.round(n).toLocaleString();
+const S=JSON.parse(localStorage.getItem('rdApp')||'{}');S.kept=S.kept||0;S.done=S.done||{};S.job=S.job??1;
+const save=()=>localStorage.setItem('rdApp',JSON.stringify(S));
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));$('v-'+b.dataset.v).classList.add('on');document.querySelector('.scr').scrollTop=0}));
+function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.v)}))}
+// home
+if(S.goal)$('g').value=S.goal;if(S.free)$('f').value=S.free;
+document.querySelectorAll('#job button').forEach(b=>b.classList.toggle('on',+b.dataset.v===S.job));
+function home(){const g=+$('g').value,f=+$('f').value;S.goal=g;S.free=f;save();
+$('gV').textContent=m(g);$('fV').textContent=f+' hrs';$('hGoal').textContent=m(g);$('hKept').textContent=m(S.kept);
+$('hBar').style.width=Math.min(100,S.kept/g*100)+'%';const left=Math.max(0,g-S.kept);
+$('hLeft').textContent=left?m(left)+' to go':'Goal hit 🎉';$('hHrs').textContent=left?'about '+Math.ceil(left/17.3)+' hrs':'';week()}
+['g','f'].forEach(i=>$(i).addEventListener('input',home));seg('job',v=>{S.job=+v;save();week()});
+// ride
+let zone=1;seg('rz',v=>{zone=+v;ride()});
+function ride(){const p=+$('rp').value||0,mi=+$('rm').value||0,t=+$('rt').value||0;
+const pm=mi?p/mi:0,ph=t?p/t*60:0,need=zone?1:1.25;let cls,v,msg;
+const okMi=pm>=need,okHr=ph>=30;
+if(okMi&&okHr){cls='v-ok';v='TAKE IT';msg='Pays well for the miles and the time.'}
+else if(okMi||okHr){cls='v-mid';v='MAYBE';msg=okMi?'Good per mile, slow per hour. Take it if nothing better is pinging.':'Good per hour, low per mile. Fine if it ends somewhere busy.'}
+else{cls='v-no';v='SKIP IT';msg='Below both minimums. Let it go; a better one is coming.'}
+$('rv').className='verdict '+cls;$('rv').innerHTML='<div class="v">'+v+'</div><p>'+msg+'</p>';
+$('rc').innerHTML='<span class="chip">$'+pm.toFixed(2)+' a mile</span><span class="chip">'+m(ph)+' an hour</span><span class="chip">'+(zone?'Ends busy':'Ends quiet: needs $1.25/mi')+'</span>'}
+['rp','rm','rt'].forEach(i=>$(i).addEventListener('input',ride));
+// week
+function week(){const f=+$('f').value,job=S.job;
+const pool=job?[
+['Fri',[['r','7-11 PM',4]]],['Sat',[['a','6-9 AM',3],['r','8-11 PM',3]]],['Tue',[['r','5-7 PM',2]]],['Thu',[['r','5-7 PM',2]]],['Sun',[['a','6-8 AM',2]]],['Mon',[['r','5-7 PM',2]]],['Wed',[['r','5-7 PM',2]]],['Sat',[['d','11-2',3]]],['Sun',[['d','11-2',3]]],['Fri',[['r','11 PM-1 AM',2]]]
+]:[
+['Mon',[['a','5-9 AM',4],['d','11-2',3],['r','4-8 PM',4]]],['Tue',[['a','5-9 AM',4],['d','11-2',3],['r','4-8 PM',4]]],['Wed',[['a','5-9 AM',4],['r','4-8 PM',4]]],['Thu',[['a','5-9 AM',4],['d','11-2',3],['r','4-9 PM',5]]],['Fri',[['a','5-9 AM',4],['r','5 PM-12 AM',7]]],['Sat',[['a','6-9 AM',3],['r','7 PM-1 AM',6]]],['Sun',[['a','6-10 AM',4]]]];
+const plan={};let h=0;
+for(const [d,sl] of pool){for(const s of sl){if(h+s[2]>f)continue;(plan[d]=plan[d]||[]).push(s);h+=s[2]}}
+const order=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],lab={r:'Rides',a:'Airport',d:'Delivery'};
+$('wList').innerHTML=order.map(d=>'<div class="day"><div class="d">'+d+'</div><div>'+(plan[d]?plan[d].map(s=>'<span class="slot s-'+s[0]+'">'+lab[s[0]]+' · '+s[1]+'</span>').join(''):'<span class="off">Off</span>')+'</div></div>').join('');
+$('wH').textContent=h+' hrs';$('wK').textContent='about '+m(h*17.3);
+$('wSub').textContent=job?'Around a 9 to 5: evenings, weekends and early airport runs.':'Full-time: airport mornings, lunch delivery, evening rush.'}
+// take-home
+function take(){const p=+$('tp').value,t=+$('tt').value,mi=+$('tm').value,g=+$('tg').value;
+$('tpV').textContent=m(p);$('ttV').textContent=m(t);$('tmV').textContent=mi+' mi';$('tgV').textContent=g+' mpg';
+const gas=mi/g*3.2,wear=mi*.12,prof=p+t-gas-wear,tax=Math.max(0,prof*.2),keep=prof-tax;
+$('t1').textContent=m(p+t);$('t2').textContent='−'+m(gas);$('t3').textContent='−'+m(wear);$('t4').textContent='−'+m(tax);$('t5').textContent=m(keep);return keep}
+['tp','tt','tm','tg'].forEach(i=>$(i).addEventListener('input',take));
+$('logBtn').addEventListener('click',()=>{S.kept=Math.round(take());save();home();document.querySelector('.nav button[data-v=home]').click()});
+// start
+const tasks=[['Apply on Uber and Lyft the same day','License, insurance, registration, photo ready'],['Apply on one delivery app','For slow hours and days off'],['Run the free car check','On the website'],['Call your insurer about a rideshare add-on','Ask what it costs a month'],['Set up a mileage tracker','Turn it on every shift'],['Get a phone mount, charger and dashcam','A one-time setup'],['First drive: 2 hours at a busy time','Your planner picks it'],['Use the ride check on every offer','Skip anything below the line'],['Friday night run, both apps on','Take the better offer'],['Log your week in Take-home','See what you really kept']];
+function start(){let c=0;$('sList').innerHTML=tasks.map((t,i)=>{const d=S.done[i];if(d)c++;return '<div class="task'+(d?' done':'')+'" data-i="'+i+'"><div class="bx">'+(d?'✓':'')+'</div><div class="t">'+t[0]+'<small>'+t[1]+'</small></div></div>'}).join('');
+$('sC').textContent=c+' of '+tasks.length;$('sB').style.width=(c/tasks.length*100)+'%';
+document.querySelectorAll('.task').forEach(el=>el.addEventListener('click',()=>{const i=el.dataset.i;S.done[i]=!S.done[i];save();start()}))}
+home();ride();take();start();
+</script>
+</body>
+</html>
