@@ -183,7 +183,7 @@ function keyOk(slug, k) {
   k = String(k || '').toLowerCase();
   try { return /^[a-f0-9]{16}$/.test(k) && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(editKey(slug))); } catch (e) { return false; }
 }
-const TERMS = 'By paying, you agree to our [terms](https://go.phyllenamanagement.com/terms/) and to get texts and emails about your app. Message and data rates may apply. Reply STOP to opt out.';
+const TERMS = 'By paying, you agree to our [terms](https://booktoppro.com/app-terms/) and [privacy](https://booktoppro.com/privacy/) policy and to get texts and emails about your app. Message and data rates may apply. Reply STOP to opt out.';
 
 module.exports = async (req, res) => {
   const q = req.query || {};
