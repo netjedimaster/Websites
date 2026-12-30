@@ -276,8 +276,8 @@ module.exports = async (req, res) => {
       const follow = `Book Top Pro: Hi ${fi}, here's your link to build your own booking app, $27 one time: ${build} Reply STOP to opt out.`;
       const payload = { event: 'booking_demo_text', offer: 'demo_text', offer_detail: 'demo_text', tier: '', first_name: fi, name: fi, phone: '+1' + d,
         trade: k, demo_msg: demo, follow_up: fu ? 'yes' : 'no', follow_msg: fu ? follow : '', build_url: build, tag: fu ? 'demo-followup-optin' : 'demo-texted', test: b.test ? 'yes' : '' };
-      if (!process.env.GHL_WEBHOOK_URL) { res.statusCode = 503; return res.end('{"error":"off"}'); }
-      try { const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); if (!r.ok) throw new Error('GHL ' + r.status); }
+      const HOOK = process.env.GHL_DEMO_WEBHOOK_URL; if (!HOOK) { res.statusCode = 503; return res.end('{"error":"off"}'); }
+      try { const r = await fetch(HOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); if (!r.ok) throw new Error('GHL ' + r.status); }
       catch (e) { console.error('demo text', e.message); res.statusCode = 502; return res.end('{"error":"send"}'); }
       return res.end('{"ok":true}');
     }
