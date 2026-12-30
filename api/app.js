@@ -17,6 +17,7 @@
 // Self-built apps (booktoppro.com/build/, no files in b/<slug>/; drawn by api/_live/serve.js from the paid $27's metadata c0..):
 // GET  /api/app?do=prices&t=<trade key>&st=<ST>  ->  {"jobs": [[name, note, price], ...]} starter jobs at the going rate in his state.
 // POST /api/app?do=pic   {d: data:image/jpeg}  ->  {"u": "https://files.stripe.com/links/..."} one photo for his app (max ~600 KB).
+// POST /api/app?do=demo  {ph, fi, ...}            ->  texts the sample booking to his phone through HighLevel (see below).
 // POST /api/app?do=start {settings}            ->  {"url": Stripe checkout, "slug"}. Paid = live at booktoppro.com/<slug>/ right away.
 // The webhook (api/stripe-webhook.js) tells HighLevel about each sale. Card numbers never touch this server.
 const { siteUrl, readyToken, planKey, editKey } = require('./_plan');
@@ -251,6 +252,34 @@ module.exports = async (req, res) => {
       if (pg === 'yes') h = h.replace(/<\/body>/i, `<script>(function(){var f=document.getElementById('oto'),n=document.getElementById('nob');if(f)f.onsubmit=function(e){e.preventDefault();location.href='/build/test/?p=done&kit=1'};if(n)n.href='/build/test/?p=done'})();</script></body>`);
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       return res.end(h);
+    }
+
+    // POST /api/app?do=demo {ph, fi, nm, job, pr, when, k, fu}  ->  {"ok": true}. A visitor on /build booked the sample job and asked to get
+    // that booking text on his own phone. HighLevel sends it (1 text per number, tag demo-texted), plus one later text with his build link
+    // only if he ticked the separate unchecked follow-up box (fu). Fixed wording, no free text from the page reaches the text but short names.
+    if (act === 'demo') {
+      res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store');
+      if (req.method !== 'POST') { res.statusCode = 405; return res.end('{"error":"POST"}'); }
+      let b = req.body || {};
+      if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
+      const d = String(b.ph || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+      if (!/^[2-9]\d{2}[2-9]\d{6}$/.test(d)) { res.statusCode = 400; return res.end('{"error":"phone"}'); }
+      const nameOnly = (v, n) => String(v || '').replace(/[^A-Za-z' -]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+      const fi = nameOnly(b.fi, 20), nm = nameOnly(b.nm, 15) || 'Dana';
+      const job = String(b.job || '').replace(/[^A-Za-z0-9 ,&'()\/-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+      const pr = String(b.pr || '').replace(/[^0-9$ .,]/g, '').trim().slice(0, 14), when = String(b.when || '').replace(/[^A-Za-z0-9 :]/g, '').trim().slice(0, 24);
+      const k = String(b.k || '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 12);
+      if (!fi || !job || !when) { res.statusCode = 400; return res.end('{"error":"fields"}'); }
+      const fu = b.fu === true || b.fu === 'yes';
+      const demo = `Book Top Pro sample: Hi ${fi}! I'd like to book ${job}${pr ? ' (' + pr + ')' : ''} on ${when}. - ${nm}\nThis is how bookings land on your phone. Reply STOP to opt out.`;
+      const build = `https://booktoppro.com/build/${k ? '?t=' + k : ''}`;
+      const follow = `Book Top Pro: Hi ${fi}, here's your link to build your own booking app, $27 one time: ${build} Reply STOP to opt out.`;
+      const payload = { event: 'booking_demo_text', offer: 'demo_text', offer_detail: 'demo_text', tier: '', first_name: fi, name: fi, phone: '+1' + d,
+        trade: k, demo_msg: demo, follow_up: fu ? 'yes' : 'no', follow_msg: fu ? follow : '', build_url: build, tag: fu ? 'demo-followup-optin' : 'demo-texted', test: b.test ? 'yes' : '' };
+      const HOOK = process.env.GHL_DEMO_WEBHOOK_URL; if (!HOOK) { res.statusCode = 503; return res.end('{"error":"off"}'); }
+      try { const r = await fetch(HOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); if (!r.ok) throw new Error('GHL ' + r.status); }
+      catch (e) { console.error('demo text', e.message); res.statusCode = 502; return res.end('{"error":"send"}'); }
+      return res.end('{"ok":true}');
     }
 
     if (act === 'start') {

@@ -183,7 +183,8 @@ h1 span{color:#C83266;background:none}
 .how small.plink{background:#fde4ec;color:#C83266;border-color:#f8c9d8}
 .bon .bv{display:block;margin:4px 0 8px;font-weight:900;font-size:17px;color:#16a34a}.bon .bv s{color:#6b7280;font-weight:700;margin-right:6px}
 .bon .bh{display:block;font-weight:800;font-size:17px;color:#0f1c2e;margin:0 0 10px}
-</style><script src="/shared/adpic.js"></script><!-- Meta Pixel: Book Top Pro (Phyllena Management LLC) -->
+.tm{display:flex;gap:10px;align-items:flex-start;margin-top:12px;background:#f0fdf4;border:2px solid #16a34a;border-radius:12px;padding:12px;font-weight:600;font-size:15px;line-height:1.35;cursor:pointer}.tm input{flex:none;width:22px!important;height:22px;min-height:0!important;padding:0!important;border:0!important;display:inline-block!important;margin:1px 0 0!important;accent-color:#16a34a}.tm input:focus{outline:2px solid #16a34a!important;outline-offset:2px}.tm b{color:#0f1c2e}.tm small{display:block;font-size:12px;color:#5b6474;font-weight:600;margin-top:4px}
+.dm{margin-top:18px;text-align:left;background:#fff;border:2px solid #e5e7eb;border-radius:14px;padding:14px}.dm>b{font-size:19px;display:block}.dm>p{font-weight:600;color:#5b6474;margin:2px 0 8px}.dm label:not(.tm){display:block;font-weight:700;font-size:14px;margin-top:8px}.dm input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;font-weight:600;font-size:17px;font-family:inherit;padding:12px;border:2px solid #d9dde4;border-radius:10px;margin-top:4px}.dm .go{margin-top:12px;background:#0f1c2e;animation:none}.dmt{display:block;font-size:11.5px;color:#6b7280;margin-top:8px;line-height:1.4}.dmt a{color:#6b7280}.dme{font-weight:700;margin-top:10px}.dme.ok{color:#15803d}.dme.no{color:#C83266}</style><script src="/shared/adpic.js"></script><!-- Meta Pixel: Book Top Pro (Phyllena Management LLC) -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','4655643921318460');fbq('track','PageView');</script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","1004b1b28gt");(function(){var q=location.search,t=(q.match(/[?&]t=([a-z]+)/)||[])[1];if(t)clarity("set","trade",t);if(/[?&]test=/.test(q))clarity("set","test","yes");})();</script>
 </head><body>
@@ -237,7 +238,7 @@ add()})();</script>
 <button class="go" id="mine0" style="margin:0 0 22px">Build mine in 5 minutes →<small>Free to build. Pay only if you keep it.</small></button>
 <div class="try2"><b>See what your customers see 👇</b><label class="pk">What do you do?<select id="pick"></select></label><p>Tap a job and book it, like your customer would.</p></div>
 <div class="phone" id="sapp"></div>
-<div class="after" id="after" hidden><b>Yours works the same.</b><p>$27 one time. No monthly.</p><button class="go" id="mine">Build mine in 5 minutes →</button></div>
+<div class="after" id="after" hidden><b>Yours works the same.</b><p>$27 one time. No monthly.</p><button class="go" id="mine">Build mine in 5 minutes →</button><div class="dm" id="dm"><b>📲 Feel it on your phone.</b><p>Get that booking text on your own phone, right now.</p><label>Your first name<input id="dmf" autocomplete="given-name" maxlength="20" placeholder="Marco"></label><label>Your cell<input id="dmp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-5555"></label><label class="tm dmo" for="dmk"><input type="checkbox" id="dmk"><span><b>Also text me my build link</b> so I can make mine later.<small>Optional. 1 more text from Book Top Pro. Not needed to get the sample.</small></span></label><button class="go" id="dms">Text it to me →</button><small class="dmt">You'll get 1 sample text from Book Top Pro. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out. <a href="/privacy/">Privacy</a> · <a href="/app-terms/">Terms</a></small><p class="dme" id="dme" hidden></p></div></div>
 <button class="edit" id="mine2">Build mine in 5 minutes →</button>
 <div class="qs"><span>"I miss calls on the job."</span><span>"They call the next guy."</span><span>"How can I beat my competition?"</span></div>
 <div class="how">
@@ -261,6 +262,7 @@ add()})();</script>
 <div id="arw1" hidden><input id="ar1" class="ar" maxlength="30" placeholder="Another town you work in, like: Waxhaw" aria-label="Another service area"></div><div id="arw2" hidden><input id="ar2" class="ar" maxlength="30" placeholder="One more town, like: Apex" aria-label="One more service area"></div>
 <button type="button" class="sadd" id="aradd">+ Add another town you work in</button>
 <label for="phone">Cell phone<input id="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+
 </div>
 
 <div class="card">
@@ -513,7 +515,7 @@ document.addEventListener('click',e=>{const ph=e.target.closest('.phone');if(!ph
     $('nt').classList.remove('in');void $('nt').offsetWidth;$('nt').classList.add('in');
     try{navigator.vibrate&&navigator.vibrate([80,60,80])}catch(_){}
     n.hidden=false;n.innerHTML=st.c.sample?'<b>✅ Booked in 20 seconds.</b><br>That text at the top just landed on John\'s phone.':'<b>✅ Booked in 20 seconds.</b><br>That text lands on your phone every time.';
-    if(st.c.sample)$('after').hidden=false;
+    if(st.c.sample){$('after').hidden=false;window.__dm={nm,job:jb.querySelector('b').textContent,pr:(jb.querySelector('em').textContent.match(/\$[\d,]+(?!.*\$)/)||[''])[0],when:dt.childNodes[0].textContent+' '+dt.querySelector('b').textContent+' at '+tm.textContent}}
     clearTimeout(window.__nt);window.__nt=setTimeout(()=>$('nt').classList.remove('in'),7000);return}
   else return;
   render(st.c,ph.id)});
@@ -528,6 +530,16 @@ const UT=(()=>{const k=((location.search.match(/[?&]t=([a-z]+)/)||[])[1]||'').to
 if(UT)$('pick').value=UT;
 render(sampleFor(UT||'Junk removal'),'sapp');
 const TK=(location.search.match(/[?&]test=([a-z0-9]+)/)||[])[1]||'';
+$('dms').addEventListener('click',async()=>{const e=$('dme'),fi=$('dmf').value.trim(),ph=$('dmp').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,''),d=window.__dm;
+ e.hidden=false;e.className='dme no';
+ if(!d){e.textContent='Book the sample job above first.';return}
+ if(!fi){e.textContent='Type your first name.';$('dmf').focus();return}
+ if(ph.length!==10){e.textContent='Type your 10-digit cell number.';$('dmp').focus();return}
+ const b=$('dms');b.disabled=true;b.textContent='Sending...';
+ try{const r=await fetch('/api/app?do=demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ph,fi,nm:d.nm,job:d.job,pr:d.pr,when:d.when,k:HK[$('pick').value]||'',fu:$('dmk').checked,test:!!TK})});
+  if(!r.ok)throw 0;e.className='dme ok';e.textContent='✅ Sent. Check your phone. That\'s what every booking feels like.';b.textContent='Sent ✓';try{if(!TK)fbq('trackCustom','DemoText')}catch(_){}try{clarity&&clarity('set','demo_text','yes')}catch(_){}}
+ catch(_){b.disabled=false;b.textContent='Text it to me →';e.textContent='That didn\'t go through. Check the number and try again.'}});
+
 if(TK)(()=>{const d=document.createElement('div');d.style.cssText='position:sticky;top:0;z-index:9999;background:#dc2626;color:#fff;font:800 14px Inter,Arial;text-align:center;padding:10px';d.textContent='TEST MODE. The $27 button won\'t charge you.';document.body.prepend(d)})();
 const openForm=()=>{const t=$('trade');if(!t.value){t.value=$('pick').value;t.dispatchEvent(new Event('change',{bubbles:true}))}$('fw').hidden=false;$('fw').scrollIntoView({behavior:'smooth'})};
 $('mine').addEventListener('click',openForm);$('mine0').addEventListener('click',openForm);$('mine2').addEventListener('click',openForm);
