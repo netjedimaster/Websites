@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Edit my app</title>
+<meta name="theme-color" content="#173663">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,system-ui,sans-serif;background:#f6f4f0;color:#0f1c2e;-webkit-font-smoothing:antialiased}
+.w{max-width:480px;margin:0 auto;padding:0 16px 130px}
+.top{background:#173663;color:#fff;padding:22px 16px 20px;margin:0 -16px 16px}
+.top small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f3b6c9}
+.top h1{font-size:24px;font-weight:900;margin-top:4px;line-height:1.2}
+.top p{font-size:14px;opacity:.85;margin-top:6px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(15,28,46,.07)}
+.fh{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;text-align:left;padding:2px 0;cursor:pointer;font:inherit;color:inherit}.fh .fht{flex:1;min-width:0;text-align:left;color:#0f1c2e}.fh .fht h2{text-align:left;color:#0f1c2e}.fs{display:block;font-size:13px;font-weight:600;color:#5b6577;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chev{font-size:22px;color:#173663;transition:transform .2s;flex:none}.card.open .chev{transform:rotate(180deg)}.cb{display:none;margin-top:12px}.card.open .cb{display:block}
+.card h2{font-size:17px;font-weight:800}
+.card .sub{font-size:13px;color:#5b6577;margin:4px 0 12px;line-height:1.4}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #eef0f3}
+.row:first-of-type{border-top:0}
+.row b{font-size:15px;font-weight:700}.row span{display:block;font-size:12px;color:#5b6577;margin-top:2px}
+.money{display:flex;align-items:center;border:2px solid #d9dde4;border-radius:10px;padding:0 10px;width:110px;flex:none}
+.money:focus-within{border-color:#173663}
+.money i{font-style:normal;font-weight:800;color:#5b6577}
+.money input{border:0;outline:0;font:800 18px Inter,sans-serif;width:100%;padding:10px 0 10px 4px;color:#0f1c2e;background:none}
+.tag{font-size:13px;font-weight:700;color:#5b6577}
+.field{width:100%;border:2px solid #d9dde4;border-radius:10px;font:700 18px Inter,sans-serif;padding:12px;color:#0f1c2e;outline:0}
+.field:focus{border-color:#173663}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid #d9dde4;background:#fff;border-radius:999px;padding:9px 14px;font:700 14px Inter,sans-serif;color:#0f1c2e;cursor:pointer}
+.chip.on{background:#173663;border-color:#173663;color:#fff}
+.chip.bk{background:#C83266;border-color:#C83266;color:#fff}
+.chip small{display:block;font-size:10px;font-weight:700;opacity:.7;letter-spacing:.05em}
+.dchip{min-width:58px;text-align:center;border-radius:12px;padding:8px 6px}
+.lbl{font-size:13px;font-weight:700;color:#5b6577;margin:14px 0 8px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,244,240,0),#f6f4f0 35%)}
+.bar .in{max-width:448px;margin:0 auto}
+.save{display:block;width:100%;border:0;border-radius:14px;background:#C83266;color:#fff;font:900 18px Inter,sans-serif;padding:17px;cursor:pointer;box-shadow:0 6px 18px rgba(200,50,102,.35)}
+.save:disabled{opacity:.6}
+.see{display:block;text-align:center;margin-top:10px;font-size:14px;font-weight:700;color:#173663}
+.msg{background:#fff7d6;border:1px solid #f0d77a;border-radius:12px;padding:12px;font-size:14px;line-height:1.45;margin-bottom:14px}
+.gate .field{margin:10px 0}
+.btn{display:inline-block;border:0;border-radius:12px;background:#173663;color:#fff;font:800 16px Inter,sans-serif;padding:13px 18px;cursor:pointer;text-decoration:none}
+.ft{text-align:center;font-size:12px;color:#5b6577;margin-top:18px;line-height:1.6}.ft a{color:#173663;font-weight:700}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#173663;color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:10px 18px;display:none;z-index:9;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.how{margin:0 0 12px 18px;font-size:13px;color:#3b4452;line-height:1.5}.how li{margin:2px 0}.how b{color:#0f1c2e}
+.bns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 12px}.bn{border:2px solid #d9dde4;background:#fff;border-radius:14px;padding:6px 6px 8px;font:800 13px Inter,sans-serif;color:#0f1c2e;cursor:pointer;text-align:center}.bn.on{border-color:#173663;box-shadow:inset 0 0 0 2px #173663}.bp{height:72px;border-radius:9px;margin-bottom:7px;background:#e9ecf1 center/cover;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}.bn.on .bp:after{content:'✓';background:#173663;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:13px;justify-self:end;align-self:start;margin:5px;text-shadow:none}
+.lgw{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#lgp{width:76px;height:76px;object-fit:contain;border:1px solid #e3e7ee;border-radius:14px;padding:6px;background:#fff}.lgb{position:relative;overflow:hidden}.lgb input{position:absolute;inset:0;opacity:0;cursor:pointer}.lgx{border:0;background:none;color:#c0392b;font:800 15px Inter,sans-serif;cursor:pointer}
+.tip{font-size:12.5px;color:#5b6577;background:#f6f4f0;border-radius:10px;padding:9px 11px;margin-top:12px;line-height:1.4}
+.svc{border:2px solid #eef0f3;border-radius:14px;padding:12px;margin-bottom:10px}
+.svc .field{font-size:16px;padding:10px 12px;margin-bottom:8px}.svc .nt{font-size:14px;font-weight:500}
+.svr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.svr .money{width:120px}
+.del{margin-left:auto;border:0;background:none;color:#C83266;font:700 13px Inter,sans-serif;cursor:pointer;padding:8px 4px}
+.add{display:block;width:100%;border:2px dashed #173663;background:#fff;color:#173663;border-radius:12px;padding:12px;font:800 15px Inter,sans-serif;cursor:pointer}
+.segs{display:flex;background:#eef0f3;border-radius:12px;padding:4px;margin-bottom:4px}
+.seg{flex:1;border:0;background:none;font:800 14px Inter,sans-serif;padding:10px;border-radius:9px;color:#5b6577;cursor:pointer}
+.seg.on{background:#fff;color:#173663;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.pv{background:#eef0f3;border-radius:12px;padding:12px;margin-top:14px;font-size:13px;font-weight:700;color:#5b6577}.pv div{margin-top:6px}.pv .pvt{display:inline-block;background:#fff;border:2px solid #0f1c2e;color:#0f1c2e;border-radius:10px;padding:8px 10px;font-size:14px;margin:8px 6px 0 0}.pv i{display:block;font-style:normal;font-weight:600;margin-top:8px;color:#C83266}
+.hr{min-width:66px;text-align:center;padding:9px 8px}
+.two{display:flex;gap:10px}.two label{flex:1;font-size:13px;font-weight:700;color:#5b6577}.two .field{margin-top:6px}
+.vid{background:#fff;border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:0 2px 10px rgba(15,28,46,.06)}.vid .vt{font:800 17px Inter,sans-serif;color:#173663;margin:2px}.vid.open .cb{display:block}.vid.open .chev{transform:rotate(180deg)}.vid video{width:100%;max-height:52vh;border-radius:12px;background:#0f1c2e;display:block}
+.addt{display:flex;gap:8px;margin-top:12px}.addt .field{font-size:15px;padding:10px 12px}.addt .btn{padding:10px 14px;font-size:15px;flex:none}
+.sday{margin-top:12px}.sdh{font-size:14px;font-weight:800;margin:0 0 8px}.sdh span{font-weight:600;color:#5b6577}
+.jrow,.orow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border-radius:12px;padding:12px;margin-bottom:8px;font:inherit;cursor:pointer}
+.jrow{background:#fdeef3;border:2px solid #C83266;color:#0f1c2e}.jrow b{font-size:16px;font-weight:900}.jrow span{display:block;font-size:13px;color:#5b6577;margin-top:2px}.jrow i{margin-left:auto;font-style:normal;font-weight:800;color:#C83266;font-size:14px;flex:none}
+.orow{background:#fff;border:2px dashed #c9d0db;color:#0f1c2e}.orow b{font-size:15px;font-weight:800}.orow span{font-size:13px;color:#5b6577}.orow i{margin-left:auto;font-style:normal;font-weight:800;color:#173663;font-size:14px;flex:none}
+.tips{background:#f6f4f0;border-radius:12px;padding:12px 12px 12px 14px;margin-top:12px;font-size:13px;line-height:1.45;color:#3b4452}.tips>b{display:block;font-size:14px;color:#0f1c2e;margin-bottom:6px}.tips ul{margin-left:16px}.tips li{margin:5px 0}.tips li b{color:#0f1c2e}
+.sh{position:fixed;inset:0;background:rgba(15,28,46,.5);display:none;z-index:8;align-items:flex-end;justify-content:center}.sh.show{display:flex}
+.shb{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.shh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.shh b{font-size:18px;font-weight:900}.shx{border:0;background:#eef0f3;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
+.adj{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #eef0f3}.adj:first-of-type{border-top:0}.adj .al{flex:1;font-size:14px;font-weight:700;color:#5b6577}.adj .al small{display:block;font-size:11.5px;font-weight:600}
+.pm{width:52px;height:52px;border-radius:14px;border:2px solid #173663;background:#fff;color:#173663;font:900 26px Inter,sans-serif;cursor:pointer;flex:none;line-height:1}.adj .av{min-width:100px;text-align:center;font-size:20px;font-weight:900}
+.wrn{border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.4;margin:8px 0}.wrn.r{background:#fdecea;color:#b3261e}.wrn.y{background:#fff7d6;color:#7a5a00}
+.shb .field{font-size:16px;padding:11px 12px;margin-top:8px}.shb .lbl{margin:12px 0 6px}
+.sbt{display:block;width:100%;border:0;border-radius:14px;font:900 17px Inter,sans-serif;padding:15px;cursor:pointer;text-align:center;text-decoration:none;margin-top:10px}.sbt.ow{background:#1e8e3e;color:#fff;margin:0 0 6px}.sbt.tx{background:#C83266;color:#fff}.sbt.sv{background:#173663;color:#fff}.sbt.dl{background:none;color:#b3261e;font-size:15px;padding:10px}
+</style></head><body>
+<div class="w">
+<div class="top"><small>Your booking app</small><h1 id="ttl">Edit my app</h1><p>Tap a section to open it. Change anything, then tap Save at the bottom. Your app updates within a minute.</p><a id="invl" href="/invoice/" style="display:block;margin-top:12px;padding:13px;border-radius:12px;background:#fff;color:#14181f;font-weight:800;text-align:center;text-decoration:none;border:2px solid #e5e7eb">🧾 Make an estimate or invoice</a><a id="adl" href="../done/#adpk" style="display:block;margin-top:10px;padding:13px;border-radius:12px;background:#fff;color:#14181f;font-weight:800;text-align:center;text-decoration:none;border:2px solid #e5e7eb">📣 My Marketplace ad, photos and video</a></div>
+<div id="err" class="msg" style="display:none"></div>
+<div id="gate" class="card gate" style="display:none"><h2>Open your edit page</h2>
+<div class="sub">Type the email you used when you paid for your app, and the last 4 digits of the card you paid with.</div>
+<input class="field" id="em" type="email" autocomplete="email" placeholder="you@email.com">
+<input class="field" id="l4" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Last 4 digits of your card">
+<button class="btn" onclick="byEmail()">Open my edit page</button></div>
+<div id="ed" style="display:none">
+<div class="vid" id="vid" style="display:none"><button type="button" class="fh" id="vidh"><div class="fht"><div class="vt">▶️ Watch first: set up your app in 1 minute</div><span class="fs">Tap to watch</span></div><span class="chev">⌄</span></button><div class="cb"><video id="vidv" controls playsinline preload="none"></video></div></div>
+<div class="card" id="sched"><h2>🗓️ Schedule adjuster</h2>
+<div class="msg">📌 <b>Got a booking text? Add the job here right away.</b> Customers only see the times you still have open.</div>
+<div class="chips" id="sdays"></div><div class="sday" id="sday"></div>
+<div class="tips"><b>💡 Tips</b><ul>
+<li><b>New booking:</b> tap the open time they asked for. Add their name and number. Tap <b>Save + text</b> and they get your "You're confirmed" text.</li>
+<li><b>Running late?</b> Tap the job, then <b>+</b> next to Start. Tap <b>Save + text</b> and they get "Can we do 8:30 instead of 8:00?"</li>
+<li><b>Done early?</b> Tap <b>−</b> next to Finish. Your next open time moves up by itself.</li>
+<li><b>Taking longer?</b> Tap <b>+</b> next to Finish. If it runs into your next job, you'll see a warning, so you can text them first.</li>
+<li><b>Heading out?</b> Tap the job, then <b>🚗 On my way</b>. They get "I'm on my way."</li>
+<li><b>Already called them?</b> Just tap <b>Save</b>. No text needed.</li>
+</ul></div></div>
+<div class="card"><h2>💵 Your services</h2>
+<ol class="how"><li>Tap a name to change it. Example: "Small fix" to "Tiny fix".</li><li>Type your price. Or tap <b>Free estimate</b> if you can't give a price until you see the job.</li><li>Tap <b>+ Add a service</b> for anything new. Tap <b>Delete</b> to remove one.</li></ol>
+<div id="svcs"></div><button class="add" id="addsvc" onclick="addSvc()">+ Add a service</button>
+<div class="tip">If you give an online discount (set it below), customers see your price with it taken off. A job you don't list? Your app always has a "Something else" button at the bottom.</div></div>
+<div class="card"><h2>🏷️ Online booking discount</h2>
+<ol class="how"><li>Pick how much customers save when they book in your app. It gets them to book here instead of calling around.</li><li>Tap <b>Off</b> to show your full price with no discount.</li></ol>
+<div class="chips" id="ofs"></div></div>
+<div class="card"><h2>⭐ Your rating</h2>
+<ol class="how"><li>Open your Marketplace profile and look at your rating.</li><li>Type the stars and how many ratings you have.</li></ol>
+<div class="two"><label>Stars (1 to 5)<input class="field" id="sr" inputmode="decimal" placeholder="4.9"></label><label>Number of ratings<input class="field" id="sn" inputmode="numeric" placeholder="23"></label></div>
+<div class="tip">Only put what's true. Customers can check. Leave both blank to hide it.</div></div>
+<div class="card"><h2>✅ Why people trust you</h2>
+<ol class="how"><li>Tap up to 3. They show in a strip at the top of your app.</li><li>Don't see yours? Type it in the box and tap <b>Add</b>.</li></ol>
+<div class="chips" id="trs"></div>
+<div class="addt"><input class="field" id="trn" maxlength="32" placeholder="Example: 15 years experience"><button class="btn" onclick="addTr()">Add</button></div>
+<div class="tip">Only pick what's true.</div></div>
+<div class="card"><h2>🖼️ Your logo (optional)</h2>
+<ol class="how"><li>Tap <b>Add my logo</b> and pick it from your photos.</li><li>It shows at the top of your app and on your videos.</li></ol>
+<div class="lgw"><img id="lgp" alt="" style="display:none"><label class="btn lgb" id="lgb">Add my logo<input type="file" accept="image/*" onchange="lgPick(this)"></label><button class="lgx" id="lgx" style="display:none" onclick="lgSet('')">Remove</button></div>
+<div class="tip">No logo? Skip this. Your name shows instead.</div></div>
+<div class="card"><h2>🌄 Top of your app</h2>
+<ol class="how"><li>Pick what shows at the top of your app.</li><li>Want your own? Tap <b>My photo</b> and pick your best job or your truck.</li><li>Tap <b>Save changes</b>.</li></ol>
+<div class="bns" id="bns"></div>
+<label class="btn lgb" id="hpb" style="display:none">Pick a different photo<input type="file" accept="image/*" onchange="hpPick(this)"></label><input type="file" id="hpi" accept="image/*" style="display:none" onchange="hpPick(this)">
+<div class="tip">Wide photos look best. Your name sits on the bottom part.</div></div>
+<div class="card"><h2>📱 Your phone</h2><ol class="how"><li>Type the number you want booking texts sent to.</li></ol><input class="field" id="ph" type="tel" autocomplete="tel" placeholder="(555) 555-5555"></div>
+<div class="card"><h2>📅 Days you work</h2><ol class="how"><li>Tap a day to turn it on or off. Navy means customers can book it.</li></ol><div class="chips" id="dys"></div></div>
+<div class="card"><h2>⏰ Your hours</h2><div class="sub">Answer 2 questions. Your app makes the time buttons for you.</div>
+<div class="lbl">1. What hours do you work Monday to Friday?</div><div class="two"><label>From<select class="field" id="wf"></select></label><label>To<select class="field" id="wt"></select></label></div>
+<div id="weq"><div class="lbl">On Saturday and Sunday?</div><div class="two"><label>From<select class="field" id="ef"></select></label><label>To<select class="field" id="et"></select></label></div></div>
+<div class="lbl">2. How long does a job usually take you?</div><div class="chips" id="jl"></div>
+<div class="lbl">3. How much time do you need between jobs?</div><div class="sub" style="margin:-4px 0 8px">To pack up, drive and get ready.</div><div class="chips" id="gps"></div>
+<div class="pv" id="pv"></div></div>
+
+</div>
+<div class="ft">Questions? Reply to your text or email hello@phyllenamanagement.com<br>Built by Phyllena Management · <a href="https://phyllenamanagement.com/" target="_blank" rel="noopener">Get more jobs</a></div>
+</div>
+<div class="bar" id="bar" style="display:none"><div class="in"><button class="save" id="save" onclick="save()">Save changes</button><a class="see" href="../?f=1">See my app →</a></div></div>
+<div class="sh" id="sh"><div class="shb" id="shb"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+var P=location.pathname.split('/').filter(Boolean),SLUG=P[P.indexOf('edit')-1]||'',KEY='bk-'+SLUG+'-ek';
+var API='/api/app?a='+SLUG,K='',LG='',HM='',HP='',HG='',HB={dk:'#0f1c2e',ac:'#f5b301',tk:''},ED={},OF=5,PH='',S=[],TW=[],TE=[],TR=[],TRD=[],WH=[8,18,8,18,2],BD=[],RB=[],JB=[],GP=30,NAME='',SD=0,SDAYS=[],CUR=null;
+var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],HR=[8,10,12,14,16];
+var PRE=['Insured','Licensed','Background checked','10+ years experience','Same-day service','Free estimates','Price before we start','Family owned','Local','Satisfaction guaranteed','Clean and on time','Pet friendly'];
+function $(i){return document.getElementById(i)}
+function t(m){var e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(window._t);window._t=setTimeout(function(){e.style.display='none'},2800)}
+function err(m){var e=$('err');e.innerHTML=m;e.style.display=m?'':'none'}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return ''}}
+function j(u,o){return fetch(u,o).then(function(r){return r.json().then(function(b){b._s=r.status;return b})})}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+// 1. The private key: in the link, saved on this phone, or from the receipt his setup page kept.
+function start(){var m=location.search.match(/[?&]k=([a-f0-9]{16})/);K=m?m[1]:ls(KEY);
+ if(m)ls(KEY,K);
+ if(K)return load();
+ var s=ls('bk-'+SLUG+'-s');if(s)return j(API+'&do=editkey&s='+s).then(function(b){if(b.k){K=b.k;ls(KEY,K);load()}else gate()}).catch(gate);
+ gate()}
+function gate(){$('gate').style.display=''}
+function byEmail(){var em=$('em').value.trim(),l4=$('l4').value.replace(/\D/g,'');if(!em)return;if(l4.length!==4){err('Type the last 4 digits of the card you paid with.');return}err('');j(API+'&do=editkey&em='+encodeURIComponent(em)+'&l4='+l4).then(function(b){if(b.k){K=b.k;ls(KEY,K);$('gate').style.display='none';load()}else if(b.why==='nocard')err("Open the link in the text or email we sent you when you paid. Can't find it? Email hello@phyllenamanagement.com.");else err("That doesn't match this app. Use the email and card from your receipt, or email hello@phyllenamanagement.com.")}).catch(function(){err('Something went wrong. Try again.')})}
+// 2. His app's built-in jobs and trust lines (read from the app page itself) + his saved edits.
+function load(){Promise.all([fetch('../').then(function(r){return r.text()}),j(API+'&do=edit&k='+K)]).then(function(r){
+ var h=r[0],b=r[1];
+ if(b._s===403){ls(KEY,'');K='';err("This edit link isn't right. Use the link from your text, or type your email below.");return gate()}
+ if(b._s===404){err("This app isn't paid yet, so there's nothing to edit.");return}
+ var m=h.match(/var JOBS=(\[.*?\]);\n/),f=h.match(/var TR=(\{.*?\});\n/),tl=h.match(/<title>Book (.*?)<\/title>/),tr=h.match(/<div class="trust">(.*?)<\/div>/);
+ var JOBS=m?JSON.parse(m[1]):[],FL=(f?JSON.parse(f[1]).flags:[])||[],x=document.createElement('textarea');
+ if(tl){x.innerHTML=tl[1];$('ttl').textContent='Edit '+x.value}
+ TRD=tr?(tr[1].match(/<span>(.*?)<\/span>/g)||[]).map(function(s){x.innerHTML=s.replace(/<\/?span>/g,'');return x.value}):[];
+ ED=b.ed||{};PH=b.phone||'';
+ S=ED.j&&ED.j.length?ED.j.map(function(v){return v.slice()}):JOBS.map(function(jb,i){return [jb[0],jb[1],(ED.p&&ED.p[i]>0)?ED.p[i]:jb[2],FL[i]||'']});
+ TW=(ED.tw||HR).slice();TE=(ED.te||HR).slice();TR=(ED.tr||TRD).slice(0,3);BD=(ED.b||[]).slice();RB=(ED.r||[]).slice();
+ var nmm=h.match(/NAME=("(?:[^"\\]|\\.)*")/);try{NAME=nmm?JSON.parse(nmm[1]):''}catch(e){NAME=''}
+ GP=ED.gp!==undefined?ED.gp:30;
+ // His booked jobs (schedule adjuster). Older blocked times become jobs one job length long.
+ var L0=((ED.wh?+ED.wh.split(/[-,]/)[4]:2)||2)*60;JB=(ED.k||[]).map(function(k){return [k[0],k[1],k[2],k[3]||0,(k[4]||[]).slice(),k[5]||'',k[6]||'']});
+ BD.forEach(function(b){var hr=+b.slice(7,9);JB.push([b.slice(0,6),hr*60,hr*60+L0,0,[],'',''])});RB.forEach(function(r){var p=r.split('-'),hr=+p[1];JB.push([p[0],hr*60,hr*60+L0,+p[2],[],'',''])});
+ if(ED.st){$('sr').value=ED.st[0];$('sn').value=ED.st[1]}
+ LG=ED.lg||'';lgShow();
+ var hm=h.match(/\.hero\{[^}]*background:(#[0-9a-fA-F]{6})/),ht=h.match(/shared\/hero\/([a-z]+)\.jpg/),ha=h.match(/\.tag\{[^}]*background:(#[0-9a-fA-F]{6})/);
+ var pk=h.match(/data-tk="([a-z]+)" data-hb="(\d)"(?: data-top="([^"]*)")?/);x.innerHTML=pk&&pk[3]||'';
+ HB={dk:hm?hm[1]:'#0f1c2e',ac:ha?ha[1]:'#f5b301',tk:ht?ht[1]:'',pk:pk?pk[1]:'',hb:pk?pk[2]:'',top:x.value};HM=ED.hm||(HB.pk&&/^[1-5]$/.test(HB.hb)?HB.hb:HB.pk&&HB.hb==='9'?'p':'');HP='';bnDraw();
+ OF=ED.of!==undefined?ED.of:5;
+ draw();fold();$('sched').classList.add('open');$('ed').style.display='';$('bar').style.display=''}).catch(function(){err('Could not load your app. Check your signal and reload.')})}
+// Folded sections: each card is one line with what's set now; tap to open.
+var DNF=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function dsum(d){if(d==='0123456')return 'Every day';if(d==='12345')return 'Mon-Fri';if(d==='123456')return 'Mon-Sat';return d.split('').map(function(k){return DNF[+k]}).join(', ')||'No days'}
+var SUM={'💵':function(){return S.length+' service'+(S.length==1?'':'s')},'🏷':function(){return OF?OF+'% off when they book online':'No discount'},
+ '⭐':function(){var r=$('sr').value.trim(),n=$('sn').value.trim();return r&&n?r+' stars · '+n+' ratings':'Not shown'},'✅':function(){return TR.length?TR.join(' · '):'None picked'},
+ '🖼':function(){return LG?'Logo added':'No logo yet'},'🌄':function(){return /^[1-5]$/.test(HM)?'Photo '+HM:HM==='o'?'Your photo':HM==='p'?'Plain color':HB.pk?'Your photo':'Our photo'},'📱':function(){return $('ph').value||'Not set'},'📅':function(){return dsum(onDays())},
+ '⏰':function(){return hl(WH[0])+' to '+hl(WH[1])+' · '+(WH[4]?WH[4]+'-hour jobs':'all-day jobs')+' · '+gpTxt(GP)+' between'},'🗓':function(){var n=JB.length;return n?n+' job'+(n==1?'':'s')+' on your schedule':'Add every job you confirm'}};
+function gpTxt(g){return g?g===30?'30 min':g===60?'1 hour':'1½ hours':'no time'}
+function oc(k){var e=document.querySelector('#ed .fs[data-k="'+k+'"]');if(e){var c=e.closest('.card');c.classList.add('open');c.scrollIntoView({behavior:'smooth',block:'start'})}}
+function sums(){[].forEach.call(document.querySelectorAll('#ed .fs'),function(e){var f=SUM[e.getAttribute('data-k')];if(f)try{e.textContent=f()}catch(x){}})}
+function fold(){if($('ed').getAttribute('data-f'))return sums();$('ed').setAttribute('data-f','1');
+ [].forEach.call(document.querySelectorAll('#ed > .card'),function(c){var h=c.querySelector('h2'),k=Object.keys(SUM).filter(function(x){return h.textContent.indexOf(x)===0})[0]||'',cb=el('div','cb');
+  while(h.nextSibling)cb.appendChild(h.nextSibling);var b=el('button','fh'),tt=el('div','fht');b.type='button';c.removeChild(h);tt.appendChild(h);var fs=el('span','fs');fs.setAttribute('data-k',k);tt.appendChild(fs);b.appendChild(tt);b.appendChild(el('span','chev','⌄'));
+  b.onclick=function(){c.classList.toggle('open')};c.appendChild(b);c.appendChild(cb)});
+ $('ed').addEventListener('input',function(){setTimeout(sums,0)});$('ed').addEventListener('click',function(){setTimeout(sums,0)});$('ed').addEventListener('change',function(){setTimeout(sums,0)});sums()}
+function fmt(p){var d=String(p||'').replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');return d.length==10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):p||''}
+function dk(x){return String(x.getFullYear()).slice(2)+('0'+(x.getMonth()+1)).slice(-2)+('0'+x.getDate()).slice(-2)}
+function hl(h){return (h%12||12)+' '+(h<12?'AM':'PM')}
+function hh(h){return ('0'+h).slice(-2)}
+function draw(){svcs();trs();ofs();$('ph').value=fmt(PH);
+ var open=ED.d||'123456',dy=$('dys');dy.innerHTML='';DN.forEach(function(n,k){var c=el('button','chip'+(open.indexOf(k)>=0?' on':''),n);c.onclick=function(){c.classList.toggle('on');hrs();sdays()};dy.appendChild(c)});
+ hrsInit();sdays()}
+// Services: name, short note, price or free estimate.
+function svcs(){var box=$('svcs');box.innerHTML='';S.forEach(function(v,i){var est=(v[3]||'').indexOf('e')>=0,d=el('div','svc');
+ var nm=el('input','field nm');nm.maxLength=30;nm.placeholder='Service name';nm.value=v[0];nm.oninput=function(){v[0]=nm.value};
+ var nt=el('input','field nt');nt.maxLength=50;nt.placeholder='Short note (optional), like "Up to 2 hours"';nt.value=v[1]||'';nt.oninput=function(){v[1]=nt.value};
+ var row=el('div','svr'),mo=el('label','money');mo.innerHTML='<i>$</i><input inputmode="numeric" placeholder="Price">';var pi=mo.querySelector('input');pi.value=est||!v[2]?'':v[2];pi.oninput=function(){v[2]=Math.round(Number(pi.value.replace(/[^\d.]/g,''))||0)};
+ var fe=el('button','chip'+(est?' on':''),est?'✓ Free estimate':'Free estimate');fe.onclick=function(){v[3]=est?(v[3]||'').replace(/e/g,''):(v[3]||'')+'e';svcs()};
+ var dl=el('button','del','Delete');dl.onclick=function(){if(S.length<2){t('Keep at least one service');return}S.splice(i,1);svcs()};
+ if(!est)row.appendChild(mo);row.appendChild(fe);row.appendChild(dl);d.appendChild(nm);d.appendChild(nt);d.appendChild(row);box.appendChild(d)});
+ $('addsvc').style.display=S.length>=10?'none':''}
+function addSvc(){if(S.length>=10)return;S.push(['','',0,'n']);svcs();var a=document.querySelectorAll('#svcs .nm');a[a.length-1].focus()}
+function ofs(){var box=$('ofs');box.innerHTML='';[0,5,10,15,20].forEach(function(n){var c=el('button','chip'+(OF===n?' on':''),n?n+'% off':'Off');c.onclick=function(){OF=n;ofs()};box.appendChild(c)})}
+// Trust lines: up to 3.
+function trs(){var box=$('trs');box.innerHTML='';var all=TR.concat(TRD,PRE).filter(function(v,i,a){return a.indexOf(v)===i});
+ all.forEach(function(n){var on=TR.indexOf(n)>=0,c=el('button','chip'+(on?' on':''),(on?'✓ ':'')+n);c.onclick=function(){var k=TR.indexOf(n);if(k>=0)TR.splice(k,1);else{if(TR.length>=3){t('Pick up to 3. Tap one to turn it off first.');return}TR.push(n)}trs()};box.appendChild(c)})}
+function addTr(){var v=$('trn').value.replace(/[<>"|]/g,'').trim();if(!v)return;if(TR.indexOf(v)<0){if(TR.length>=3){t('Pick up to 3. Tap one to turn it off first.');return}TR.push(v)}$('trn').value='';trs()}
+// Start hours: weekdays and weekends.
+// Hours: he says when he works and how long a job takes; the app's start times come from that.
+// WH = [weekday from, weekday to, weekend from, weekend to, job hours (0 = all day)]. Starts = from, from+len, ... while the job ends by "to".
+function guess(A){A=(A&&A.length?A:HR).slice().sort(function(a,b){return a-b});var L=99;for(var i=1;i<A.length;i++)L=Math.min(L,A[i]-A[i-1]);if(L>4)L=2;return [A[0],Math.min(22,A[A.length-1]+L),L]}
+function opt(sel,from,to,v){sel.innerHTML='';for(var h=from;h<=to;h++){var o=el('option','',hl(h));o.value=h;if(h===v)o.selected=true;sel.appendChild(o)}}
+function hrsInit(){if(ED.wh){WH=ED.wh.split(/[-,]/).map(Number)}else{var w=guess(ED.tw),e=guess(ED.te);WH=[w[0],w[1],e[0],e[1],w[2]]}
+ opt($('wf'),6,20,WH[0]);opt($('wt'),7,22,WH[1]);opt($('ef'),6,20,WH[2]);opt($('et'),7,22,WH[3]);
+ ['wf','wt','ef','et'].forEach(function(id,i){$(id).onchange=function(){WH[i]=+this.value;hrs();sdraw()}});hrs()}
+function hrs(){var d=onDays(),wk=/[1-5]/.test(d),we=/[06]/.test(d);$('weq').style.display=we?'':'none';
+ var jl=$('jl');jl.innerHTML='';[[1,'1 hour'],[2,'2 hours'],[3,'3 hours'],[4,'4 hours'],[0,'All day']].forEach(function(o){var c=el('button','chip'+(WH[4]===o[0]?' on':''),o[1]);c.onclick=function(){WH[4]=o[0];hrs();sdraw()};jl.appendChild(c)});
+ var gb=$('gps');gb.innerHTML='';[[0,'None'],[30,'30 min'],[60,'1 hour'],[90,'1½ hours']].forEach(function(o){var c=el('button','chip'+(GP===o[0]?' on':''),o[1]);c.onclick=function(){GP=o[0];hrs();sdraw()};gb.appendChild(c)});
+ TWm=openTimes(WH[0],WH[1],WH[4],GP,[]);TEm=openTimes(WH[2],WH[3],WH[4],GP,[]);TW=hrsOf(TWm);TE=hrsOf(TEm);
+ var pv=$('pv');pv.innerHTML='';
+ [[wk,'Monday to Friday',TWm],[we,'Saturday and Sunday',TEm]].forEach(function(x){if(!x[0])return;pv.appendChild(el('div','','On an open day, customers can book you '+x[1]+' at:'));
+  if(!x[2].length)pv.appendChild(el('i','','No times. Check your From and To.'));x[2].forEach(function(m){pv.appendChild(el('span','pvt',tm(m)))});pv.appendChild(el('div','',''))})}
+function onDays(){var s='';[].forEach.call($('dys').children,function(c,k){if(c.classList.contains('on'))s+=k});return s}
+function dayHrs(x){return (x.getDay()===0||x.getDay()===6)?TE:TW}
+// Schedule adjuster (Bo 12/24). JB = his jobs [date "YYMMDD", start min, finish min, repeat weeks, skipped dates, customer phone, customer name].
+// Open times = from his start of day, one job length plus his time between jobs (GP) at a time, jumping past every job. Same math as his app.
+var TWm=[],TEm=[];
+function hrsOf(M){return M.map(function(m){return Math.floor(m/60)}).filter(function(h,i,a){return h>=6&&h<=20&&a.indexOf(h)===i})}
+function tm(m){var h=Math.floor(m/60)%24,n=m%60;return (h%12||12)+':'+('0'+n).slice(-2)+' '+(h<12?'AM':'PM')}
+function openTimes(f,t,L,G,J){var F=f*60,T=t*60,D=L?L*60:T-F,r=[],x=F,n=0;if(D<=0)return r;
+ while(x+D<=T&&x<=1200&&n++<60){var hit=null;for(var i=0;i<J.length;i++)if(J[i][1]<x+D+G&&x<J[i][2]+G){hit=J[i];break}
+  if(hit){x=hit[2]+G;continue}r.push(x);x+=D+G}
+ if(!r.length&&!J.length&&F<T&&F<=1200)r.push(F);return r}
+function onDay(k,x){var d=dk(x);if(k[0]===d)return true;if(!k[3]||(k[4]||[]).indexOf(d)>=0)return false;var d0=new Date(x.getFullYear(),x.getMonth(),x.getDate()),s=k[0],sd=new Date(2000+ +s.slice(0,2),+s.slice(2,4)-1,+s.slice(4,6)),df=Math.round((d0-sd)/864e5);return df>0&&df%(7*k[3])===0}
+function dayIdx(x){return JB.map(function(k,i){return i}).filter(function(i){return onDay(JB[i],x)}).sort(function(a,b){return JB[a][1]-JB[b][1]})}
+function wkOf(x){var we=x.getDay()===0||x.getDay()===6;return we?[WH[2],WH[3]]:[WH[0],WH[1]]}
+function dlbl(x){return DN[x.getDay()]+' '+(x.getMonth()+1)+'/'+x.getDate()}
+function sdays(){var open=onDays()||'123456',d=new Date(),n=0,t=dk(new Date());SDAYS=[];if(open.indexOf(d.getDay())>=0)SDAYS.push(new Date(d));
+ while(SDAYS.length<14&&n++<60){d.setDate(d.getDate()+1);if(open.indexOf(d.getDay())>=0)SDAYS.push(new Date(d))}
+ if(SD>=SDAYS.length)SD=0;var box=$('sdays');box.innerHTML='';SDAYS.forEach(function(x,i){var c=el('button','chip dchip'+(i===SD?' on':'')),has=dayIdx(x).length;
+  c.innerHTML='<small>'+(dk(x)===t?'TODAY':DN[x.getDay()].toUpperCase())+'</small>'+(x.getMonth()+1)+'/'+x.getDate()+(has?' •':'');c.onclick=function(){SD=i;sdays()};box.appendChild(c)});sdraw()}
+function sdraw(){var x=SDAYS[SD],box=$('sday');if(!box)return;box.innerHTML='';if(!x)return;var w=wkOf(x),ix=dayIdx(x),J=ix.map(function(i){return JB[i]}),O=openTimes(w[0],w[1],WH[4],GP,J),L=[];
+ box.appendChild(el('div','sdh',dlbl(x)+' ')).appendChild(el('span','',hl(w[0])+' to '+hl(w[1])));
+ ix.forEach(function(i){L.push([JB[i][1],'j',i])});O.forEach(function(m){L.push([m,'o'])});L.sort(function(a,b){return a[0]-b[0]});
+ L.forEach(function(r){if(r[1]==='j'){var k=JB[r[2]],b=el('button','jrow'),dv=el('div');dv.appendChild(el('b','',tm(k[1])+' to '+tm(k[2])));dv.appendChild(el('span','',(k[6]||'Booked')+(k[3]?' · ↻ '+(k[3]===1?'every week':k[3]===2?'every 2 weeks':'every month'):'')));b.appendChild(dv);b.appendChild(el('i','','Change ›'));b.onclick=function(){openJob(r[2],x)};box.appendChild(b)}
+  else{var o=el('button','orow'),dv2=el('div');dv2.appendChild(el('b','',tm(r[0])));dv2.appendChild(el('span','',' · open'));o.appendChild(dv2);o.appendChild(el('i','','+ Add job'));o.onclick=function(){newJob(x,r[0])};box.appendChild(o)}});
+ if(!O.length)box.appendChild(el('div','tip','No open times left this day. Customers will pick another day.'));
+ var a=el('button','add','+ Add a job at a different time');a.style.marginTop='4px';a.onclick=function(){var e=J.length?J[J.length-1][2]+GP:w[0]*60;newJob(x,Math.min(e,1380))};box.appendChild(a)}
+function jlen(){return WH[4]?WH[4]*60:120}
+function newJob(x,s){var w=wkOf(x),e=WH[4]?s+WH[4]*60:Math.max(s+60,w[1]*60);CUR={i:-1,x:x,d:dk(x),s:s,e:Math.min(e,1440),s0:s,rep:0,ph:'',nm:'',isNew:true,scope:'all',del:0};sheet()}
+function openJob(i,x){var k=JB[i];CUR={i:i,x:x,d:dk(x),s:k[1],e:k[2],s0:k[1],e0:k[2],rep:k[3],ph:k[5],nm:k[6],isNew:false,scope:k[3]?'day':'all',del:0};sheet()}
+function shut(){$('sh').classList.remove('show');CUR=null}
+$('sh').onclick=function(e){if(e.target===this)shut()};
+function others(){var c=CUR;return dayIdx(c.x).filter(function(i){return i!==c.i}).map(function(i){return JB[i]})}
+function warn(){var c=CUR,o=others(),w=wkOf(c.x),r='',y='';o.forEach(function(k){var who=k[6]?' with '+k[6]:'';
+  if(k[1]<c.e&&c.s<k[2]){if(!r)r='⚠️ This runs into your '+tm(k[1])+' job'+who+'. Text them before you save.'}
+  else if(c.e<=k[1]&&k[1]-c.e<GP){if(!y)y='Heads up: only '+(k[1]-c.e)+' min before your '+tm(k[1])+' job.'}
+  else if(k[2]<=c.s&&c.s-k[2]<GP){if(!y)y='Heads up: only '+(c.s-k[2])+' min after your '+tm(k[1])+' job ends.'}});
+ if(!r&&!y&&c.e>w[1]*60)y='Heads up: this goes past your '+hl(w[1])+' finish.';return r?['r',r]:y?['y',y]:null}
+function dur(m){var h=Math.floor(m/60),n=m%60;return (h?h+' hr'+(h>1?'s':''):'')+(h&&n?' ':'')+(n?n+' min':'')}
+function smsTo(ph,body){var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);return 'sms:'+(ph?'+1'+ph:'')+(ios?'&':'?')+'body='+encodeURIComponent(body)}
+function msgFor(c){var nm=String(c.nm||'').trim(),hi='Hi'+(nm?' '+nm:'')+','+(NAME?" it's "+NAME+'.':'')+' ',day=dlbl(c.x);
+ if(!c.isNew&&c.s!==c.s0)return hi+'Can we do '+tm(c.s)+' instead of '+tm(c.s0)+' on '+day+'? Let me know.';
+ return hi+"You're confirmed for "+day+' at '+tm(c.s)+'. See you then!'}
+function sheet(){var c=CUR,b=$('shb');b.innerHTML='';
+ var hd=el('div','shh');hd.appendChild(el('b','',(c.isNew?'New job · ':'Job · ')+dlbl(c.x)));var xb=el('button','shx','✕');xb.onclick=shut;hd.appendChild(xb);b.appendChild(hd);
+ function adj(lb,sub,val,dn,up){var r=el('div','adj'),l=el('div','al',lb);if(sub)l.appendChild(el('small','',sub));var m=el('button','pm','−'),v=el('div','av',val),p=el('button','pm','+');m.onclick=dn;p.onclick=up;r.appendChild(l);r.appendChild(m);r.appendChild(v);r.appendChild(p);b.appendChild(r)}
+ if(!c.isNew){var ow=el('a','sbt ow','🚗 On my way');ow.href='#';ow.onclick=function(){var nm=String(c.nm||'').trim();this.href=smsTo(c.ph,'Hi'+(nm?' '+nm:'')+','+(NAME?" it's "+NAME+'.':'')+" I'm on my way. See you soon!");t('Text ready. Hit send.')};b.appendChild(ow)}
+ adj('Start','Moves the whole job',tm(c.s),function(){if(c.s>=15){c.s-=15;c.e-=15;sheet()}},function(){if(c.e<=1425){c.s+=15;c.e+=15;sheet()}});
+ adj('Finish',dur(c.e-c.s)+' job',tm(c.e),function(){if(c.e-c.s>15){c.e-=15;sheet()}},function(){if(c.e<=1425){c.e+=15;sheet()}});
+ var w=warn();if(w)b.appendChild(el('div','wrn '+w[0],w[1]));
+ var nm=el('input','field');nm.placeholder="Customer's first name (optional)";nm.maxLength=20;nm.value=c.nm||'';nm.oninput=function(){c.nm=nm.value};b.appendChild(nm);
+ var ph=el('input','field');ph.type='tel';ph.placeholder="Customer's phone (optional)";ph.value=fmt(c.ph||'');ph.oninput=function(){c.ph=ph.value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'').slice(0,10)};b.appendChild(ph);
+ var k=c.isNew?null:JB[c.i];
+ if(k&&k[3]){b.appendChild(el('div','lbl','This job repeats. Change:'));var sc=el('div','chips');[['day','Just this day'],['all','Every time']].forEach(function(o){var q=el('button','chip'+(c.scope===o[0]?' on':''),o[1]);q.onclick=function(){c.scope=o[0];sheet()};sc.appendChild(q)});b.appendChild(sc)}
+ else{b.appendChild(el('div','lbl','Same customer again?'));var rc=el('div','chips');[[0,'No'],[1,'Every week'],[2,'Every 2 weeks'],[4,'Every month']].forEach(function(o){var q=el('button','chip'+(c.rep===o[0]?' on':''),o[1]);q.onclick=function(){c.rep=o[0];sheet()};rc.appendChild(q)});b.appendChild(rc)}
+ var tx=el('a','sbt tx','📱 Save + text the customer');tx.href='#';tx.onclick=function(){var body=msgFor(c),p=c.ph;commit();this.href=smsTo(p,body)};b.appendChild(tx);
+ var sv=el('button','sbt sv','Save');sv.onclick=function(){commit()};b.appendChild(sv);
+ if(!c.isNew){var dl=el('button','sbt dl',c.del?'Tap again to delete':'Delete this job');dl.onclick=function(){if(!c.del){c.del=1;sheet();return}var k2=JB[c.i];if(k2[3]&&c.scope==='day')k2[4]=(k2[4]||[]).concat([c.d]).slice(-10);else JB.splice(c.i,1);shut();postJobs('Job deleted.')};b.appendChild(dl)}
+ $('sh').classList.add('show')}
+function commit(){var c=CUR,ph=String(c.ph||'').replace(/\D/g,'').slice(-10),nm=String(c.nm||'').replace(/[<>"|]/g,'').trim().slice(0,20);
+ if(c.isNew)JB.push([c.d,c.s,c.e,c.rep,[],ph,nm]);
+ else{var k=JB[c.i],moved=c.s!==k[1]||c.e!==k[2];
+  if(k[3]&&c.scope==='day'&&moved){k[4]=(k[4]||[]).concat([c.d]).slice(-10);JB.push([c.d,c.s,c.e,0,[],ph,nm])}
+  else{if(!(k[3]&&c.scope==='day')){k[1]=c.s;k[2]=c.e}k[5]=ph;k[6]=nm;if(!k[3])k[3]=c.rep}}
+ shut();postJobs()}
+// Saves only his schedule, right away (keepalive: it finishes even while his text opens).
+function postJobs(m){sdays();sums();j(API+'&do=save&k='+K,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({k:JB,b:[],r:[]})}).then(function(r){if(r.ok){ED=r.ed||ED;t('✓ '+(m||'Saved.')+' Customers see it within a minute.')}else t('Could not save. Try again.')}).catch(function(){t('Could not save. Check your signal.')})}
+// His logo: shrunk on his phone to a small picture (fits in his saved settings), never a big upload.
+function lgShow(){$('lgp').src=LG||'';$('lgp').style.display=LG?'':'none';$('lgx').style.display=LG?'':'none';$('lgb').firstChild.nodeValue=LG?'Change logo':'Add my logo'}
+function lgSet(v){LG=v;lgShow();if(!v)t('Logo removed. Tap Save.')}
+function lgEnc(im){var Z=[200,160,128,96,72];for(var i=0;i<Z.length;i++){var k=Math.min(1,Z[i]/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));var x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);
+ var u=c.toDataURL('image/webp',.85);if(u.indexOf('data:image/webp')!==0)u=c.toDataURL('image/png');if(u.length<=7900)return u;
+ x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);u=c.toDataURL('image/jpeg',.82);if(u.length<=7900)return u}return ''}
+function lgPick(inp){var f=inp.files[0];if(!f)return;var im=new Image();im.onload=function(){var u=lgEnc(im);URL.revokeObjectURL(im.src);inp.value='';if(!u)return t("That picture didn't work. Try another.");LG=u;lgShow();t('Looks good. Tap Save.')};im.onerror=function(){t("That picture didn't work. Try another.")};im.src=URL.createObjectURL(f)}
+// Top of his app (Bo 12/16): our trade photo, his own photo, or a plain color. His photo is shrunk on his phone (max 20,000 chars).
+var NPH={"appliance":4,"carpet":4,"cleaning":5,"drywall":4,"electrical":5,"fence":4,"flooring":5,"garage":4,"gutters":4,"handyman":4,"hvac":5,"junk":4,"lawn":5,"lights":4,"moving":4,"painting":5,"pest":5,"plumbing":5,"pool":4,"pressure":5,"roofing":5};
+function bnSrc(k){if(k==='o')return HP||ED.hu||(ED.hv?API+'&do=hero&v='+ED.hv:'');if(/^[1-5]$/.test(k))return '/shared/prem/'+HB.pk+(k>1?'-'+k:'')+'.jpg';if(k===''&&HB.pk)return HB.top;return k===''&&HB.tk?'../../shared/hero/'+HB.tk+'.jpg':''}
+function bnDraw(){var box=$('bns');box.innerHTML='';(HB.pk?(HB.hb==='0'?[['','Your photo']]:[]).concat(Array.from({length:(NPH[HB.pk]||3)},function(_,i){return [String(i+1),'Photo '+(i+1)]}).concat([['o',HB.hb==='0'?'New photo':'My photo'],['p','Plain color']])):[['','Our photo'],['o','My photo'],['p','Plain color']]).forEach(function(o){var k=o[0],b=el('button','bn'+(HM===k?' on':'')),p=el('div','bp'),u=bnSrc(k);b.type='button';
+  if(k==='p'||(k===''&&!u))p.style.background='linear-gradient(135deg,'+HB.dk+' 0%,'+HB.ac+' 140%)';else if(u)p.style.backgroundImage='url("'+u+'")';else{p.style.background=HB.dk;p.textContent='📷 Add'}
+  b.appendChild(p);b.appendChild(document.createTextNode(o[1]));b.onclick=function(){if(k==='o'&&!bnSrc('o')){$('hpi').click();return}HM=k;bnDraw()};box.appendChild(b)});
+ $('hpb').style.display=HM==='o'&&bnSrc('o')?'':'none'}
+function hpEnc(im){var r=4/3,sw=im.width,sh=im.height,sx=0,sy=0;if(sw/sh>r){sw=Math.round(sh*r);sx=Math.round((im.width-sw)/2)}else{sh=Math.round(sw/r);sy=Math.round((im.height-sh)/2)}
+ var W=[800,720,640,560,480,420,360],Q=[.62,.52,.42,.34,.28];for(var i=0;i<W.length;i++){var w=Math.min(W[i],sw),c=document.createElement('canvas');c.width=w;c.height=Math.round(w/r);c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);
+  for(var q=0;q<Q.length;q++){var u=c.toDataURL('image/webp',Q[q]);if(u.indexOf('data:image/webp')!==0)u=c.toDataURL('image/jpeg',Q[q]);if(u.length<=19900)return u}}return ''}
+// Sharp copy for the top of his app: JPEG, about 1000 wide, under 500 KB.
+function hgEnc(im){var r=4/3,sw=im.width,sh=im.height,sx=0,sy=0;if(sw/sh>r){sw=Math.round(sh*r);sx=Math.round((im.width-sw)/2)}else{sh=Math.round(sw/r);sy=Math.round((im.height-sh)/2)}
+ var W=[1080,900,760],Q=[.78,.68,.58];for(var i=0;i<W.length;i++){var w=Math.min(W[i],sw),c=document.createElement('canvas');c.width=w;c.height=Math.round(w/r);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);
+  for(var q=0;q<Q.length;q++){var u=c.toDataURL('image/jpeg',Q[q]);if(u.length<=640000)return u}}return ''}
+function hpPick(inp){var f=inp.files[0];if(!f)return;var im=new Image();im.onload=function(){var u=hpEnc(im);inp.value='';if(!u)return t("That picture didn't work. Try another.");HP=u;HG=hgEnc(im)||'';URL.revokeObjectURL(im.src);HM='o';bnDraw();setTimeout(sums,0);t('Looks good. Tap Save.')};im.onerror=function(){t("That picture didn't work. Try another.")};im.src=URL.createObjectURL(f)}
+// How-to video (Bo 12/16): shows only once shared/how-to-edit.mp4 is uploaded; poster how-to-edit.jpg.
+(function(){var u='../../shared/how-to-edit.mp4';fetch(u,{method:'HEAD'}).then(function(r){if(!r.ok)return;var v=$('vidv');v.poster='../../shared/how-to-edit.jpg';v.src=u;$('vid').style.display='';$('vidh').onclick=function(){var o=$('vid').classList.toggle('open');if(o){try{v.play()}catch(e){}}else v.pause()}}).catch(function(){})})();
+function save(){
+ for(var i=0;i<S.length;i++){var v=S[i];v[0]=String(v[0]||'').trim();if(!v[0]){oc('💵');t('Service '+(i+1)+' needs a name');return}if((v[3]||'').indexOf('e')<0&&!(v[2]>0)){oc('💵');t('"'+v[0]+'" needs a price, or tap Free estimate');return}}
+ var sr=$('sr').value.trim(),sn=$('sn').value.trim(),st=[];
+ if(sr||sn){var r=Number(sr.replace(',','.')),n=Math.round(Number(sn.replace(/\D/g,'')));if(!(r>=1&&r<=5)){oc('⭐');t('Stars must be 1 to 5, like 4.9');return}if(!(n>=1)){oc('⭐');t('Type how many ratings you have');return}st=[r,n]}
+ var ph=$('ph').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');if(ph.length!==10){oc('📱');t('Phone needs 10 digits');return}
+ var d=onDays();if(!d){oc('📅');t('Pick at least one day');return}
+ if(/[1-5]/.test(d)&&!TWm.length){oc('⏰');t('Check your Monday to Friday hours');return}
+ if(/[06]/.test(d)&&!TEm.length){oc('⏰');t('Check your Saturday and Sunday hours');return}
+ var b=$('save');b.disabled=true;b.textContent='Saving...';
+ j(API+'&do=save&k='+K,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:JB,r:[],gp:GP,hm:HM,hp:HM==='o'&&HP?HP:undefined,hb:HM==='o'&&HP&&HG?HG:undefined,lg:LG,of:OF,j:S,ph:ph,d:d,tw:TW.join(','),te:TE.join(','),wh:WH[0]+'-'+WH[1]+','+WH[2]+'-'+WH[3]+','+WH[4],b:[],tr:TR,st:st})}).then(function(r){b.disabled=false;b.textContent='Save changes';
+  if(r.ok){ED=r.ed||{};PH=r.phone||PH;HP='';HG='';bnDraw();ls('bk-'+SLUG+'-logo',LG);t('✓ Saved. Your app shows it within a minute.')}else t(r.error==='phone'?'Phone needs 10 digits':r.error==='logo'?'Logo too big. Try another picture.':r.error==='banner'?(oc('🌄'),'Pick a photo for the top of your app, or tap Our photo.'):'Could not save. Try again.')}).catch(function(){b.disabled=false;b.textContent='Save changes';t('Could not save. Check your signal.')})}
+start();
+;try{document.getElementById('invl').href='/invoice/?a='+encodeURIComponent(SLUG)}catch(e){}
+</script></body></html>
