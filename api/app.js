@@ -20,7 +20,7 @@
 // POST /api/app?do=demo  {ph, fi, ...}            ->  texts the sample booking to his phone through HighLevel (see below).
 // POST /api/app?do=start {settings}            ->  {"url": Stripe checkout, "slug"}. Paid = live at booktoppro.com/<slug>/ right away.
 // The webhook (api/stripe-webhook.js) tells HighLevel about each sale. Card numbers never touch this server.
-const { siteUrl, readyToken, planKey, editKey } = require('./_plan');
+const { siteUrl, readyToken, planKey, editKey, setupCode, setupUrl } = require('./_plan');
 const { townWithState } = require('./_town');
 const crypto = require('crypto');
 const LIVE = require('./_live/render');
@@ -358,7 +358,7 @@ module.exports = async (req, res) => {
         }
       }
       if (!ok) { res.statusCode = 403; return res.end('{"k":""}'); }
-      return res.end(JSON.stringify({ k: editKey(slug) }));
+      return res.end(JSON.stringify({ k: editKey(slug), su: setupUrl(slug) }));  // su: his short setup link, for the page or a resend
     }
 
     if (act === 'edit' || act === 'save') {
@@ -422,6 +422,19 @@ module.exports = async (req, res) => {
       }
       const C = await stripe('POST', `/v1/customers/${o.cus}`, f);
       return res.end(JSON.stringify({ ok: true, ed: edOf(Object.assign(LIVE.edDefaults(LIVE.fromMeta(o.pm)), C.metadata || {})), phone: (C.metadata || {}).ed_ph || lph || o.phone }));
+    }
+
+    // Short setup link: /<slug>/setup-<code> (middleware sends it here). Right code + paid app = on to his setup page
+    // with his receipt, exactly as the long link did. Wrong code or unpaid = the public app page, nothing private.
+    if (act === 'setup') {
+      const slug = String(q.a || '').toLowerCase(), c = String(q.c || '').toLowerCase();
+      res.setHeader('Cache-Control', 'no-store');
+      let to = SLUG.test(slug) ? `/${slug}/` : '/';
+      if (SLUG.test(slug) && /^[a-z0-9]{8}$/.test(c) && crypto.timingSafeEqual(Buffer.from(c), Buffer.from(setupCode(slug)))) {
+        const o = await owner(slug);
+        if (o && o.session) to = `/${slug}/done/?s=${o.session}`;
+      }
+      res.statusCode = 302; res.setHeader('Location', to); return res.end();
     }
 
     if (act === 'has') {
@@ -563,7 +576,7 @@ function appPayload(o) {
   return {
     event: o.offer === 'app_kit' ? 'booking_app_kit_paid' : 'booking_app_paid', offer: o.offer, offer_detail: o.offer, tier: '',
     slug: o.slug, name: o.name, first_name: o.first, email: o.email, phone: o.phone, amount: o.amount,
-    biz: o.biz || appName(o.slug) || '', app_url: `${b}/`, kit_url: `https://booktoppro.com/api/app?do=kit&a=${o.slug}`, done_url: `${b}/done/?${o.offer === 'app_kit' ? 'plus=1&' : ''}s=${o.session}`, edit_url: `${b}/edit/?k=${editKey(o.slug)}`,
+    biz: o.biz || appName(o.slug) || '', app_url: `${b}/`, kit_url: `https://booktoppro.com/api/app?do=kit&a=${o.slug}`, done_url: setupUrl(o.slug), done_url_long: `${b}/done/?${o.offer === 'app_kit' ? 'plus=1&' : ''}s=${o.session}`, edit_url: `${b}/edit/?k=${editKey(o.slug)}`,
     tag: o.offer === 'app_kit' ? 'booking-app-kit' : 'booking-app-buyer', stripe_session: o.session,
   };
 }

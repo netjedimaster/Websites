@@ -43,6 +43,15 @@ function editKey(slug) {
   if (!secret) throw new Error('PLAN_SECRET is not set');
   return crypto.createHmac('sha256', secret).update('edit:' + slug).digest('hex').slice(0, 16);
 }
+// Short setup link for a paid booking app: booktoppro.com/<slug>/setup-<code> (Bo 1/1: the receipt number made it too long).
+// 8 characters, because it opens his edit tools (a 4-character code would be guessable). Same secret, its own label.
+function setupCode(slug) {
+  const secret = process.env.PLAN_SECRET;
+  if (!secret) throw new Error('PLAN_SECRET is not set');
+  const h = crypto.createHmac('sha256', secret).update('setup:' + slug).digest();
+  return BigInt('0x' + h.slice(0, 8).toString('hex')).toString(36).padStart(8, '0').slice(-8);
+}
+function setupUrl(slug) { return `https://booktoppro.com/${slug}/setup-${setupCode(slug)}`; }
 // Launch-day charge link for Phyllena (api/launch.js), keyed to the setup payment. Same secret, its own label.
 function launchKey(pi) {
   const secret = process.env.PLAN_SECRET;
@@ -74,4 +83,4 @@ function unseal(str) {
     return JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString('utf8'));
   } catch (e) { return null; }
 }
-module.exports = { editKey, launchKey, planKey, siteUrl, SLUG_RE, buyerFirst, buyerName, readyToken, scoreReadyToken, seal, unseal };
+module.exports = { setupCode, setupUrl, editKey, launchKey, planKey, siteUrl, SLUG_RE, buyerFirst, buyerName, readyToken, scoreReadyToken, seal, unseal };
