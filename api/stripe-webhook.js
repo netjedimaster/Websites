@@ -33,7 +33,13 @@ async function handler(req, res) {
     const slugA = s.client_reference_id || m.slug || '', cdA = s.customer_details || {};
     const payloadA = require('./app').appPayload({ slug: slugA, offer: m.offer === 'app' ? 'app' : 'app_kit', amount: (s.amount_total || 0) / 100,
       biz: m.biz || '', name: cdA.name || '', first: ((cdA.name || '').trim().split(/\s+/)[0]) || 'there', email: cdA.email || '', phone: cdA.phone || '', session: s.id });
-    if (process.env.GHL_WEBHOOK_URL) {
+    // The after-sale check may already have sent this sale to HighLevel itself (hl_rs on the customer): don't text the buyer twice.
+    let resent = false;
+    const cusA = typeof s.customer === 'string' ? s.customer : '';
+    if (cusA && process.env.STRIPE_SECRET_KEY) {
+      try { const c = await (await fetch(`${process.env.STRIPE_API_BASE || 'https://api.stripe.com'}/v1/customers/${cusA}`, { headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` } })).json(); resent = !!(c && c.metadata && c.metadata.hl_rs); } catch (e) { resent = false; }
+    }
+    if (process.env.GHL_WEBHOOK_URL && !resent) {
       const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payloadA) });
       if (!r.ok) { console.error('GHL webhook failed', r.status); res.statusCode = 500; return res.end('ghl failed'); }
     }

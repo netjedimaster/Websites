@@ -1,9 +1,15 @@
 // After-sale check (Bo 1/2: "a validated process going forward"). Vercel cron, every 10 minutes (vercel.json "crons").
 // Each $27 app sale that is at least 10 minutes old and not checked yet gets every step checked, then ONE text to staff
-// (ALERT_PHONES) through api/_alert.js: "passed" or "FAILED: <what>". Marked on his Stripe customer (as_ck) so it runs once.
+// (ALERT_PHONES) through api/_alert.js. Marked on his Stripe customer (as_st, as_ck) so a passed sale is checked once.
 // Checks: 1 app page opens, 2 app is switched on with the phone he paid with (or the one he saved since),
 // 3 short setup link opens his setup page, 4 edit page opens with his key, 5 the sale reached HighLevel
 // (Stripe shows no webhook still waiting). Text + email delivery are inside HighLevel (message Details), not checked here.
+// FIX, NOT JUST REPORT (Bo 1/2: "If it fails I want you to fix it"). Steps, kept on his customer as as_st:
+//   1st check fails -> fix what the server can fix alone (sale never reached HighLevel: send it again), no text yet,
+//                      check again next run (a blip or a slow Stripe index fixes itself in 10 minutes).
+//   2nd check fails -> ring the Claude fixer (FIXER_URL + FIXER_TOKEN, a routine that fixes the code and puts the fix live)
+//                      and text staff "found a problem, fixing it now".
+//   every run after -> check again. Works -> text "FIXED". Still broken after 2 hours -> text "needs you".
 // GET /api/aftersale                      (cron; Authorization: Bearer CRON_SECRET)
 // GET /api/aftersale?dry=1&a=<slug>       (same auth) checks one sale now, texts nobody, marks nothing, returns JSON.
 const { setupCode, editKey } = require('./_plan');
@@ -47,15 +53,76 @@ async function checkOne(S, C) {
   try {
     const ev = await stripe('GET', `/v1/events?type=checkout.session.completed&created[gte]=${S.created - 60}&created[lte]=${S.created + 3600}&limit=100`);
     const mine = (ev.data || []).find(x => x.data && x.data.object && x.data.object.id === S.id);
-    hl = !!mine && mine.pending_webhooks === 0;
+    hl = (!!mine && mine.pending_webhooks === 0) || !!(C && C.metadata && C.metadata.hl_rs);
   } catch (e) { hl = false; }
   add(hl, 'HighLevel got it (setup text + email sent from there)', 'sale did NOT reach HighLevel, so no setup text or email went out');
   return { slug, ok: out.every(x => x.ok), out };
 }
+const who = S => (S.customer_details || {}).name || 'buyer';
+const broken = r => r.out.filter(x => !x.ok).map(x => x.msg).join('; ');
 function report(r, S) {
-  const who = (S.customer_details || {}).name || 'buyer';
-  if (r.ok) return `Sale check PASSED: ${who}, booktoppro.com/${r.slug}/ ${r.out.map(x => x.msg).join(', ')}.`;
-  return `Sale check FAILED: ${who}, booktoppro.com/${r.slug}/ Broken: ${r.out.filter(x => !x.ok).map(x => x.msg).join('; ')}. OK: ${r.out.filter(x => x.ok).map(x => x.msg).join(', ') || 'nothing'}. Fix before they notice.`;
+  return `Sale check PASSED: ${who(S)}, booktoppro.com/${r.slug}/ ${r.out.map(x => x.msg).join(', ')}.`;
+}
+
+// Fixes the server can do alone. Today: the sale never reached HighLevel (no setup text or email) -> send it again.
+// The Stripe webhook skips HighLevel once hl_rs is set, so a late Stripe retry can't send the buyer a second text.
+async function selfFix(r, S, C, cus) {
+  const did = [];
+  const hlBad = r.out.some(x => !x.ok && /HighLevel/.test(x.msg));
+  if (hlBad && process.env.GHL_WEBHOOK_URL && !(C && C.metadata && C.metadata.hl_rs)) {
+    const cd = S.customer_details || {}, m = S.metadata || {};
+    const payload = require('./app').appPayload({ slug: r.slug, offer: 'app', amount: (S.amount_total || 0) / 100, biz: m.biz || '', name: cd.name || '',
+      first: ((cd.name || '').trim().split(/\s+/)[0]) || 'there', email: cd.email || '', phone: cd.phone || '', session: S.id });
+    try {
+      const h = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      if (h.ok) { did.push('sent the sale to HighLevel again'); if (cus) await mark(cus, { hl_rs: String(Date.now()) }); }
+    } catch (e) { console.error('aftersale hl resend', e.message); }
+  }
+  return did;
+}
+// Rings the Claude fixer. Only the slug, session id and what broke go out: no phone, no email.
+async function ringFixer(r, S) {
+  const url = process.env.FIXER_URL, token = (process.env.FIXER_TOKEN || '').trim();
+  if (!url || !token) return 'off';
+  const text = `Broken app sale. slug=${r.slug} | session=${S.id} | broken=${broken(r).replace(/\|/g, '/')} | ok=${r.out.filter(x => x.ok).map(x => x.msg).join(', ')}`;
+  try {
+    const f = await fetch(url, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'anthropic-beta': 'experimental-cc-routine-2026-04-01', 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+    if (!f.ok) console.error('fixer fire failed', f.status);
+    return f.ok ? 'sent' : 'failed';
+  } catch (e) { console.error('fixer fire error', e.message); return 'failed'; }
+}
+async function mark(cus, o) {
+  const f = new URLSearchParams(); for (const k in o) f.set(`metadata[${k}]`, o[k]);
+  await stripe('POST', `/v1/customers/${cus}`, f).catch(() => null);
+}
+const GIVE_UP = 2 * 3600e3;
+
+// One sale, one step forward. Returns the text sent to staff ('' = none this run).
+async function step(S, C, cus, r) {
+  const md = (C && C.metadata) || {}, st = md.as_st || '', t = Date.now();
+  const app = `booktoppro.com/${r.slug}/`;
+  if (r.ok) {
+    if (st === 'fixing') { await mark(cus, { as_st: 'ok', as_ck: String(t), as_ok: '1' }); return `FIXED: ${who(S)}'s app works now, ${app} Every step checked.`; }
+    await mark(cus, { as_st: 'ok', as_ck: String(t), as_ok: '1' });
+    return report(r, S) + (md.as_fx ? ` (It fixed itself: ${md.as_fx}.)` : '');
+  }
+  if (!st) {
+    const did = await selfFix(r, S, C, cus);
+    await mark(cus, { as_st: 'retry', as_t: String(t), as_fx: did.join(', ') });
+    return '';
+  }
+  if (st === 'retry') {
+    const rung = await ringFixer(r, S);
+    await mark(cus, { as_st: 'fixing', as_t: String(t), as_ok: '0' });
+    return rung === 'sent'
+      ? `Sale check found a problem: ${who(S)}, ${app} Broken: ${broken(r)}. Claude is fixing it now. You'll get a text when it's fixed.`
+      : `Sale check FAILED: ${who(S)}, ${app} Broken: ${broken(r)}. The auto fixer is off, so a person needs to fix it.`;
+  }
+  if (st === 'fixing' && t - Number(md.as_t || 0) > GIVE_UP) {
+    await mark(cus, { as_st: 'gaveup', as_ck: String(t) });
+    return `Still broken after 2 hours: ${who(S)}, ${app} Broken: ${broken(r)}. Claude could not fix it. This one needs you.`;
+  }
+  return '';
 }
 
 module.exports = async (req, res) => {
@@ -72,12 +139,12 @@ module.exports = async (req, res) => {
       if (!dry && now - S.created < WAIT) continue;
       const cus = typeof S.customer === 'string' ? S.customer : S.customer && S.customer.id;
       const C = cus ? await stripe('GET', `/v1/customers/${cus}`) : null;
-      if (!dry && C && C.metadata && C.metadata.as_ck) continue;
-      const r = await checkOne(S, C), text = report(r, S);
-      if (!dry) {
-        if (cus) { const f = new URLSearchParams(); f.set('metadata[as_ck]', String(Date.now())); f.set('metadata[as_ok]', r.ok ? '1' : '0'); await stripe('POST', `/v1/customers/${cus}`, f).catch(() => null); }
-        await A.tellStaff(text, 'check');
-      }
+      const st = (C && C.metadata && C.metadata.as_st) || (C && C.metadata && C.metadata.as_ck ? 'ok' : '');
+      if (!dry && (st === 'ok' || st === 'gaveup')) continue;
+      const r = await checkOne(S, C);
+      if (dry) { done.push({ slug: r.slug, ok: r.ok, broken: broken(r), text: r.ok ? report(r, S) : `FAILED: ${broken(r)}` }); continue; }
+      const text = await step(S, C, cus, r);
+      if (text) await A.tellStaff(text, 'check');
       done.push({ slug: r.slug, ok: r.ok, text });
     }
     return res.end(JSON.stringify({ checked: done.length, done }));
