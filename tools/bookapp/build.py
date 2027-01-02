@@ -302,7 +302,8 @@ def build(s, root, shot=True):
 
     # app page
     r, g, bl = rgb(dark)
-    if hero_photo:
+    # Bo 1/2/27: banner is always our premium trade photo + their name; we no longer put their ad photos in the banner
+    if hero_photo and not os.path.exists(os.path.join(root, 'b', 'shared', 'hero', tk + '.jpg')):
         herobg, heroicon = 'url(work.jpg) center/cover', ''
     elif os.path.exists(os.path.join(root, 'b', 'shared', 'hero', tk + '.jpg')):
         # premium trade banner (OpenArt, Bo 12/16: emoji looked cheesy)
