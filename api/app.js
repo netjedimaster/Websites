@@ -569,6 +569,8 @@ async function tellHL(S, slug, offer, amount) {
   const first = ((cd.name || '').trim().split(/\s+/)[0]) || 'there';
   const payload = appPayload({ slug, offer, amount, name: cd.name || '', first, email: cd.email || '', phone: cd.phone || '', session: S.id });
   try { const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); if (!r.ok) console.error('GHL failed', r.status); } catch (e) { console.error('GHL error', e.message); }
+  const A = require('./_alert');
+  await A.tellStaff(A.saleText(payload), 'sale').catch(() => false);
 }
 // Links in texts and emails always use the app domain.
 function appPayload(o) {
