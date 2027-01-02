@@ -114,5 +114,11 @@
       "destination": "/:slug/",
       "permanent": false
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/aftersale",
+      "schedule": "*/10 * * * *"
+    }
   ]
 }

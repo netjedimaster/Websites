@@ -14,6 +14,7 @@
 // GET  /api/app?do=hero&a=<slug>&v=<version>  ->  small copy of his own banner photo, kept on his $27 payment (hp0..hp39).
 //                                       The sharp copy is a Stripe file link (ed_hu); the app shows it over the small one.
 // GET  /api/app?do=editkey&a=<slug>&s=<receipt> or &em=<checkout email>&l4=<card last 4>  ->  {"k": "..."}: opens the edit page from his setup page.
+// POST /api/app?do=textlink&a=<slug>  ->  texts his short setup link to the phone he paid with (edit page "Text my setup link to me").
 // Self-built apps (booktoppro.com/build/, no files in b/<slug>/; drawn by api/_live/serve.js from the paid $27's metadata c0..):
 // GET  /api/app?do=prices&t=<trade key>&st=<ST>  ->  {"jobs": [[name, note, price], ...]} starter jobs at the going rate in his state.
 // POST /api/app?do=pic   {d: data:image/jpeg}  ->  {"u": "https://files.stripe.com/links/..."} one photo for his app (max ~600 KB).
@@ -426,6 +427,26 @@ module.exports = async (req, res) => {
 
     // Short setup link: /<slug>/setup-<code> (middleware sends it here). Right code + paid app = on to his setup page
     // with his receipt, exactly as the long link did. Wrong code or unpaid = the public app page, nothing private.
+    // "Text my setup link to me" on the edit page (for Link / Apple Pay buyers, or a lost receipt). Nothing to type:
+    // the short setup link only ever goes to the phone he paid with, so a stranger tapping it gets nothing.
+    // Once per 10 minutes per app (kept on his Stripe customer as ll_at).
+    if (act === 'textlink') {
+      const slug = String(q.a || '').toLowerCase();
+      res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store');
+      if (req.method !== 'POST') { res.statusCode = 405; return res.end('{"ok":false}'); }
+      if (!SLUG.test(slug)) { res.statusCode = 400; return res.end('{"ok":false}'); }
+      const o = await owner(slug).catch(() => null);
+      if (!o) { res.statusCode = 404; return res.end('{"ok":false,"why":"unpaid"}'); }
+      const d = String(o.phone || '').replace(/\D/g, '').slice(-10);
+      if (d.length !== 10) return res.end('{"ok":false,"why":"nophone"}');
+      const l4 = d.slice(-4);
+      if (Date.now() - Number(o.meta.ll_at || 0) < 10 * 60e3) return res.end(JSON.stringify({ ok: true, l4, again: true }));
+      if (o.cus) { const f = new URLSearchParams(); f.set('metadata[ll_at]', String(Date.now())); await stripe('POST', `/v1/customers/${o.cus}`, f).catch(() => null); }
+      const sent = await require('./_alert').sendText(d, `Book Top Pro: here's your private setup link for ${appName(slug) || 'your app'}. Tap it to edit your app: ${setupUrl(slug)} Save this text.`, 'link');
+      if (!sent) { res.statusCode = 502; return res.end('{"ok":false,"why":"send"}'); }
+      return res.end(JSON.stringify({ ok: true, l4 }));
+    }
+
     if (act === 'setup') {
       const slug = String(q.a || '').toLowerCase(), c = String(q.c || '').toLowerCase();
       res.setHeader('Cache-Control', 'no-store');
@@ -569,6 +590,8 @@ async function tellHL(S, slug, offer, amount) {
   const first = ((cd.name || '').trim().split(/\s+/)[0]) || 'there';
   const payload = appPayload({ slug, offer, amount, name: cd.name || '', first, email: cd.email || '', phone: cd.phone || '', session: S.id });
   try { const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); if (!r.ok) console.error('GHL failed', r.status); } catch (e) { console.error('GHL error', e.message); }
+  const A = require('./_alert');
+  await A.tellStaff(A.saleText(payload), 'sale').catch(() => false);
 }
 // Links in texts and emails always use the app domain.
 function appPayload(o) {
