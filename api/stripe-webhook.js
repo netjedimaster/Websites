@@ -37,6 +37,9 @@ async function handler(req, res) {
       const r = await fetch(process.env.GHL_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payloadA) });
       if (!r.ok) { console.error('GHL webhook failed', r.status); res.statusCode = 500; return res.end('ghl failed'); }
     }
+    // Tell Bo + Phyllena right away, so whoever answers the chats knows this seller paid. Never fails the webhook.
+    const A = require('./_alert');
+    await A.tellStaff(A.saleText(payloadA), 'sale').catch(() => false);
     const kitFire = m.offer === 'app-oto' ? await require('./app').fireKitPlan(slugA, s.id) : '';
     res.statusCode = 200; return res.end('ok app' + (kitFire ? ' plan-builder=' + kitFire : ''));
   }
