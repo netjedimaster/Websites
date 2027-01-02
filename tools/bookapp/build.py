@@ -117,8 +117,23 @@ def pick_slug(root, biz, town, key):
 
 
 # ---------- pictures ----------
+def trim_bars(im):
+    # cut solid black/white bands (letterboxed screenshots) so they never end up in a banner
+    g = im.convert('L')
+    W, H = g.size
+    def flat(box):
+        px = g.crop(box).getextrema()
+        return px[1] < 18 or px[0] > 240
+    t, b, l, r = 0, H, 0, W
+    while t < H // 2 and flat((0, t, W, t + 1)): t += 1
+    while b > H // 2 and flat((0, b - 1, W, b)): b -= 1
+    while l < W // 2 and flat((l, t, l + 1, b)): l += 1
+    while r > W // 2 and flat((r - 1, t, r, b)): r -= 1
+    return im.crop((l, t, r, b)) if (t or l or b < H or r < W) else im
+
+
 def cover(im, w, h):
-    return ImageOps.fit(im.convert('RGB'), (w, h), Image.LANCZOS)
+    return ImageOps.fit(trim_bars(im.convert('RGB')), (w, h), Image.LANCZOS)
 
 
 def rrect(d, box, r, fill):
