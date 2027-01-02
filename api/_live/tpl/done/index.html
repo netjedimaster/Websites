@@ -200,7 +200,7 @@ function mkPreview(b,name,k,vid){var pv=document.getElementById('mkpv'),box=docu
 function mkBA(){if(!mkReady('ba'))return;var c=document.getElementById('mkc'),x=c.getContext('2d');mkSplit(x);mkPop(x,5,MK.pop||MK.price,540,MK.exOn?700:780,64,MK.accent,MK.dark,0);c.toBlob(function(b){document.getElementById('mkmsg').textContent='✓ Ready. Check the preview below.';mkPreview(b,'before-after.jpg','ba',false)},'image/jpeg',.92)}
 function mkVid(){if(!mkReady('v'))return;document.getElementById('mkpv').hidden=true;var c=document.getElementById('mkc'),x=c.getContext('2d'),m=document.getElementById('mkmsg'),p=document.getElementById('mkp');
  var ty=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return window.MediaRecorder&&MediaRecorder.isTypeSupported(t)})[0];
- if(!ty||!c.captureStream){m.textContent="This phone can't make videos here. Email your 2 photos to hello@phyllenamanagement.com and we'll make it.";return}
+ if(!ty||!c.captureStream){m.textContent="This phone can't make videos here. Try another phone, or open this page in Chrome or Safari.";return}
  var rec=new MediaRecorder(c.captureStream(30),{mimeType:ty,videoBitsPerSecond:4e6}),ch=[];rec.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};
  rec.onstop=function(){var b=new Blob(ch,{type:ty});m.textContent='✓ Ready. Check the preview below.';mkPreview(b,'my-ad-video.'+(ty.indexOf('mp4')>=0?'mp4':'webm'),'v',true)};
  rec.start();var t0=performance.now();m.textContent='Making your video... keep this screen open (15 seconds).';

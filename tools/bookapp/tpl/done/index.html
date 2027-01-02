@@ -126,7 +126,7 @@ body{background:#f6f7fb;color:#0f1c2e}h1 span,.prog span{color:#C83266}.link{bac
 <div class="acts"><button class="btn" onclick="cpEl('st')">Copy text</button></div>
 <button class="mark" onclick="mk(4)">Got it ✓</button></div></div>
 
-<div class="mk" id="mk"><b>🎬 Make your next video + before &amp; after</b>
+<div class="mk" id="mk"><b>🎬 Make your video + before &amp; after</b>
 <p id="mkleft"></p>
 <p class="mktip">📸 <b>Best videos:</b> take the before and the after from the same spot, at the same angle. Mark where you stood (a crack in the floor, a corner). Then the swipe makes it look like magic.</p>
 <ol class="mksteps"><li>Tap the <b>Before</b> box and pick a photo from before the job. Real photos of your own jobs build the most trust, so swap them in once you have them.</li><li>Tap the <b>After</b> box and pick a photo of the finished job.</li><li>For the video, tap the <b>big words</b> you want to pop up on it.</li><li>Tap <b>Make before + after</b> for a picture, or <b>Make video ad</b> for a 15-second video.</li><li>When your phone asks, tap <b>Save Image</b> or <b>Save Video</b>. It goes to your photos, ready to post.</li></ol><div class="slots"><label class="slot" id="sl-b">1. Tap to add<br>BEFORE photo<input type="file" accept="image/*" onchange="mkPick(this,'b')"></label><label class="slot" id="sl-a">2. Tap to add<br>AFTER photo<input type="file" accept="image/*" onchange="mkPick(this,'a')"></label></div>
@@ -192,7 +192,7 @@ function mkSave(blob,name){var f=new File([blob],name,{type:blob.type});if(navig
 function mkBA(){if(!mkReady('ba'))return;var c=document.getElementById('mkc'),x=c.getContext('2d');mkSplit(x);c.toBlob(function(b){mkUse('ba');document.getElementById('mkmsg').textContent='✓ Done. Tap Save Image to keep it.';mkSave(b,'before-after.jpg')},'image/jpeg',.92)}
 function mkVid(){if(!mkReady('v'))return;var c=document.getElementById('mkc'),x=c.getContext('2d'),m=document.getElementById('mkmsg'),p=document.getElementById('mkp');
  var ty=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return window.MediaRecorder&&MediaRecorder.isTypeSupported(t)})[0];
- if(!ty||!c.captureStream){m.textContent="This phone can't make videos here. Email your 2 photos to hello@phyllenamanagement.com and we'll make it.";return}
+ if(!ty||!c.captureStream){m.textContent="This phone can't make videos here. Try another phone, or open this page in Chrome or Safari.";return}
  var rec=new MediaRecorder(c.captureStream(30),{mimeType:ty,videoBitsPerSecond:4e6}),ch=[];rec.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};
  rec.onstop=function(){var b=new Blob(ch,{type:ty});mkUse('v');m.textContent='✓ Done. Save it, then add it when you post your listing.';mkSave(b,'my-ad-video.'+(ty.indexOf('mp4')>=0?'mp4':'webm'))};
  rec.start();var t0=performance.now();m.textContent='Making your video... keep this screen open (15 seconds).';
