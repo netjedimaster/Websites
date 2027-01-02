@@ -135,11 +135,14 @@ def tag(d, t, x, col):
 def bar(img, c):
     d = ImageDraw.Draw(img)
     d.rectangle((0, 900, 1080, 1080), fill=c['dark'])
-    d.text((44, 975), c['biz'], font=font('ExtraBold', 52), fill='white', anchor='ls')
-    d.text((44, 1030), c['town'], font=font('Medium', 32), fill=(235, 238, 242), anchor='ls')
     p = c['from']
     f = font('Black', 46)
     w = d.textlength(p, font=f) + 52
+    bs = 52  # long business names shrink so they never run under the price tag
+    while bs > 28 and d.textlength(c['biz'], font=font('ExtraBold', bs)) > 1080 - 44 - w - 44 - 30:
+        bs -= 2
+    d.text((44, 975), c['biz'], font=font('ExtraBold', bs), fill='white', anchor='ls')
+    d.text((44, 1030), c['town'], font=font('Medium', 32), fill=(235, 238, 242), anchor='ls')
     rrect(d, (1080 - 44 - w, 952, 1080 - 44, 1034), 12, c['accent'])
     d.text((1080 - 44 - w + 26, 1010), p, font=f, fill=c['dark'], anchor='ls')
 
